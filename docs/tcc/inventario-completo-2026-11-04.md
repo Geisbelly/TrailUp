@@ -71,6 +71,7 @@ As tabelas abaixo continuam sendo o retrato de 04/11. Esta seção registra só 
   - `app/services/contexto_chat_materia.py` monta o contexto do chat com as questões (enunciado e alternativas, sem marcar a certa), as questões do quiz gerado e a frente dos cards;
   - `montar_gabarito_protegido` junta as respostas aceitas e o verso dos cards, e `gabarito_na_resposta` procura a resposta inteira (12 caracteres ou mais) ou um trecho de 8 palavras;
   - `app/agent/graph/guardrails.py` ganhou `checar_vazamento_de_gabarito`, que roda antes de `checar_grounding_chat`, e o juiz (`mentor_grounding_check.txt`) recebe o gabarito;
+  - em 24/11 (#1229) entrou `checar_vazamento_por_decisao` entre as duas: o `gemini-decision-1` mede a chance de a fala entregar a resposta por outras palavras e falha aberto;
   - `buscar_questoes_com_gabarito_topico` (`app/repositories/conteudo_classe.py`) lê o gabarito só para as guardas.
 - **Dissertativa sem revelar a resposta (#1060):** `validate-essay-answer-ai/protecaoDaResposta.ts` troca o comentário e os pontos que repetiriam a resposta esperada. A nota fica como veio, e o texto do próprio aluno não conta como vazamento.
 - **Questão corrigida no banco (#1064, #1065):**

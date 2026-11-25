@@ -531,8 +531,19 @@ Cada perfil carrega:
   - **1, o que o conteúdo pede:** formato `essencial` em `conteudo_demanda_formato`
     (visual → apresentação, escrito → texto, sonoro → áudio, prática → cards). O
     nível `ajuda` só soma pontos;
-  - **2, preferência:** perfil (só o que passa da fatia uniforme do vetor de afinidades),
-    modo declarado e telemetria.
+  - **2, o que o aluno mostrou:** telemetria e desempenho (`score_sinal`) mais o nível
+    `ajuda` do conteúdo;
+  - **3, desempate:** perfil (só o que passa da fatia uniforme do vetor de afinidades) e
+    modo declarado (`score_preferencia`). Os dois são hipótese no catálogo, então só
+    decidem quando nada acima separa os formatos (25/11, `CATALOGO_VERSAO` 2026-11-25).
+
+  **O motor é o único que reordena formatos** (25/11). O app monta o percurso numa ordem
+  fixa, igual para todos (`personalization.ts`), e só a sugestão a muda
+  (`ordenarPorSugestao`). O modo, o formato do plano e o `ui_config` não reordenam mais.
+  A chave do passo sem `metadata.itemKey` continua a da ordem antiga do modo, para não
+  deslocar progresso salvo. O modo continua decidindo só onde ficam as atividades
+  (`buildBlocksForTopico`). Testado em 25/11: o `gemini-decision-1`, com e sem RAG,
+  acertou 9 de 12 cenários contra 12 do motor (ignorou "dificuldade → cards").
 
   A preferência do aluno não passa por cima do conteúdo que depende de um formato.
   Alerta de estudo recorrente vai para o log como observação e não reordena.

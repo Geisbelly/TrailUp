@@ -181,3 +181,46 @@ test("normalizePersonalizedTopicPayload continua sintetizando apresentacao-slide
   assert.equal(payload.primaryBlocks.length, 1);
   assert.equal(payload.primaryBlocks[0].tipo, "apresentacao-slides");
 });
+
+test("a ordem dos formatos nao depende do plano, e a chave de cada passo continua a de antes", () => {
+  const montar = (formato: string, ritmo: string) =>
+    normalizePersonalizedTopicPayload({
+      record: {
+        id: 40,
+        conteudo_id: 140,
+        formato_prioritario: formato,
+        plano: { formato_prioritario: formato, ui_config: { ritmo_conteudo: ritmo } },
+        materiais: {
+          markdown: { payload: { texto: "Texto do conteudo" } },
+          audio: {
+            arquivo_url: "https://cdn.exemplo/audio.mp3",
+            payload: { roteiro: "Roteiro" },
+          },
+        },
+      },
+      classeId: 32,
+      topicoId: 121,
+      fallbackBlocks: [],
+      fallbackActivities: [],
+      source: "remote",
+    });
+
+  // Ate 25/11, audio como formato do plano com ritmo acelerado punha o audio
+  // na frente do texto. Agora quem reordena e so a sugestao do servidor.
+  const audioAcelerado = montar("audio", "acelerado");
+  const textoNormal = montar("markdown", "normal");
+  assert.ok(audioAcelerado && textoNormal);
+
+  const tiposDe = (payload: NonNullable<typeof audioAcelerado>) =>
+    payload.steps.filter((step) => step.kind === "content").map((step) => step.blocks?.[0]?.tipo);
+  assert.deepEqual(tiposDe(audioAcelerado), ["markdown", "audio"]);
+  assert.deepEqual(tiposDe(textoNormal), ["markdown", "audio"]);
+
+  // A chave do passo sem itemKey continua a da ordem antiga: o progresso de
+  // quem ja estudou o audio como 1o passo nao vai parar no texto.
+  const chaveDe = (payload: NonNullable<typeof audioAcelerado>, tipo: string) =>
+    payload.steps.find((step) => step.blocks?.[0]?.tipo === tipo)?.item_key ?? "";
+  assert.match(chaveDe(audioAcelerado, "audio"), /:content:1$/);
+  assert.match(chaveDe(audioAcelerado, "markdown"), /:content:2$/);
+  assert.match(chaveDe(textoNormal, "markdown"), /:content:1$/);
+});

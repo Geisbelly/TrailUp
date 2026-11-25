@@ -2015,25 +2015,30 @@ export function normalizePersonalizedTopicPayload({
   const introBlock = null;
   void summaryText;
 
-  const derivedPrimaryBlocks = orderContentBlocksByMode(
-    [
-      introBlock,
-      ...markdownBlocks,
-      ...pdfBlocks,
-      ...documentBlocks,
-      ...presentationBlocks,
-      ...imageBlocks,
-      ...audioBlocks,
-      ...videoBlocks,
-      cardsBlock,
-    ].filter(
-      (block): block is ContentBlock => Boolean(block)
-    ),
-    {
+  // A ordem dos formatos e uma so para todos (25/11): quem reordena e o motor de
+  // sugestao do servidor (`personalizacao_sugestao`, aplicada em
+  // `ordenarPorSugestao`). Antes, o modo, o formato do plano e o uiConfig
+  // reordenavam aqui, e a sugestao so permutava por cima disso.
+  const derivedPrimaryBlocks = [
+    introBlock,
+    ...markdownBlocks,
+    ...pdfBlocks,
+    ...documentBlocks,
+    ...presentationBlocks,
+    ...imageBlocks,
+    ...audioBlocks,
+    ...videoBlocks,
+    cardsBlock,
+  ].filter((block): block is ContentBlock => Boolean(block));
+  // A identidade continua a de antes: bloco sem `metadata.itemKey` recebe a
+  // chave pela posicao na ordem antiga (a do modo). Trocar a chave deslocaria
+  // o progresso salvo de quem ja estudou o topico.
+  const posicaoDaIdentidade = new Map<ContentBlock, number>(
+    orderContentBlocksByMode(derivedPrimaryBlocks, {
       modo: presentationMode,
       heroFormat: planSummary.heroFormat,
       uiConfig: planSummary.uiConfig,
-    }
+    }).map((block, posicao) => [block, posicao])
   );
   const derivedSteps: PersonalizedTopicStep[] = [
     ...derivedPrimaryBlocks.map((block, index) => ({
@@ -2044,7 +2049,7 @@ export function normalizePersonalizedTopicPayload({
           block.payload.metadata &&
           typeof (block.payload.metadata as any).itemKey === "string" &&
           (block.payload.metadata as any).itemKey.trim()) ||
-        `personalized:${topicoId}:content:${index + 1}`,
+        `personalized:${topicoId}:content:${(posicaoDaIdentidade.get(block) ?? index) + 1}`,
       ordem: index,
       kind: "content" as const,
       title:

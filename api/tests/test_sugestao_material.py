@@ -257,8 +257,24 @@ def test_leitura_lenta_com_desempenho_ruim_penaliza():
         },
     )
 
-    markdown = next(i for i in lento_ruim["ordem"] if i["formato"] == "markdown")
-    assert markdown["score"] < 1.0
+    # -0,25 fica abaixo do limiar de mudança (0,35): a ordem não pula por um sinal fraco.
+    assert lento_ruim["acao"] == "mantida"
+    assert lento_ruim["evidencia"]["maior_delta"] == 0.25
+    assert [i["formato"] for i in lento_ruim["ordem"]] == ["markdown", "audio"]
+
+    # Com o limiar mais baixo, o sinal do aluno passa à frente do perfil (que só desempata).
+    sem_limiar = revisar_ordem_material(
+        ordem_atual=_ordem_base(),
+        sinais_por_formato={
+            "markdown": _sinal(leitura_lenta=True, acertos=30, active_sec=200),
+            "audio": _sinal(acertos=40, active_sec=200),
+        },
+        limiar_mudanca=0.2,
+    )
+    assert sem_limiar["acao"] == "revisada"
+    assert [i["formato"] for i in sem_limiar["ordem"]] == ["audio", "markdown"]
+    markdown = next(i for i in sem_limiar["ordem"] if i["formato"] == "markdown")
+    assert markdown["score"] < 1.0 and markdown["score_sinal"] == -0.25
 
 
 def test_material_abandonado_desce():
@@ -849,3 +865,35 @@ def test_sem_motivo_reconhecivel_motivo_aluno_e_nulo():
     resultado = sugerir_ordem_material(perfis=[], formatos_disponiveis=QUATRO)
 
     assert all(item["motivo_aluno"] is None for item in resultado["ordem"])
+
+
+# --- Perfil e modo só desempatam (25/11) ------------------------------------------------------
+
+
+def test_bonus_do_conteudo_passa_a_frente_do_perfil_mais_forte():
+    # Socializador puro prefere áudio (1.0) a texto (0.6); o conteúdo "se beneficia" de texto.
+    r = sugerir_ordem_material(
+        perfis=[{"perfil": "Socializer", "afinidade": 90}],
+        formatos_disponiveis=["markdown", "audio"],
+        demanda={"dimensoes": {"escrito": {"nivel": "ajuda", "motivo": "", "conteudos": [1]}}},
+    )
+    assert [i["formato"] for i in r["ordem"]] == ["markdown", "audio"]
+
+
+def test_sem_sinal_nem_conteudo_o_perfil_desempata():
+    r = sugerir_ordem_material(
+        perfis=[{"perfil": "Socializer", "afinidade": 90}],
+        formatos_disponiveis=["markdown", "audio"],
+    )
+    assert [i["formato"] for i in r["ordem"]] == ["audio", "markdown"]
+    assert all(i["score_sinal"] == 0.0 and i["score_preferencia"] == i["score"] for i in r["ordem"])
+
+
+def test_sugestao_gravada_antes_da_separacao_ainda_ordena():
+    # Linha antiga: só `score`, sem os campos novos. Vale como preferência.
+    antiga = [
+        {"formato": "audio", "posicao": 1, "score": 0.9, "motivos": []},
+        {"formato": "markdown", "posicao": 2, "score": 0.4, "motivos": []},
+    ]
+    r = revisar_ordem_material(ordem_atual=antiga, sinais_por_formato={})
+    assert [i["formato"] for i in r["ordem"]] == ["audio", "markdown"]

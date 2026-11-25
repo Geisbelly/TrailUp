@@ -129,6 +129,7 @@ sequenceDiagram
   Al->>APP: abre o tópico
   APP->>DB: SELECT conteudo_personalizado<br/>(turma × tópico × perfil dominante, RLS)
   APP->>DB: personalizacao_sugestao da turma (ordem aconselhada)<br/>a do tópico vem da API: GET /personalizar/sugestao
+  Note over APP: ordem fixa dos formatos, igual para todos;<br/>só a sugestão reordena (desde 25/11)
   APP->>EF: POST com JWT → link curto assinado (u, exp, sig)
   APP->>EF: GET ?path&u&exp&sig
   EF->>R2: URL pré-assinada
@@ -275,7 +276,7 @@ sequenceDiagram
   API->>LLM: mentor_personalizacao_chat.txt + guia_do_app
   LLM->>M: saída estruturada
   M-->>LLM: reply, destinos, ações
-  LLM->>LLM: checar_vazamento_de_gabarito e checar_grounding_chat com o gabarito (fallback se violar)
+  LLM->>LLM: checar_vazamento_de_gabarito (texto), checar_vazamento_por_decisao<br/>(gemini-decision-1) e checar_grounding_chat com o gabarito (fallback se violar)
   API->>DB: ia_decision_logs (conversa cifrada em repouso)
   API-->>APP: reply em seções + destinos válidos do app
 ```
