@@ -1293,16 +1293,18 @@ prompts de origem.
    - M16 a M18.
 5. H5, o repositório privado, depende de decisão da autora e do orientador. Uma saída seria publicar um arquivo do repositório com acesso por link na data da defesa.
 
-## 15. Estado depois da rodada 13 (06/12, versão das 13:07 no Drive)
+## 15. Estado depois da rodada 13 (06/12, versão das 14:56 no Drive)
 
-A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive, em onze partes (13a a 13k).
-Elas foram subidas às 10:58, 11:17, 11:40, 12:00, 12:17, 12:36, 12:45 e 13:07. Rejeitar todas as alterações
+A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive, em catorze partes (13a a 13n).
+Elas foram subidas às 10:58, 11:17, 11:40, 12:00, 12:17, 12:36, 12:45, 13:07, 13:37, 13:52 e 14:12. Rejeitar todas as alterações
 devolve o texto da versão das 10:15.
 
 Com todas aceitas, o LibreOffice dá 165 páginas, e o Docs (prévia "Aceitar todas") dá 173, o mesmo da
 rodada 12. Os capítulos 2 a 9, as Referências e os apêndices começam nas mesmas páginas de antes. O
 capítulo 1 desceu uma página, por causa da lista de siglas. Depois da 13k, os 96 títulos do índice
 foram medidos de novo no Docs e estão nas mesmas páginas da versão das 12:45, com 173 páginas no total.
+Na versão das 14:12 a medida se repete, exceto a 2.4 e a 2.11, que subiram uma página com os cortes do
+capítulo 2 e voltaram, no sumário, aos números de antes da 13j.
 
 Até a versão das 12:17, o LibreOffice dava 165 páginas e o Docs dava 176. O LibreOffice absorvia os
 acréscimos nas sobras de página, e o Docs não. A parte 13i devolveu essas três páginas. No Docs, os
@@ -1319,6 +1321,18 @@ A 13j acerta os números do sumário e das listas pela paginação do Docs:
 
 Às 12:29 as sugestões do arquivo foram aceitas por acidente, durante a medição no Docs. A versão das
 12:36 as trouxe de volta.
+
+Às 14:23 a autora aceitou todas as sugestões no Docs, e essa versão passou a ser a base. As
+sugestões resolvidas estouraram o limite de comentários do documento:
+- desde então, um docx com marcas de revisão subido sobre ela não abre no Docs (tentativas das 14:29, 14:37 e
+  14:39). A versão das 14:41 é a cópia exata da das 14:23;
+- digitada no modo Sugestões, a sugestão não ganha cartão e o Docs a grava sem autor (versão das 14:46);
+- por decisão da autora, a única correção que faltava entrou como edição direta, numa versão sem marcas
+  (14:56): na linha da rodada 13 do Quadro 42, "19 referências" passa a "20" e entram as decisões das
+  partes L a N (custo no capítulo 9, hiperparâmetros do M2, cinco palavras-chave e critério da coluna
+  "Relação" do Quadro 21).
+
+O Docs abre essa versão e dá 173 páginas.
 
 Decisões da autora nesta rodada:
 - o objetivo b foi reescrito;
@@ -1391,10 +1405,37 @@ A parte 13k tratou os itens de gravidade baixa que não dependem da autora:
   legendas das Figuras 5, 7, 8 e 16 ficaram sem recuo, como as outras. F4 (telemetry) e F6 (pontilhado
   do sumário) já estavam resolvidos.
 
+A parte 13l aplicou o que a autora decidiu em 06/12:
+- custo no capítulo 9: uma frase, cerca de R$ 507 por mês para uma turma de 40 alunos, como estimativa
+  sujeita ao dólar e aos preços e cotas dos provedores;
+- 1.3: o parágrafo longo foi dividido e enxugado (o "Mesmo ela", sem referente, saiu);
+- conceitos usados uma vez só: Abyaa *et al.* (2019) e Carpenter, Pan e Butler (2022) saíram do texto e
+  das referências; Pekrun *et al.* (2011) e Wu e Yu (2022) voltam na 7.5, junto da emoção estimada (as
+  oito expressões do classificador estão em `api/app/services/emotion_vision.py`);
+- hiperparâmetros do M2 numa frase, lidos dos modelos em uso (`get_params` dos `.pkl` da v3) e do script
+  de treino do core-trailup (`15_treina_v3.py`);
+- 4.9: as tecnologias foram escolhidas pelo prazo e pela produtividade, aproveitando as disciplinas do
+  curso e serviços prontos;
+- `gemini-decision-1` com fonte: a página do modelo no Google AI Studio (GOOGLE, 2026c);
+- cinco palavras-chave, as do título;
+- a lista do Design Thinking ficou como está, porque os artefatos estão no Apêndice K.
+
+Com a 13l, o Docs foi a 175 páginas: o fim dos capítulos 4 e 7 vazava duas linhas. A 13m devolveu as duas
+páginas cortando repetição: na 4.3, duas frases que repetem a 4.1 e o parágrafo anterior; na 7.5, o
+resumo da 2.6, a definição do erro de comissão (remete à 2.11) e quatro trechos de transição.
+
+A 13n aplicou o Quadro 21 com as respostas da autora, colhidas numa página com a definição de cada
+relação e as datas do histórico de PRs:
+- a frase antes do quadro diz como a relação foi decidida, pela data da leitura e da decisão (a coluna
+  tem três valores, e a frase falava em dois casos);
+- emoção: continua "Consistente com"; a célula diz que ela não reordena, mas entra com tempo, acerto e
+  toques na análise do estado do aluno;
+- tutor de IA (Bastani *et al.*, 2025): "Orientou". A autora leu o estudo antes da decisão de 07/11 (PR
+  nº 1059); 10/11 é só a data da busca da seção 3.3, e sai da célula;
+- estilos de aprendizagem: aprofundar a estratégia de apresentação do conteúdo por perfil entrou como
+  trabalho futuro na 8.3;
+- para compensar, saiu da 7.1 a frase que repetia que o recall alto mede pouco.
+
 Ficaram como estão:
 - CONSORT: o texto continua citando o de 2010, por decisão da autora;
-- o que pede escolha da autora ou do orientador: o parágrafo longo da introdução, a lista do Design
-  Thinking, conceitos usados uma vez só, hiperparâmetros, a justificativa de cada tecnologia, o
-  procedimento da coluna "Relação" do Quadro 21, a fonte do `gemini-decision-1`, o custo no capítulo 9
-  (pendente com o orientador) e o número de palavras-chave (conferir no manual da Ulbra);
 - o que já estava resolvido: RF04 (M13), data da medição, 6.378 testes, PR nº 1234 e a vírgula dupla.
