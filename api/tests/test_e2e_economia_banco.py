@@ -341,22 +341,31 @@ def _razao_eventos(uid):
 
 
 def test_concluir_sozinho_nao_paga_moeda(m):
-    """Marcar 'concluido' e inserir o evento de conclusão são do próprio aluno: 0 moeda."""
+    """O aluno não conclui sozinho nem grava o evento de conclusão: 0 moeda.
+
+    Desde a fase 5 (`20261102_04`), a conclusão é do servidor: o UPDATE de status e o evento
+    `atividade_concluida` de atividade não concluída vindos do cliente são recusados. Antes, a escrita
+    passava e só não pagava moeda; o teste ainda esperava isso.
+    """
     a1 = m["aluno1"]
     with como(a1) as al:
-        for status in ("concluido", "em andamento", "concluido"):
-            al.execute("UPDATE public.atividade_aluno SET status = %s WHERE aluno_id = %s AND atividade_id = %s",
-                       (status, a1, m["at1"]))
-        # o evento de conclusão continua valendo ponto, mas não paga moeda
-        al.execute("INSERT INTO public.eventos_aluno (aluno_id, tipo, referencia, valor) VALUES"
-                   " (%s, 'atividade_concluida', %s, 1)", (a1, f"atividade:{m['at2']}"))
+        for _ in range(2):
+            with pytest.raises(errors.InsufficientPrivilege):
+                al.execute("UPDATE public.atividade_aluno SET status = 'concluido' WHERE aluno_id = %s AND atividade_id = %s",
+                           (a1, m["at1"]))
+            # "em andamento" continua sendo do app
+            al.execute("UPDATE public.atividade_aluno SET status = 'em andamento' WHERE aluno_id = %s AND atividade_id = %s",
+                       (a1, m["at1"]))
+        with pytest.raises(errors.Error):
+            al.execute("INSERT INTO public.eventos_aluno (aluno_id, tipo, referencia, valor) VALUES"
+                       " (%s, 'atividade_concluida', %s, 1)", (a1, f"atividade:{m['at2']}"))
         assert rpc(al, "economia_avaliar_metas", p_classe_id=m["classeA"]) == 0  # meta conta só aprovada
     led, _ = _razao_eventos(a1)
     assert led == [], led
     assert saldo(a1) == 0
     with _admin() as a:
         assert a.execute("SELECT count(*) n FROM public.eventos_aluno WHERE aluno_id = %s"
-                         " AND tipo = 'atividade_concluida'", (a1,)).fetchone()["n"] == 1
+                         " AND tipo = 'atividade_concluida'", (a1,)).fetchone()["n"] == 0
 
 
 def test_aprovacao_do_professor_paga_conclusao_uma_vez(m):
@@ -414,16 +423,20 @@ def test_reprovado_nao_conclui_e_reavaliacao_aprova(m):
 
 
 def test_meta_de_conclusao_conta_so_aprovadas(m):
-    """aluno2 conclui sozinho 2 atividades; só a aprovada entra na meta de 2."""
+    """aluno2 conclui 2 atividades; só a aprovada entra na meta de 2.
+
+    A conclusão é gravada como o servidor a grava (fase 5, `20261102_04`): o aluno não escreve mais
+    `concluido` em `atividade_aluno`.
+    """
     a2 = m["aluno2"]
     with como(m["profA"]) as p:
         meta = rpc(p, "economia_salvar_meta", p_id=None, p_classe_id=m["classeA"], p_escopo="classe",
                    p_alvo_id=None, p_titulo="Duas aprovadas", p_criterio="atividades_concluidas",
                    p_limiar=2, p_moedas=9, p_pontos=0)
-    with como(a2) as al2:
+    with _admin() as servidor:
         for at in (m["at1"], m["at2"]):
-            al2.execute("INSERT INTO public.atividade_aluno (aluno_id, atividade_id, status) VALUES (%s,%s,'concluido')"
-                        " ON CONFLICT (aluno_id, atividade_id) DO UPDATE SET status = 'concluido'", (a2, at))
+            servidor.execute("INSERT INTO public.atividade_aluno (aluno_id, atividade_id, status) VALUES (%s,%s,'concluido')"
+                             " ON CONFLICT (aluno_id, atividade_id) DO UPDATE SET status = 'concluido'", (a2, at))
     with como(m["profA"]) as p:
         rpc(p, "avaliar_entrega", p_atividade_id=m["at1"], p_aluno_id=a2, p_nota=10)
         rpc(p, "avaliar_entrega", p_atividade_id=m["at2"], p_aluno_id=a2, p_nota=3)  # reprovada
@@ -685,6 +698,16 @@ def test_mais_tempo_registra_minutos_corta_no_maximo_e_respeita_o_teto(m):
         m["tempo_ativo"] = cs[3]["compra_id"]
 
 
+def _esgota_tentativas_gratis(a, aluno, atividade, classe) -> None:
+    """Grava todas as tentativas grátis da atividade, como o relógio do banco (#136) as grava."""
+    (limite,) = a.execute("SELECT tentativas_max FROM public.atividades WHERE id = %s", (atividade,)).fetchone().values()
+    for numero in range(1, limite + 1):
+        a.execute("INSERT INTO public.atividade_tentativas (aluno_id, atividade_id, classe_id, numero, iniciada_em,"
+                  " respondida_em, cronometrada, acertos_percentual) VALUES"
+                  " (%s, %s, %s, %s, now() - interval '1 hour', now() - interval '1 hour', false, 40)",
+                  (aluno, atividade, classe, numero))
+
+
 def test_segunda_chance_so_quando_elegivel(m):
     a1 = m["aluno1"]
     with como(a1) as al:
@@ -693,6 +716,9 @@ def test_segunda_chance_so_quando_elegivel(m):
     with _admin() as a:
         a.execute("INSERT INTO public.atividade_tentativa (aluno_id, atividade_id, ordem, percentual, criado_em)"
                   " VALUES (%s, %s, 1, 40, now() - interval '1 hour')", (a1, m["at1"]))
+        # A segunda chance só vale depois das tentativas grátis (`20261102_08`), contadas nas tentativas
+        # do relógio do banco (#136): esgota todas, para o teste chegar às regras da compra.
+        _esgota_tentativas_gratis(a, a1, m["at1"], m["classeA"])
     with como(a1) as al:
         r = rpc(al, "loja_usar", p_compra_id=c["compra_id"], p_alvo_tipo="atividade", p_alvo_id=m["at1"], p_idempotency_key=chave())
         assert r["erro"] == "cooldown_24h"
@@ -723,6 +749,9 @@ def test_segunda_chance_so_quando_elegivel(m):
         r = rpc(al, "loja_usar", p_compra_id=c["compra_id"], p_alvo_tipo="atividade", p_alvo_id=m["at1"], p_idempotency_key=chave())
         assert r["ok"] and r["efeito"] == "segunda_chance"
         c2 = rpc(al, "loja_comprar", p_item="segunda_chance", p_classe_id=m["classeA"], p_idempotency_key=chave())
+    with _admin() as a:
+        _esgota_tentativas_gratis(a, a1, m["at3"], m["classeA"])
+    with como(a1) as al:
         r = rpc(al, "loja_usar", p_compra_id=c2["compra_id"], p_alvo_tipo="atividade", p_alvo_id=m["at3"], p_idempotency_key=chave())
         assert r["erro"] == "limite_por_topico" and r["limite"] == 1  # 1 por tópico (retry_max_por_topico)
         m["retry_ativo"] = c2["compra_id"]

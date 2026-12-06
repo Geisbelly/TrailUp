@@ -157,6 +157,7 @@ flowchart TD
 - **Memória do aluno:** o histórico de estado mental (`aluno_mental_state_history`) volta ao grafo. Uma recorrência é 3 estados negativos iguais entre os 5 últimos registros. Ela alimenta o tema de suporte (`agente_ui`) e o alerta ao professor (`agente_intervencao`).
 - **O guia ajuda sem entregar a resposta (07/11, #1059):** o chat da matéria recebe o conteúdo, os enunciados e as alternativas das questões (sem marcar a certa) e a frente dos cards. O gabarito e o verso dos cards só chegam às guardas, que barram a resposta antes de ela sair:
   - uma checagem determinística (`checar_vazamento_de_gabarito`) procura a resposta inteira ou um trecho de 8 palavras dela;
+  - em seguida, o `gemini-decision-1` dá a probabilidade de a fala entregar a resposta por outras palavras (`checar_vazamento_por_decisao`, #1229, 24/11); se ele estiver fora do ar, a fala segue para o juiz;
   - depois, o juiz de *grounding* (`mentor_grounding_check.txt`) julga com o gabarito à vista;
   - a correção da dissertativa (`validate-essay-answer-ai`, #1060) troca o comentário que repetiria a resposta esperada, e a nota não muda.
 
@@ -248,7 +249,7 @@ A deduplicação usa `source_hash`, que inclui a versão do pipeline.
   - cor, ícone e guardião;
   - assinatura editorial: tom, ritmo, abertura e proibições;
   - voz de TTS com idade, sexo, origem e interpretação definidos.
-- **Como hipótese:** o motor de sugestão diz ao aluno que ordenar os formatos pelo perfil é hipótese. A avaliação da literatura não achou evidência de que aprender no formato "preferido" melhore o resultado (DAT-14, DAT-35, DAT-40). O único achado a favor é de tempo de uso (DAT-03). Todos os formatos ficam disponíveis para todos. [código: `evidencias_pedagogicas.py`]
+- **Como hipótese:** o motor de sugestão diz ao aluno que ordenar os formatos pelo perfil é hipótese. A avaliação da literatura não achou evidência de que aprender no formato "preferido" melhore o resultado (DAT-14, DAT-35, DAT-40). O único achado a favor é de tempo de uso (DAT-03). Todos os formatos ficam disponíveis para todos. Desde 25/11 (#1231), perfil e modo só desempatam: a ordem segue primeiro a necessidade do aluno (dificuldade → cards), depois o que o conteúdo pede e o que o aluno mostrou no uso. O app não reordena mais por conta própria; só a sugestão muda a ordem. [código: `evidencias_pedagogicas.py`, `sugestao_material.py`]
 
 Distribuição dos perfis dominantes em produção [banco], 6 alunos com perfil: Daredevil 2, Achiever 1, Conqueror 1, Mastermind 1, Seeker 1.
 
@@ -462,7 +463,7 @@ Em produção ainda não há evento de turma nem guilda criados: 0 de cada. [ban
 | "API hospedada no Render" | Dokploy, em VPS própria |
 | "resultados mostram melhora de aprendizagem" | não há amostra para isso; relatar viabilidade técnica |
 | "o aluno não tem acesso ao gabarito" | o app novo corrige no banco e não lê o gabarito; o app instalado ainda lê, até a fase 3 (08/11) |
-| "o guia nunca dá a resposta" | duas guardas barram a resposta (texto e juiz de modelo); é redução de risco medida em teste, não garantia |
+| "o guia nunca dá a resposta" | três guardas barram a resposta (texto, `gemini-decision-1` e juiz de modelo); é redução de risco medida em teste, não garantia |
 | "o RAG está em uso" (12/11) | o corpus v1 (12 regras) foi indexado em 10/11 e a busca foi medida no golden set; não há busca registrada em produção depois da indexação |
 | "o sistema descobre o perfil do aluno pelo comportamento" | o vetor observado existe em sombra, com 2 indicadores; o produto não o usa, e o perfil vem só do questionário (12/11) |
 | "o aluno recebe material de vários perfis" | a mistura por conteúdo está pronta e desligada em produção (12/11); hoje o aluno recebe o material do perfil ativo |

@@ -65,7 +65,7 @@ No cadastro, o aluno responde a um questionário curto de preferências. Dele sa
 
 O professor cadastra o conteúdo da aula uma vez. Para cada tópico, o TrailUp gera texto, áudio e apresentação no jeito de cada perfil: o tom de voz, a forma de abrir o assunto e a forma de fechar mudam, e o conteúdo é o mesmo. O professor revisa esse material antes de ele chegar à turma.
 
-O questionário mede preferências de engajamento, e o perfil só decide o formato do material. Inteligência e capacidade ficam fora da conta.
+O questionário mede preferências de engajamento, e o perfil decide o jeito do material: o tom, a forma de abrir e a de fechar. Inteligência e capacidade ficam fora da conta.
 
 ## Referências
 
@@ -302,7 +302,9 @@ Cada perfil tem uma assinatura própria. O Estrategista recebe uma ideia central
 
 ## Segunda camada: o ajuste para cada aluno
 
-Sobre o material do perfil entra um ajuste leve para cada aluno, com base nas preferências dele e no que ele faz no app. Esse ajuste muda a ordem sugerida do material e a oferta de apoio. Ele usa o que já foi gerado, sem criar áudio ou apresentação novos para cada pessoa.
+Sobre o material do perfil entra um ajuste leve para cada aluno, com base no que ele faz no app. Esse ajuste muda a ordem sugerida do material e a oferta de apoio. Ele usa o que já foi gerado, sem criar áudio ou apresentação novos para cada pessoa.
+
+A ordem segue uma regra fixa, que dá para conferir. Primeiro vem o que o aluno precisa: quem está errando as atividades do tópico recebe os cards de revisão no começo. Depois vem o que o conteúdo pede, como a apresentação para um assunto visual. Em seguida conta o que o aluno mostrou no uso, como o formato em que ele lê até o fim e acerta mais. O perfil só desempata, porque a pesquisa não mostrou que estudar no formato preferido melhora o aprendizado. Todos os formatos continuam disponíveis para todos.
 
 ## O papel do professor
 

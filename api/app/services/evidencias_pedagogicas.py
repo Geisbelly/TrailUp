@@ -30,15 +30,16 @@ from __future__ import annotations
 
 from typing import Any
 
-CATALOGO_VERSAO = "2026-11-02"
+CATALOGO_VERSAO = "2026-11-25"
 
 CONFIANCAS = ("forte", "moderada", "hipotese", "dado_do_aluno")
 
 _REGRAS: dict[str, dict[str, Any]] = {
     "perfil_formato": {
         "enunciado": (
-            "Ordem inicial pelo perfil BrainHex. É hipótese: não há evidência de que aprender no "
-            "formato preferido melhore o resultado; todos os formatos ficam disponíveis."
+            "O perfil BrainHex só desempata formatos que nada mais separou. É hipótese: não há "
+            "evidência de que aprender no formato preferido melhore o resultado; todos os formatos "
+            "ficam disponíveis."
         ),
         "construto": "personalização por perfil",
         "fontes": ["DAT-14", "DAT-35", "DAT-40", "DAT-03", "DAT-41"],
@@ -46,8 +47,8 @@ _REGRAS: dict[str, dict[str, Any]] = {
     },
     "modo_operacao": {
         "enunciado": (
-            "Ajuste pelo modo de estudo que o próprio aluno declarou. Respeita a escolha dele, "
-            "sem evidência de efeito no resultado."
+            "O modo de estudo que o próprio aluno declarou desempata, junto com o perfil. Respeita "
+            "a escolha dele, sem evidência de efeito no resultado."
         ),
         "construto": "preferência declarada",
         "fontes": ["DAT-14", "DAT-40"],
