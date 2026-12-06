@@ -1293,15 +1293,16 @@ prompts de origem.
    - M16 a M18.
 5. H5, o repositório privado, depende de decisão da autora e do orientador. Uma saída seria publicar um arquivo do repositório com acesso por link na data da defesa.
 
-## 15. Estado depois da rodada 13 (06/12, versão das 12:45 no Drive)
+## 15. Estado depois da rodada 13 (06/12, versão das 13:07 no Drive)
 
-A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive, em dez partes (13a a 13j).
-Elas foram subidas às 10:58, 11:17, 11:40, 12:00, 12:17, 12:36 e 12:45. Rejeitar todas as alterações
+A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive, em onze partes (13a a 13k).
+Elas foram subidas às 10:58, 11:17, 11:40, 12:00, 12:17, 12:36, 12:45 e 13:07. Rejeitar todas as alterações
 devolve o texto da versão das 10:15.
 
 Com todas aceitas, o LibreOffice dá 165 páginas, e o Docs (prévia "Aceitar todas") dá 173, o mesmo da
 rodada 12. Os capítulos 2 a 9, as Referências e os apêndices começam nas mesmas páginas de antes. O
-capítulo 1 desceu uma página, por causa da lista de siglas.
+capítulo 1 desceu uma página, por causa da lista de siglas. Depois da 13k, os 96 títulos do índice
+foram medidos de novo no Docs e estão nas mesmas páginas da versão das 12:45, com 173 páginas no total.
 
 Até a versão das 12:17, o LibreOffice dava 165 páginas e o Docs dava 176. O LibreOffice absorvia os
 acréscimos nas sobras de página, e o Docs não. A parte 13i devolveu essas três páginas. No Docs, os
@@ -1331,7 +1332,7 @@ Decisões da autora nesta rodada:
 
 | ID | Estado | O que foi feito ou o que falta |
 |---|---|---|
-| H1 | pendente | Avaliadores da banca, por decisão da autora. |
+| H1 | resolvido | Prof. Dr. Jackson Gomes de Souza (UFT) e Prof. M.e Fabiano Fagundes (Ulbra Palmas), informados pela autora em 06/12 (13k). |
 | H2 | resolvido | O objetivo b separa as 12 regras do RAG, com recuperação medida, do catálogo de seis regras do motor. |
 | H3 | resolvido em parte | A regra de fronteira ganhou fonte: degradação graciosa (SCOTT; KAZMAN, 2009) e RLS (POSTGRESQL GLOBAL DEVELOPMENT GROUP, 2026). O efeito continua sem medida e declarado como limitação. |
 | H4 | resolvido | O Hexad saiu do texto, por decisão da autora. |
@@ -1367,7 +1368,33 @@ O que entrou além da tabela:
 - o Quadro 41 foi conferido: os PRs nº 784, 1074, 1075, 1077 e 1102 estão contidos no commit citado
   (6350d3c6, 25 nov.); 26 nov. é só a data em que as descrições foram transcritas.
 
-Continuam abertos:
-- H1 (avaliadores da banca, por decisão da autora);
-- os itens de gravidade baixa dos prompts 1 a 13;
-- o CONSORT 2025 (Hopewell *et al.*, BMJ), só como aviso: o texto cita o de 2010.
+A parte 13k tratou os itens de gravidade baixa que não dependem da autora:
+- 1.1: saiu "distribuído pela Google Play em teste fechado"; a pesquisa de UX remete aos "achados e
+  limites" da 4.3; a Evidence Base é definida onde aparece pela primeira vez;
+- 1.6 remete à 5.2 na regra de fronteira; 1.7 encurta a frase da fase 2 (proposta para o mestrado, não
+  aplicada, seção 8.2) e tira "decisão da autora" do limite dos menores; 1.8 diz que a metodologia é
+  Design Science Research;
+- 2.6: "estudos e meta-análises indicam" virou "a meta-análise de Sailer e Homner (2020) indica";
+- 4.9 passou a "Requisitos, materiais e ambiente" (título e sumário) e diz o sistema e o fuso da
+  execução dos testes (macOS, horário de Brasília) e que a API não tem arquivo de bloqueio;
+- 5.7.5 remete à 2.6;
+- M2: o AUC 0,753 e o ECE 0,002 são do conjunto de **teste**, e não da validação (core-trailup,
+  `docs/m2_knowledge_tracing/RELATORIO_M2.md`, §3: bootstrap sobre o conjunto de teste);
+- 7.4: a frase da migração por plataforma ficou direta ("entrou no repositório antes de ser aplicada em
+  produção");
+- 8.2.3 e 8.2.9: "H2" virou "RAG" (a sigla não era definida em lugar nenhum);
+- 8.3: entrou a repetição da medida de recuperação com um corpus maior que as 12 regras;
+- 9: "Quanto à QP2 está" virou "Na QP2 está"; a recuperação tem o número (revocação 0,87 contra 0,25 do
+  acaso); a QP4 usa as quatro propriedades da 7.4 (janela travada, intenção de tratar, supressão de
+  células pequenas, marcos) e diz o que é a retenção da personalização por aluno;
+- F3: os três parágrafos em Cardo (o da regra de fronteira e os das duas cadeias de decisão, com setas) voltaram à fonte do estilo; F5: as
+  legendas das Figuras 5, 7, 8 e 16 ficaram sem recuo, como as outras. F4 (telemetry) e F6 (pontilhado
+  do sumário) já estavam resolvidos.
+
+Ficaram como estão:
+- CONSORT: o texto continua citando o de 2010, por decisão da autora;
+- o que pede escolha da autora ou do orientador: o parágrafo longo da introdução, a lista do Design
+  Thinking, conceitos usados uma vez só, hiperparâmetros, a justificativa de cada tecnologia, o
+  procedimento da coluna "Relação" do Quadro 21, a fonte do `gemini-decision-1`, o custo no capítulo 9
+  (pendente com o orientador) e o número de palavras-chave (conferir no manual da Ulbra);
+- o que já estava resolvido: RF04 (M13), data da medição, 6.378 testes, PR nº 1234 e a vírgula dupla.
