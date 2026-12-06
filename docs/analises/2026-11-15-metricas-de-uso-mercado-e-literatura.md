@@ -4,6 +4,10 @@
 documentação pública. **Nenhuma consulta a produção foi feita para este documento.** Os números do
 TrailUp citados aqui vêm de documentos anteriores, com a data deles.
 
+> **Atualizado em 01/12/2026.** P1 a P6 estão implementadas (#1140, #1141, #1142). A §7 diz onde cada
+> uma ficou, acrescenta à comparação as métricas que entraram depois de 15/11 e registra o que a
+> #1231 muda na leitura da aderência (P5). As seções 1 a 6 continuam com o texto de 15/11.
+
 ## Resumo
 
 O TrailUp já mede mais e com mais cuidado do que a maioria dos produtos comparados declara medir.
@@ -379,8 +383,8 @@ A, B e C não mexem no coletor nem no pipeline de análise: só leem tabelas que
 telemetria e a realimentação por ciclo ficam intactas. Exibir os números no console é um passo
 separado, que este documento não decide.
 
-A cabeça do Alembic na `main` é `20261110_04` (nome fora de ordem: a cadeia passa por `20261115_03`
-antes dela). As migrations novas partem dela, e o número precisa ser conferido de novo antes do
+A cabeça do Alembic na `main` era `20261110_04` em 15/11 (nome fora de ordem: a cadeia passa por
+`20261115_03` antes dela). O número de toda migration nova precisa ser conferido de novo antes do
 sync, por causa da colisão entre PRs.
 
 ## 6. O que não afirmar no TCC
@@ -392,6 +396,74 @@ sync, por causa da colisão entre PRs.
   um corte de 15 s nunca validado.
 - Que aderência à sugestão prova efeito da recomendação: é observacional.
 - Números de efeito de Duolingo e Khan Academy como evidência independente: são da própria empresa.
+
+## 7. Atualização de 01/12/2026
+
+Leitura do código da `main` em `6350d3c6`. Nenhuma consulta a banco: o que está abaixo diz o que
+existe, não que há dado nele.
+
+### 7.1 Onde cada proposta ficou
+
+| Proposta | PR | Migration | Objeto no banco | Chave no catálogo | Aparece no console? |
+|---|---|---|---|---|---|
+| P1 Sessão de estudo | #1140 | `20261115_04` | `vw_metricas_sessoes_estudo` e bloco em `metricas_continuidade_turma` | `prof.sessao_estudo` | Não |
+| P2 Funil de ativação | #1140 | `20261115_04` | `metricas_continuidade_turma`, bloco `funil` | `prof.funil_ativacao` | Não |
+| P3 Estados e retenção | #1140 | `20261115_04` | `metricas_continuidade_turma`, blocos dos estados e da semana do curso | `prof.estados_retencao`, `prof.retencao_semana_curso` | Não |
+| P4 Girando em falso | #1140 | `20261115_05` | `vw_metricas_girando_em_falso` e `_atividade` | `prof.girando_em_falso` | Não |
+| P5 Aderência à sugestão | #1141 | `20261115_06` | `metricas_aderencia_sugestao` (só dev) | `dev.aderencia_sugestao` | Não |
+| P6 Cobertura do material | #1142 | `20261116_01` | colunas no escopo `material` e `vw_metricas_cobertura_material` | `prof.cobertura_material` | Não |
+| P7 Ganho de aprendizagem | — | — | — | — | — |
+
+O cálculo existe para tudo de P1 a P6, mas **nenhuma delas tem tela**. O professor não vê funil,
+estados, girando em falso nem cobertura. A §5 já deixava a exibição como passo separado, e ela
+continua sem decisão. A P6 só tem dado de quem está num build com a coleta nova, e a P7 segue fora
+do escopo.
+
+### 7.2 Métricas que entraram depois de 15/11
+
+| Dimensão | Métrica nova no TrailUp | Paralelo no mercado ou na literatura | Leitura |
+|---|---|---|---|
+| Interação | `chat_guia_registros` e as views `vw_chat_guia_*` (`20261118_01`): intenção, conceitos e dificuldade de cada pergunta ao Guia, sem o texto | Pedido de ajuda é variável central nos tutores (Baker et al., 2004) | Cobre a lacuna de "ajuda" da §2.2 melhor que `chat_open`. A intenção `pedido_resposta` é o mais perto de *gaming the system* que o TrailUp registra. O acerto antes e depois da primeira conversa no tópico é coincidência no tempo, não efeito do Guia, e a aba Guia do console já o apresenta assim |
+| Uso saudável | Modo de cuidado (`20261121_01`, `_02`) e pausa saudável medida só na trilha (`tempo_trilha_seg`, `20261115_02`) | Nenhum produto comparado publica métrica de sobrecarga. O Duolingo otimiza o contrário: sequência e retorno | Reforça a §3. O TrailUp mede tempo para frear o uso, não para puxá-lo, o que é coerente com o ECA Digital |
+| Desempenho | Diagnóstico antes do tópico (#137, `20261105_22`): 3 a 5 perguntas que viram um nível | Pré-teste (Hake, 1998); nível de partida das habilidades (Khan) | É uma medida de **partida**, sem forma paralela depois. Não serve de pré para o ganho normalizado da P7 sem um pós desenhado junto |
+| Efetividade | Análise longitudinal (`metricas_estudo_longitudinal`, `20261105_12`): `sustentado`, `ganho_nao_mantido`, `pico_isolado` | Teste atrasado (Roediger e Karpicke, 2006): o que vale é o que se mantém | É o análogo do teste atrasado, mas sobre indicadores de uso e acerto, não sobre um teste de retenção. O limiar é descritivo, não teste de significância |
+| Efetividade | `personalizacao_exposicao` (`20261111_02`): que perfil a rota deu a cada conteúdo, sob qual política | Dose × ganho (Khan Academy); exposição registrada em teste A/B | Dá a **dose** por perfil quando a mistura de material estiver ligada. Hoje a chave `mistura_material` nasce desligada |
+| Perfil | `aluno_perfil_observado` em sombra (`20261111_05`) | Inferência de preferência pelo uso | Ninguém do produto lê. Fica fora de qualquer métrica exibida até decisão da autora |
+
+Nenhuma delas reabre os itens da §3: continuam fora DAU/MAU, D1/D7/D30 de calendário e meta de
+sequência.
+
+### 7.3 O que a #1231 muda na aderência (P5)
+
+A #1231 (25/11) fez do motor de sugestão o único que ordena: o app novo mostra o percurso numa
+ordem fixa, e só a sugestão reordena. Antes, o app reordenava pelo modo e pelo plano, e a sugestão
+permutava por cima. Isso muda o que `seguiu` mede:
+
+- **Antes da #1231**, o primeiro material na tela podia ser outro que não o sugerido, e abrir o
+  sugerido era, em parte, uma escolha.
+- **Depois**, no build com a #1231, o sugerido é o primeiro da tela. Abrir o primeiro item é o
+  comportamento padrão de quem segue a lista, então `seguiu` passa a medir a posição na tela junto
+  com a aderência. A taxa deve subir sem que o aluno tenha mudado nada.
+- **O motor também mudou** (`CATALOGO_VERSAO = "2026-11-25"`): perfil e modo só desempatam. O
+  desfecho comparado é de outra regra.
+
+`metricas_aderencia_sugestao` não separa nenhum dos dois cortes hoje: soma tudo na mesma janela. O
+log grava `catalogo_versao` na evidência de cada decisão, e o lote grava `payload->'cliente'
+->>'app_version'`, então os dois cortes já têm de onde sair.
+
+**Proposta P8 (não implementada):** a RPC devolve a aderência e o desfecho separados por
+`catalogo_versao` da decisão e por "app com a #1231 ou anterior" (pela versão do lote que abriu o
+material). Lote sem `cliente` entra como "versão desconhecida", não é descartado. A comparação
+entre os dois períodos continua descritiva: a mudança de posição e a de regra vieram juntas.
+
+### 7.4 O que sobra
+
+| Item | Tipo | Depende de |
+|---|---|---|
+| Telas no console para P1–P4 e P6 | Exibição | Decisão de quais entram na primeira tela (o relatório de 05/11 pede no máximo 5 ou 6 indicadores) |
+| P8, aderência por versão | Banco, sem app novo | — |
+| P7, ganho de aprendizagem | Pesquisa | Instrumento de pré/pós e aprovação ética da fase com alunos |
+| Calendário escolar | Banco | Sem ele, recesso aparece como queda em todos os estados da P3 |
 
 ## Referências
 
