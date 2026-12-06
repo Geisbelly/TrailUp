@@ -1293,48 +1293,81 @@ prompts de origem.
    - M16 a M18.
 5. H5, o repositório privado, depende de decisão da autora e do orientador. Uma saída seria publicar um arquivo do repositório com acesso por link na data da defesa.
 
-## 15. Estado depois da rodada 13 (06/12, versão das 10:58 no Drive)
+## 15. Estado depois da rodada 13 (06/12, versão das 12:45 no Drive)
 
-A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive. Com todas aceitas, a
-monografia continua com 165 páginas no LibreOffice, e cada capítulo começa na mesma página. Ficaram
-25 palavras a mais. Rejeitar todas as alterações devolve o texto da versão das 10:15.
+A rodada 13 entrou como alterações controladas no mesmo arquivo do Drive, em dez partes (13a a 13j).
+Elas foram subidas às 10:58, 11:17, 11:40, 12:00, 12:17, 12:36 e 12:45. Rejeitar todas as alterações
+devolve o texto da versão das 10:15.
+
+Com todas aceitas, o LibreOffice dá 165 páginas, e o Docs (prévia "Aceitar todas") dá 173, o mesmo da
+rodada 12. Os capítulos 2 a 9, as Referências e os apêndices começam nas mesmas páginas de antes. O
+capítulo 1 desceu uma página, por causa da lista de siglas.
+
+Até a versão das 12:17, o LibreOffice dava 165 páginas e o Docs dava 176. O LibreOffice absorvia os
+acréscimos nas sobras de página, e o Docs não. A parte 13i devolveu essas três páginas. No Docs, os
+capítulos 1, 3 e 4 terminavam numa página com 4, 6 e 9 linhas, e a 13i corta, em cada um deles, só o
+que o texto já diz em outra parte:
+- capítulo 1: três frases da 1.6 e da 1.7, e a frase da 1.8 que lista os apêndices;
+- capítulo 3: três frases da 3.1 e da 3.3 que se repetem na 2.7, na 4.6 e na 7.5, e duas da 3.4;
+- capítulo 4: quatro trechos da 4.6 e da 4.7 que repetem a 4.5 e o começo da 4.7, e um da 4.8.
+
+A 13j acerta os números do sumário e das listas pela paginação do Docs:
+- os títulos foram medidos um a um;
+- as legendas usam a medição da rodada 12 mais o deslocamento do título da seção, e as ambíguas foram
+  conferidas na tela.
+
+Às 12:29 as sugestões do arquivo foram aceitas por acidente, durante a medição no Docs. A versão das
+12:36 as trouxe de volta.
 
 Decisões da autora nesta rodada:
 - o objetivo b foi reescrito;
 - os avaliadores da banca ficam para depois;
-- a comparação BrainHex × Hexad (Hallifax *et al.*, 2019) é desnecessária e saiu;
+- a comparação BrainHex × Hexad (Hallifax *et al.*, 2019) é desnecessária e saiu, com o Hexad;
 - os repositórios citados passam a ser os públicos: `Geisbelly/TrailUp` (2026a, commit 6350d3c6) e
-  `Geisbelly/core-trailup` (2026c, commit bcd542a7).
+  `Geisbelly/core-trailup` (2026c, commit bcd542a7);
+- os nove documentos "Só citação" do Quadro 45 passam a ser citados onde fundamentam algo, o DAT-17
+  inclusive;
+- a lista de abreviaturas e siglas entra, compensada por cortes de repetição.
 
 | ID | Estado | O que foi feito ou o que falta |
 |---|---|---|
 | H1 | pendente | Avaliadores da banca, por decisão da autora. |
 | H2 | resolvido | O objetivo b separa as 12 regras do RAG, com recuperação medida, do catálogo de seis regras do motor. |
 | H3 | resolvido em parte | A regra de fronteira ganhou fonte: degradação graciosa (SCOTT; KAZMAN, 2009) e RLS (POSTGRESQL GLOBAL DEVELOPMENT GROUP, 2026). O efeito continua sem medida e declarado como limitação. |
-| H4 | resolvido em parte | O Hexad tem fonte (TONDELLO *et al.*, 2016). A comparação com o BrainHex não entra, por decisão da autora. |
-| H5 | resolvido | Os dois repositórios são públicos, e as referências trazem o endereço e o commit. A limitação u não fala mais de repositório privado. |
+| H4 | resolvido | O Hexad saiu do texto, por decisão da autora. |
+| H5 | resolvido | Os dois repositórios são públicos, e as referências trazem o endereço e o commit. |
 | M1 | resolvido | O PR nº 1234 aparece como incorporado em 05/12, e os testes, como os da execução comum. |
-| M2 | resolvido em parte | A 4.1 aponta para a 7.2. Falta ligar o resultado aos requisitos do Quadro 49 um a um. |
+| M2 | resolvido | A 7.2 define viabilidade técnica como cumprir os requisitos do Quadro 49, que traz a verificação de cada um, e diz quais têm ressalva (RF04, RF13, RNF02). |
 | M3 | resolvido | O título da 7.4 é "A base do protocolo como resultado", e a 1.3 fala em duas fases complementares. |
 | M4 | resolvido | A "base atual" saiu ou virou tendência, sem número. |
-| M5 | resolvido | As contagens têm uma origem só, a execução de 5 de dezembro, e "indicadores de operação" aponta sempre para a 4.4. |
+| M5 | resolvido | As contagens têm uma origem só, a execução de 5 de dezembro. |
 | M6 | resolvido | A QP3 tem critério, na 1.3 c e na 7.3. |
-| M7 | resolvido | As fases foram separadas e "retenção" foi qualificada: da personalização ou do aprendizado. |
-| M8 | resolvido em parte | Ganharam fonte o LangGraph (LANGCHAIN, 2026), a evasão (YU; LEE; KIZILCEC, 2021), o M2 (FRIEDMAN, 2001) e o Elo (PELÁNEK, 2016). Os limiares foram declarados como escolha de projeto. O Vector Store continua sem fonte de método. |
-| M9 | pendente | A diferença entre o RAG de Lewis e o serviço gerenciado. Embedding, segmentação, temperatura e prompts continuam fora do método. |
-| M10 | pendente | As fontes do referencial que não voltam à discussão, e a linha de Bergdahl no Quadro 21. |
-| M11 | pendente | O sistema citado na fundamentação. Bastani continua lido só pelo resumo. |
-| M12 | resolvido em parte | O cap. 9 responde ao problema. A contextualização continua sem dado brasileiro, e "mediação docente" segue sem fonte. |
-| M13 | pendente | Origem dos requisitos (só o RF01 cita a pesquisa de 2025) e o stub do teste do RF04. |
-| M14 | pendente | Artefato e notação das figuras de diagrama. |
+| M7 | resolvido | As fases foram separadas e "retenção" foi qualificada. |
+| M8 | resolvido | LangGraph, evasão, M2 e Elo têm fonte; os limiares são escolha de projeto declarada, inclusive o de 60% no Quadro 21; o Vector Store tem fonte de método (OPENAI, 2026a, 2026b). |
+| M9 | resolvido | A 2.10 descreve o RAG de Lewis *et al.* (2020), e a 6.5 diz o que o serviço da OpenAI faz e o que não informa (modelo de embedding, temperatura, onde estão os prompts). |
+| M10 | resolvido | A 7.5 retoma Chrysafiadi e Virvou, Tondello, Bull, VanLehn, Kulik e Fletcher, Pane, Barrett, Holstein e Ji. A linha de Bergdahl no Quadro 21 cita Barrett. |
+| M11 | resolvido | A 2.4 não cita mais o próprio sistema como fundamento. Bastani foi lido inteiro (Europe PMC): com salvaguardas, a queda some sem ganho; a explicação é o uso do tutor como muleta. |
+| M12 | resolvido | Dado brasileiro na 1.1 (Inep, Censo 2024, p. 77: 60% de desistência e 39% de conclusão da coorte de 2015). "Mediação docente" com fonte (OLIVEIRA; SILVA, 2022, p. 6-7). O objetivo c inclui o custo. |
+| M13 | resolvido | A 4.9 separa as três origens dos requisitos (pesquisa de 2025, literatura e normas, decisões de projeto), e o Quadro 49 diz que o teste do RF04 confere só o disparo. |
+| M14 | resolvido | As fontes das figuras de diagrama dizem o artefato de origem e a notação (por exemplo, diagrama de sequência da UML). |
 | M15 | resolvido | A aprovação por inércia chegou ao cap. 9. |
-| M16 | resolvido em parte | Resolvidos: Qi, W3C 2024 e as 26 chamadas do Quadro 45, que viraram "Autor, ano" sem parênteses. Falta: Barata *et al.* (2014) tem dois documentos no Quadro 45 e uma referência só. |
-| M17 | resolvido | Feito: negrito dos periódicos, "art.", Brown, as duas referências do NeurIPS (Lewis sem a lista de organizadores), prenomes de Schulz, Altman e Moher, Sienel, Pankiewicz, Cheng e a Resolução 510. Brooke ("B. Thomas") e Kulik ("J. D. Fletcher") ficam como o registro do DOI os traz (Crossref). Shute e Fortim ficam com [S. l.]: o registro não traz o local. |
-| M18 | resolvido | *Et al.* e *apud* em itálico (61 ocorrências). |
-| M19 | resolvido no arquivo | A fonte padrão do documento passou a ser Times New Roman. Vale abrir um parágrafo comum no Docs e conferir. |
+| M16 | resolvido | Qi, W3C 2024, as 26 chamadas do Quadro 45 e as letras da EEF (2025a e 2025b). O DAT-17 é o artigo publicado no IJGBL (v. 4, n. 4, 2014, Crossref), não um manuscrito: virou Barata *et al.* (2014a), citado na 3.2 (35 estudantes, três tipos pelo comportamento, participação maior sem mudança significativa nas notas), e o CHI PLAY virou 2014b no texto, no Quadro 2 e no Quadro 45. |
+| M17 | resolvido | Negrito, "art.", prenomes e registros conferidos no Crossref. Nacke 2011 entrou como capítulo do volume do ICEC 2011 (ANACLETO *et al.* (ed.), Berlin: Springer, como o Crossref registra). |
+| M18 | resolvido | *Et al.* e *apud* em itálico. |
+| M19 | resolvido no arquivo | A fonte padrão é Times New Roman. Vale conferir um parágrafo comum no Docs. |
 
-Continuam abertos, além da tabela:
-- os oito documentos "Só citação" sem citação no texto: DAT-07, 11, 15, 16, 20, 22, 30 e 46;
-- a versão citada do repositório do sistema (25 nov.) diante da compilação de 26 nov. no Quadro 41;
+O que entrou além da tabela:
+- os nove documentos "Só citação" (DAT-07, 11, 15, 16, 17, 20, 22, 30 e 46) são citados, a partir do
+  PDF da pasta "Aprovados finais";
+- a lista de abreviaturas e siglas (32 siglas, uma página), entre a lista de quadros e o sumário. TCC
+  e ANCOVA ficaram de fora porque o texto as explica onde aparecem, e com elas a lista passava de uma
+  página;
+- para compensar, oito cortes de repetição no capítulo 1 e seis no capítulo 3, cada um de algo que o
+  próprio capítulo já diz, e a URL do arXiv que repetia o DOI em Cheng *et al.* (2026);
+- o Quadro 41 foi conferido: os PRs nº 784, 1074, 1075, 1077 e 1102 estão contidos no commit citado
+  (6350d3c6, 25 nov.); 26 nov. é só a data em que as descrições foram transcritas.
+
+Continuam abertos:
+- H1 (avaliadores da banca, por decisão da autora);
 - os itens de gravidade baixa dos prompts 1 a 13;
 - o CONSORT 2025 (Hopewell *et al.*, BMJ), só como aviso: o texto cita o de 2010.
