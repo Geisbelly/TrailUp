@@ -1439,3 +1439,26 @@ relação e as datas do histórico de PRs:
 Ficaram como estão:
 - CONSORT: o texto continua citando o de 2010, por decisão da autora;
 - o que já estava resolvido: RF04 (M13), data da medição, 6.378 testes, PR nº 1234 e a vírgula dupla.
+
+## 16. Rodada 14 (06/12, versão das 16:14 no Drive)
+
+A pedido da autora, o detalhe do protocolo do estudo em sala saiu do capítulo 8 para o novo
+**Apêndice N – Protocolo do estudo em sala proposto**: o desenho (antiga 8.2.3, com o Quadro dos
+grupos), as métricas, metas e análise (antiga 8.2.5), os componentes medidos e os pré-requisitos
+(antiga 8.2.6) e as limitações do estudo (antiga 8.2.8). Nada foi cortado nessa mudança.
+
+- No capítulo 8, a 8.2.3 passou a "Desenho, medidas e análise", com um resumo que remete ao
+  Apêndice N; Cenários virou 8.2.5 e Condições, ética e cronograma virou 8.2.6. As remissões
+  foram ajustadas no texto inteiro, inclusive nos Apêndices E e G.
+- Os quadros foram renumerados pela posição (os nove do protocolo passam a 42–50); quem cita um
+  quadro do Apêndice N fora dele leva "Apêndice N" junto. A linha histórica do Quadro 33 (antigo 42)
+  não foi renumerada.
+- Um Apêndice O com detalhes dos capítulos 4 e 5 chegou a ser montado, mas custava 2 páginas a mais no
+  Docs (175) e foi desfeito por decisão da autora.
+- Para compensar o tamanho, a autora aprovou 11 cortes de repetição nos capítulos 4 e 8 (4.1, 4.3, 4.4,
+  4.5, 4.6, 8.2, 8.2.1, 8.2.2 e 8.3) e a retirada de 5 parágrafos vazios.
+- Sumário, lista de quadros e lista de figuras com as páginas medidas no Docs; nova linha no Quadro de
+  uso de IA (rodada 14).
+
+Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior. Subida como edição direta,
+sem marcas de revisão (o documento está no limite de comentários).
