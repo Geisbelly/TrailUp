@@ -1462,3 +1462,30 @@ grupos), as métricas, metas e análise (antiga 8.2.5), os componentes medidos e
 
 Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior. Subida como edição direta,
 sem marcas de revisão (o documento está no limite de comentários).
+
+## 17. Conferência das normas (06/12, versão das 16:30 no Drive)
+
+Conferida a versão da rodada 14 contra a NBR 14724, a 10520, a 6023, a 6027 e a 6028. Estava em
+ordem:
+
+- **Citações e referências:** as 105 referências são citadas no texto, e toda citação tem a sua
+  referência (o apud de Polit e Beck leva só Alexandre e Coluci à lista).
+- **Remissões:** todas as que apontam para seção, capítulo ou apêndice (A a N) levam a um lugar que
+  existe.
+- **Quadros e figuras:** os quadros 1–50 e as figuras 1–20 estão em sequência, com legenda acima e
+  Fonte abaixo.
+- **Títulos:** os 94 estão no nível certo e numerados em sequência, todos aparecem no sumário, e cada
+  capítulo e apêndice começa em página nova.
+- **Página:** A4, com margens de 3 e 2 cm, corpo 12 e espaçamento 1,5.
+- **Resumo e Abstract:** 480 e 462 palavras, com as palavras-chave separadas por ponto e vírgula.
+
+Correções aplicadas como edição direta, com o acordo da autora:
+
+- **Quadro 13 – Eventos registrados pela telemetria:** ainda não era citado no texto. Em 5.6, a frase
+  que remete ao Quadro 12 passou a remeter também ao 13.
+- **Referências:** O'DONOVAN foi para antes de OPENAI. A ordem alfabética ignora o apóstrofo.
+- **Fonte:** três parágrafos dos capítulos 5 e 6 estavam em Cardo e passaram para a fonte do resto do
+  texto.
+- **Sumário:** remedido no Docs, 1.5 passou para a página 20 e 8.3 para a 106.
+
+Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior.
