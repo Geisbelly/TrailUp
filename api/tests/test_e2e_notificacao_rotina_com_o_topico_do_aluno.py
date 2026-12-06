@@ -56,10 +56,8 @@ INSERT INTO public.conteudo_aluno (conteudo_id, aluno_id, status) VALUES (101, '
     )
 
 
-def _texto(c, aluno, tipo: str, dia: date | None = None) -> dict:
-    (v,) = c.execute(
-        "SELECT public.notificacoes_texto_rotina(%s, %s, 'America/Sao_Paulo', %s)", (aluno, tipo, dia)
-    ).fetchone()
+def _texto(c, aluno, tipo: str, dia: date | None = None, fuso: str | None = "America/Sao_Paulo") -> dict:
+    (v,) = c.execute("SELECT public.notificacoes_texto_rotina(%s, %s, %s, %s)", (aluno, tipo, fuso, dia)).fetchone()
     return v
 
 
@@ -133,7 +131,9 @@ def test_o_job_grava_o_texto_com_topico_e_o_gatilho_nao_o_apaga():
         fala._login(c, C)
         c.execute("SELECT public.notificacoes_recalcular_rotinas()")
         rotina = _rotina(c, C, "revisao_diaria")
-        esperado = _texto(c, C, "revisao_diaria")
+        # Sem fuso, a função usa o da rotina gravada, como o job. Com São Paulo fixo, das 21h à
+        # meia-noite de Brasília o dia não batia com o da rotina (em UTC) e a frase esperada era outra.
+        esperado = _texto(c, C, "revisao_diaria", fuso=None)
         # Rodar de novo no mesmo dia não reescreve nada.
         (segunda,) = c.execute("SELECT public.notificacoes_recalcular_rotinas()").fetchone()
 

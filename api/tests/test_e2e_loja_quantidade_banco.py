@@ -14,7 +14,17 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from tests.test_e2e_economia_banco import DSN, _admin, chave, como, conceder, linhas, rpc, saldo
+from tests.test_e2e_economia_banco import (
+    DSN,
+    _admin,
+    _esgota_tentativas_gratis,
+    chave,
+    como,
+    conceder,
+    linhas,
+    rpc,
+    saldo,
+)
 
 pytestmark = pytest.mark.skipif(
     not DSN, reason="TRAILUP_E2E_DATABASE_URL não definido (e2e só em banco descartável)"
@@ -289,6 +299,11 @@ def test_limites_por_questao_atividade_topico_dia_semana_turma(q):
         assert perm["bloqueio"] is None and perm["restantes"] == 1 and perm["ativos"] == 5
         assert usar(al, C, "dica", "questao", q["q5"])["ok"]
         assert usar(al, C, "dica", "questao", q["q6"])["erro"] == "limite_por_turma"
+    # desde a 20261102_08 a segunda chance só vale depois das tentativas grátis; antes, o bloqueio é
+    # `tem_tentativa_livre` e os limites nem são calculados
+    with _admin() as a:
+        _esgota_tentativas_gratis(a, x, q["a1"], C)
+    with como(x) as al:
         # responder novamente: por questão (1) e por tópico (1) por padrão; aceita mirar a questão
         perm = rpc(al, "loja_usos_permitidos", p_classe_id=C, p_item="segunda_chance", p_alvo_tipo="questao",
                    p_alvo_id=q["q1"])

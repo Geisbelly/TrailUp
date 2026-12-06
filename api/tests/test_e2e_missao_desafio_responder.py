@@ -526,6 +526,10 @@ def test_topico_nao_publicado_esconde_e_recusa() -> None:
 def test_turma_retida_pelo_estudo_esconde_e_recusa() -> None:
     """Turma 1 retida (intervenção antes do corte); turma 2 liberada (comparação depois do fim)."""
     with _banco() as c:
+        # A trava decide o dia no fuso da coorte (America/Sao_Paulo, o padrão). As datas abaixo usam
+        # `current_date`, que segue o fuso da sessão: em UTC, das 21h à meia-noite de Brasília o "hoje"
+        # do teste já é o dia seguinte e o corte ainda não chegou para a trava.
+        c.execute("SET TIME ZONE 'America/Sao_Paulo'")
         _semear(c)
         c.execute("INSERT INTO public.classe_aluno (classe_id, aluno_id, created_at) VALUES (%s, %s, now())", (t2.TURMA_2, A))
         retido = _criar(c, LOGICA, LOGICA_RESPOSTA, ["mastermind"])["mastermind"]
