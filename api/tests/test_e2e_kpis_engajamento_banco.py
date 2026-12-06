@@ -385,7 +385,7 @@ def test_segmentacao_declara_limites_metodologicos(mundo):
         r = _rpc_coortes(p, mundo["classe"], "2026-10-05", "2026-10-18")
     assert r["segmentacao"]["comparacao_causal"] is False
     assert r["segmentacao"]["historico_perfil_disponivel"] is False
-    assert r["geral"]["versao"] == 1
+    assert r["geral"]["versao"] == 2  # a 20261031_06 acrescentou `por_topico` e subiu a versão
 
 
 def test_coortes_rejeitam_professor_de_outra_turma(mundo):

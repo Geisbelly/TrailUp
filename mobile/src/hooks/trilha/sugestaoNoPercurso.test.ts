@@ -158,9 +158,11 @@ test("sem sugestão (ou com sugestão sem ordem), o fluxo é idêntico ao de ant
     assert.equal(resultado.sugestaoAplicada, false);
     assert.equal(resultado.destaquesSugestao.size, 0);
   }
+  // Sem sugestão, a ordem é a canônica, igual para todos (25/11): o modo e o
+  // formato do plano não reordenam mais; quem reordena é só a sugestão.
   assert.deepEqual(resumoDosBlocos(legado as ReturnType<typeof fluxo>), [
-    "11:markdown", "11:apresentacao", "11:cards", "11:audio", "11:atividade",
-    "12:markdown", "12:apresentacao", "12:cards", "12:audio", "12:atividade",
+    "11:markdown", "11:apresentacao", "11:audio", "11:cards", "11:atividade",
+    "12:markdown", "12:apresentacao", "12:audio", "12:cards", "12:atividade",
   ]);
 });
 
@@ -179,11 +181,11 @@ test("a sugestão reordena só dentro do mesmo conteúdo, e o quiz não se mexe"
 
 test("formato fora da sugestão fica na posição relativa que tinha", () => {
   // Só áudio e texto citados: apresentação e cards ficam onde estavam
-  // (posições 2 e 3 do grupo); áudio e texto trocam entre as posições 1 e 4.
+  // (posições 2 e 4 do grupo); áudio e texto trocam entre as posições 1 e 3.
   const resultado = fluxo(sugestao(["audio", "markdown"]));
 
   assert.deepEqual(resumoDosBlocos(resultado).slice(0, 5), [
-    "11:audio", "11:apresentacao", "11:cards", "11:markdown", "11:atividade",
+    "11:audio", "11:apresentacao", "11:markdown", "11:cards", "11:atividade",
   ]);
 });
 

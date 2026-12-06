@@ -22,8 +22,15 @@ uma camada mais alta:
 1. **o que o conteúdo pede** — formato essencial para entender aquele conteúdo
    (diagrama pede apresentação, fórmula pede texto). A análise é por IA, na
    fila (``demanda_formato.py``); aqui só entra o resultado;
-2. **preferência e uso** — perfil BrainHex, modo de estudo declarado e
-   telemetria. Ordena dentro de cada camada.
+2. **o que o aluno mostrou e o que o conteúdo sugere** — sinais da telemetria
+   e do desempenho dele em cada formato (revisão) e o bônus de "o conteúdo se
+   beneficia de" (nível ``ajuda``). Ordena dentro de cada camada;
+3. **desempate** — perfil BrainHex e modo de estudo declarado. São hipótese
+   sem evidência de efeito (``evidencias_pedagogicas``), então só decidem entre
+   formatos que nada acima separou. Antes eram somados aos sinais num número
+   só, e um perfil forte passava por cima do que o próprio aluno mostrou
+   (decisão de 25/11, depois de testar o gemini-decision-1 com RAG como
+   decisor: ele punha os cards por último para quem estava com dificuldade).
 
 As camadas são recalculadas a cada decisão, nunca acumuladas: quando a
 necessidade some, o formato volta para onde a preferência o põe, e a revisão
@@ -441,16 +448,25 @@ def _indice_canonico(formato: Any) -> int:
     )
 
 
-def _ordenar(itens: list[dict[str, Any]]) -> None:
-    """Ordena por camada, depois pelo score (preferência + uso + ajuste do conteúdo).
+def _score_preferencia(item: dict[str, Any]) -> float:
+    # Sugestão gravada antes da separação (25/11) não tem o campo: o `score` dela era a soma.
+    if "score_preferencia" in item:
+        return float(item.get("score_preferencia") or 0)
+    return float(item.get("score") or 0) - float(item.get("score_sinal") or 0)
 
-    Desempate pela ordem canônica (índice), nunca pela ordem de iteração de
+
+def _ordenar(itens: list[dict[str, Any]]) -> None:
+    """Ordena por camada; dentro dela, pelo que o aluno mostrou e o conteúdo sugere; só então
+    pela preferência (perfil e modo), que é hipótese.
+
+    Desempate final pela ordem canônica (índice), nunca pela ordem de iteração de
     dicionário — é o que garante reprodutibilidade.
     """
     itens.sort(
         key=lambda item: (
             int(item.get("camada", CAMADA_PREFERENCIA)),
-            -(float(item.get("score") or 0) + float(item.get("ajuste_conteudo") or 0)),
+            -round(float(item.get("score_sinal") or 0) + float(item.get("ajuste_conteudo") or 0), 4),
+            -round(_score_preferencia(item), 4),
             _indice_canonico(item.get("formato")),
         )
     )
@@ -527,6 +543,10 @@ def sugerir_ordem_material(
             {
                 "formato": formato,
                 "score": round(score, 4),
+                # Perfil + modo: só desempata (ver `_ordenar`). `score` continua sendo a soma de
+                # tudo, para o log e para o app antigo.
+                "score_preferencia": round(score, 4),
+                "score_sinal": 0.0,
                 "motivos": motivos,
                 "evidencias": evidencias,
             }
@@ -744,6 +764,8 @@ def revisar_ordem_material(
             ajuste, motivos, evidencias = _ajuste_por_sinal(sinal, active_sec_medio)
             maior_delta = max(maior_delta, abs(ajuste))
             item["score"] = round(float(item.get("score") or 0) + ajuste, 4)
+            item["score_preferencia"] = round(_score_preferencia(item), 4)
+            item["score_sinal"] = round(float(item.get("score_sinal") or 0) + ajuste, 4)
             # Os motivos da revisão ficam SOMADOS aos originais: o log tem que
             # mostrar tanto por que o formato entrou quanto por que subiu ou
             # desceu depois.

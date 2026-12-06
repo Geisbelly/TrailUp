@@ -162,3 +162,22 @@ continua para a próxima.
   `formato_prioritario = "cards"` fixo.
 - **Console:** mostrar ao professor a análise do conteúdo e deixar que ele a corrija
   (`origem = 'professor'`).
+
+
+## Atualização de 25/11: o motor é o único que ordena (#1231)
+
+- **Camadas:** 0, necessidade do aluno (dificuldade → cards); 1, o que o conteúdo pede
+  (`essencial`); 2, o que o aluno mostrou (`score_sinal`, telemetria e desempenho acumulados
+  nas revisões) mais o bônus `ajuda` do conteúdo; 3, desempate por perfil e modo
+  (`score_preferencia`). Perfil e modo são hipótese no catálogo, então não passam por cima
+  do que o aluno mostrou. Linha gravada antes disso ordena com `score - score_sinal`.
+- **`CATALOGO_VERSAO = "2026-11-25"`:** o log separa as decisões de antes e de depois.
+- **App:** o percurso personalizado sai numa ordem fixa, igual para todos (texto, PDF,
+  documento, apresentação, imagem, áudio, vídeo, cards). O modo, o formato do plano e o
+  `ui_config` não reordenam mais; só a sugestão muda a ordem. A chave do passo sem
+  `metadata.itemKey` continua a da ordem antiga do modo, para não deslocar progresso salvo.
+  O modo segue decidindo só a posição das atividades. Exige build novo do app.
+- **Por que não um modelo:** num teste de 12 cenários, o `gemini-decision-1`, com e sem os
+  textos RD-01, RD-02 e RD-04 do RAG, acertou 9; o motor, 12. O modelo ignorou
+  "dificuldade → cards" mesmo com a RD-04 na entrada. Ressalva: os critérios saem do mesmo
+  catálogo do motor, o que o favorece.
