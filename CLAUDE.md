@@ -333,11 +333,13 @@ Cada perfil carrega:
   `microservice/src/constants/guardianVoices.ts` (Gemini TTS ativo). Além do
   preset, cada Guardião possui direção de idade, sexo, origem cultural e
   interpretação; o fallback Python espelha esses campos em
-  `_BRAINHEX_GUIDE_PERSONAS`. Quando o Gemini TTS recusa (402 de crédito, 429
-  de cota, resposta sem áudio), a voz sai pela OpenAI
-  (`microservice/src/services/ttsRecovery.ts`, #652): o texto já tinha
-  contingência e o áudio não, e foi assim que a turma 68 ficou com texto e sem
-  nenhum áudio. 402 não é repetido — esperar não devolve crédito. Resposta sem
+  `_BRAINHEX_GUIDE_PERSONAS`. **Não existe voz de reserva, de propósito** (#1031):
+  o áudio sai só do Gemini, na voz do Guardião. Entre 01/11 e 06/11 houve uma na
+  OpenAI (#652), e os sete Guardiões viravam duas vozes genéricas, sem as tags de
+  tom. Quando o Gemini TTS recusa (402 de crédito, 429 de cota, resposta sem
+  áudio), a parte fica como falha, com o motivo, e a próxima tentativa sintetiza
+  só o que faltou (`microservice/src/services/ttsRecovery.ts`). 402 não é
+  repetido — esperar não devolve crédito. Resposta sem
   áudio agora diz por quê (`extractTtsAudioData`: `finishReason`, bloqueio,
   texto devolvido), e a nova tentativa vai sem as tags de tom.
 
@@ -1053,17 +1055,10 @@ Cada perfil carrega:
   fila, erro e latência por formato e os quatro gatilhos do §11 (`ok`/`alerta`/`sem_dado`), com o **mesmo
   SLO da #14** (`app_config.personalizacao_kpi_slo`). Confere `app_e_dono()` antes de qualquer leitura e só
   agrega (nenhum `aluno_id`, nenhum texto de erro). Duas regras de honestidade: **o que o banco não mediu é
-
-  `sem_dado`, nunca `ok`** (o que a tela não entende também), e o gatilho de custo é um **proxy**
-  (execuções por alvo), porque tokens e custo em dinheiro não são gravados. A divergência de progresso é o
-  resultado das invariantes (`metricas_invariante_resultado`). Quando cada worker mexeu por último continua
-  aqui; quem diz se a API está no ar é o monitor (abaixo). O aviso ao dono sai pelo sino (`20261102_23`): o `pg_cron`
-
   `sem_dado`, nunca `ok`** (o que a tela não entende também), e o gatilho de custo mede **tokens por
   alvo** (`uso_modelo`, `20261103_14`), com o proxy de execuções só enquanto houver menos de 5 alvos medidos. A divergência de progresso é o
-  resultado das invariantes (`metricas_invariante_resultado`). Disponibilidade = quando cada worker mexeu
-  por último; o banco não enxerga a API. O aviso ao dono sai pelo sino (`20261102_23`): o `pg_cron`
-
+  resultado das invariantes (`metricas_invariante_resultado`). Quando cada worker mexeu por último continua
+  aqui; quem diz se a API está no ar é o monitor (abaixo). O aviso ao dono sai pelo sino (`20261102_23`): o `pg_cron`
   chama `painel_tecnico` (**a mesma conta da aba**, com o e-mail do dono posto nas claims só dentro da
   transação, por uma função sem EXECUTE para cliente) e grava **um aviso por gatilho em `alerta` por dia**
   em `professor_notificacoes`; `sem_dado` não avisa.
@@ -1577,9 +1572,12 @@ estimaria o WPM de quem só fez uma pausa no meio da leitura.
   reabriu o gateway.
 - **`storage.objects` não diz mais se um material existe.** Depois da
   migração para o Cloudflare R2
-  (`docs/superpowers/specs/2026-08-29-r2-gateway-design.md`), **escrita nova
-  vai só para o R2**; o Storage do Supabase guarda apenas o que já estava lá,
-  e é lido por fallback do gateway (`storage-redirect`). Então: nada de
+  (`docs/superpowers/specs/2026-08-29-r2-gateway-design.md`), **o material
+  gerado** (mídia da personalização, telemetria bruta, arquivo da pesquisa) **vai
+  só para o R2**; o Storage do Supabase guarda o que já estava lá, lido por
+  fallback do gateway (`storage-redirect`). **Exceção ativa:** o console ainda sobe
+  o arquivo do professor no bucket `conteudos` (`TopicEditDrawer.tsx`,
+  `GenerateTrailDialog.tsx`), e fotos de perfil e molduras também ficam no Storage. Então: nada de
   `supabase.storage.from(...).download(...)` no cliente, nada de
   `SELECT ... FROM storage.objects` para validar existência no banco, e nada
   de montar URL pública direta — ela dá 404 para todo material novo. Quem
@@ -1734,8 +1732,9 @@ Antes de supor algo sobre o produto, o TCC ou o histórico, consulte:
   projetos estão no plano Free, sem PITR nem backup diário baixável. Chaves e URLs
   de banco ficam só no `.env`, nunca em doc, commit ou chat.
 
-  O dev está restrito por cota de egress até o ciclo virar em 03/12: REST, Auth,
-  Storage e edges respondem 402, e o Postgres direto funciona.
+  O dev ficou restrito por cota de egress de 20/11 até o ciclo virar em 03/12
+  (REST, Auth, Storage e edges em 402). Em 06/12 o REST dos dois projetos já
+  respondia normalmente; se voltar o 402, o Postgres direto continua funcionando.
 - **Repositórios:** o Lab (`BitStudioLabs/trail-up`) é onde o trabalho acontece:
   PRs aqui, nunca no `Geisbelly/TrailUp`. O `Geisbelly/TrailUp` recebe a `main`
   do Lab por sync e é o que vai para produção. Ele também tem o CI badge e o
@@ -1781,11 +1780,8 @@ Antes de supor algo sobre o produto, o TCC ou o histórico, consulte:
   [`docs/MANUAL.md`](docs/MANUAL.md),
   [coleta de métricas](docs/architecture/coleta-de-metricas.md),
   [schema não versionado](docs/architecture/schema-nao-versionado.md),
-
   [rotas de todos os serviços](docs/rotas.md) (gerado por `scripts/site_docs/rotas.py`:
   mudou rota, rode de novo; `test_doc_rotas.py` cobra a API),
-  [`docs/rag/`](docs/rag/) e `graphify-out/` (abaixo).
-
   [custos](docs/custos.md), [`docs/rag/`](docs/rag/) e `graphify-out/` (abaixo).
 
 
