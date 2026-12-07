@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Diagramas de estado · TrailUp</title><meta name="description" content="O ciclo de vida de jobs, materiais, progresso, eventos, notificações e intervenções."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html" aria-current="page">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Diagramas de estado</h1><p class="lede">O ciclo de vida de jobs, materiais, progresso, eventos, notificações e intervenções.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/06-estados.md" target="_blank" rel="noopener">docs/tcc/modelagem/06-estados.md</a><span class="chip ok">atualizado 12/11/2026</span><span class="chip warn">15 diagramas</span></div></header><p>Os estados vêm de duas fontes:</p>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Diagramas de estado · TrailUp</title><meta name="description" content="O ciclo de vida de jobs, materiais, progresso, eventos, notificações e intervenções."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html" aria-current="page">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Diagramas de estado</h1><p class="lede">O ciclo de vida de jobs, materiais, progresso, eventos, notificações e intervenções.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/06-estados.md" target="_blank" rel="noopener">docs/tcc/modelagem/06-estados.md</a><span class="chip ok">atualizado 12/11/2026</span><span class="chip warn">17 diagramas</span></div></header><p>Procedência: código da <code>main</code> do Lab em <code>55d55fa4</code> e banco de produção (<code>liatqwotsiphjmnjenwu</code>) consultado só para leitura, ambos em 06/12/2026.</p>
+<p>Os estados vêm de duas fontes:</p>
 <ul>
-<li>das restrições <code>CHECK</code> e do enum <code>status_atividade</code>, lidos no banco de produção em 04/11/2026;</li>
+<li>das restrições <code>CHECK</code> e do enum <code>status_atividade</code>, lidos no banco de produção (<code>liatqwotsiphjmnjenwu</code>) em 06/12/2026;</li>
 <li>do código, onde o status é texto livre: filas de geração e <code>conteudo_personalizado</code>.</li>
 </ul>
-<p>As contagens entre parênteses são de produção, em 04/11/2026.</p>
+<p>As contagens são do banco de produção em 06/12/2026. Ele é produção desde 21/11; o banco anterior virou o de testes, então as contagens começam de novo ali.</p>
 <h2 id="61-job-de-geração-personalizacao_jobs">6.1 Job de geração (<code>personalizacao_jobs</code>)</h2>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">stateDiagram-v2
-  [*] --&gt; pending: gatilho ou&lt;br/&gt;pedido manual
+  [*] --&gt; pending: gatilho, RPC&lt;br/&gt;ou pedido manual
   pending --&gt; processing: worker&lt;br/&gt;reivindica
   processing --&gt; completed: nenhum alvo&lt;br/&gt;falhou ou pendente
   processing --&gt; partial: pendente ou&lt;br/&gt;parte falhou
@@ -29,14 +30,14 @@
   end note
 </pre></div><figcaption><span>Diagrama 1</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <p>A volta de <code>partial</code> para <code>processing</code> espera <code>partial_retry_delay_sec</code>.</p>
-<p>Produção: 79 <code>completed</code>, 16 <code>failed</code>, 4 <code>partial</code>. Regra do fim em <code>personalizacao_jobs.py</code> (<code>final_status</code>).</p>
+<p>Produção: 27 <code>completed</code>, 4 <code>failed</code>, 1 <code>partial</code>. Regra do fim em <code>personalizacao_jobs.py</code> (<code>final_status</code>). O pedido do console entra pela RPC <code>personalizacao_gerar_em_lote</code> (<code>20261115_03</code>), que cria o mesmo job manual que a API criava.</p>
 <p>Só job <code>pending</code> aceita fusão. Job em <code>processing</code> nunca é reaproveitado, porque o worker já leu o <code>total_targets</code> dele.</p>
 <h2 id="62-alvo-do-job-personalizacao_job_targets">6.2 Alvo do job (<code>personalizacao_job_targets</code>)</h2>
 <figure class="diagrama" id="diagrama-2"><div class="area"><pre class="mermaid">stateDiagram-v2
   [*] --&gt; pending
-  pending --&gt; processing: worker
+  pending --&gt; processing: worker, se a&lt;br/&gt;base estiver livre
   processing --&gt; completed
-  processing --&gt; skipped: source_hash igual / nada a gerar
+  processing --&gt; skipped: hash igual, nada a&lt;br/&gt;gerar ou perfil sem aluno
   processing --&gt; pending: erro e attempts &lt; max_retries
   processing --&gt; failed: erro e attempts = max_retries
   processing --&gt; failed: sem cota de TTS
@@ -44,7 +45,11 @@
   skipped --&gt; [*]
   failed --&gt; [*]
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>Produção: 52 <code>completed</code>, 31 <code>failed</code>, 8 <code>skipped</code>.</p>
+<p>Produção: 130 <code>skipped</code>, 26 <code>failed</code>.</p>
+<ul>
+<li><strong>Uma base por vez:</strong> o worker só passa um alvo para <code>processing</code> se nenhum outro da mesma base estiver em <code>processing</code> (<code>tomar_target_para_processar</code>); o alvo que acha a base ocupada fica <code>pending</code> sem gastar tentativa.</li>
+<li><strong>Perfil sem aluno:</strong> o alvo de um perfil que ninguém da turma tem termina <code>skipped</code>, com o motivo <code>perfil_sem_aluno_na_turma</code> (<code>_pular_base_de_perfil_ausente</code>).</li>
+</ul>
 <h2 id="63-material-personalizado-conteudo_personalizadostatus">6.3 Material personalizado (<code>conteudo_personalizado.status</code>)</h2>
 <figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">stateDiagram-v2
   [*] --&gt; processando_midias
@@ -54,8 +59,8 @@
   failed --&gt; processando_midias: reprocessar (preserva o que já ficou pronto)
   pronto --&gt; pronto: regeração in place (sobe materiais.*.revisao)
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>Produção: 4 <code>pronto</code>, 13 <code>failed</code>. Em 12/11: 4 <code>pronto</code>, 14 <code>failed</code>.</p>
-<p><strong>Aprovação, ortogonal ao status</strong> (<code>conteudo_personalizado.aprovacao</code>, <code>20261110_09</code>, 10/11): todo registro nasce <code>pendente</code> e volta a <code>pendente</code> quando o material muda (<code>materiais</code>, <code>plano</code> ou <code>source_hash</code>, ou a entrada em <code>processando_midias</code>), subindo <code>conteudo_versao</code>. Só o professor dono decide, <code>pendente</code> → <code>aprovado</code> ou <code>recusado</code>, pela RPC <code>personalizacao_decidir</code>, que recusa a decisão se a versão mudou desde que ele viu. Material em <code>processando_midias</code> não pode ser aprovado. O aluno só lê o <code>aprovado</code>. Em 12/11, os 18 registros estavam <code>aprovado</code>, todos pela migração, que deu esse estado ao legado.</p>
+<p>Produção: 12 <code>processando_midias</code> e 14 <code>failed</code>, todos com aprovação <code>pendente</code>.</p>
+<p><strong>Aprovação, ortogonal ao status</strong> (<code>conteudo_personalizado.aprovacao</code>, <code>20261110_09</code>, 10/11): todo registro nasce <code>pendente</code> e volta a <code>pendente</code> quando o material muda (<code>materiais</code>, <code>plano</code> ou <code>source_hash</code>, ou a entrada em <code>processando_midias</code>), subindo <code>conteudo_versao</code>. Só o professor dono decide, <code>pendente</code> → <code>aprovado</code> ou <code>recusado</code>, pela RPC <code>personalizacao_decidir</code>, que recusa a decisão se a versão mudou desde que ele viu. Material em <code>processando_midias</code> não pode ser aprovado. O aluno só lê o <code>aprovado</code>. A migração deu <code>aprovado</code> ao material que já existia no banco antigo; no de produção, nenhum registro foi aprovado até 06/12.</p>
 <p>O gatilho <code>trg_conteudo_personalizado_novo_material</code> avisa o aluno quando o tópico termina para o perfil dele, inclusive se o último conteúdo falhou.</p>
 <h2 id="64-progresso-status_atividade-enum">6.4 Progresso (<code>status_atividade</code>, enum)</h2>
 <figure class="diagrama" id="diagrama-4"><div class="area"><pre class="mermaid">stateDiagram-v2
@@ -108,7 +113,7 @@
   }
 </pre></div><figcaption><span>Diagrama 7</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="68-gamificação-e-social">6.8 Gamificação e social</h2>
-<p>As transições abaixo foram auditadas nas funções em 05/11/2026, no lugar de seguir só os rótulos do <code>CHECK</code>.</p>
+<p>As transições abaixo foram auditadas nas funções em 05/11/2026 (as de 6.15 e 6.16, em 06/12/2026), no lugar de seguir só os rótulos do <code>CHECK</code>.</p>
 <figure class="diagrama" id="diagrama-8"><div class="area"><pre class="mermaid">stateDiagram-v2
   state &quot;missao_aluno&quot; as M {
     [*] --&gt; pendente: guilda, soma zero
@@ -143,7 +148,7 @@
 <figure class="diagrama" id="diagrama-9"><div class="area"><pre class="mermaid">stateDiagram-v2
   state &quot;missoes.aprovacao&quot; as A {
     [*] --&gt; nao_requer: professor criou
-    [*] --&gt; pendente: origem ia
+    [*] --&gt; pendente: origem ia&lt;br/&gt;ou desafio automático
     pendente --&gt; aprovada
     pendente --&gt; recusada: motivo_recusa
   }
@@ -162,7 +167,7 @@
   in_progress --&gt; cancelled
   completed --&gt; [*]: DELETE da linha → retencao_fila_externa apaga na OpenAI
 </pre></div><figcaption><span>Diagrama 10</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>Produção em 04/11: nenhuma linha. Em 10/11 o corpus v1 foi indexado: 12 linhas, todas <code>completed</code> (#1077).</p>
+<p>Em 10/11 o corpus v1 foi indexado: 12 linhas, todas <code>completed</code> (#1077), no banco que hoje é o de testes. No de produção, a tabela estava vazia em 06/12.</p>
 <h2 id="610-diagnóstico-do-tópico-diagnostico_topico">6.10 Diagnóstico do tópico (<code>diagnostico_topico</code>)</h2>
 <figure class="diagrama" id="diagrama-11"><div class="area"><pre class="mermaid">stateDiagram-v2
   [*] --&gt; pendente: diagnostico_pedir
@@ -174,7 +179,7 @@
   pronto --&gt; dispensado: diagnostico_dispensar
   respondido --&gt; [*]
 </pre></div><figcaption><span>Diagrama 11</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>Produção: nenhuma linha em 05/11/2026.</p>
+<p>Produção: 1 <code>respondido</code> e 2 <code>dispensado</code>.</p>
 <h2 id="611-economia">6.11 Economia</h2>
 <figure class="diagrama" id="diagrama-12"><div class="area"><pre class="mermaid">stateDiagram-v2
   state &quot;loja_compras&quot; as C {
@@ -214,7 +219,7 @@
   accepted --&gt; rejected: revogar é outra linha
   rejected --&gt; accepted: aceitar de novo é outra linha
 </pre></div><figcaption><span>Diagrama 14</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>O registro é só de acréscimo: <code>registrado_em</code> vem do servidor, e o estado vigente é a linha mais recente. Nada apaga prova. Ao excluir a conta, a FK usa <code>SET NULL</code> e a linha sobrevive sem o titular. Vale o mesmo para <code>consentimento_professor</code> (<code>20261105_27</code>), criada na <code>main</code> e ainda não aplicada em produção na data da medição.</p>
+<p>O registro é só de acréscimo: <code>registrado_em</code> vem do servidor, e o estado vigente é a linha mais recente. Nada apaga prova. Ao excluir a conta, a FK usa <code>SET NULL</code> e a linha sobrevive sem o titular. Vale o mesmo para <code>consentimento_professor</code> (<code>20261105_27</code>) e <code>consentimento_cuidado</code> (<code>20261121_01</code>). Revogar o do cuidado também apaga os momentos de cuidado do aluno.</p>
 <h2 id="614-monitor-de-disponibilidade">6.14 Monitor de disponibilidade</h2>
 <figure class="diagrama" id="diagrama-15"><div class="area"><pre class="mermaid">stateDiagram-v2
   state &quot;monitor_alvo.estado&quot; as A {
@@ -236,4 +241,33 @@
 <li>Sonda da marca de deploy também fica com <code>ok</code> nulo, com <code>motivo = 'deploy'</code>, e aparece no painel como <code>minutos_deploy</code>. Valem as três condições: versão nova, sequência curta e versão anterior conhecida.</li>
 <li>Enquanto a instabilidade do alvo está aberta, as quedas dele não mandam e-mail.</li>
 </ul>
-<nav class="nav-paginas"><a href="dados.html"><span class="k">← anterior</span><span class="t">Modelo de dados</span></a><a class="prox" href="classes.html"><span class="k">próxima →</span><span class="t">Diagramas de classes</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#61-job-de-geração-personalizacao_jobs">6.1 Job de geração (personalizacao_jobs)</a></li><li><a href="#62-alvo-do-job-personalizacao_job_targets">6.2 Alvo do job (personalizacao_job_targets)</a></li><li><a href="#63-material-personalizado-conteudo_personalizadostatus">6.3 Material personalizado (conteudo_personalizado.status)</a></li><li><a href="#64-progresso-status_atividade-enum">6.4 Progresso (status_atividade, enum)</a></li><li><a href="#65-evento-de-turma-eventos_classe">6.5 Evento de turma (eventos_classe)</a></li><li><a href="#66-notificações">6.6 Notificações</a></li><li><a href="#67-intervenção-e-alteração-do-professor">6.7 Intervenção e alteração do professor</a></li><li><a href="#68-gamificação-e-social">6.8 Gamificação e social</a></li><li><a href="#69-arquivo-do-rag-rag_openai_files">6.9 Arquivo do RAG (rag_openai_files)</a></li><li><a href="#610-diagnóstico-do-tópico-diagnostico_topico">6.10 Diagnóstico do tópico (diagnostico_topico)</a></li><li><a href="#611-economia">6.11 Economia</a></li><li><a href="#612-convites">6.12 Convites</a></li><li><a href="#613-consentimento-consentimento_">6.13 Consentimento (consentimento_)</a></li><li><a href="#614-monitor-de-disponibilidade">6.14 Monitor de disponibilidade</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>55d55fa4</code> em 06/12/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>
+<h2 id="615-visibilidade-do-tópico-topicospublicacao">6.15 Visibilidade do tópico (<code>topicos.publicacao</code>)</h2>
+<figure class="diagrama" id="diagrama-16"><div class="area"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; rascunho: tópico novo,&lt;br/&gt;da IA ou duplicado
+  rascunho --&gt; publicado: professor publica
+  rascunho --&gt; agendado: professor marca&lt;br/&gt;publicar_em
+  agendado --&gt; publicado: pg_cron, quando&lt;br/&gt;publicar_em vence
+  publicado --&gt; rascunho: professor despublica
+</pre></div><figcaption><span>Diagrama 16</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<ul>
+<li><strong>Quem vê é decidido na leitura</strong> (<code>app_topico_liberado</code> contra <code>now()</code>), então o agendado aparece no minuto marcado mesmo se a rotina atrasar. A rotina <code>trailup_topicos_agendados</code> só grava o estado e recalcula o progresso da turma (<code>20261110_10</code>).</li>
+<li>O aluno vê só &quot;em breve&quot;, com a data, pela RPC <code>topicos_em_breve</code>. Produção: 15 <code>publicado</code>.</li>
+</ul>
+<h2 id="616-desafio-gerado-sozinho-desafios_auto_tentativasestado">6.16 Desafio gerado sozinho (<code>desafios_auto_tentativas.estado</code>)</h2>
+<figure class="diagrama" id="diagrama-17"><div class="area"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; gerando: fn_desafios_auto_&lt;br/&gt;reivindicar
+  gerando --&gt; gerado: desafios gravados
+  gerando --&gt; sem_desafio: nada aproveitável
+  gerando --&gt; esperando: cota, limite ou&lt;br/&gt;edge fora do ar
+  gerando --&gt; falhou: erro do conteúdo
+  esperando --&gt; gerando: proxima_em vence
+  falhou --&gt; gerando: espera 2^n h,&lt;br/&gt;até 3 tentativas
+  gerando --&gt; gerando: trava vencida
+  gerado --&gt; [*]
+  sem_desafio --&gt; [*]
+</pre></div><figcaption><span>Diagrama 17</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<ul>
+<li><code>esperando</code> não conta tentativa: a falha vale para todo conteúdo e tiraria a fila inteira da lista. <code>falhou</code> conta, e na terceira o conteúdo sai da lista (<code>20261120_03</code>).</li>
+<li>O desafio gerado nasce na missão com <code>aprovacao = pendente</code> e o professor decide o grupo inteiro (<code>missao_desafio_decidir</code>). Produção: 8 conteúdos <code>gerado</code>; nas missões com desafio, 60 <code>pendente</code> e 28 <code>aprovada</code>.</li>
+</ul>
+<nav class="nav-paginas"><a href="dados.html"><span class="k">← anterior</span><span class="t">Modelo de dados</span></a><a class="prox" href="classes.html"><span class="k">próxima →</span><span class="t">Diagramas de classes</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#61-job-de-geração-personalizacao_jobs">6.1 Job de geração (personalizacao_jobs)</a></li><li><a href="#62-alvo-do-job-personalizacao_job_targets">6.2 Alvo do job (personalizacao_job_targets)</a></li><li><a href="#63-material-personalizado-conteudo_personalizadostatus">6.3 Material personalizado (conteudo_personalizado.status)</a></li><li><a href="#64-progresso-status_atividade-enum">6.4 Progresso (status_atividade, enum)</a></li><li><a href="#65-evento-de-turma-eventos_classe">6.5 Evento de turma (eventos_classe)</a></li><li><a href="#66-notificações">6.6 Notificações</a></li><li><a href="#67-intervenção-e-alteração-do-professor">6.7 Intervenção e alteração do professor</a></li><li><a href="#68-gamificação-e-social">6.8 Gamificação e social</a></li><li><a href="#69-arquivo-do-rag-rag_openai_files">6.9 Arquivo do RAG (rag_openai_files)</a></li><li><a href="#610-diagnóstico-do-tópico-diagnostico_topico">6.10 Diagnóstico do tópico (diagnostico_topico)</a></li><li><a href="#611-economia">6.11 Economia</a></li><li><a href="#612-convites">6.12 Convites</a></li><li><a href="#613-consentimento-consentimento_">6.13 Consentimento (consentimento_)</a></li><li><a href="#614-monitor-de-disponibilidade">6.14 Monitor de disponibilidade</a></li><li><a href="#615-visibilidade-do-tópico-topicospublicacao">6.15 Visibilidade do tópico (topicos.publicacao)</a></li><li><a href="#616-desafio-gerado-sozinho-desafios_auto_tentativasestado">6.16 Desafio gerado sozinho (desafios_auto_tentativas.estado)</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>55d55fa4</code> em 06/12/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>

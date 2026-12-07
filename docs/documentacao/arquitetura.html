@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Arquitetura · TrailUp</title><meta name="description" content="Contexto, contêineres, a regra de fronteira entre banco e API, implantação e camadas."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html" aria-current="page">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Arquitetura</h1><p class="lede">Contexto, contêineres, a regra de fronteira entre banco e API, implantação e camadas.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/01-arquitetura.md" target="_blank" rel="noopener">docs/tcc/modelagem/01-arquitetura.md</a><span class="chip ok">atualizado 05/11/2026</span><span class="chip warn">5 diagramas</span></div></header><p>Procedência: código da <code>main</code> do Lab em <code>66cf0c33</code> e banco de produção consultado só para leitura, ambos em 05/11/2026. Os números de tabelas, funções e rotinas estão no <a href="visao-geral.html#1-o-sistema-em-n%C3%BAmeros">dossiê do sistema</a>.</p>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Arquitetura · TrailUp</title><meta name="description" content="Contexto, contêineres, a regra de fronteira entre banco e API, implantação e camadas."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html" aria-current="page">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Arquitetura</h1><p class="lede">Contexto, contêineres, a regra de fronteira entre banco e API, implantação e camadas.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/01-arquitetura.md" target="_blank" rel="noopener">docs/tcc/modelagem/01-arquitetura.md</a><span class="chip ok">atualizado 05/11/2026</span><span class="chip warn">5 diagramas</span></div></header><p>Procedência: código da <code>main</code> do Lab em <code>55d55fa4</code> e banco de produção (<code>liatqwotsiphjmnjenwu</code>) consultado só para leitura, ambos em 06/12/2026. Os números de tabelas, funções e rotinas estão no <a href="visao-geral.html#1-o-sistema-em-n%C3%BAmeros">dossiê do sistema</a>.</p>
 <h2 id="11-contexto-c4-nível-1">1.1 Contexto (C4, nível 1)</h2>
 <p>Quem usa o sistema e com que serviços externos ele conversa. Revisto em 06/12/2026: o corpus do RAG (12 regras derivadas) está indexado no Vector Store desde 10/11/2026, e a seta deixou de ser tracejada.</p>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">flowchart TB
@@ -8,7 +8,7 @@
   DONA([Responsável&lt;br/&gt;pelo projeto])
   TRAIL[[TrailUp]]
   OAI[OpenAI&lt;br/&gt;Vector Store&lt;br/&gt;do RAG e&lt;br/&gt;gpt-4o-mini]
-  GEM[Google Gemini&lt;br/&gt;texto, TTS,&lt;br/&gt;imagem]
+  GEM[Google Gemini&lt;br/&gt;texto, TTS,&lt;br/&gt;imagem, decisão]
   EXPO[Expo Push]
   GOO[Google&lt;br/&gt;OAuth]
   MAIL[Google&lt;br/&gt;Apps Script&lt;br/&gt;e-mail]
@@ -60,13 +60,15 @@ flowchart TB
   MS --&gt; GEM
   PDF --&gt; GEM
   API --&gt; OAI
+  API --&gt; EF
+  EF --&gt; GEM
   DB -- push --&gt; EXPO
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <p>Para caber legível, o diagrama deixa de fora detalhes que continuam valendo:</p>
 <ul>
-<li><strong>Postgres:</strong> 188 tabelas; o app também assina o Realtime.</li>
-<li><strong>Edge Functions:</strong> <code>storage-redirect</code>, <code>storage-upload-url</code>, <code>pesquisa-arquivar</code>, <code>generate-content-ai</code>, <code>validate-essay-answer-ai</code> e <code>personalize_path</code>. O <code>storage-redirect</code> cai no Storage legado quando o arquivo é anterior ao R2, e o Storage guarda também as molduras.</li>
-<li><strong>API:</strong> chama o microsserviço por <code>POST /api/personalizar</code> e <code>/api/v1/generate/*</code>, roda 7 workers em laço e apaga arquivo no R2 na retenção.</li>
+<li><strong>Postgres:</strong> 203 tabelas; o app também assina o Realtime.</li>
+<li><strong>Edge Functions:</strong> são 8: <code>storage-redirect</code>, <code>storage-upload-url</code>, <code>pesquisa-arquivar</code>, <code>pesquisa-acesso</code>, <code>generate-content-ai</code>, <code>validate-essay-answer-ai</code>, <code>questao-conferir-resposta</code> e <code>personalize_path</code>. A <code>generate-content-ai</code> chama o Gemini para a trilha do console e para os desafios automáticos, que a API pede com a chave de serviço. O <code>storage-redirect</code> cai no Storage legado quando o arquivo é anterior ao R2, e o Storage guarda também as molduras.</li>
+<li><strong>API:</strong> chama o microsserviço por <code>POST /api/personalizar</code> e <code>/api/v1/generate/*</code>, roda 8 workers em laço e apaga arquivo no R2 na retenção.</li>
 <li><strong>Microsserviço:</strong> gera texto, áudio e cards e chama o BrainHexPDF por <code>POST /api/v1/render-and-store</code>.</li>
 <li><strong>Banco:</strong> o <code>pg_net</code> manda o push para a Expo e dispara o arquivo da pesquisa (<code>pesquisa-arquivar</code>).</li>
 <li><strong>Console:</strong> publicado na Vercel a partir do espelho.</li>
@@ -91,7 +93,7 @@ flowchart TB
     A3[grafo adaptativo]
     A4[chat do Guardião, Lumi, insights]
     A5[classificar alteração do professor]
-    A6[texto da missão, falas do boss]
+    A6[texto da missão, falas do boss,&lt;br/&gt;desafios automáticos]
     A1 ~~~ A4
     A2 ~~~ A5
     A3 ~~~ A6
@@ -110,7 +112,7 @@ flowchart TB
 <tbody>
 <tr>
 <td><code>personalizacao_jobs</code> + <code>_job_targets</code></td>
-<td>gatilhos <code>fn_enqueue_class_delta_job</code>, <code>fn_enqueue_student_enrollment_job</code>, <code>fn_enqueue_classe_mapa_tema_job</code>; console (manual)</td>
+<td>gatilhos <code>fn_enqueue_class_delta_job</code>, <code>fn_enqueue_student_enrollment_job</code>, <code>fn_enqueue_classe_mapa_tema_job</code>; console (RPC <code>personalizacao_gerar_em_lote</code> ou pedido manual)</td>
 <td><code>personalizacao_jobs_loop</code></td>
 </tr>
 <tr>
@@ -134,6 +136,11 @@ flowchart TB
 <td><code>diagnostico_loop</code></td>
 </tr>
 <tr>
+<td><code>desafios_auto_tentativas</code></td>
+<td>o próprio banco escolhe o conteúdo (<code>fn_desafios_auto_reivindicar</code>)</td>
+<td><code>desafios_auto_loop</code></td>
+</tr>
+<tr>
 <td><code>retencao_fila_externa</code></td>
 <td>gatilhos de exclusão (fontes, <code>rag_openai_files</code>, arquivos)</td>
 <td><code>retencao_externa_loop</code></td>
@@ -152,7 +159,7 @@ config:
 ---
 flowchart TB
   subgraph CEL[&quot;Celular do aluno&quot;]
-    APK[&quot;TrailUp 1.0.x&lt;br/&gt;Expo / Hermes&quot;]
+    APK[&quot;TrailUp 1.0.11+&lt;br/&gt;Expo / Hermes&quot;]
     LOCAL[(&quot;armazenamento&lt;br/&gt;local: outbox 7 dias,&lt;br/&gt;cache de mídia&quot;)]
     NOTIF[Notificação local&lt;br/&gt;lembrete diário]
   end
@@ -163,11 +170,11 @@ flowchart TB
     STATIC[trailup.vercel.app&lt;br/&gt;build do espelho&lt;br/&gt;Geisbelly/TrailUp]
   end
   subgraph HETZ[&quot;VPS Hetzner (Ashburn, EUA)&lt;br/&gt;Dokploy + Traefik&quot;]
-    C1[&quot;contêiner api&lt;br/&gt;python run_api.py&lt;br/&gt;(uvicorn); alembic&lt;br/&gt;upgrade head&lt;br/&gt;no lifespan&quot;]
+    C1[&quot;contêiner api&lt;br/&gt;api.trailup.&lt;br/&gt;promora.dev.br&lt;br/&gt;alembic upgrade&lt;br/&gt;head no lifespan&quot;]
     C2[contêiner microservice]
     C3[contêiner brainhexpdf]
   end
-  subgraph SB[&quot;Supabase&lt;br/&gt;produção&quot;]
+  subgraph SB[&quot;Supabase produção&lt;br/&gt;liatqwotsiphjmnjenwu&quot;]
     PG[(Postgres)]
     EDGE[Edge Functions · Deno]
   end
@@ -189,6 +196,8 @@ flowchart TB
 </pre></div><figcaption><span>Diagrama 4</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <ul>
 <li><strong>Repositórios:</strong> o código vive em <code>BitStudioLabs/trail-up</code>, o canônico. O site no ar, a API e os serviços publicam do espelho <code>Geisbelly/TrailUp</code>.</li>
+<li><strong>Dois bancos (desde 21/11/2026):</strong> produção é o projeto <code>liatqwotsiphjmnjenwu</code>, só com dados reais; o projeto anterior, <code>produção</code>, virou o banco de testes. Os dois estão no plano Free.</li>
+<li><strong>Versões:</strong> a API responde em <code>https://api.trailup.promora.dev.br</code> (Let's Encrypt). O app de loja aponta para produção desde a 1.0.11, que é também a versão mínima (<code>app_config.app_versao_minima</code>).</li>
 <li><strong>Migrations:</strong> a API roda <code>alembic upgrade head</code> ao subir. Se o banco estiver à frente do código publicado, a API não sobe.</li>
 <li><strong>BrainHexPDF:</strong> todo <code>POST</code> exige <code>x-api-secret</code>, e sem <code>API_SHARED_SECRET</code> a produção responde 503. <code>GET /api/v1/decks</code> fica sem cabeçalho, porque o app e o console abrem essa URL direto, mas só entrega <code>conteudo_aluno/brainhex/**/*.html</code>.</li>
 <li><strong>Monitoramento:</strong> as sondas saem do Supabase, fora do VPS, a cada minuto, e o aviso sai por e-mail. A meta de disponibilidade vale 24 horas por dia, todos os dias, porque o TrailUp é um app e não tem horário de funcionamento. O app fala direto com o Supabase, então a saúde dele vem do próprio cliente (seção 5.8).</li>
@@ -222,7 +231,7 @@ flowchart TB
 <li><strong>Portão de idade:</strong> fica em <code>llm.ainvoke_structured</code>, antes de qualquer chamada a modelo, inclusive a busca do RAG.</li>
 </ul>
 <h2 id="16-rotinas-do-banco">1.6 Rotinas do banco</h2>
-<p>São 21 rotinas no <code>pg_cron</code>, todas ativas em 05/11/2026. Elas continuam rodando com a API fora do ar, que é o motivo de estarem no banco. Horários em UTC: 03:00 UTC é meia-noite em Brasília.</p>
+<p>São 24 rotinas no <code>pg_cron</code>, todas ativas em 06/12/2026. Elas continuam rodando com a API fora do ar, que é o motivo de estarem no banco. Horários em UTC: 03:00 UTC é meia-noite em Brasília.</p>
 <div class="tabela"><table>
 <thead>
 <tr>
@@ -241,6 +250,11 @@ flowchart TB
 <td>1 min</td>
 <td><code>trailup_monitor_tick</code></td>
 <td>sonda, aplica estados, abre incidentes e envia alertas</td>
+</tr>
+<tr>
+<td>1 min</td>
+<td><code>trailup_topicos_agendados</code></td>
+<td>publica o tópico agendado e recalcula o progresso</td>
 </tr>
 <tr>
 <td>5 min</td>
@@ -318,6 +332,11 @@ flowchart TB
 <td>apaga uso do modelo com mais de 180 dias</td>
 </tr>
 <tr>
+<td>diária 04:29</td>
+<td><code>trailup_cron_historico_expurgo</code></td>
+<td>expurga o histórico de execução do próprio <code>pg_cron</code></td>
+</tr>
+<tr>
 <td>diária 06:10</td>
 <td><code>trailup_notificacoes_intensidade</code></td>
 <td>recalcula a intensidade de avisos por aluno</td>
@@ -326,6 +345,11 @@ flowchart TB
 <td>diária 06:17</td>
 <td><code>trailup_monitor_expurgo</code></td>
 <td>expurga sondas antigas</td>
+</tr>
+<tr>
+<td>diária 06:20</td>
+<td><code>trailup_perfil_observado</code></td>
+<td>recalcula o perfil observado pelo uso, em sombra</td>
 </tr>
 <tr>
 <td>diária 06:30</td>
