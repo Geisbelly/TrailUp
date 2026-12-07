@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#180f26">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>Controle · TrailUp</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #180f26; color: #faf5ff; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); user-select: none; -webkit-user-select: none; }
+header { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #c9c0d6; }
+#ponto { width: 10px; height: 10px; border-radius: 50%; background: #ffae97; flex: none; }
+#ponto.ok { background: #97e4d2; box-shadow: 0 0 10px #97e4d2; }
+#status { flex: 1; }
+#tempo { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; color: #faf5ff; }
+#tempo.parado { color: #a497bb; }
+#info { background: rgba(60,42,92,.55); border: 1px solid rgba(210,183,233,.25); border-radius: 16px; padding: 12px 14px; }
+#num { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #f2cd78; font-weight: 700; }
+#titulo { font-size: 18px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+#notas { flex: 1; min-height: 80px; overflow-y: auto; background: rgba(44,30,68,.66); border: 1px solid rgba(210,183,233,.2); border-radius: 16px; padding: 12px 14px; font-size: var(--tam, 17px); line-height: 1.45; color: #e7def2; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+.linha { display: flex; gap: 10px; }
+button { font: inherit; color: inherit; border: 1.5px solid rgba(210,183,233,.38); background: rgba(60,42,92,.7); border-radius: 16px; padding: 12px 8px; font-weight: 700; font-size: 16px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; }
+button:active { transform: scale(.97); background: rgba(90,64,140,.8); }
+button svg { width: 24px; height: 24px; flex: none; }
+#prox { background: #c9a8f5; color: #180f26; border-color: #c9a8f5; font-size: 24px; min-height: 120px; flex: 2.2; }
+#ant { min-height: 120px; }
+#video { flex: none; background: #97e4d2; color: #180f26; border-color: #97e4d2; font-size: 20px; min-height: 68px; }
+#video.oculto { display: none; }
+#video small { font-weight: 600; font-size: 14px; opacity: .8; }
+.peq { font-size: 14px; padding: 10px 6px; }
+#preto.on { background: #000; border-color: #f2cd78; color: #f2cd78; }
+#aviso { display: none; background: #ffae97; color: #180f26; border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; }
+#aviso.on { display: block; }
+</style>
+</head>
+<body>
+<header><span id="ponto"></span><span id="status">Conectando…</span><span id="tempo" class="parado">00:00</span></header>
+<div id="aviso"></div>
+<div id="info"><div id="num">–</div><div id="titulo">Aguardando a apresentação</div></div>
+<div id="notas">As notas do slide aparecem aqui.</div>
+<button id="video" class="oculto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Tocar vídeo</span><small id="v-tempo"></small></button>
+<div class="linha">
+  <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <button id="prox" aria-label="Próximo">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+</div>
+<div class="linha">
+  <button id="preto" class="peq">Tela preta</button>
+  <button id="tema" class="peq">Claro / escuro</button>
+  <button id="cron" class="peq">Iniciar tempo</button>
+  <button id="menos" class="peq" aria-label="Diminuir notas">A−</button>
+  <button id="mais" class="peq" aria-label="Aumentar notas">A+</button>
+</div>
+<script src="ponte.js"></script>
+<script>
+const chave = new URLSearchParams(location.search).get('k') || '';
+const $ = id => document.getElementById(id);
+let deckOn = 0, estado = null, recebidoEm = 0;
+// pelo QR da apresentação aberta direto do arquivo: #t=<canal>; pelo servidor local: ?k=<chave>
+const topico = new URLSearchParams(location.hash.slice(1)).get('t');
+let ponte = null;
+
+function status(ok, txt) { $('ponto').classList.toggle('ok', ok); $('status').textContent = txt; }
+function aviso(txt) { $('aviso').textContent = txt || ''; $('aviso').classList.toggle('on', !!txt); }
+
+async function mandar(cmd, extra) {
+  if (navigator.vibrate) navigator.vibrate(15);
+  if (ponte) {
+    const ok = await ponte.mandar(cmd, extra);
+    if (!ok) aviso('O comando não chegou. Confira a internet do celular.');
+    else if (!t0 && !acum && (cmd === 'prox' || cmd === 'video')) alternarCron();
+    return;
+  }
+  try {
+    const r = await fetch('/api/cmd?k=' + encodeURIComponent(chave), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd, ...extra }) });
+    const d = await r.json();
+    if (!r.ok) aviso(d.erro === 'chave inválida' ? 'Este link expirou: leia o QR de novo na apresentação.' : 'Comando recusado.');
+    else if (!d.decks) aviso('A apresentação não está aberta pelo servidor. No notebook, abra http://localhost:8765/');
+    else if (!t0 && !acum && (cmd === 'prox' || cmd === 'video')) alternarCron();
+  } catch (e) { aviso('Sem conexão com o notebook. Confira se os dois estão na mesma rede Wi-Fi.'); }
+}
+
+$('prox').onclick = () => mandar('prox');
+$('ant').onclick = () => mandar('ant');
+$('video').onclick = () => mandar('video');
+$('preto').onclick = () => mandar('preto');
+$('tema').onclick = () => mandar('tema');
+
+let tam = 17;
+$('mais').onclick = () => { tam = Math.min(30, tam + 2); document.body.style.setProperty('--tam', tam + 'px'); };
+$('menos').onclick = () => { tam = Math.max(12, tam - 2); document.body.style.setProperty('--tam', tam + 'px'); };
+
+// cronômetro: começa sozinho no primeiro "próximo"
+let t0 = null, acum = 0;
+function alternarCron() {
+  if (t0) { acum += Date.now() - t0; t0 = null; } else t0 = Date.now();
+  $('cron').textContent = t0 ? 'Pausar tempo' : 'Retomar tempo';
+  $('tempo').classList.toggle('parado', !t0);
+}
+$('cron').onclick = alternarCron;
+setInterval(() => {
+  const s = Math.floor((acum + (t0 ? Date.now() - t0 : 0)) / 1000);
+  $('tempo').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  tempoVideo();
+}, 500);
+
+// no modo pela internet o tempo do vídeo só chega no play e na pausa: o celular conta o resto
+function tempoVideo() {
+  const v = estado && estado.video; if (!v || !v.duracao) { $('v-tempo').textContent = ''; return; }
+  const t = Math.min(v.duracao, v.tempo + (v.tocando ? (Date.now() - recebidoEm) / 1000 : 0));
+  $('v-tempo').textContent = `${mmss(t)} / ${mmss(v.duracao)}`;
+}
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function desenhar() {
+  if (!estado) return;
+  $('num').textContent = `Slide ${estado.atual + 1} de ${estado.n}` + (estado.passos ? ` · passo ${estado.passo}/${estado.passos}` : '');
+  $('titulo').textContent = estado.titulo || '';
+  $('notas').textContent = estado.nota || 'Sem notas.';
+  $('preto').classList.toggle('on', !!estado.preto);
+  const v = estado.video;
+  $('video').classList.toggle('oculto', !v);
+  if (v) {
+    $('video').querySelector('span').textContent = v.tocando ? 'Pausar vídeo' : v.fim ? 'Ver de novo' : v.tempo > 0 ? 'Continuar vídeo' : 'Tocar vídeo';
+    $('video').querySelector('svg').innerHTML = v.tocando ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>';
+    tempoVideo();
+    aviso(v.bloqueado ? 'O navegador bloqueou o som: clique uma vez na tela do notebook e toque de novo.' : '');
+  }
+}
+
+function conectar() {
+  const es = new EventSource('/api/eventos?papel=controle&k=' + encodeURIComponent(chave));
+  es.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.tipo === 'conexoes') {
+      deckOn = d.deck;
+      status(deckOn > 0, deckOn > 0 ? 'Conectado à apresentação' : 'Servidor ok · abra a apresentação no notebook');
+    } else if (d.tipo === 'estado') { estado = d; recebidoEm = Date.now(); desenhar(); }
+  };
+  es.onerror = () => { status(false, 'Reconectando…'); };
+  es.onopen = () => aviso('');
+}
+if (topico && window.PonteTrailUp) {
+  ponte = PonteTrailUp.controle({
+    topico,
+    aoEstado: e => { estado = e; recebidoEm = Date.now(); desenhar(); },
+    aoStatus: (modo, txt) => { status(modo === 'direto' || modo === 'relay', txt); if (modo === 'direto' || modo === 'relay') aviso(''); },
+    aoLimite: () => aviso('O retransmissor gratuito atingiu o limite de hoje. Use o passador ou o teclado do notebook.'),
+  });
+  $('status').onclick = () => ponte.reconectar();
+} else if (chave) conectar();
+else aviso('Abra este controle pelo QR code da apresentação (tecla C no notebook).');
+
+// tela do celular sempre acesa enquanto o controle estiver aberto
+let trava = null;
+async function manterAcesa() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible') trava = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', manterAcesa); manterAcesa();
+</script>
+</body>
+</html>
