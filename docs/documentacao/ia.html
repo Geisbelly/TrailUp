@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>IA: grafo e análise · TrailUp</title><meta name="description" content="O grafo LangGraph e suas regras de roteamento, o pipeline de seis estágios e a escolha do modelo."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html" aria-current="page">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>IA: grafo e análise</h1><p class="lede">O grafo LangGraph e suas regras de roteamento, o pipeline de seis estágios e a escolha do modelo.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/04-ia-grafo-e-analise.md" target="_blank" rel="noopener">docs/tcc/modelagem/04-ia-grafo-e-analise.md</a><span class="chip ok">atualizado 23/11/2026</span><span class="chip warn">4 diagramas</span></div></header><h2 id="41-o-grafo-langgraph">4.1 O grafo LangGraph</h2>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>IA: grafo e análise · TrailUp</title><meta name="description" content="O grafo LangGraph e suas regras de roteamento, o pipeline de seis estágios e a escolha do modelo."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html" aria-current="page">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>IA: grafo e análise</h1><p class="lede">O grafo LangGraph e suas regras de roteamento, o pipeline de seis estágios e a escolha do modelo.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/04-ia-grafo-e-analise.md" target="_blank" rel="noopener">docs/tcc/modelagem/04-ia-grafo-e-analise.md</a><span class="chip ok">atualizado 25/11/2026</span><span class="chip warn">4 diagramas</span></div></header><p>Procedência: código da <code>main</code> do Lab em <code>55d55fa4</code> e banco de produção (<code>liatqwotsiphjmnjenwu</code>) consultado só para leitura, ambos em 06/12/2026.</p>
+<h2 id="41-o-grafo-langgraph">4.1 O grafo LangGraph</h2>
 <p>O grafo tem 16 nós (<code>api/app/agent/graph/builder.py</code>): o supervisor, 13 especialistas e 2 terminais. Todo especialista devolve o controle ao supervisor, e os dois terminais vão direto para o fim.</p>
 <p>O mesmo grafo é compilado duas vezes, e as duas instâncias têm todos os nós; a diferença está no checkpointer:</p>
 <ul>
@@ -9,16 +10,17 @@
 <p>Qual workflow roda depende de <code>workflow_kind</code> no estado, não da instância.</p>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">flowchart LR
   S((START)) --&gt; SUP{supervisor}
-  ANALISE[&quot;&lt;b&gt;Workflow de análise&lt;/b&gt;&lt;br/&gt;10 especialistas&lt;br/&gt;──────────&lt;br/&gt;agente_emocao (LocalVisionEmotionAdapter opt-in; indisponível sem resultado)&lt;br/&gt;agente_perfil · agente_ui&lt;br/&gt;agente_conteudo · agente_geracao_midia&lt;br/&gt;agente_trilha · agente_notificacao&lt;br/&gt;agente_intervencao · agente_cronometro&lt;br/&gt;agente_texto&quot;]
-  PERS[&quot;&lt;b&gt;Workflow de personalização&lt;/b&gt;&lt;br/&gt;workflow_kind = personalizar&lt;br/&gt;──────────&lt;br/&gt;agente_plano_personalizacao&lt;br/&gt;agente_ai_patch&lt;br/&gt;agente_midias_personalizadas&quot;]
   SUP -- &quot;candidatos por regra&lt;br/&gt;(modelo só desempata)&quot; --&gt; ANALISE
-  ANALISE -- &quot;cada especialista&lt;br/&gt;volta ao supervisor&quot; --&gt; SUP
+  ANALISE -- volta --&gt; SUP
   SUP -- &quot;regra fixa&quot; --&gt; PERS
   PERS -- volta --&gt; SUP
+  ANALISE[&quot;&lt;b&gt;Workflow de análise&lt;/b&gt;&lt;br/&gt;10 especialistas&lt;br/&gt;──────────&lt;br/&gt;agente_emocao&lt;br/&gt;agente_perfil&lt;br/&gt;agente_ui&lt;br/&gt;agente_conteudo&lt;br/&gt;agente_geracao_midia&lt;br/&gt;agente_trilha&lt;br/&gt;agente_notificacao&lt;br/&gt;agente_intervencao&lt;br/&gt;agente_cronometro&lt;br/&gt;agente_texto&quot;]
+  PERS[&quot;&lt;b&gt;Workflow de&lt;br/&gt;personalização&lt;/b&gt;&lt;br/&gt;──────────&lt;br/&gt;agente_plano_&lt;br/&gt;personalizacao&lt;br/&gt;agente_ai_patch&lt;br/&gt;agente_midias_&lt;br/&gt;personalizadas&quot;]
   SUP --&gt; EXE[executor] --&gt; E((END))
-  SUP --&gt; PP[persist_personalizacao] --&gt; E
+  SUP --&gt; PP[persist_&lt;br/&gt;personalizacao] --&gt; E
   SUP -- finish --&gt; E
 </pre></div><figcaption><span>Diagrama 1</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>O <code>agente_emocao</code> usa o <code>LocalVisionEmotionAdapter</code> só com opt-in e com um frame da câmera; sem frame, ele marca a emoção como indisponível (<code>estado_sinal = indisponivel</code>), e nada adiante a trata como sinal.</p>
 <h3 id="regras-de-roteamento-da-análise-compute_supervisor_next">Regras de roteamento da análise (<code>compute_supervisor_next</code>)</h3>
 <p>O supervisor primeiro calcula os <strong>candidatos</strong> por regra. O modelo só é consultado (<code>supervisor.txt</code>) quando há mais de um candidato não terminal, e a resposta dele é filtrada contra os candidatos. Se o modelo falhar, os candidatos seguem como estão.</p>
 <div class="tabela"><table>
@@ -42,7 +44,7 @@
 </tr>
 <tr>
 <td><code>agente_ui</code></td>
-<td>há emoção e ainda não há <code>ui_config</code></td>
+<td>há emoção disponível (<code>estado_sinal</code> diferente de <code>indisponivel</code>) e ainda não há <code>ui_config</code></td>
 <td>não</td>
 </tr>
 <tr>
@@ -62,7 +64,7 @@
 </tr>
 <tr>
 <td><code>agente_notificacao</code></td>
-<td>valência ≤ −0,4 ou evento <code>inatividade</code></td>
+<td>valência ≤ −0,4, evento <code>inatividade</code> ou notificação diária liberada (<code>notificacao_diaria_liberada</code>: no máximo uma sugestão por aluno a cada <code>notificacao_ia_intervalo_horas</code>)</td>
 <td>não</td>
 </tr>
 <tr>
@@ -77,7 +79,7 @@
 </tr>
 <tr>
 <td><code>agente_texto</code></td>
-<td><code>ui_config.precisa_texto</code> ou há notificação a redigir</td>
+<td><code>ui_config.precisa_texto</code> ou há notificação a redigir, exceto a diária, que já sai redigida</td>
 <td>não</td>
 </tr>
 </tbody>
@@ -96,8 +98,8 @@
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <p>Nesse workflow o supervisor não consulta modelo.</p>
 <h2 id="42-pipeline-de-análise-da-telemetria">4.2 Pipeline de análise da telemetria</h2>
-<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart LR
-  L[lote] --&gt; E1[&quot;1 Emoção&lt;br/&gt;YuNet + FER+ (ONNX) com frame&lt;br/&gt;regra sem frame&quot;]
+<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart TB
+  L[lote] --&gt; E1[&quot;1 Emoção&lt;br/&gt;YuNet + FER+ (ONNX) com frame&lt;br/&gt;indisponível sem frame&quot;]
   E1 --&gt; E2[&quot;2 Leitura&lt;br/&gt;WPM = palavras / active_sec&lt;br/&gt;&amp;lt;120 lenta · &amp;gt;400 por cima&quot;]
   E2 --&gt; E3[&quot;3 Interação&lt;br/&gt;regra&quot;]
   E3 --&gt; E4[&quot;4 Desempenho&lt;br/&gt;regra&quot;]
@@ -106,22 +108,24 @@
   M2([&quot;M2: portão opcional&lt;br/&gt;HistGradientBoosting, EdNet KT3,&lt;br/&gt;não calibrado · desligado por padrão&quot;]) -. só com m2gated .-&gt; E6
   E6 --&gt; G[graph_ephemeral]
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>Os estágios têm nomes de algoritmos de ML (<code>DeepFace</code>, <code>IsolationForest</code>, <code>HiddenMarkov</code>, <code>DeepKnowledgeTracing</code>, <code>RandomForest</code>, <code>XGBoost</code>), mas, exceto a emoção com imagem, <strong>são regras heurísticas</strong>. O M2 não faz parte do estágio de desempenho: é um portão opcional da decisão, que só pode dispensar uma geração de reforço, e vem desligado (<code>decision_model_provider = &quot;xgboost&quot;</code>, que é a regra; <code>m2gated</code> liga o portão). Ver o <a href="visao-geral.html#53-pipeline-de-an%C3%A1lise-da-telemetria-linear_analysis_pipelinepy">dossiê, seção 5.3</a>.</p>
+<p>Sem frame, a emoção não é inferida: o estágio usa o <code>UnavailableEmotionAnalyzer</code>, que devolve a emoção como indisponível (antes, uma regra estimava a emoção pelo uso). Os outros estágios têm nomes de algoritmos de ML (<code>IsolationForest</code>, <code>HiddenMarkov</code>, <code>DeepKnowledgeTracing</code>, <code>RandomForest</code>, <code>XGBoost</code>), mas <strong>são regras heurísticas</strong>. O M2 não faz parte do estágio de desempenho: é um portão opcional da decisão, que só pode dispensar uma geração de reforço, e vem desligado (<code>decision_model_provider = &quot;xgboost&quot;</code>, que é a regra; <code>m2gated</code> liga o portão). Ver o <a href="visao-geral.html#53-pipeline-de-an%C3%A1lise-da-telemetria-linear_analysis_pipelinepy">dossiê, seção 5.3</a>.</p>
 <p>Ações possíveis da decisão: <code>reduzir_ruido_visual</code>, <code>sugerir_pausa_curta</code>, <code>aumentar_dificuldade</code>, <code>manter_fluxo_atual</code>, além das ações de reforço. Modos sugeridos: <code>reforco</code>, <code>desafio</code> e <code>imediato</code>.</p>
 <h2 id="43-escolha-do-provedor-numa-chamada-de-ia">4.3 Escolha do provedor numa chamada de IA</h2>
 <figure class="diagrama" id="diagrama-4"><div class="area"><pre class="mermaid">flowchart TD
-  C[ainvoke_structured] --&gt; M{rota de menor?&lt;br/&gt;sem data ou &amp;lt; 18}
-  M --&gt;|sim| X[MenorSemOpenAIError&lt;br/&gt;nenhuma chamada sai]
+  C[ainvoke_structured] --&gt; M{&quot;menor ou&lt;br/&gt;sem data?&quot;}
+  M --&gt;|sim| X[&quot;MenorSemOpenAIError:&lt;br/&gt;nenhuma chamada sai&quot;]
   M --&gt;|não| R{use_rag?}
-  R --&gt;|sim| O[&quot;OpenAIRagService&lt;br/&gt;Responses API + file_search&lt;br/&gt;gpt-4o-mini · filtro scope=publico&quot;]
+  R --&gt;|sim| O[&quot;OpenAI gpt-4o-mini&lt;br/&gt;+ file_search&lt;br/&gt;(scope = publico)&quot;]
+  O --&gt;|&quot;RAG falhou e&lt;br/&gt;sem_rag_se_falhar&quot;| G
   R --&gt;|não| P{provedor}
-  P --&gt;|gemini| G[&quot;Gemini com rodízio de 4 chaves&lt;br/&gt;(tier free)&quot;]
-  P --&gt;|outro| L[LangChain client]
-  O --&gt; V[valida schema Pydantic]
+  P --&gt;|gemini| G[&quot;Gemini, rodízio&lt;br/&gt;de 4 chaves&lt;br/&gt;(tier free)&quot;]
+  P --&gt;|outro| L[&quot;cliente&lt;br/&gt;LangChain&quot;]
+  O --&gt; V[&quot;valida o schema (Pydantic)&quot;]
   G --&gt; V
   L --&gt; V
-  V --&gt;|falha| F[StructuredOutputError → fallback do chamador]
+  V --&gt;|falha| F[&quot;StructuredOutputError:&lt;br/&gt;reserva de quem chamou&quot;]
 </pre></div><figcaption><span>Diagrama 4</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p><code>MenorSemOpenAIError</code> vale para aluno sem data de nascimento ou com menos de 18 anos. A chamada RAG usa a Responses API com <code>file_search</code>, filtrada por <code>scope = publico</code>. O chat do Guia pede <code>sem_rag_se_falhar</code>: com o RAG fora do ar, ele responde pelo Gemini com o mesmo conteúdo e as mesmas guardas, e um 429 pausa o RAG no processo (<code>rag_em_pausa</code>). De 06/11 a 20/11 toda chamada ao RAG voltou 429, e sem esse desvio toda pergunta recebia a resposta de reserva.</p>
 <ul>
 <li><strong>Quem pode usar o RAG</strong> (<code>use_rag</code>): chat do Guardião, <code>agente_intervencao</code> e <code>agente_notificacao</code>. O corpus v1, com as 12 regras derivadas (PR #948), foi indexado em 10/11 (#1077), e a busca foi medida no golden set: recall@3 0,87, acerto@3 0,97, MRR 0,89. Até 12/11 não há busca registrada em produção depois da indexação.</li>
 <li><strong>Guardrails:</strong> o chat passa por três guardas, nesta ordem: <code>checar_vazamento_de_gabarito</code>, <code>checar_vazamento_por_decisao</code> e <code>checar_grounding_chat</code> (#1059, 07/11; a do meio desde 24/11, #1229). O modelo do chat vê os enunciados, as alternativas sem marcar a certa e a frente dos cards; o gabarito e o verso (<code>gabarito_protegido</code>) só vão às guardas. A primeira, determinística, barra a resposta inteira ou um trecho de 8 palavras dela. A segunda pergunta ao <code>gemini-decision-1</code> (que não escreve, só dá uma probabilidade) se a fala entrega a resposta por outras palavras, notação, eliminação ou conta feita; fora do ar, ela deixa passar e o juiz confere do mesmo jeito. O juiz recebe o gabarito e reprova a resposta que o entrega. Quando uma guarda reprova, o chamador usa <code>fallback_factory</code> e a violação é auditada.</li>
@@ -183,6 +187,12 @@
 <td>pedido falha e para</td>
 </tr>
 <tr>
+<td><code>desafios_auto.py</code></td>
+<td>desafios de lógica e cruzadinha por conteúdo</td>
+<td><code>desafios_auto_loop</code> → edge <code>generate-content-ai</code> (modo <code>desafios</code>)</td>
+<td>espera a virada da cota ou conta tentativa</td>
+</tr>
+<tr>
 <td><code>diagnostico_topico.py</code></td>
 <td>perguntas do diagnóstico</td>
 <td><code>diagnostico_loop</code></td>
@@ -208,12 +218,14 @@
 </tr>
 <tr>
 <td>rota do chat</td>
-<td>resposta do Guardião</td>
+<td>resposta do Guardião e o registro da pergunta</td>
 <td><code>POST /personalizar/chat</code></td>
-<td>o Guardião não responde</td>
+<td>resposta de reserva presa ao tópico (<code>reserva_do_guia.py</code>)</td>
 </tr>
 </tbody>
 </table></div>
+<p>Duas exceções ao modelo no chat vêm antes dele: a pergunta de navegação recebe texto fixo (<code>respostas_do_guia.py</code>), e a mensagem com sinal de risco recebe o texto do CVV mesmo sem modelo e mesmo para quem a IA está barrada (<code>risco_no_chat.py</code>).</p>
+<p>Os desafios automáticos não passam pelo <code>ainvoke_structured</code>: a API pede à edge <code>generate-content-ai</code>, que chama o Gemini.</p>
 <p>O padrão é o mesmo nos workers: a API só chama o modelo. As regras que não são do modelo (tamanho, catálogo, teto, duplicação) ficam na função do banco que recebe a saída, como <code>fn_missao_ia_registrar</code> e <code>fn_diagnostico_registrar</code>.</p>
 <p>Do lado do <code>microservice</code>, o Gemini gera texto, áudio e cards, e o BrainHexPDF gera o deck. Esses caminhos não passam pelo <code>ainvoke_structured</code>.</p>
-<nav class="nav-paginas"><a href="pipeline.html"><span class="k">← anterior</span><span class="t">Pipeline de ponta a ponta</span></a><a class="prox" href="dados.html"><span class="k">próxima →</span><span class="t">Modelo de dados</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#41-o-grafo-langgraph">4.1 O grafo LangGraph</a></li><li><a href="#42-pipeline-de-análise-da-telemetria">4.2 Pipeline de análise da telemetria</a></li><li><a href="#43-escolha-do-provedor-numa-chamada-de-ia">4.3 Escolha do provedor numa chamada de IA</a></li><li><a href="#44-onde-o-modelo-é-chamado">4.4 Onde o modelo é chamado</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>8ebd78bf</code> em 25/11/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>
+<nav class="nav-paginas"><a href="pipeline.html"><span class="k">← anterior</span><span class="t">Pipeline de ponta a ponta</span></a><a class="prox" href="dados.html"><span class="k">próxima →</span><span class="t">Modelo de dados</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#41-o-grafo-langgraph">4.1 O grafo LangGraph</a></li><li><a href="#42-pipeline-de-análise-da-telemetria">4.2 Pipeline de análise da telemetria</a></li><li><a href="#43-escolha-do-provedor-numa-chamada-de-ia">4.3 Escolha do provedor numa chamada de IA</a></li><li><a href="#44-onde-o-modelo-é-chamado">4.4 Onde o modelo é chamado</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>55d55fa4</code> em 06/12/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>

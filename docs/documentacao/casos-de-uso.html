@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Casos de uso · TrailUp</title><meta name="description" content="Atores, casos de uso do aluno, do professor e da dona do projeto."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html" aria-current="page">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Casos de uso</h1><p class="lede">Atores, casos de uso do aluno, do professor e da dona do projeto.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/02-casos-de-uso.md" target="_blank" rel="noopener">docs/tcc/modelagem/02-casos-de-uso.md</a><span class="chip ok">atualizado 07/11/2026</span><span class="chip warn">8 diagramas</span></div></header><p>Procedência: telas de <code>mobile/src/app</code> e do console (<code>ConsoleShell</code>), rotas da API, funções do banco e rotinas do <code>pg_cron</code> em produção, medidas em 05/11/2026.</p>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Casos de uso · TrailUp</title><meta name="description" content="Atores, casos de uso do aluno, do professor e da dona do projeto."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html" aria-current="page">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Casos de uso</h1><p class="lede">Atores, casos de uso do aluno, do professor e da dona do projeto.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/02-casos-de-uso.md" target="_blank" rel="noopener">docs/tcc/modelagem/02-casos-de-uso.md</a><span class="chip ok">atualizado 07/11/2026</span><span class="chip warn">8 diagramas</span></div></header><p>Procedência: telas de <code>mobile/src/app</code> e do console (<code>ConsoleShell</code>), rotas da API, funções do banco e rotinas do <code>pg_cron</code> em produção, medidas em 06/12/2026 no banco de produção (<code>liatqwotsiphjmnjenwu</code>) e no código da <code>main</code> (<code>55d55fa4</code>).</p>
 <p>Os números dos casos de uso são estáveis: UC01 a UC14 e UC20 a UC31 mantêm o significado da primeira versão, e os novos ocupam UC15 a UC19 e de UC32 em diante. Assim, referências já feitas na monografia continuam válidas.</p>
 <h2 id="21-atores">2.1 Atores</h2>
 <div class="tabela"><table>
@@ -27,6 +27,11 @@
 <td>console web (<code>frontend/</code>). Só entra depois de aprovado</td>
 </tr>
 <tr>
+<td>Avaliador da pesquisa</td>
+<td>primário</td>
+<td>professor aprovado pela equipe na pesquisa com professores, com uma turma de demonstração própria e a aba &quot;Avaliar o TrailUp&quot; no console (<code>pesquisa_avaliador</code>, <code>20261123_01</code>)</td>
+</tr>
+<tr>
 <td>Dona do projeto</td>
 <td>primário</td>
 <td>abas Administração (que inclui as aprovações e os termos) e Painel técnico do console. A proteção é no banco (<code>app_e_dono()</code>)</td>
@@ -34,12 +39,12 @@
 <tr>
 <td>Agendador</td>
 <td>secundário, sistema</td>
-<td><code>pg_cron</code>: 21 rotinas, listadas em <a href="arquitetura.html#16-rotinas-do-banco">1.6</a></td>
+<td><code>pg_cron</code>: 24 rotinas, listadas em <a href="arquitetura.html#16-rotinas-do-banco">1.6</a></td>
 </tr>
 <tr>
 <td>Agente de IA</td>
 <td>secundário, sistema</td>
-<td>7 workers e grafo da API</td>
+<td>8 workers e grafo da API</td>
 </tr>
 <tr>
 <td>Provedor de modelo</td>
@@ -61,6 +66,7 @@
     UC18((UC18 Guardar itens na Bag))
     UC06((UC06 Batalhar com o boss))
     UC07((UC07 Conversar com o Guardião))
+    UC56((UC56 Resolver desafio de&lt;br/&gt;lógica ou cruzadinha))
   end
   IA([Agente de IA])
   UCG((Gerar material&lt;br/&gt;por perfil))
@@ -68,7 +74,7 @@
   UCA((Analisar e adaptar))
 
   A --- UC01 &amp; UC03 &amp; UC15 &amp; UC04 &amp; UC05
-  A --- UC19 &amp; UC18 &amp; UC06 &amp; UC07
+  A --- UC19 &amp; UC18 &amp; UC06 &amp; UC07 &amp; UC56
   UC03 -. include .-&gt; UCG
   UC04 -. include .-&gt; UCT
   UC05 -. include .-&gt; UCT
@@ -114,9 +120,10 @@
     UC36((UC36 Enviar feedback))
     UC13((UC13 Ver e exportar&lt;br/&gt;os próprios dados))
     UC14((UC14 Excluir a conta))
+    UC55((UC55 Ver e apagar o que&lt;br/&gt;o Guia sabe de você))
   end
   CRON([Agendador])
-  A --- UC02 &amp; UC12 &amp; UC34 &amp; UC35 &amp; UC36 &amp; UC13 &amp; UC14
+  A --- UC02 &amp; UC12 &amp; UC34 &amp; UC35 &amp; UC36 &amp; UC13 &amp; UC14 &amp; UC55
   UC12 --- CRON
   UC14 --- CRON
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
@@ -132,11 +139,18 @@
     UC29((UC29 Decidir alteração&lt;br/&gt;sem análise da IA))
     UC38((UC38 Excluir a própria conta))
     UC52((UC52 Aceitar os termos))
+    UC54((UC54 Aprovar ou recusar&lt;br/&gt;o material gerado))
+    UC57((UC57 Publicar ou agendar&lt;br/&gt;o tópico))
+    UC58((UC58 Gerar a trilha&lt;br/&gt;com a IA))
+    UC59((UC59 Orientar a IA&lt;br/&gt;da turma))
   end
   IA([Agente de IA])
   E((Enfileirar regeração&lt;br/&gt;gatilho no banco))
   ALT((Registrar alteração&lt;br/&gt;vista por aluno))
   P --- UC20 &amp; UC21 &amp; UC22 &amp; UC37 &amp; UC23 &amp; UC29 &amp; UC38 &amp; UC52
+  P --- UC54 &amp; UC57 &amp; UC58 &amp; UC59
+  UC23 -. extend .-&gt; UC54
+  UC58 --- IA
   UC21 -. include .-&gt; E
   UC37 -. include .-&gt; E
   UC21 -. extend .-&gt; ALT
@@ -170,15 +184,18 @@
     UC43((UC43 Abrir, entregar ou&lt;br/&gt;cancelar fundo da turma))
     UC44((UC44 Configurar guildas&lt;br/&gt;e acompanhar batalhas))
     UC45((UC45 Configurar ranks))
+    UC63((UC63 Aprovar desafios&lt;br/&gt;gerados pela IA))
   end
   IA([Agente de IA])
-  P --- UC27 &amp; UC42 &amp; UC28 &amp; UC43 &amp; UC44 &amp; UC45
+  P --- UC27 &amp; UC42 &amp; UC28 &amp; UC43 &amp; UC44 &amp; UC45 &amp; UC63
   UC42 --- IA
+  UC63 --- IA
 </pre></div><figcaption><span>Diagrama 6</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="28-dona-do-projeto-e-visitante">2.8 Dona do projeto e visitante</h2>
 <figure class="diagrama" id="diagrama-7"><div class="area"><pre class="mermaid">flowchart LR
   D([Dona do projeto])
   V([Visitante])
+  AV([Avaliador da pesquisa])
   subgraph Console: administração e operação
     UC30((UC30 Aprovar professores))
     UC31((UC31 Painel técnico))
@@ -195,9 +212,13 @@
     UC61((UC61 Enviar contato))
     UC62((UC62 Pedir acesso&lt;br/&gt;como professor))
   end
+  subgraph Console: pesquisa
+    UC64((UC64 Avaliar o TrailUp&lt;br/&gt;pelo roteiro))
+  end
   D --- UC30 &amp; UC31 &amp; UC46 &amp; UC47 &amp; UC48 &amp; UC49 &amp; UC50 &amp; UC51 &amp; UC53
   V --- UC60 &amp; UC61 &amp; UC62
   UC62 -. include .-&gt; UC30
+  AV --- UC64
 </pre></div><figcaption><span>Diagrama 7</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="29-sistema-o-que-roda-sem-ninguém-pedir">2.9 Sistema: o que roda sem ninguém pedir</h2>
 <figure class="diagrama" id="diagrama-8"><div class="area"><pre class="mermaid">flowchart LR
@@ -212,15 +233,17 @@
     UC75((UC75 Sondar disponibilidade&lt;br/&gt;e abrir incidentes))
     UC76((UC76 Aplicar retenção e&lt;br/&gt;arquivar a pesquisa))
     UC77((UC77 Auditar as invariantes&lt;br/&gt;das métricas))
+    UC83((UC83 Publicar tópico&lt;br/&gt;agendado))
   end
   subgraph Workers
     UC78((UC78 Gerar material))
     UC79((UC79 Analisar telemetria))
     UC80((UC80 Classificar alteração&lt;br/&gt;do professor))
     UC81((UC81 Escrever texto de&lt;br/&gt;missão e diagnóstico))
+    UC82((UC82 Gerar desafios&lt;br/&gt;sozinho))
   end
-  CRON --- UC70 &amp; UC71 &amp; UC72 &amp; UC73 &amp; UC74 &amp; UC75 &amp; UC76 &amp; UC77
-  IA --- UC78 &amp; UC79 &amp; UC80 &amp; UC81
+  CRON --- UC70 &amp; UC71 &amp; UC72 &amp; UC73 &amp; UC74 &amp; UC75 &amp; UC76 &amp; UC77 &amp; UC83
+  IA --- UC78 &amp; UC79 &amp; UC80 &amp; UC81 &amp; UC82
   UC70 -. include .-&gt; UC81
 </pre></div><figcaption><span>Diagrama 8</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="210-especificação-aluno">2.10 Especificação: aluno</h2>
@@ -255,7 +278,7 @@
 <tr>
 <td>UC04</td>
 <td>matrícula</td>
-<td>O app lê <code>conteudo_personalizado</code> do perfil dominante e baixa a mídia pelo gateway assinado; o progresso por item vai para <code>personalizacao_item_progresso</code></td>
+<td>O app lê <code>conteudo_personalizado</code> do perfil ativo, só o aprovado pelo professor, e baixa a mídia pelo gateway assinado; o progresso por item vai para <code>personalizacao_item_progresso</code></td>
 <td>RLS, <code>storage-redirect</code>, gatilho de progresso</td>
 </tr>
 <tr>
@@ -273,7 +296,7 @@
 <tr>
 <td>UC07</td>
 <td>maior de 18 confirmado</td>
-<td><code>POST /personalizar/chat</code>: Guardião do perfil, sem gabarito, com destinos do app</td>
+<td><code>POST /personalizar/chat</code>: Guardião do perfil, sem gabarito, com destinos do app. Grava o que a pergunta era, mascarado, e, com consentimento, o momento de cuidado</td>
 <td>API; 403 para menor</td>
 </tr>
 <tr>
@@ -372,6 +395,18 @@
 <td>Envia feedback, com teto de envios por aluno</td>
 <td><code>fn_enviar_contato</code>, <code>contato_envios</code></td>
 </tr>
+<tr>
+<td>UC55</td>
+<td>conta</td>
+<td>Em Perfil &gt; O que o Guia sabe de você, lê gostos e resumo, apaga, liga ou desliga a coleta. Desligar apaga. O professor não lê</td>
+<td><code>aluno_preferencias_guia</code>, <code>guia_preferencias_apagar</code>, <code>guia_preferencias_coleta</code></td>
+</tr>
+<tr>
+<td>UC56</td>
+<td>missão com desafio aprovada</td>
+<td>Resolve o desafio de lógica ou a cruzadinha; o banco confere a resposta, que o app não recebe</td>
+<td><code>missao_desafio_responder</code>, <code>missao_desafio_gabarito</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="211-especificação-professor">2.11 Especificação: professor</h2>
@@ -406,8 +441,32 @@
 <tr>
 <td>UC23</td>
 <td>dono da turma</td>
-<td>Lê <code>personalizacao_jobs</code> direto; reprocessar e gerar por perfil chamam a API</td>
-<td>RLS + <code>/personalizar/jobs/manual-*</code></td>
+<td>Lê <code>personalizacao_jobs</code> direto; gerar em lote é RPC; gerar um perfil e reprocessar ainda chamam a API</td>
+<td>RLS, <code>personalizacao_gerar_em_lote</code>, <code>/personalizar/jobs/manual-*</code></td>
+</tr>
+<tr>
+<td>UC54</td>
+<td>material gerado, dono da turma</td>
+<td>Aprova ou recusa com a versão que viu; versão velha é recusada. Só o aprovado chega ao aluno, e o aviso de material novo sai na aprovação</td>
+<td><code>personalizacao_decidir</code>, policy RESTRICTIVE <code>conteudo_personalizado_aprovado_sel</code></td>
+</tr>
+<tr>
+<td>UC57</td>
+<td>dono da turma</td>
+<td>Tópico novo nasce em rascunho; o professor publica ou marca a data. O aluno vê só &quot;em breve&quot;, com a data</td>
+<td><code>topicos.publicacao</code>, <code>app_topico_liberado</code>, <code>topicos_em_breve</code></td>
+</tr>
+<tr>
+<td>UC58</td>
+<td>dono da turma</td>
+<td>A IA gera o esqueleto e cada tópico num pedido próprio, lendo os arquivos do professor; o rascunho é salvo a cada etapa. O tópico nasce em rascunho</td>
+<td>edge <code>generate-content-ai</code> (modo <code>trail</code>), <code>trilha_rascunho</code></td>
+</tr>
+<tr>
+<td>UC59</td>
+<td>dono da turma</td>
+<td>Escreve o que pedir e o que evitar na IA; o console manda isso em todo pedido de geração</td>
+<td><code>classe_orientacao_ia</code></td>
 </tr>
 <tr>
 <td>UC24</td>
@@ -505,6 +564,12 @@
 <td>Escolhe e organiza os ranks da turma</td>
 <td><code>ranks</code>, <code>rank_tipo</code></td>
 </tr>
+<tr>
+<td>UC63</td>
+<td>desafios gerados, professor com geração automática</td>
+<td>Aprova ou recusa o grupo inteiro; recusar sem motivo grava &quot;Recusado pelo professor&quot;</td>
+<td><code>missao_desafio_decidir</code></td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="212-especificação-dona-visitante-e-sistema">2.12 Especificação: dona, visitante e sistema</h2>
@@ -591,6 +656,12 @@
 <td>rota pública + RPC</td>
 </tr>
 <tr>
+<td>UC64</td>
+<td>avaliador aprovado</td>
+<td>A planilha de inscrições chama a Edge Function, que cria o professor, o aluno de teste e a turma, cópia da turma-modelo. O avaliador segue o roteiro, marca e anota; o Guia e a Lumi ajudam sem sugerir nota</td>
+<td>edge <code>pesquisa-acesso</code>, <code>pesquisa_meu_acesso</code>, <code>pesquisa_roteiro_marca</code>, <code>pesquisa_anotacao</code></td>
+</tr>
+<tr>
 <td>UC70</td>
 <td>turma com alunos</td>
 <td>03:00 gera a coorte <code>turma × perfil</code>; 03:05 enfileira o texto</td>
@@ -643,6 +714,18 @@
 <td>item na fila</td>
 <td>O worker reivindica, chama o modelo e devolve ao banco. Sem modelo, nada é inventado</td>
 <td><code>personalizacao_jobs_loop</code>, <code>analise_fila_loop</code>, <code>alteracao_professor_loop</code>, <code>missoes_ia_loop</code>, <code>diagnostico_loop</code></td>
+</tr>
+<tr>
+<td>UC82</td>
+<td>conteúdo liberado e parado há 60 min, sem desafio</td>
+<td>O banco escolhe o conteúdo; a API pede à edge 2 desafios de lógica e 2 cruzadinhas e devolve a resposta ao banco, que grava como <code>pendente</code></td>
+<td><code>fn_desafios_auto_reivindicar</code>, <code>desafios_auto_loop</code>, <code>fn_missao_desafio_registrar_auto</code></td>
+</tr>
+<tr>
+<td>UC83</td>
+<td>tópico <code>agendado</code> com data vencida</td>
+<td>A cada minuto passa para <code>publicado</code> e recalcula o progresso da turma</td>
+<td><code>trailup_topicos_agendados</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -766,6 +849,31 @@
 <td>Supabase fora</td>
 <td>nada roda; cobre só a batida externa, quando configurada</td>
 </tr>
+<tr>
+<td>UC07</td>
+<td>RAG fora do ar</td>
+<td>responde pelo Gemini, com as mesmas guardas</td>
+</tr>
+<tr>
+<td>UC07</td>
+<td>nenhuma resposta passa nas guardas</td>
+<td>resposta de reserva presa ao tópico</td>
+</tr>
+<tr>
+<td>UC07</td>
+<td>mensagem com sinal de risco</td>
+<td>o texto do CVV vai junto, mesmo para quem a IA está barrada</td>
+</tr>
+<tr>
+<td>UC54</td>
+<td>versão mudou desde que o professor viu</td>
+<td>recusa <code>40001</code>; ele vê a versão nova antes de decidir</td>
+</tr>
+<tr>
+<td>UC82</td>
+<td>cota do dia, limite por minuto ou edge fora</td>
+<td>espera sem contar tentativa</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="214-rastreabilidade">2.14 Rastreabilidade</h2>
@@ -793,9 +901,9 @@
 <td>6.3, 6.4</td>
 </tr>
 <tr>
-<td>UC07</td>
+<td>UC07, UC55</td>
 <td>P10</td>
-<td>5.4</td>
+<td>5.4, 5.7</td>
 <td>—</td>
 </tr>
 <tr>
@@ -841,10 +949,28 @@
 <td>6.10</td>
 </tr>
 <tr>
-<td>UC20, UC21, UC22, UC23, UC37, UC78</td>
+<td>UC20, UC21, UC22, UC23, UC37, UC54, UC59, UC78</td>
 <td>P0 + P3</td>
 <td>5.1, 5.3</td>
 <td>6.1, 6.2, 6.3</td>
+</tr>
+<tr>
+<td>UC57, UC58, UC83</td>
+<td>— (só banco; UC58 pela edge)</td>
+<td>5.1</td>
+<td>6.15</td>
+</tr>
+<tr>
+<td>UC56, UC63, UC82</td>
+<td>P21</td>
+<td>5.5.1</td>
+<td>6.8, 6.16</td>
+</tr>
+<tr>
+<td>UC64</td>
+<td>— (edge e banco)</td>
+<td>5.7</td>
+<td>—</td>
 </tr>
 <tr>
 <td>UC24, UC25, UC79</td>
@@ -968,4 +1094,4 @@
 </tr>
 </tbody>
 </table></div>
-<nav class="nav-paginas"><a href="arquitetura.html"><span class="k">← anterior</span><span class="t">Arquitetura</span></a><a class="prox" href="pipeline.html"><span class="k">próxima →</span><span class="t">Pipeline de ponta a ponta</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#21-atores">2.1 Atores</a></li><li><a href="#22-aluno-estudar">2.2 Aluno: estudar</a></li><li><a href="#23-aluno-jogar-com-a-turma">2.3 Aluno: jogar com a turma</a></li><li><a href="#24-aluno-conta-privacidade-e-avisos">2.4 Aluno: conta, privacidade e avisos</a></li><li><a href="#25-professor-turma-e-conteúdo">2.5 Professor: turma e conteúdo</a></li><li><a href="#26-professor-acompanhar-a-turma">2.6 Professor: acompanhar a turma</a></li><li><a href="#27-professor-gamificação-e-economia">2.7 Professor: gamificação e economia</a></li><li><a href="#28-dona-do-projeto-e-visitante">2.8 Dona do projeto e visitante</a></li><li><a href="#29-sistema-o-que-roda-sem-ninguém-pedir">2.9 Sistema: o que roda sem ninguém pedir</a></li><li><a href="#210-especificação-aluno">2.10 Especificação: aluno</a></li><li><a href="#211-especificação-professor">2.11 Especificação: professor</a></li><li><a href="#212-especificação-dona-visitante-e-sistema">2.12 Especificação: dona, visitante e sistema</a></li><li><a href="#213-fluxos-alternativos-e-exceções">2.13 Fluxos alternativos e exceções</a></li><li><a href="#214-rastreabilidade">2.14 Rastreabilidade</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>8ebd78bf</code> em 25/11/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>
+<nav class="nav-paginas"><a href="arquitetura.html"><span class="k">← anterior</span><span class="t">Arquitetura</span></a><a class="prox" href="pipeline.html"><span class="k">próxima →</span><span class="t">Pipeline de ponta a ponta</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#21-atores">2.1 Atores</a></li><li><a href="#22-aluno-estudar">2.2 Aluno: estudar</a></li><li><a href="#23-aluno-jogar-com-a-turma">2.3 Aluno: jogar com a turma</a></li><li><a href="#24-aluno-conta-privacidade-e-avisos">2.4 Aluno: conta, privacidade e avisos</a></li><li><a href="#25-professor-turma-e-conteúdo">2.5 Professor: turma e conteúdo</a></li><li><a href="#26-professor-acompanhar-a-turma">2.6 Professor: acompanhar a turma</a></li><li><a href="#27-professor-gamificação-e-economia">2.7 Professor: gamificação e economia</a></li><li><a href="#28-dona-do-projeto-e-visitante">2.8 Dona do projeto e visitante</a></li><li><a href="#29-sistema-o-que-roda-sem-ninguém-pedir">2.9 Sistema: o que roda sem ninguém pedir</a></li><li><a href="#210-especificação-aluno">2.10 Especificação: aluno</a></li><li><a href="#211-especificação-professor">2.11 Especificação: professor</a></li><li><a href="#212-especificação-dona-visitante-e-sistema">2.12 Especificação: dona, visitante e sistema</a></li><li><a href="#213-fluxos-alternativos-e-exceções">2.13 Fluxos alternativos e exceções</a></li><li><a href="#214-rastreabilidade">2.14 Rastreabilidade</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>55d55fa4</code> em 06/12/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>

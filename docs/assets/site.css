@@ -106,6 +106,7 @@ figure.diagrama .area{overflow-x:auto;padding:1.1rem;min-height:4rem}
 figure.diagrama pre.mermaid{margin:0;width:100%;text-align:center;background:none;border:none;color:var(--muted);font-size:0.75rem;white-space:pre}
 figure.diagrama pre.mermaid[data-processed] {white-space:normal}
 figure.diagrama pre.mermaid svg{height:auto;margin:0 auto}
+figure.diagrama.rola figcaption span:first-child::after{content:" · role para o lado ↔"}
 figure.diagrama figcaption{display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.45rem 0.8rem;border-top:1px solid var(--rule);font-family:"JetBrains Mono",monospace;font-size:0.66rem;color:var(--muted)}
 figure.diagrama button{background:none;border:1px solid var(--rule-strong);color:var(--ink-soft);border-radius:5px;padding:0.15rem 0.5rem;font:inherit;cursor:pointer}
 figure.diagrama button:hover{border-color:var(--accent);color:var(--ink)}
@@ -196,6 +197,8 @@ a.card:hover{text-decoration:none;border-color:var(--accent);background:color-mi
   .bg-glow,.bg-stars,.topbar,.side,.toc,.nav-paginas,figure.diagrama button{display:none!important}
   .shell,.main{display:block}
   body{background:#fff;color:#111}
+  figure.diagrama pre.mermaid svg{min-width:0!important}
+  figure.diagrama.rola figcaption span:first-child::after{content:none}
 }
 
 /* artigos: figuras de fundo branco ficam num cartão claro */

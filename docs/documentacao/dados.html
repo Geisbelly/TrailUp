@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Modelo de dados · TrailUp</title><meta name="description" content="Entidades e relações por domínio, a partir das chaves estrangeiras de produção."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html" aria-current="page">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Modelo de dados</h1><p class="lede">Entidades e relações por domínio, a partir das chaves estrangeiras de produção.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/05-dados.md" target="_blank" rel="noopener">docs/tcc/modelagem/05-dados.md</a><span class="chip ok">atualizado 05/11/2026</span><span class="chip warn">14 diagramas</span></div></header><p>Os diagramas saem das <strong>chaves estrangeiras reais</strong> de produção (<code>pg_constraint</code>, lidas em 05/11/2026). São 188 tabelas e 27 views em <code>public</code>, agrupadas aqui por domínio, com 679 funções, 291 policies e 147 gatilhos. Cada diagrama mostra as tabelas centrais e as relações entre elas; colunas aparecem só quando definem o papel da tabela. <code>alunos.id</code> e <code>professor.id</code> são o próprio <code>auth.users.id</code>.</p>
+<html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Modelo de dados · TrailUp</title><meta name="description" content="Entidades e relações por domínio, a partir das chaves estrangeiras de produção."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html" aria-current="page">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Modelo de dados</h1><p class="lede">Entidades e relações por domínio, a partir das chaves estrangeiras de produção.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/05-dados.md" target="_blank" rel="noopener">docs/tcc/modelagem/05-dados.md</a><span class="chip ok">atualizado 05/11/2026</span><span class="chip warn">14 diagramas</span></div></header><p>Procedência: código da <code>main</code> do Lab em <code>55d55fa4</code> e banco de produção (<code>liatqwotsiphjmnjenwu</code>) consultado só para leitura, ambos em 06/12/2026.</p>
+<p>Os diagramas saem das <strong>chaves estrangeiras reais</strong> de produção (<code>pg_constraint</code>, lidas em 06/12/2026 no banco de produção, <code>liatqwotsiphjmnjenwu</code>). São 203 tabelas e 34 views em <code>public</code>, agrupadas aqui por domínio, com 791 funções, 331 policies e 162 gatilhos. Cada diagrama mostra as tabelas centrais e as relações entre elas; colunas aparecem só quando definem o papel da tabela. <code>alunos.id</code> e <code>professor.id</code> são o próprio <code>auth.users.id</code>.</p>
 <p>O <a href="#ap%C3%AAndice-todas-as-tabelas-por-dom%C3%ADnio">apêndice</a> lista todas as tabelas. <code>conferir_tabelas.py</code>, nesta pasta, compara essa lista com o banco e aponta o que ficou de fora.</p>
 <h2 id="51-núcleo-acadêmico">5.1 Núcleo acadêmico</h2>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   AUTH_USERS ||--o| ALUNOS : &quot;id&quot;
   AUTH_USERS ||--o| PROFESSOR : &quot;id&quot;
   MATERIA ||--o{ CLASSE : materia_id
@@ -28,6 +30,8 @@
   ALUNOS ||--o{ TRILHA_ALUNO : aluno_id
   ALUNOS ||--o{ TRILHA_CHECKPOINT_NAVEGACAO : aluno_id
   TOPICOS ||--o{ TRILHA_CHECKPOINT_NAVEGACAO : topico_id
+  CLASSE ||--o| CLASSE_ORIENTACAO_IA : classe_id
+  CLASSE ||--o| TRILHA_RASCUNHO : classe_id
 
   CLASSE {
     bigint id PK
@@ -43,9 +47,10 @@
     uuid aluno_id FK
   }
 </pre></div><figcaption><span>Diagrama 1</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p><code>questao_gabarito</code> fica separada de <code>questoes</code> para que o aluno leia a questão sem conseguir ler a resposta. <code>questao_gabarito_revelado</code> registra o fato de o aluno ter visto o gabarito. <code>classe_aluno_saidas</code> guarda quando o aluno saiu da turma, porque essa data conta o prazo de retenção.</p>
+<p><code>questao_gabarito</code> fica separada de <code>questoes</code> para que o aluno leia a questão sem conseguir ler a resposta. <code>questao_gabarito_revelado</code> registra o fato de o aluno ter visto o gabarito. <code>classe_aluno_saidas</code> guarda quando o aluno saiu da turma, porque essa data conta o prazo de retenção. <code>classe_orientacao_ia</code> guarda o que o professor pede e o que pede para evitar na IA (<code>20261115_01</code>), e <code>trilha_rascunho</code> guarda a trilha que a IA está gerando, etapa por etapa, para um erro no meio não perder a cota gasta (<code>20261110_08</code>).</p>
 <h2 id="52-progresso-e-avaliação">5.2 Progresso e avaliação</h2>
 <figure class="diagrama" id="diagrama-2"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ TOPICO_ALUNO : aluno_id
   TOPICOS ||--o{ TOPICO_ALUNO : topico_id
   ALUNOS ||--o{ CONTEUDO_ALUNO : aluno_id
@@ -76,29 +81,28 @@
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="53-perfil-e-personalização">5.3 Perfil e personalização</h2>
 <h3 id="531-perfil-e-material">5.3.1 Perfil e material</h3>
-<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">erDiagram
-  PERFIL ||--o{ ALUNO_PERFIL : perfil_id
-  ALUNOS ||--o{ ALUNO_PERFIL : aluno_id
-  ALUNOS ||--o{ ALUNO_MENTAL_STATE_HISTORY : aluno_id
-  CLASSE ||--o{ CONTEUDO_PERSONALIZADO : classe_id
-  TOPICOS ||--o{ CONTEUDO_PERSONALIZADO : topico_id
-  CONTEUDOS ||--o{ CONTEUDO_PERSONALIZADO : conteudo_id
-  ALUNOS |o--o{ CONTEUDO_PERSONALIZADO : &quot;aluno_id (nulo = base por perfil)&quot;
-  CONTEUDO_PERSONALIZADO ||--o{ PERSONALIZACAO_ITEM_PROGRESSO : personalizacao_id
-  CONTEUDO_PERSONALIZADO ||--o{ MATERIAIS_GERADOS : personalizacao_id
-  CONTEUDOS ||--o{ BOSS_FALAS : conteudo_id
-
-  CONTEUDO_PERSONALIZADO {
-    jsonb plano
-    jsonb materiais &quot;audio, apresentacao, markdown, cards · revisao por material&quot;
-    jsonb ai_patch &quot;adequação por aluno&quot;
-    text brainhex_profile_key
-    text source_hash &quot;dedup; inclui a versão do pipeline&quot;
-    text status &quot;processando_midias | pronto | failed (falha: legado)&quot;
-  }
+<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart TB
+  P[&quot;perfil&quot;] --&gt;|1:N| AP[&quot;aluno_perfil&quot;]
+  A[&quot;alunos&quot;] --&gt;|1:N| AP
+  A --&gt;|1:N| MS[&quot;aluno_mental_&lt;br/&gt;state_history&quot;]
+  A -.-&gt;|&quot;0..1:N&lt;br/&gt;(nulo = base)&quot;| CP
+  C[&quot;classe&quot;] --&gt;|1:N| CP
+  T[&quot;topicos&quot;] --&gt;|1:N| CP
+  CO[&quot;conteudos&quot;] --&gt;|1:N| CP
+  CO --&gt;|1:N| BF[&quot;boss_falas&quot;]
+  CP[&quot;&lt;b&gt;conteudo_personalizado&lt;/b&gt;&lt;br/&gt;──────────&lt;br/&gt;plano (jsonb)&lt;br/&gt;materiais (jsonb,&lt;br/&gt;revisão por material)&lt;br/&gt;ai_patch (jsonb,&lt;br/&gt;adequação ao aluno)&lt;br/&gt;brainhex_profile_key&lt;br/&gt;source_hash (deduplicação)&lt;br/&gt;impressao_conteudo,&lt;br/&gt;vinculado_de_id (reuso)&lt;br/&gt;aprovacao, conteudo_versao&lt;br/&gt;status&quot;]
+  CP --&gt;|1:N| IP[&quot;personalizacao_&lt;br/&gt;item_progresso&quot;]
+  CP --&gt;|1:N| MG[&quot;materiais_&lt;br/&gt;gerados&quot;]
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>Desenhado como fluxograma, com a cardinalidade nas setas, porque o <code>erDiagram</code> não quebra nome de tabela e saía largo demais para ler. Em <code>conteudo_personalizado</code>, <code>status</code> vale <code>processando_midias</code>, <code>pronto</code> ou <code>failed</code> (<code>falha</code> é legado), e o <code>source_hash</code> inclui a versão do pipeline. Mais três coisas:</p>
+<ul>
+<li><strong>Aprovação:</strong> <code>aprovacao</code> vale <code>pendente</code>, <code>aprovado</code> ou <code>recusado</code> (CHECK da tabela), e o aluno só lê o que está <code>aprovado</code> (<code>20261110_09</code>). <code>conteudo_versao</code> sobe a cada mudança de material, plano ou hash.</li>
+<li><strong>Reuso:</strong> <code>impressao_conteudo</code> é o SHA-256 do que entra na geração, sem ids; conteúdo idêntico de outra turma vira uma linha que aponta para a origem (<code>vinculado_de_id</code>, que aponta para outra linha da mesma tabela), sem gerar de novo (<code>20261104_08</code>).</li>
+<li><strong>Vetor de perfis (fora do diagrama, ligadas só a <code>alunos</code>):</strong> <code>personalizacao_exposicao</code> registra que material de qual perfil cada aluno viu quando a mistura por conteúdo está ligada (<code>20261111_02</code>), e <code>aluno_perfil_observado</code> guarda o perfil que o uso sugere, em sombra: ninguém do produto lê (<code>20261111_05</code>).</li>
+</ul>
 <h3 id="532-fila-de-geração-sugestão-e-resumo-da-turma">5.3.2 Fila de geração, sugestão e resumo da turma</h3>
 <figure class="diagrama" id="diagrama-4"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   CLASSE ||--o{ PERSONALIZACAO_JOBS : classe_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_JOB_TARGETS : job_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_BLOCOS_GERADOS : job_id
@@ -122,6 +126,7 @@
 </pre></div><figcaption><span>Diagrama 4</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h3 id="533-diagnóstico-formato-e-percurso">5.3.3 Diagnóstico, formato e percurso</h3>
 <figure class="diagrama" id="diagrama-5"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ DIAGNOSTICO_TOPICO : aluno_id
   TOPICOS ||--o{ DIAGNOSTICO_TOPICO : topico_id
   CLASSE ||--o{ DIAGNOSTICO_TOPICO : classe_id
@@ -144,6 +149,7 @@
 <p><code>diagnostico_topico_gabarito</code> não tem policy: só as funções do banco leem a resposta. <code>conteudo_demanda_formato</code> guarda o formato que cada conteúdo pede para ser entendido (visual, escrito, sonoro, prática), classificado pela IA e usado pelo motor de sugestão. <code>loja_formato_escolhido</code> é tabela própria porque <code>conteudo_personalizado</code> é compartilhado por perfil, e a compra é de um aluno.</p>
 <h2 id="54-telemetria-e-decisões-da-ia">5.4 Telemetria e decisões da IA</h2>
 <figure class="diagrama" id="diagrama-6"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ TELEMETRIA_SESSOES : aluno_id
   TELEMETRIA_SESSOES ||--o{ TELEMETRIA_LOTES : sessao_id
   TELEMETRIA_LOTES ||--o{ TELEMETRIA_TIME_METRIC_ENTRIES : lote_id
@@ -155,6 +161,8 @@
   ALUNOS ||--o{ PROFESSOR_INTERVENCOES_PASSO : aluno_id
   ALUNOS ||--o{ ALTERACAO_ALUNO : aluno_id
   ALTERACAO_PROFESSOR ||--o{ ALTERACAO_ALUNO : alteracao_id
+  ALUNOS ||--o{ CHAT_GUIA_REGISTROS : aluno_id
+  ALUNOS ||--o| ALUNO_PREFERENCIAS_GUIA : aluno_id
 
   TELEMETRIA_LOTES {
     jsonb payload &quot;dwell, active, idle do lote (não acumulado)&quot;
@@ -166,9 +174,11 @@
     numeric active_sec
   }
 </pre></div><figcaption><span>Diagrama 6</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p><code>chat_guia_registros</code> guarda o que cada pergunta ao Guia era (intenção, assunto, conceitos, dificuldade), nunca o texto do aluno (<code>20261118_01</code>). <code>aluno_preferencias_guia</code> guarda os gostos e o jeito de conversar que funciona com o aluno; só ele lê (<code>20261124_04</code>).</p>
 <h2 id="55-gamificação">5.5 Gamificação</h2>
 <h3 id="551-pontuação-ranking-missões-e-conquistas">5.5.1 Pontuação, ranking, missões e conquistas</h3>
 <figure class="diagrama" id="diagrama-7"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ EVENTOS_ALUNO : aluno_id
   EVENTOS_PONTUACAO ||..o{ EVENTOS_PONTUACAO_CLASSE : &quot;tipo, sobreposição da turma, sem FK&quot;
   CLASSE ||--o{ EVENTOS_PONTUACAO_CLASSE : classe_id
@@ -188,6 +198,9 @@
   MOLDURAS ||--o{ MOLDURA_ALUNO : moldura_codigo
   MOLDURAS_ACOES ||--o{ MOLDURA_ACAO_ALUNO : acao
   ALUNOS ||--o{ MOLDURA_ACAO_ALUNO : aluno_id
+  MISSOES ||--o{ MISSAO_DESAFIO_TENTATIVA : missao_id
+  MISSOES ||..o| MISSAO_DESAFIO_GABARITO : &quot;desafio_grupo, sem FK&quot;
+  CONTEUDOS ||--o| DESAFIOS_AUTO_TENTATIVAS : conteudo_id
 
   MOLDURAS {
     text codigo PK &quot;não muda depois de criado&quot;
@@ -200,11 +213,14 @@
     text aprovacao &quot;nao_requer | pendente | aprovada | recusada&quot;
     text recompensa_tipo &quot;chave de eventos_pontuacao&quot;
     jsonb criterio &quot;mesmas métricas das conquistas&quot;
+    jsonb desafio &quot;lógica ou cruzadinha, sem a resposta&quot;
   }
 </pre></div><figcaption><span>Diagrama 7</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>O desafio (lógica ou cruzadinha) é uma missão com <code>desafio</code> preenchido; a resposta fica em <code>missao_desafio_gabarito</code>, que o cliente não lê, e cada tentativa em <code>missao_desafio_tentativa</code> (<code>20261117_02</code>). <code>desafios_auto_tentativas</code> é o controle da geração automática por conteúdo, sem policy: só as funções do banco a leem (<code>20261120_03</code>).</p>
 <p><code>xp_faixa</code> guarda piso e título de cada nível. O nível é a posição pelo piso, então não existe tabela de nível por aluno.</p>
 <h3 id="552-economia-e-loja">5.5.2 Economia e loja</h3>
 <figure class="diagrama" id="diagrama-8"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ MOEDAS_LEDGER : aluno_id
   ALUNOS ||--o{ ECONOMIA_AUDITORIA : aluno_id
   CLASSE ||--o{ ECONOMIA_META : classe_id
@@ -239,6 +255,7 @@
 <p>Os cinco itens do catálogo são <code>dica</code>, <code>prazo_extra</code>, <code>segunda_chance</code>, <code>tempo_extra</code> e <code>troca_formato</code>. <code>plataforma_dev</code> diz quem lê a auditoria, e nasce vazia.</p>
 <h3 id="553-guildas-arena-e-eventos">5.5.3 Guildas, arena e eventos</h3>
 <figure class="diagrama" id="diagrama-9"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   CLASSE ||--o{ GUILDAS : classe_id
   CLASSE ||--o| GUILDA_CONFIG_TURMA : classe_id
   GUILDAS ||--o{ GUILDA_MEMBROS : guilda_id
@@ -290,11 +307,13 @@
 <p>As mensagens privadas e de guilda são cifradas em repouso (<code>20261022_05</code>).</p>
 <h2 id="56-notificações">5.6 Notificações</h2>
 <figure class="diagrama" id="diagrama-11"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ NOTIFICACOES_IA : &quot;o que a IA sugeriu&quot;
   ALUNOS ||--o{ NOTIFICACOES_PENDENTES : &quot;a fila&quot;
   ALUNOS ||--o{ NOTIFICACOES_AGENDAMENTOS : &quot;a rotina&quot;
   ALUNOS ||--o{ NOTIFICACOES : &quot;a caixa de entrada&quot;
   ALUNOS ||--o{ EXPO_TOKENS : &quot;um por aparelho&quot;
+  EXPO_TOKENS ||--o{ NOTIFICACOES_PUSH_TICKETS : token
   ALUNOS ||--o{ NOTIFICACOES_PUSH_ENVIOS : aluno_id
   ALUNOS ||--o{ ALUNO_MODO_FOCO : aluno_id
   PROFESSOR ||--o{ PROFESSOR_NOTIFICACOES : professor_id
@@ -308,9 +327,10 @@
   ALUNOS ||--o{ ALUNO_ATIVIDADE_DIARIA : aluno_id
   NOTIFICACOES_CATEGORIAS ||--o{ NOTIFICACOES_TIPOS : categoria
 </pre></div><figcaption><span>Diagrama 11</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
-<p>As quatro primeiras têm papéis que não se trocam. Só <code>notificacoes_ia</code> recebe escrita da API. <code>notificacoes_tipos</code> traz os 28 tipos, com categoria e intervalo mínimo, e <code>notificacoes_textos_perfil</code> e <code>notificacoes_modelos_texto</code> escrevem cada aviso no tom do perfil. <code>aluno_notificacao_intensidade</code> é calculada pelo banco, às 06:10.</p>
+<p>As quatro primeiras têm papéis que não se trocam. Só <code>notificacoes_ia</code> recebe escrita da API. <code>notificacoes_tipos</code> traz os 28 tipos, com categoria e intervalo mínimo, e <code>notificacoes_textos_perfil</code> e <code>notificacoes_modelos_texto</code> escrevem cada aviso no tom do perfil. <code>aluno_notificacao_intensidade</code> é calculada pelo banco, às 06:10. <code>notificacoes_push_tickets</code> guarda o ticket de cada envio à Expo para pedir o recibo depois: só o recibo diz que o app foi desinstalado (<code>20261108_02</code>).</p>
 <h2 id="57-privacidade-pesquisa-e-rag">5.7 Privacidade, pesquisa e RAG</h2>
 <figure class="diagrama" id="diagrama-12"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ CONSENTIMENTO_TELEMETRIA : &quot;aluno_id (SET NULL)&quot;
   ALUNOS ||--o{ CONSENTIMENTO_PESQUISA : &quot;aluno_id (SET NULL)&quot;
   ALUNOS ||--o{ CONSENTIMENTO_RESPONSAVEL : &quot;aluno_id (SET NULL)&quot;
@@ -320,6 +340,11 @@
   ALUNOS ||--o{ PESQUISA_ARQUIVO : aluno_id
   ALUNOS ||--o{ RETENCAO_AVISOS_INATIVIDADE : aluno_id
   ALUNOS ||--o{ CONTATO_ENVIOS : aluno_id
+  ALUNOS ||--o{ CONSENTIMENTO_CUIDADO : &quot;aluno_id (SET NULL)&quot;
+  ALUNOS ||--o{ ALUNO_MOMENTO_CUIDADO : aluno_id
+  CLASSE |o--o{ PESQUISA_AVALIADOR : classe_id
+  PESQUISA_AVALIADOR ||--o{ PESQUISA_ROTEIRO_MARCA : avaliador_id
+  PESQUISA_AVALIADOR ||--o{ PESQUISA_ANOTACAO : avaliador_id
   RETENCAO_POLITICA
   RETENCAO_EXECUCOES
   RETENCAO_FILA_EXTERNA
@@ -339,11 +364,14 @@
 <ul>
 <li><strong>Consentimentos:</strong> as FKs usam <code>SET NULL</code> de propósito, para que a prova de consentimento sobreviva à exclusão da conta. As demais tabelas do aluno usam <code>CASCADE</code>.</li>
 <li><strong>Exclusões que saem do banco:</strong> apagar uma linha de <code>rag_openai_files</code> ou de uma fonte enfileira em <code>retencao_fila_externa</code> a remoção fora do banco: R2, Storage, OpenAI ou usuário do Auth.</li>
-<li><strong>Política:</strong> <code>retencao_politica</code> tem 118 linhas, uma por tabela com dado de pessoa.</li>
+<li><strong>Política:</strong> <code>retencao_politica</code> tem 130 linhas, uma por tabela com dado de pessoa.</li>
+<li><strong>Modo de cuidado:</strong> <code>consentimento_cuidado</code> segue o padrão dos outros consentimentos, e <code>aluno_momento_cuidado</code> guarda cada momento em que o app tirou a pressão do estudo; revogar apaga os momentos (<code>20261121_01</code>, <code>_02</code>).</li>
+<li><strong>Pesquisa com professores:</strong> <code>pesquisa_avaliador</code> liga o avaliador aprovado à turma dele, cópia da turma-modelo; <code>pesquisa_roteiro_marca</code> e <code>pesquisa_anotacao</code> guardam o que ele marcou no roteiro e anotou (<code>20261123_01</code>, <code>_03</code>).</li>
 <li><strong><code>consentimento_professor</code> e <code>aluno_nascimento_correcao</code>:</strong> criadas pela <code>20261105_27</code>. A segunda guarda cada correção de data de nascimento feita pela dona e é só de RPC: RLS ligada e sem policy, de propósito.</li>
 </ul>
 <h2 id="58-observabilidade">5.8 Observabilidade</h2>
 <figure class="diagrama" id="diagrama-13"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   MONITOR_ALVO ||--o{ MONITOR_SONDA : alvo_id
   MONITOR_ALVO ||..o{ MONITOR_INCIDENTE : &quot;alvo_id, sem FK&quot;
   MONITOR_ALERTA
@@ -382,7 +410,7 @@
 </pre></div><figcaption><span>Diagrama 14</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <ul>
 <li><strong>Coorte é a turma</strong>, com data de corte. O material-base é compartilhado por perfil e o ranking compara colegas, então sortear dentro da turma contaminaria a comparação.</li>
-<li><strong><code>metricas_catalogo</code></strong> tem 29 métricas: quem enxerga, de onde vem e de quais invariantes depende.</li>
+<li><strong><code>metricas_catalogo</code></strong> tem 36 métricas: quem enxerga, de onde vem e de quais invariantes depende.</li>
 <li><strong><code>metricas_invariante_amostra</code></strong> guarda até 20 ids por rodada. Tem id de aluno, então só o <code>service_role</code> lê.</li>
 </ul>
 <h2 id="510-configuração-e-infraestrutura">5.10 Configuração e infraestrutura</h2>
@@ -424,8 +452,8 @@
 <tbody>
 <tr>
 <td>Núcleo acadêmico</td>
-<td style="text-align:right">25</td>
-<td><code>aluno_cadastro_concluido</code>, <code>aluno_introducao</code>, <code>aluno_nascimento</code>, <code>alunos</code>, <code>atividade_conteudos</code>, <code>atividades</code>, <code>cards</code>, <code>classe</code>, <code>classe_aluno</code>, <code>classe_aluno_saidas</code>, <code>classe_arco_narrativo</code>, <code>classe_mapa_tema</code>, <code>conteudos</code>, <code>materia</code>, <code>midias</code>, <code>professor</code>, <code>professor_aluno</code>, <code>questao_gabarito</code>, <code>questao_gabarito_revelado</code>, <code>questoes</code>, <code>topico_edges</code>, <code>topicos</code>, <code>trilha_aluno</code>, <code>trilha_checkpoint_navegacao</code>, <code>trilha_modelo</code></td>
+<td style="text-align:right">27</td>
+<td><code>aluno_cadastro_concluido</code>, <code>aluno_introducao</code>, <code>aluno_nascimento</code>, <code>alunos</code>, <code>atividade_conteudos</code>, <code>atividades</code>, <code>cards</code>, <code>classe</code>, <code>classe_aluno</code>, <code>classe_aluno_saidas</code>, <code>classe_arco_narrativo</code>, <code>classe_mapa_tema</code>, <code>classe_orientacao_ia</code>, <code>conteudos</code>, <code>materia</code>, <code>midias</code>, <code>professor</code>, <code>professor_aluno</code>, <code>questao_gabarito</code>, <code>questao_gabarito_revelado</code>, <code>questoes</code>, <code>topico_edges</code>, <code>topicos</code>, <code>trilha_aluno</code>, <code>trilha_checkpoint_navegacao</code>, <code>trilha_modelo</code>, <code>trilha_rascunho</code></td>
 </tr>
 <tr>
 <td>Progresso e avaliação</td>
@@ -434,18 +462,18 @@
 </tr>
 <tr>
 <td>Perfil e personalização</td>
-<td style="text-align:right">23</td>
-<td><code>alteracao_aluno</code>, <code>alteracao_professor</code>, <code>aluno_estado_atencao</code>, <code>aluno_mental_state_history</code>, <code>aluno_perfil</code>, <code>aluno_perfil_medida</code>, <code>boss_falas</code>, <code>cards_personalizados</code>, <code>classe_perfil_summary</code>, <code>conteudo_demanda_formato</code>, <code>conteudo_personalizado</code>, <code>diagnostico_topico</code>, <code>diagnostico_topico_gabarito</code>, <code>fontes_personalizacao</code>, <code>materiais_gerados</code>, <code>perfil</code>, <code>personalizacao_blocos_gerados</code>, <code>personalizacao_item_progresso</code>, <code>personalizacao_job_targets</code>, <code>personalizacao_jobs</code>, <code>personalizacao_percurso</code>, <code>personalizacao_sugestao</code>, <code>personalizacao_sugestao_log</code></td>
+<td style="text-align:right">25</td>
+<td><code>alteracao_aluno</code>, <code>alteracao_professor</code>, <code>aluno_estado_atencao</code>, <code>aluno_mental_state_history</code>, <code>aluno_perfil</code>, <code>aluno_perfil_medida</code>, <code>aluno_perfil_observado</code>, <code>boss_falas</code>, <code>cards_personalizados</code>, <code>classe_perfil_summary</code>, <code>conteudo_demanda_formato</code>, <code>conteudo_personalizado</code>, <code>diagnostico_topico</code>, <code>diagnostico_topico_gabarito</code>, <code>fontes_personalizacao</code>, <code>materiais_gerados</code>, <code>perfil</code>, <code>personalizacao_blocos_gerados</code>, <code>personalizacao_exposicao</code>, <code>personalizacao_item_progresso</code>, <code>personalizacao_job_targets</code>, <code>personalizacao_jobs</code>, <code>personalizacao_percurso</code>, <code>personalizacao_sugestao</code>, <code>personalizacao_sugestao_log</code></td>
 </tr>
 <tr>
 <td>Telemetria e IA</td>
-<td style="text-align:right">12</td>
-<td><code>iaDescricao</code>, <code>ia_decision_logs</code>, <code>ia_uso_llm</code>, <code>intervencoes</code>, <code>modoOperacao</code>, <code>professor_intervencoes_passo</code>, <code>telemetria_agregado_turma_dia</code>, <code>telemetria_analise_fila</code>, <code>telemetria_eventos_app</code>, <code>telemetria_lotes</code>, <code>telemetria_sessoes</code>, <code>telemetria_time_metric_entries</code></td>
+<td style="text-align:right">14</td>
+<td><code>aluno_preferencias_guia</code>, <code>chat_guia_registros</code>, <code>iaDescricao</code>, <code>ia_decision_logs</code>, <code>ia_uso_llm</code>, <code>intervencoes</code>, <code>modoOperacao</code>, <code>professor_intervencoes_passo</code>, <code>telemetria_agregado_turma_dia</code>, <code>telemetria_analise_fila</code>, <code>telemetria_eventos_app</code>, <code>telemetria_lotes</code>, <code>telemetria_sessoes</code>, <code>telemetria_time_metric_entries</code></td>
 </tr>
 <tr>
 <td>Pontuação, missões e conquistas</td>
-<td style="text-align:right">20</td>
-<td><code>conquistas</code>, <code>conquistas_aluno</code>, <code>conquistas_criterio_log</code>, <code>eventos_aluno</code>, <code>eventos_pontuacao</code>, <code>eventos_pontuacao_classe</code>, <code>missao_aluno</code>, <code>missoes</code>, <code>missoes_ia_execucoes</code>, <code>missoes_ia_log</code>, <code>missoes_ia_pedidos</code>, <code>moldura_acao_aluno</code>, <code>moldura_aluno</code>, <code>molduras</code>, <code>molduras_acoes</code>, <code>rank_podio_congelado</code>, <code>rank_posicao_anterior</code>, <code>rank_tipo</code>, <code>ranks</code>, <code>xp_faixa</code></td>
+<td style="text-align:right">23</td>
+<td><code>conquistas</code>, <code>conquistas_aluno</code>, <code>conquistas_criterio_log</code>, <code>desafios_auto_tentativas</code>, <code>eventos_aluno</code>, <code>eventos_pontuacao</code>, <code>eventos_pontuacao_classe</code>, <code>missao_aluno</code>, <code>missao_desafio_gabarito</code>, <code>missao_desafio_tentativa</code>, <code>missoes</code>, <code>missoes_ia_execucoes</code>, <code>missoes_ia_log</code>, <code>missoes_ia_pedidos</code>, <code>moldura_acao_aluno</code>, <code>moldura_aluno</code>, <code>molduras</code>, <code>molduras_acoes</code>, <code>rank_podio_congelado</code>, <code>rank_posicao_anterior</code>, <code>rank_tipo</code>, <code>ranks</code>, <code>xp_faixa</code></td>
 </tr>
 <tr>
 <td>Economia e loja</td>
@@ -464,13 +492,13 @@
 </tr>
 <tr>
 <td>Notificações</td>
-<td style="text-align:right">21</td>
-<td><code>aluno_atividade_diaria</code>, <code>aluno_modo_foco</code>, <code>aluno_notificacao_intensidade</code>, <code>aluno_notificacao_intensidade_log</code>, <code>aluno_sessoes_app</code>, <code>alunos_notificacao_preferencias</code>, <code>expo_tokens</code>, <code>notificacoes</code>, <code>notificacoes_agendamentos</code>, <code>notificacoes_categorias</code>, <code>notificacoes_config</code>, <code>notificacoes_ia</code>, <code>notificacoes_material_pronto</code>, <code>notificacoes_modelos_texto</code>, <code>notificacoes_pendentes</code>, <code>notificacoes_push_envios</code>, <code>notificacoes_silenciadas</code>, <code>notificacoes_silenciamento_log</code>, <code>notificacoes_textos_perfil</code>, <code>notificacoes_tipos</code>, <code>professor_notificacoes</code></td>
+<td style="text-align:right">22</td>
+<td><code>aluno_atividade_diaria</code>, <code>aluno_modo_foco</code>, <code>aluno_notificacao_intensidade</code>, <code>aluno_notificacao_intensidade_log</code>, <code>aluno_sessoes_app</code>, <code>alunos_notificacao_preferencias</code>, <code>expo_tokens</code>, <code>notificacoes</code>, <code>notificacoes_agendamentos</code>, <code>notificacoes_categorias</code>, <code>notificacoes_config</code>, <code>notificacoes_ia</code>, <code>notificacoes_material_pronto</code>, <code>notificacoes_modelos_texto</code>, <code>notificacoes_pendentes</code>, <code>notificacoes_push_envios</code>, <code>notificacoes_push_tickets</code>, <code>notificacoes_silenciadas</code>, <code>notificacoes_silenciamento_log</code>, <code>notificacoes_textos_perfil</code>, <code>notificacoes_tipos</code>, <code>professor_notificacoes</code></td>
 </tr>
 <tr>
 <td>Privacidade, pesquisa e RAG</td>
-<td style="text-align:right">18</td>
-<td><code>aluno_nascimento_correcao</code>, <code>consentimento_pesquisa</code>, <code>consentimento_professor</code>, <code>consentimento_responsavel</code>, <code>consentimento_telemetria</code>, <code>contato_envios</code>, <code>contato_publico_envios</code>, <code>exclusao_conta_professor</code>, <code>pesquisa_anonimizacao</code>, <code>pesquisa_arquivo</code>, <code>rag_chunks</code>, <code>rag_openai_files</code>, <code>rag_relacoes</code>, <code>retencao_avisos_inatividade</code>, <code>retencao_execucoes</code>, <code>retencao_fila_externa</code>, <code>retencao_politica</code>, <code>solicitacoes_exclusao</code></td>
+<td style="text-align:right">23</td>
+<td><code>aluno_momento_cuidado</code>, <code>aluno_nascimento_correcao</code>, <code>consentimento_cuidado</code>, <code>consentimento_pesquisa</code>, <code>consentimento_professor</code>, <code>consentimento_responsavel</code>, <code>consentimento_telemetria</code>, <code>contato_envios</code>, <code>contato_publico_envios</code>, <code>exclusao_conta_professor</code>, <code>pesquisa_anonimizacao</code>, <code>pesquisa_anotacao</code>, <code>pesquisa_arquivo</code>, <code>pesquisa_avaliador</code>, <code>pesquisa_roteiro_marca</code>, <code>rag_chunks</code>, <code>rag_openai_files</code>, <code>rag_relacoes</code>, <code>retencao_avisos_inatividade</code>, <code>retencao_execucoes</code>, <code>retencao_fila_externa</code>, <code>retencao_politica</code>, <code>solicitacoes_exclusao</code></td>
 </tr>
 <tr>
 <td>Observabilidade</td>
@@ -489,4 +517,4 @@
 </tr>
 </tbody>
 </table></div>
-<nav class="nav-paginas"><a href="ia.html"><span class="k">← anterior</span><span class="t">IA: grafo e análise</span></a><a class="prox" href="estados.html"><span class="k">próxima →</span><span class="t">Diagramas de estado</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#51-núcleo-acadêmico">5.1 Núcleo acadêmico</a></li><li><a href="#52-progresso-e-avaliação">5.2 Progresso e avaliação</a></li><li><a href="#53-perfil-e-personalização">5.3 Perfil e personalização</a></li><li><a href="#54-telemetria-e-decisões-da-ia">5.4 Telemetria e decisões da IA</a></li><li><a href="#55-gamificação">5.5 Gamificação</a></li><li><a href="#56-notificações">5.6 Notificações</a></li><li><a href="#57-privacidade-pesquisa-e-rag">5.7 Privacidade, pesquisa e RAG</a></li><li><a href="#58-observabilidade">5.8 Observabilidade</a></li><li><a href="#59-estudo-de-efetividade-e-métricas">5.9 Estudo de efetividade e métricas</a></li><li><a href="#510-configuração-e-infraestrutura">5.10 Configuração e infraestrutura</a></li><li><a href="#apêndice-todas-as-tabelas-por-domínio">Apêndice: todas as tabelas por domínio</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>8ebd78bf</code> em 25/11/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>
+<nav class="nav-paginas"><a href="ia.html"><span class="k">← anterior</span><span class="t">IA: grafo e análise</span></a><a class="prox" href="estados.html"><span class="k">próxima →</span><span class="t">Diagramas de estado</span></a></nav></article><nav class="toc" aria-label="Nesta página"><div class="eyebrow">Nesta página</div><ol><li><a href="#51-núcleo-acadêmico">5.1 Núcleo acadêmico</a></li><li><a href="#52-progresso-e-avaliação">5.2 Progresso e avaliação</a></li><li><a href="#53-perfil-e-personalização">5.3 Perfil e personalização</a></li><li><a href="#54-telemetria-e-decisões-da-ia">5.4 Telemetria e decisões da IA</a></li><li><a href="#55-gamificação">5.5 Gamificação</a></li><li><a href="#56-notificações">5.6 Notificações</a></li><li><a href="#57-privacidade-pesquisa-e-rag">5.7 Privacidade, pesquisa e RAG</a></li><li><a href="#58-observabilidade">5.8 Observabilidade</a></li><li><a href="#59-estudo-de-efetividade-e-métricas">5.9 Estudo de efetividade e métricas</a></li><li><a href="#510-configuração-e-infraestrutura">5.10 Configuração e infraestrutura</a></li><li><a href="#apêndice-todas-as-tabelas-por-domínio">Apêndice: todas as tabelas por domínio</a></li></ol></nav><footer class="rodape"><span>Gerado de <code>55d55fa4</code> em 06/12/2026 por <code>scripts/site_docs/construir.py</code>.</span><span>Código: <a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">Geisbelly/TrailUp</a></span></footer></main></div><script type="module" src="../assets/site.js"></script></body></html>
