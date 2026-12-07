@@ -71,6 +71,7 @@
 <ul>
 <li>em diagrama de sequência, <code>;</code> dentro de mensagem quebra a linha;</li>
 <li>nota de diagrama de estado não aceita aspas.</li>
+<li>diagrama largo fica ilegível: o site não encolhe o SVG abaixo de 85% (o resto rola para o lado), e a monografia o põe em 16 cm. Prefira <code>flowchart TB</code>, rótulos curtos quebrados com <code>&lt;br/&gt;</code>, <code>direction LR</code> nos <code>erDiagram</code> em estrela e <code>layout: elk</code> quando há subgrafos ligados entre si. Em 06/12/2026 os diagramas das Figuras 1, 2, 4, 7, 8, 9, 19 e 20 da monografia foram refeitos assim, e o que saiu do desenho ficou em lista logo abaixo dele.</li>
 </ul>
 <p>Para conferir se o apêndice de dados cobre todas as tabelas do banco (só lê, e a URL vem de <code>DATABASE_URL</code>):</p>
 <pre><code class="language-bash">python docs/tcc/modelagem/conferir_tabelas.py

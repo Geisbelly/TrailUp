@@ -3,6 +3,7 @@
 <h2 id="71-pipeline-de-análise-estratégia-por-estágio">7.1 Pipeline de análise: estratégia por estágio</h2>
 <p><code>LinearAnalysisOrchestrator</code> recebe uma implementação por estágio. Cada estágio é um <code>Protocol</code>, e <code>build_linear_analysis_orchestrator</code> escolhe a implementação pela configuração (<code>*_MODEL_PROVIDER</code>). É o padrão Strategy. Ele permite trocar uma regra por um modelo treinado sem tocar no orquestrador, que é o que o nome &quot;desenhado para receber modelos&quot; quer dizer.</p>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">classDiagram
+  direction LR
   class LinearAnalysisOrchestrator {
     +run(request, state, config) LinearPipelineResult
   }

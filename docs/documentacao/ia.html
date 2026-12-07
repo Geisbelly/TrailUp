@@ -9,16 +9,17 @@
 <p>Qual workflow roda depende de <code>workflow_kind</code> no estado, não da instância.</p>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">flowchart LR
   S((START)) --&gt; SUP{supervisor}
-  ANALISE[&quot;&lt;b&gt;Workflow de análise&lt;/b&gt;&lt;br/&gt;10 especialistas&lt;br/&gt;──────────&lt;br/&gt;agente_emocao (LocalVisionEmotionAdapter opt-in; indisponível sem resultado)&lt;br/&gt;agente_perfil · agente_ui&lt;br/&gt;agente_conteudo · agente_geracao_midia&lt;br/&gt;agente_trilha · agente_notificacao&lt;br/&gt;agente_intervencao · agente_cronometro&lt;br/&gt;agente_texto&quot;]
-  PERS[&quot;&lt;b&gt;Workflow de personalização&lt;/b&gt;&lt;br/&gt;workflow_kind = personalizar&lt;br/&gt;──────────&lt;br/&gt;agente_plano_personalizacao&lt;br/&gt;agente_ai_patch&lt;br/&gt;agente_midias_personalizadas&quot;]
   SUP -- &quot;candidatos por regra&lt;br/&gt;(modelo só desempata)&quot; --&gt; ANALISE
-  ANALISE -- &quot;cada especialista&lt;br/&gt;volta ao supervisor&quot; --&gt; SUP
+  ANALISE -- volta --&gt; SUP
   SUP -- &quot;regra fixa&quot; --&gt; PERS
   PERS -- volta --&gt; SUP
+  ANALISE[&quot;&lt;b&gt;Workflow de análise&lt;/b&gt;&lt;br/&gt;10 especialistas&lt;br/&gt;──────────&lt;br/&gt;agente_emocao&lt;br/&gt;agente_perfil&lt;br/&gt;agente_ui&lt;br/&gt;agente_conteudo&lt;br/&gt;agente_geracao_midia&lt;br/&gt;agente_trilha&lt;br/&gt;agente_notificacao&lt;br/&gt;agente_intervencao&lt;br/&gt;agente_cronometro&lt;br/&gt;agente_texto&quot;]
+  PERS[&quot;&lt;b&gt;Workflow de&lt;br/&gt;personalização&lt;/b&gt;&lt;br/&gt;──────────&lt;br/&gt;agente_plano_&lt;br/&gt;personalizacao&lt;br/&gt;agente_ai_patch&lt;br/&gt;agente_midias_&lt;br/&gt;personalizadas&quot;]
   SUP --&gt; EXE[executor] --&gt; E((END))
-  SUP --&gt; PP[persist_personalizacao] --&gt; E
+  SUP --&gt; PP[persist_&lt;br/&gt;personalizacao] --&gt; E
   SUP -- finish --&gt; E
 </pre></div><figcaption><span>Diagrama 1</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>O <code>agente_emocao</code> usa o <code>LocalVisionEmotionAdapter</code> só com opt-in; sem a câmera, ele não devolve resultado.</p>
 <h3 id="regras-de-roteamento-da-análise-compute_supervisor_next">Regras de roteamento da análise (<code>compute_supervisor_next</code>)</h3>
 <p>O supervisor primeiro calcula os <strong>candidatos</strong> por regra. O modelo só é consultado (<code>supervisor.txt</code>) quando há mais de um candidato não terminal, e a resposta dele é filtrada contra os candidatos. Se o modelo falhar, os candidatos seguem como estão.</p>
 <div class="tabela"><table>
@@ -96,7 +97,7 @@
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <p>Nesse workflow o supervisor não consulta modelo.</p>
 <h2 id="42-pipeline-de-análise-da-telemetria">4.2 Pipeline de análise da telemetria</h2>
-<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart LR
+<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart TB
   L[lote] --&gt; E1[&quot;1 Emoção&lt;br/&gt;YuNet + FER+ (ONNX) com frame&lt;br/&gt;regra sem frame&quot;]
   E1 --&gt; E2[&quot;2 Leitura&lt;br/&gt;WPM = palavras / active_sec&lt;br/&gt;&amp;lt;120 lenta · &amp;gt;400 por cima&quot;]
   E2 --&gt; E3[&quot;3 Interação&lt;br/&gt;regra&quot;]
@@ -110,18 +111,19 @@
 <p>Ações possíveis da decisão: <code>reduzir_ruido_visual</code>, <code>sugerir_pausa_curta</code>, <code>aumentar_dificuldade</code>, <code>manter_fluxo_atual</code>, além das ações de reforço. Modos sugeridos: <code>reforco</code>, <code>desafio</code> e <code>imediato</code>.</p>
 <h2 id="43-escolha-do-provedor-numa-chamada-de-ia">4.3 Escolha do provedor numa chamada de IA</h2>
 <figure class="diagrama" id="diagrama-4"><div class="area"><pre class="mermaid">flowchart TD
-  C[ainvoke_structured] --&gt; M{rota de menor?&lt;br/&gt;sem data ou &amp;lt; 18}
-  M --&gt;|sim| X[MenorSemOpenAIError&lt;br/&gt;nenhuma chamada sai]
+  C[ainvoke_structured] --&gt; M{&quot;menor ou&lt;br/&gt;sem data?&quot;}
+  M --&gt;|sim| X[&quot;MenorSemOpenAIError:&lt;br/&gt;nenhuma chamada sai&quot;]
   M --&gt;|não| R{use_rag?}
-  R --&gt;|sim| O[&quot;OpenAIRagService&lt;br/&gt;Responses API + file_search&lt;br/&gt;gpt-4o-mini · filtro scope=publico&quot;]
+  R --&gt;|sim| O[&quot;OpenAI gpt-4o-mini&lt;br/&gt;+ file_search&lt;br/&gt;(scope = publico)&quot;]
   R --&gt;|não| P{provedor}
-  P --&gt;|gemini| G[&quot;Gemini com rodízio de 4 chaves&lt;br/&gt;(tier free)&quot;]
-  P --&gt;|outro| L[LangChain client]
-  O --&gt; V[valida schema Pydantic]
+  P --&gt;|gemini| G[&quot;Gemini, rodízio&lt;br/&gt;de 4 chaves&lt;br/&gt;(tier free)&quot;]
+  P --&gt;|outro| L[&quot;cliente&lt;br/&gt;LangChain&quot;]
+  O --&gt; V[&quot;valida o schema (Pydantic)&quot;]
   G --&gt; V
   L --&gt; V
-  V --&gt;|falha| F[StructuredOutputError → fallback do chamador]
+  V --&gt;|falha| F[&quot;StructuredOutputError:&lt;br/&gt;reserva de quem chamou&quot;]
 </pre></div><figcaption><span>Diagrama 4</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p><code>MenorSemOpenAIError</code> vale para aluno sem data de nascimento ou com menos de 18 anos. A chamada RAG usa a Responses API com <code>file_search</code>, filtrada por <code>scope = publico</code>.</p>
 <ul>
 <li><strong>Quem pode usar o RAG</strong> (<code>use_rag</code>): chat do Guardião, <code>agente_intervencao</code> e <code>agente_notificacao</code>. O corpus v1, com as 12 regras derivadas (PR #948), foi indexado em 10/11 (#1077), e a busca foi medida no golden set: recall@3 0,87, acerto@3 0,97, MRR 0,89. Até 12/11 não há busca registrada em produção depois da indexação.</li>
 <li><strong>Guardrails:</strong> o chat passa por três guardas, nesta ordem: <code>checar_vazamento_de_gabarito</code>, <code>checar_vazamento_por_decisao</code> e <code>checar_grounding_chat</code> (#1059, 07/11; a do meio desde 24/11, #1229). O modelo do chat vê os enunciados, as alternativas sem marcar a certa e a frente dos cards; o gabarito e o verso (<code>gabarito_protegido</code>) só vão às guardas. A primeira, determinística, barra a resposta inteira ou um trecho de 8 palavras dela. A segunda pergunta ao <code>gemini-decision-1</code> (que não escreve, só dá uma probabilidade) se a fala entrega a resposta por outras palavras, notação, eliminação ou conta feita; fora do ar, ela deixa passar e o juiz confere do mesmo jeito. O juiz recebe o gabarito e reprova a resposta que o entrega. Quando uma guarda reprova, o chamador usa <code>fallback_factory</code> e a violação é auditada.</li>

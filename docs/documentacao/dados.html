@@ -3,6 +3,7 @@
 <p>O <a href="#ap%C3%AAndice-todas-as-tabelas-por-dom%C3%ADnio">apêndice</a> lista todas as tabelas. <code>conferir_tabelas.py</code>, nesta pasta, compara essa lista com o banco e aponta o que ficou de fora.</p>
 <h2 id="51-núcleo-acadêmico">5.1 Núcleo acadêmico</h2>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   AUTH_USERS ||--o| ALUNOS : &quot;id&quot;
   AUTH_USERS ||--o| PROFESSOR : &quot;id&quot;
   MATERIA ||--o{ CLASSE : materia_id
@@ -46,6 +47,7 @@
 <p><code>questao_gabarito</code> fica separada de <code>questoes</code> para que o aluno leia a questão sem conseguir ler a resposta. <code>questao_gabarito_revelado</code> registra o fato de o aluno ter visto o gabarito. <code>classe_aluno_saidas</code> guarda quando o aluno saiu da turma, porque essa data conta o prazo de retenção.</p>
 <h2 id="52-progresso-e-avaliação">5.2 Progresso e avaliação</h2>
 <figure class="diagrama" id="diagrama-2"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ TOPICO_ALUNO : aluno_id
   TOPICOS ||--o{ TOPICO_ALUNO : topico_id
   ALUNOS ||--o{ CONTEUDO_ALUNO : aluno_id
@@ -76,29 +78,23 @@
 </pre></div><figcaption><span>Diagrama 2</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h2 id="53-perfil-e-personalização">5.3 Perfil e personalização</h2>
 <h3 id="531-perfil-e-material">5.3.1 Perfil e material</h3>
-<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">erDiagram
-  PERFIL ||--o{ ALUNO_PERFIL : perfil_id
-  ALUNOS ||--o{ ALUNO_PERFIL : aluno_id
-  ALUNOS ||--o{ ALUNO_MENTAL_STATE_HISTORY : aluno_id
-  CLASSE ||--o{ CONTEUDO_PERSONALIZADO : classe_id
-  TOPICOS ||--o{ CONTEUDO_PERSONALIZADO : topico_id
-  CONTEUDOS ||--o{ CONTEUDO_PERSONALIZADO : conteudo_id
-  ALUNOS |o--o{ CONTEUDO_PERSONALIZADO : &quot;aluno_id (nulo = base por perfil)&quot;
-  CONTEUDO_PERSONALIZADO ||--o{ PERSONALIZACAO_ITEM_PROGRESSO : personalizacao_id
-  CONTEUDO_PERSONALIZADO ||--o{ MATERIAIS_GERADOS : personalizacao_id
-  CONTEUDOS ||--o{ BOSS_FALAS : conteudo_id
-
-  CONTEUDO_PERSONALIZADO {
-    jsonb plano
-    jsonb materiais &quot;audio, apresentacao, markdown, cards · revisao por material&quot;
-    jsonb ai_patch &quot;adequação por aluno&quot;
-    text brainhex_profile_key
-    text source_hash &quot;dedup; inclui a versão do pipeline&quot;
-    text status &quot;processando_midias | pronto | failed (falha: legado)&quot;
-  }
+<figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">flowchart TB
+  P[&quot;perfil&quot;] --&gt;|1:N| AP[&quot;aluno_perfil&quot;]
+  A[&quot;alunos&quot;] --&gt;|1:N| AP
+  A --&gt;|1:N| MS[&quot;aluno_mental_&lt;br/&gt;state_history&quot;]
+  A -.-&gt;|&quot;0..1:N&lt;br/&gt;(nulo = base)&quot;| CP
+  C[&quot;classe&quot;] --&gt;|1:N| CP
+  T[&quot;topicos&quot;] --&gt;|1:N| CP
+  CO[&quot;conteudos&quot;] --&gt;|1:N| CP
+  CO --&gt;|1:N| BF[&quot;boss_falas&quot;]
+  CP[&quot;&lt;b&gt;conteudo_personalizado&lt;/b&gt;&lt;br/&gt;──────────&lt;br/&gt;plano (jsonb)&lt;br/&gt;materiais (jsonb,&lt;br/&gt;revisão por material)&lt;br/&gt;ai_patch (jsonb,&lt;br/&gt;adequação ao aluno)&lt;br/&gt;brainhex_profile_key&lt;br/&gt;source_hash (deduplicação)&lt;br/&gt;status&quot;]
+  CP --&gt;|1:N| IP[&quot;personalizacao_&lt;br/&gt;item_progresso&quot;]
+  CP --&gt;|1:N| MG[&quot;materiais_&lt;br/&gt;gerados&quot;]
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>Desenhado como fluxograma, com a cardinalidade nas setas, porque o <code>erDiagram</code> não quebra nome de tabela e saía largo demais para ler. Em <code>conteudo_personalizado</code>, <code>status</code> vale <code>processando_midias</code>, <code>pronto</code> ou <code>failed</code> (<code>falha</code> é legado), e o <code>source_hash</code> inclui a versão do pipeline.</p>
 <h3 id="532-fila-de-geração-sugestão-e-resumo-da-turma">5.3.2 Fila de geração, sugestão e resumo da turma</h3>
 <figure class="diagrama" id="diagrama-4"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   CLASSE ||--o{ PERSONALIZACAO_JOBS : classe_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_JOB_TARGETS : job_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_BLOCOS_GERADOS : job_id
@@ -122,6 +118,7 @@
 </pre></div><figcaption><span>Diagrama 4</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
 <h3 id="533-diagnóstico-formato-e-percurso">5.3.3 Diagnóstico, formato e percurso</h3>
 <figure class="diagrama" id="diagrama-5"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ DIAGNOSTICO_TOPICO : aluno_id
   TOPICOS ||--o{ DIAGNOSTICO_TOPICO : topico_id
   CLASSE ||--o{ DIAGNOSTICO_TOPICO : classe_id
@@ -144,6 +141,7 @@
 <p><code>diagnostico_topico_gabarito</code> não tem policy: só as funções do banco leem a resposta. <code>conteudo_demanda_formato</code> guarda o formato que cada conteúdo pede para ser entendido (visual, escrito, sonoro, prática), classificado pela IA e usado pelo motor de sugestão. <code>loja_formato_escolhido</code> é tabela própria porque <code>conteudo_personalizado</code> é compartilhado por perfil, e a compra é de um aluno.</p>
 <h2 id="54-telemetria-e-decisões-da-ia">5.4 Telemetria e decisões da IA</h2>
 <figure class="diagrama" id="diagrama-6"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ TELEMETRIA_SESSOES : aluno_id
   TELEMETRIA_SESSOES ||--o{ TELEMETRIA_LOTES : sessao_id
   TELEMETRIA_LOTES ||--o{ TELEMETRIA_TIME_METRIC_ENTRIES : lote_id
@@ -169,6 +167,7 @@
 <h2 id="55-gamificação">5.5 Gamificação</h2>
 <h3 id="551-pontuação-ranking-missões-e-conquistas">5.5.1 Pontuação, ranking, missões e conquistas</h3>
 <figure class="diagrama" id="diagrama-7"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ EVENTOS_ALUNO : aluno_id
   EVENTOS_PONTUACAO ||..o{ EVENTOS_PONTUACAO_CLASSE : &quot;tipo, sobreposição da turma, sem FK&quot;
   CLASSE ||--o{ EVENTOS_PONTUACAO_CLASSE : classe_id
@@ -205,6 +204,7 @@
 <p><code>xp_faixa</code> guarda piso e título de cada nível. O nível é a posição pelo piso, então não existe tabela de nível por aluno.</p>
 <h3 id="552-economia-e-loja">5.5.2 Economia e loja</h3>
 <figure class="diagrama" id="diagrama-8"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ MOEDAS_LEDGER : aluno_id
   ALUNOS ||--o{ ECONOMIA_AUDITORIA : aluno_id
   CLASSE ||--o{ ECONOMIA_META : classe_id
@@ -239,6 +239,7 @@
 <p>Os cinco itens do catálogo são <code>dica</code>, <code>prazo_extra</code>, <code>segunda_chance</code>, <code>tempo_extra</code> e <code>troca_formato</code>. <code>plataforma_dev</code> diz quem lê a auditoria, e nasce vazia.</p>
 <h3 id="553-guildas-arena-e-eventos">5.5.3 Guildas, arena e eventos</h3>
 <figure class="diagrama" id="diagrama-9"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   CLASSE ||--o{ GUILDAS : classe_id
   CLASSE ||--o| GUILDA_CONFIG_TURMA : classe_id
   GUILDAS ||--o{ GUILDA_MEMBROS : guilda_id
@@ -290,6 +291,7 @@
 <p>As mensagens privadas e de guilda são cifradas em repouso (<code>20261022_05</code>).</p>
 <h2 id="56-notificações">5.6 Notificações</h2>
 <figure class="diagrama" id="diagrama-11"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ NOTIFICACOES_IA : &quot;o que a IA sugeriu&quot;
   ALUNOS ||--o{ NOTIFICACOES_PENDENTES : &quot;a fila&quot;
   ALUNOS ||--o{ NOTIFICACOES_AGENDAMENTOS : &quot;a rotina&quot;
@@ -311,6 +313,7 @@
 <p>As quatro primeiras têm papéis que não se trocam. Só <code>notificacoes_ia</code> recebe escrita da API. <code>notificacoes_tipos</code> traz os 28 tipos, com categoria e intervalo mínimo, e <code>notificacoes_textos_perfil</code> e <code>notificacoes_modelos_texto</code> escrevem cada aviso no tom do perfil. <code>aluno_notificacao_intensidade</code> é calculada pelo banco, às 06:10.</p>
 <h2 id="57-privacidade-pesquisa-e-rag">5.7 Privacidade, pesquisa e RAG</h2>
 <figure class="diagrama" id="diagrama-12"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   ALUNOS ||--o{ CONSENTIMENTO_TELEMETRIA : &quot;aluno_id (SET NULL)&quot;
   ALUNOS ||--o{ CONSENTIMENTO_PESQUISA : &quot;aluno_id (SET NULL)&quot;
   ALUNOS ||--o{ CONSENTIMENTO_RESPONSAVEL : &quot;aluno_id (SET NULL)&quot;
@@ -344,6 +347,7 @@
 </ul>
 <h2 id="58-observabilidade">5.8 Observabilidade</h2>
 <figure class="diagrama" id="diagrama-13"><div class="area"><pre class="mermaid">erDiagram
+  direction LR
   MONITOR_ALVO ||--o{ MONITOR_SONDA : alvo_id
   MONITOR_ALVO ||..o{ MONITOR_INCIDENTE : &quot;alvo_id, sem FK&quot;
   MONITOR_ALERTA

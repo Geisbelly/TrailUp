@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate"><title>Pipeline de ponta a ponta · TrailUp</title><meta name="description" content="Do professor salvando a trilha ao material adaptado e de volta à análise, em 13 fluxos."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"><link rel="stylesheet" href="../assets/site.css"><link rel="icon" type="image/png" href="../assets/trailup-estrela.png"></head><body class="notranslate"><div class="bg-glow"></div><div class="bg-stars"></div><header class="topbar"><a class="wordmark" href="../index.html"><img src="../assets/trailup-estrela.png" alt="" width="34" height="34">TrailUp<small>documentação</small></a><nav><a href="../documentacao/visao-geral.html">Sistema</a><a href="../documentacao/guardioes.html">Guardiões</a><a href="../documentacao/gamificacao.html">Gamificação</a><a href="../documentacao/arquitetura.html">Modelagem</a><a href="../documentacao/rag.html">RAG</a><a href="../documentacao/artigo-ia-onde-importa.html">Artigos</a><a href="../documentacao/historico.html">Histórico</a><a href="https://github.com/Geisbelly/TrailUp" target="_blank" rel="noopener">GitHub</a><a class="abrir" href="https://trailup.vercel.app/" target="_blank" rel="noopener">Abrir o TrailUp ↗</a></nav><button class="menu-btn" type="button" aria-label="Abrir menu">menu</button></header><div class="shell"><aside class="side" aria-label="Navegação"><h4>Início</h4><ul><li><a href="../index.html">Página inicial</a></li></ul><h4>Sistema</h4><ul><li><a href="visao-geral.html">Visão geral do sistema</a></li><li><a href="inventario.html">Inventário completo</a></li><li><a href="rotas.html">Rotas dos serviços</a></li><li><a href="guardioes.html">Os sete Guardiões</a></li><li><a href="gamificacao.html">Gamificação e personalização</a></li></ul><h4>Modelagem</h4><ul><li><a href="modelagem.html">Sobre a modelagem</a></li><li><a href="arquitetura.html">Arquitetura</a></li><li><a href="casos-de-uso.html">Casos de uso</a></li><li><a href="pipeline.html" aria-current="page">Pipeline de ponta a ponta</a></li><li><a href="ia.html">IA: grafo e análise</a></li><li><a href="dados.html">Modelo de dados</a></li><li><a href="estados.html">Diagramas de estado</a></li><li><a href="classes.html">Diagramas de classes</a></li></ul><h4>Evidência e RAG</h4><ul><li><a href="rag.html">RAG no sistema</a></li><li><a href="rag-teste.html">Teste com e sem RAG</a></li><li><a href="adr.html">Decisões de arquitetura</a></li></ul><h4>Artigos</h4><ul><li><a href="artigo-ia-onde-importa.html">IA onde importa</a></li><li><a href="artigo-da-tipologia-a-trilha.html">Da tipologia à trilha</a></li></ul><h4>Projeto</h4><ul><li><a href="historico.html">Histórico e números</a></li></ul><h4>Usar o TrailUp</h4><ul><li><a href="https://trailup.vercel.app/" target="_blank" rel="noopener">Site ↗</a></li><li><a href="https://trailup.vercel.app/login" target="_blank" rel="noopener">Console do professor ↗</a></li><li><a href="https://trailup.vercel.app/aluno/login" target="_blank" rel="noopener">TrailUp na web (aluno) ↗</a></li><li><a href="https://play.google.com/apps/test/com.seuprojeto.trailup/20" target="_blank" rel="noopener">App Android ↗</a></li></ul><h4>Relatórios</h4><ul><li><a href="historico.html#relatorios-semanais">Relatórios semanais</a></li></ul></aside><main class="main"><article class="prose"><header class="page-head"><div class="eyebrow"><span class="diamond" style="width:.55rem;height:.55rem"></span>Modelagem</div><h1>Pipeline de ponta a ponta</h1><p class="lede">Do professor salvando a trilha ao material adaptado e de volta à análise, em 13 fluxos.</p><div class="meta"><a class="chip flat" href="https://github.com/Geisbelly/TrailUp/blob/main/docs/tcc/modelagem/03-pipeline-ponta-a-ponta.md" target="_blank" rel="noopener">docs/tcc/modelagem/03-pipeline-ponta-a-ponta.md</a><span class="chip ok">atualizado 25/11/2026</span><span class="chip warn">20 diagramas</span></div></header><p>O ciclo inteiro, do cadastro ao material adaptado e de volta à análise:</p>
-<figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">flowchart LR
+<figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">flowchart TB
   P1[&quot;P1 Cadastro&lt;br/&gt;e perfil BrainHex&quot;] --&gt; P2[&quot;P2 Matrícula&quot;]
   P0[&quot;P0 Professor&lt;br/&gt;monta a trilha&quot;] --&gt; P3
   P2 --&gt; P3[&quot;P3 Geração da&lt;br/&gt;base por perfil&quot;]
@@ -35,44 +35,65 @@
 <hr />
 <h2 id="p0--p3--o-professor-salva-a-trilha-e-a-base-por-perfil-é-gerada">P0 + P3 — O professor salva a trilha e a base por perfil é gerada</h2>
 <figure class="diagrama" id="diagrama-3"><div class="area"><pre class="mermaid">sequenceDiagram
-  autonumber
-  actor Prof as Professor
   participant WEB as Console
-  participant DB as Postgres
-  participant W as API · personalizacao_jobs_loop
-  participant MS as microservice
+  participant DB as Banco
+  participant W as API (worker)
+  participant MS as Microsserviço
   participant PDF as BrainHexPDF
-  participant GEM as Gemini
-  participant R2 as R2
 
-  Prof-&gt;&gt;WEB: salva tópico/conteúdo/atividade/questão/card
-  WEB-&gt;&gt;DB: INSERT/UPDATE (RLS do professor)
-  DB-&gt;&gt;DB: gatilho fn_enqueue_class_delta_job&lt;br/&gt;funde no job pending da turma (FOR UPDATE)
-  Note over DB: sem chamada à API: salvar já é o disparo
+  WEB-&gt;&gt;DB: professor salva o tópico
+  Note over DB: gatilho enfileira o job,&lt;br/&gt;fundindo-o ao pendente
   loop a cada ciclo do worker
-    W-&gt;&gt;DB: reivindica job pending / partial vencido / processing parado
-    W-&gt;&gt;DB: cria targets: tópico × perfil (7) × mídia
-    W-&gt;&gt;MS: POST /api/personalizar (assíncrono)
-    MS-&gt;&gt;GEM: texto por perfil (assinatura editorial)
-    MS-&gt;&gt;GEM: TTS com a voz do Guardião
-    MS-&gt;&gt;PDF: POST /api/v1/render-and-store
-    PDF-&gt;&gt;GEM: deck
-    PDF-&gt;&gt;R2: HTML da apresentação
-    MS-&gt;&gt;R2: áudio e arquivos
-    MS-&gt;&gt;DB: mergePersonalizacaoMateriais → conteudo_personalizado.materiais&lt;br/&gt;(revisao por material)
-    W-&gt;&gt;GEM: falas do boss (só perfis com batalha, se o source_hash mudou)
-    W-&gt;&gt;DB: target completed / failed (retry até max) · contadores do job
+    W-&gt;&gt;DB: reivindica o job
+    W-&gt;&gt;DB: cria os alvos:&lt;br/&gt;tópico × perfil × mídia
+    W-&gt;&gt;MS: pede a base do perfil
+    Note over MS: com o Gemini: texto&lt;br/&gt;(assinatura editorial) e&lt;br/&gt;áudio (voz do Guardião)
+    MS-&gt;&gt;PDF: pede a apresentação
+    Note over PDF: com o Gemini:&lt;br/&gt;deck e HTML
+    Note over MS,PDF: arquivos gravados&lt;br/&gt;no Cloudflare R2
+    MS-&gt;&gt;DB: grava os materiais&lt;br/&gt;(revisão por material)
+    W-&gt;&gt;DB: fecha o alvo
   end
-  DB-&gt;&gt;DB: gatilho trg_conteudo_personalizado_novo_material&lt;br/&gt;→ notificacoes_enfileirar_evento
+  WEB-&gt;&gt;DB: professor aprova
+  Note over DB: gatilho avisa o aluno
 </pre></div><figcaption><span>Diagrama 3</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>Nomes no código, para cada passo:</p>
 <ul>
-<li><strong>Deduplicação:</strong> <code>source_hash</code> inclui <code>_PERSONALIZACAO_PIPELINE_VERSION</code>. Hash igual não gera de novo.</li>
-<li><strong>Kinds de job:</strong> <code>class_delta_sync</code>, <code>student_enrollment</code>, <code>class_theme_sync</code>, <code>full_class_sync</code>, <code>student_cleanup</code>, <code>manual_retry</code>, <code>manual_profile_generate</code>, <code>manual_profile_generate_all</code>. Os manuais furam o circuit breaker.</li>
-<li><strong>Sem cota de TTS:</strong> o alvo vai direto para <code>failed</code>. Reprocessar retoma só as partes de áudio que faltam.</li>
-<li><strong>Fallback:</strong> se o microservice não responder, o <code>MultiOutputPipeline</code> em Python gera o material.</li>
-<li><strong>Quais perfis (11/11, <code>20261111_01</code>, #1107):</strong> a base é gerada para os perfis que algum aluno da turma tem como representativo, pela regra única do vetor (<code>app_perfis_representativos</code>). Antes, era o 1º e o 2º de cada aluno, inclusive o 2º com afinidade 0, e nunca o 3º representativo.</li>
-<li><strong>Antes de chegar ao aluno (10 e 11/11):</strong> o material gerado nasce <code>pendente</code> e só aparece ao aluno depois que o professor aprova no console (<code>personalizacao_decidir</code>, #1100). Tópico novo nasce em rascunho e só é visto quando o professor publica (#1102). O aviso de material novo sai na aprovação, não no fim da geração.</li>
-<li><strong>Código:</strong>
+<li>
+<p><strong>Gatilho:</strong> <code>fn_enqueue_class_delta_job</code>, que funde o evento no job <code>pending</code> da turma com <code>FOR UPDATE</code>. Salvar já é o disparo: o console não chama a API.</p>
+</li>
+<li>
+<p><strong>Worker:</strong> <code>personalizacao_jobs_loop</code> reivindica job <code>pending</code>, <code>partial</code> vencido ou <code>processing</code> parado e cria os targets (tópico × perfil × mídia). O target termina <code>completed</code> ou <code>failed</code>, com nova tentativa até o máximo.</p>
+</li>
+<li>
+<p><strong>Microsserviço:</strong> recebe <code>POST /api/personalizar</code> (assíncrono), chama o BrainHexPDF por <code>POST /api/v1/render-and-store</code> e grava em <code>conteudo_personalizado.materiais</code> por <code>mergePersonalizacaoMateriais</code>, com <code>revisao</code> por material.</p>
+</li>
+<li>
+<p><strong>Falas do boss:</strong> a API as gera com o Gemini só para os perfis com batalha, e só se o <code>source_hash</code> mudou.</p>
+</li>
+<li>
+<p><strong>Aprovação:</strong> o professor decide pela RPC <code>personalizacao_decidir</code>; o aviso de material novo sai na aprovação, não na geração.</p>
+</li>
+<li>
+<p><strong>Deduplicação:</strong> <code>source_hash</code> inclui <code>_PERSONALIZACAO_PIPELINE_VERSION</code>. Hash igual não gera de novo.</p>
+</li>
+<li>
+<p><strong>Kinds de job:</strong> <code>class_delta_sync</code>, <code>student_enrollment</code>, <code>class_theme_sync</code>, <code>full_class_sync</code>, <code>student_cleanup</code>, <code>manual_retry</code>, <code>manual_profile_generate</code>, <code>manual_profile_generate_all</code>. Os manuais furam o circuit breaker.</p>
+</li>
+<li>
+<p><strong>Sem cota de TTS:</strong> o alvo vai direto para <code>failed</code>. Reprocessar retoma só as partes de áudio que faltam.</p>
+</li>
+<li>
+<p><strong>Fallback:</strong> se o microservice não responder, o <code>MultiOutputPipeline</code> em Python gera o material.</p>
+</li>
+<li>
+<p><strong>Quais perfis (11/11, <code>20261111_01</code>, #1107):</strong> a base é gerada para os perfis que algum aluno da turma tem como representativo, pela regra única do vetor (<code>app_perfis_representativos</code>). Antes, era o 1º e o 2º de cada aluno, inclusive o 2º com afinidade 0, e nunca o 3º representativo.</p>
+</li>
+<li>
+<p><strong>Antes de chegar ao aluno (10 e 11/11):</strong> o material gerado nasce <code>pendente</code> e só aparece ao aluno depois que o professor aprova no console (<code>personalizacao_decidir</code>, #1100). Tópico novo nasce em rascunho e só é visto quando o professor publica (#1102). O aviso de material novo sai na aprovação, não no fim da geração.</p>
+</li>
+<li>
+<p><strong>Código:</strong></p>
 <ul>
 <li><code>api/app/services/personalizacao_jobs.py</code></li>
 <li><code>api/app/services/media_agents.py</code></li>
@@ -115,7 +136,7 @@
   Al-&gt;&gt;APP: abre o tópico
   APP-&gt;&gt;DB: SELECT conteudo_personalizado&lt;br/&gt;(turma × tópico × perfil dominante, RLS)
   APP-&gt;&gt;DB: personalizacao_sugestao da turma (ordem aconselhada)&lt;br/&gt;a do tópico vem da API: GET /personalizar/sugestao
-  Note over APP: ordem fixa dos formatos, igual para todos;&lt;br/&gt;só a sugestão reordena (desde 25/11)
+  Note over APP: ordem fixa dos formatos, igual para todos:&lt;br/&gt;só a sugestão reordena (desde 25/11)
   APP-&gt;&gt;EF: POST com JWT → link curto assinado (u, exp, sig)
   APP-&gt;&gt;EF: GET ?path&amp;u&amp;exp&amp;sig
   EF-&gt;&gt;R2: URL pré-assinada
@@ -140,38 +161,54 @@
 </ul>
 <h2 id="p5--p6--telemetria-análise-e-grafo-adaptativo">P5 + P6 — Telemetria, análise e grafo adaptativo</h2>
 <figure class="diagrama" id="diagrama-6"><div class="area"><pre class="mermaid">sequenceDiagram
-  autonumber
   participant APP as App
-  participant API as API · POST /telemetria/lotes
-  participant DB as Postgres
-  participant W as API · analise_fila_loop
-  participant PL as LinearAnalysisPipeline
-  participant G as graph_ephemeral (LangGraph)
+  participant API as API (lotes)
+  participant DB as Banco
+  participant AN as API (análise)
 
   loop a cada ~60 s de estudo
-    APP-&gt;&gt;APP: fecha o lote (dwell/active/idle, toques, scroll, sinais)
+    Note over APP: fecha o lote: tempos,&lt;br/&gt;toques, rolagem, sinais
     alt API alcançável
-      APP-&gt;&gt;API: lote
-      API-&gt;&gt;DB: telemetria_lotes (via=api)
-    else rede, timeout, 4xx/5xx
-      APP-&gt;&gt;DB: INSERT direto (via=direta, fallback_motivo)
+      APP-&gt;&gt;API: envia o lote
+      API-&gt;&gt;DB: grava (via = api)
+    else rede, prazo ou erro
+      APP-&gt;&gt;DB: grava direto (via = direta)
     end
   end
-  DB-&gt;&gt;DB: gatilho telemetria_resolver_entidade → time_metric_entries&lt;br/&gt;gatilho trailup_sync_tempo_da_telemetria → tempo_gasto_min
-  DB-&gt;&gt;DB: gatilho trg_telemetria_lotes_enfileira_analise
-  W-&gt;&gt;DB: fn_telemetria_analise_reivindicar
-  W-&gt;&gt;PL: run(lote)
-  PL-&gt;&gt;PL: 1 emoção · 2 leitura (WPM por active_sec) · 3 interação&lt;br/&gt;4 desempenho (+ M2) · 5 atenção · 6 decisão
-  PL-&gt;&gt;G: ainvoke(estado com emoção, atenção, decisão)
-  G-&gt;&gt;G: supervisor → especialistas → executor
-  G-&gt;&gt;DB: ia_decision_logs, intervencoes, notificacoes_ia,&lt;br/&gt;aluno_mental_state_history, ai_patch …
-  W-&gt;&gt;DB: sai da fila (ou fn_telemetria_analise_falhou → nova tentativa)
-  APP-&gt;&gt;APP: usePersonalizationRefresh: ação casa com&lt;br/&gt;refresh_policy.trigger_actions → pede novo ciclo
+  Note over DB: gatilhos: tempo de estudo&lt;br/&gt;e fila de análise
+  AN-&gt;&gt;DB: reivindica o lote
+  Note over AN: seis estágios: emoção,&lt;br/&gt;leitura, interação,&lt;br/&gt;desempenho, atenção,&lt;br/&gt;decisão
+  Note over AN: grafo LangGraph:&lt;br/&gt;supervisor, especialistas,&lt;br/&gt;executor
+  AN-&gt;&gt;DB: decisões, intervenções,&lt;br/&gt;avisos, estado de estudo
+  AN-&gt;&gt;DB: tira o lote da fila&lt;br/&gt;(ou nova tentativa)
+  Note over APP: ação prevista na&lt;br/&gt;política pede novo ciclo
 </pre></div><figcaption><span>Diagrama 6</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>Nomes no código:</p>
 <ul>
-<li><strong>Fechamento da sessão:</strong> é local e imediato (<code>cicloSessao.ts</code>). Só o envio do último lote espera a fila.</li>
-<li><strong>Lote no worker:</strong> chega sem o frame da câmera, porque o lote gravado não guarda rosto. A emoção por imagem (YuNet + FER+) só roda no envio direto pela API.</li>
-<li><strong>Turma retida pelo estudo:</strong> o grafo roda só emoção, perfil e intervenção.</li>
+<li>
+<p><strong>Envio:</strong> <code>POST /api/v1/telemetria/lotes</code> grava em <code>telemetria_lotes</code> com <code>via = api</code>; sem a API (rede, prazo, 4xx/5xx), o app grava direto com <code>via = direta</code> e <code>fallback_motivo</code>.</p>
+</li>
+<li>
+<p><strong>Gatilhos:</strong> <code>telemetria_resolver_entidade</code> (entradas de tempo), <code>trailup_sync_tempo_da_telemetria</code> (<code>tempo_gasto_min</code>) e <code>trg_telemetria_lotes_enfileira_analise</code>.</p>
+</li>
+<li>
+<p><strong>Análise:</strong> <code>analise_fila_loop</code> reivindica por <code>fn_telemetria_analise_reivindicar</code> e roda o <code>LinearAnalysisPipeline</code> (a leitura mede WPM por <code>active_sec</code>; o desempenho pode usar o M2). Depois chama o <code>graph_ephemeral</code>.</p>
+</li>
+<li>
+<p><strong>Gravações:</strong> <code>ia_decision_logs</code>, <code>intervencoes</code>, <code>notificacoes_ia</code>, <code>aluno_mental_state_history</code> e <code>ai_patch</code>. A falha vai para <code>fn_telemetria_analise_falhou</code>, que agenda nova tentativa.</p>
+</li>
+<li>
+<p><strong>Novo ciclo:</strong> <code>usePersonalizationRefresh</code>, quando a ação do aluno casa com <code>refresh_policy.trigger_actions</code>.</p>
+</li>
+<li>
+<p><strong>Fechamento da sessão:</strong> é local e imediato (<code>cicloSessao.ts</code>). Só o envio do último lote espera a fila.</p>
+</li>
+<li>
+<p><strong>Lote no worker:</strong> chega sem o frame da câmera, porque o lote gravado não guarda rosto. A emoção por imagem (YuNet + FER+) só roda no envio direto pela API.</p>
+</li>
+<li>
+<p><strong>Turma retida pelo estudo:</strong> o grafo roda só emoção, perfil e intervenção.</p>
+</li>
 </ul>
 <h2 id="p7--ciclo-de-personalização-por-aluno">P7 — Ciclo de personalização por aluno</h2>
 <figure class="diagrama" id="diagrama-7"><div class="area"><pre class="mermaid">sequenceDiagram

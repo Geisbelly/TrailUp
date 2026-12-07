@@ -7,21 +7,28 @@
 <p>As contagens entre parênteses são de produção, em 04/11/2026.</p>
 <h2 id="61-job-de-geração-personalizacao_jobs">6.1 Job de geração (<code>personalizacao_jobs</code>)</h2>
 <figure class="diagrama" id="diagrama-1"><div class="area"><pre class="mermaid">stateDiagram-v2
-  [*] --&gt; pending: gatilho do banco ou pedido manual
-  pending --&gt; pending: nova edição da turma funde no mesmo job
-  pending --&gt; processing: worker reivindica
-  processing --&gt; processing: parado além do limite → reivindicado de novo
-  processing --&gt; completed: nenhum alvo falhou nem ficou pendente
-  processing --&gt; partial: alvo pendente, ou parte falhou
-  processing --&gt; failed: todo alvo processado falhou
-  partial --&gt; processing: após partial_retry_delay_sec
+  [*] --&gt; pending: gatilho ou&lt;br/&gt;pedido manual
+  pending --&gt; processing: worker&lt;br/&gt;reivindica
+  processing --&gt; completed: nenhum alvo&lt;br/&gt;falhou ou pendente
+  processing --&gt; partial: pendente ou&lt;br/&gt;parte falhou
+  processing --&gt; failed: todo alvo&lt;br/&gt;falhou
+  partial --&gt; processing: após o&lt;br/&gt;intervalo
   completed --&gt; [*]
   failed --&gt; [*]
+  note right of pending
+    Nova edição da turma
+    funde no mesmo job.
+  end note
+  note left of processing
+    Parado além do limite,
+    é reivindicado de novo.
+  end note
   note right of failed
-    Um pedido manual (manual_retry) cria job novo
+    manual_retry cria job novo
     e retoma só o que falhou.
   end note
 </pre></div><figcaption><span>Diagrama 1</span><button class="ampliar" type="button">ampliar</button></figcaption></figure>
+<p>A volta de <code>partial</code> para <code>processing</code> espera <code>partial_retry_delay_sec</code>.</p>
 <p>Produção: 79 <code>completed</code>, 16 <code>failed</code>, 4 <code>partial</code>. Regra do fim em <code>personalizacao_jobs.py</code> (<code>final_status</code>).</p>
 <p>Só job <code>pending</code> aceita fusão. Job em <code>processing</code> nunca é reaproveitado, porque o worker já leu o <code>total_targets</code> dele.</p>
 <h2 id="62-alvo-do-job-personalizacao_job_targets">6.2 Alvo do job (<code>personalizacao_job_targets</code>)</h2>
