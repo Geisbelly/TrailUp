@@ -69,7 +69,7 @@ sequenceDiagram
     W->>DB: fecha o alvo
   end
   WEB->>DB: professor aprova
-  Note over DB: gatilho avisa o aluno
+  Note over DB: gatilho avisa o aluno,<br/>ele vê só a versão aprovada,<br/>em tópico publicado
 ```
 
 Nomes no código, para cada passo:
