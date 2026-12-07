@@ -454,7 +454,7 @@ Em produção ainda não há evento de turma nem guilda criados: 0 de cada. [ban
 | Não escreva | Escreva |
 |---|---|
 | "modelos de ML (Random Forest, XGBoost, HMM…) analisam o aluno" | pipeline de seis estágios com regras heurísticas, preparado para modelos treinados; o único modelo treinado em uso é o FER+, para emoção por imagem; o M2 (knowledge tracing, dado externo) está integrado como portão opcional e desligado por padrão (correção de 23/11) |
-| "o RAG recupera evidências para o aluno" | o RAG está implementado e instrumentado, mas não indexado nem em uso; a evidência entra como texto derivado em regras determinísticas |
+| "o RAG recupera evidências para o aluno" | o RAG está implementado e instrumentado, e o corpus foi indexado em 10/11/2026, mas ele não foi usado em sala; a evidência entra como texto derivado em regras determinísticas |
 | "o sistema detecta a emoção do aluno" | o sistema **estima** um estado a partir de imagem (opcional) ou de comportamento; telemetria mede engajamento, não emoção |
 | "o perfil BrainHex determina o melhor formato" | ordenar formatos pelo perfil é hipótese; todos os formatos ficam disponíveis |
 | "questionário BrainHex validado" | adaptação autoral de 32 itens, sem validação local |

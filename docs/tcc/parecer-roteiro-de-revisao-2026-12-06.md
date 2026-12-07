@@ -1462,3 +1462,321 @@ grupos), as métricas, metas e análise (antiga 8.2.5), os componentes medidos e
 
 Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior. Subida como edição direta,
 sem marcas de revisão (o documento está no limite de comentários).
+
+## 17. Conferência das normas (06/12, versão das 16:30 no Drive)
+
+Conferida a versão da rodada 14 contra a NBR 14724, a 10520, a 6023, a 6027 e a 6028. Estava em
+ordem:
+
+- **Citações e referências:** as 105 referências são citadas no texto, e toda citação tem a sua
+  referência (o apud de Polit e Beck leva só Alexandre e Coluci à lista).
+- **Remissões:** todas as que apontam para seção, capítulo ou apêndice (A a N) levam a um lugar que
+  existe.
+- **Quadros e figuras:** os quadros 1–50 e as figuras 1–20 estão em sequência, com legenda acima e
+  Fonte abaixo.
+- **Títulos:** os 94 estão no nível certo e numerados em sequência, todos aparecem no sumário, e cada
+  capítulo e apêndice começa em página nova.
+- **Página:** A4, com margens de 3 e 2 cm, corpo 12 e espaçamento 1,5.
+- **Resumo e Abstract:** 480 e 462 palavras, com as palavras-chave separadas por ponto e vírgula.
+
+Correções aplicadas como edição direta, com o acordo da autora:
+
+- **Quadro 13 – Eventos registrados pela telemetria:** ainda não era citado no texto. Em 5.6, a frase
+  que remete ao Quadro 12 passou a remeter também ao 13.
+- **Referências:** O'DONOVAN foi para antes de OPENAI. A ordem alfabética ignora o apóstrofo.
+- **Fonte:** três parágrafos dos capítulos 5 e 6 estavam em Cardo e passaram para a fonte do resto do
+  texto.
+- **Sumário:** remedido no Docs, 1.5 passou para a página 20 e 8.3 para a 106.
+
+Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior.
+
+## 18. Quadros, 2.9 e Resumo (06/12, noite)
+
+A pedido da autora, três ajustes de clareza:
+
+- **Quadro 1 (Perfis BrainHex):** ganhou a coluna "O que motiva o perfil", e a legenda passou a
+  "Perfis BrainHex: motivação, uso possível no TrailUp e o que não pode ser inferido". A frase da 2.7
+  que listava as motivações ficou só com os nomes traduzidos e remete ao quadro. Ela diz também que
+  cada arquétipo nomeia o que dá prazer ao jogador, e não um modo de aprender.
+- **Outros quadros:** o Quadro 28 (registro da decisão adaptativa) ganhou a coluna "O que registra",
+  e o texto avisa que os nomes dos campos ficam em inglês. No Quadro 38, `engajamento_comportamental`
+  ganhou a tradução entre parênteses.
+- **2.9 (rastreamento do conhecimento):** não ficava claro o que eram os "pesos fixos". Agora o texto
+  diz quais são os quatro parâmetros do modelo de Corbett e Anderson (1995), estimados a partir dos dados.
+  Diz também o que o TrailUp faz de fato: parte do domínio já estimado para o tópico, soma 0,08 a cada
+  acerto e tira 0,07 a cada erro. Esses valores foram fixados no projeto, não estimados. O cálculo
+  ignora chute e descuido e estima o domínio por tópico, e não por habilidade.
+- **Resumo e Abstract:** cada um cabe numa página, com cerca de 380 e 360 palavras. Saíram a menção
+  à SUS e a frase "as estruturas das duas fases já estão implementadas". A aprovação do professor
+  aparece como garantida pelo banco, e a arquitetura cabe num parêntese.
+
+## 19. Afirmações sem explicação (06/12, versões das 20:15 e das 20:22 no Drive)
+
+A autora pediu que a monografia inteira fosse revisada atrás de "declarações sem significado ou
+explicação, como o d", de significados que faltavam e de traduções. Foram cerca de 230 ajustes
+pontuais, quase todos um parêntese ou uma oração curta junto do termo, na primeira vez em que ele aparece:
+
+- **Números estatísticos com o que significam:**
+  - d = 0,54 é "pouco mais de meio desvio-padrão". O 0,76 de VanLehn é a média com o tutor 0,76
+    desvio-padrão acima da média sem ele. O 0,7 dos tutores quer dizer que o aluno mediano passaria
+    a superar cerca de três quartos dos colegas sem tutor.
+  - Em r = 0,22, o r vai de −1 a 1, e 0 é nenhuma relação. O p = 0,043 fica abaixo de 0,05, e o
+    p = 0,031 também. "Estatisticamente significativo" ganhou explicação.
+  - Heterogeneidade de 98,84%, poder de 80%, nível de 5%, intervalo de confiança, intervalo de
+    Wilson e n efetivo de Kish também ganharam explicação.
+  - Recall, acerto@3 e MRR da 7.1 aparecem com o que cada valor quer dizer (por exemplo, 29 das 30
+    perguntas).
+  - AUC e erro de calibração aparecem com a escala. "Só efeitos grandes" agora diz o tamanho: de
+    0,35 a 0,66 desvio-padrão. A correlação de 0,60 do Apêndice E ganhou explicação, e o "n mínimo"
+    do Apêndice N virou "número mínimo de alunos".
+- **Termos em inglês e jargão:** foram traduzidos ou explicados RLS, gatilho, worker, deck, prompt, TTS,
+  grounding, cache, source_hash, pull request, integração contínua, migrações, gradient boosting,
+  EdNet, OULAD, Hexad, Design Thinking, Lean UX, metacognição, prática espaçada, complacência com a
+  automação, "em sombra", preprint, ensaio cruzado e intenção de tratar, entre outros.
+- **Regras do sistema que eram citadas sem conteúdo:**
+  - "perfis representativos": os dois de maior afinidade e qualquer outro com 20 ou mais;
+  - os pesos que convertem os eixos do questionário em perfis: eixo principal com peso 1 e
+    secundários de 0,15 a 0,35;
+  - os valores do estágio de atenção: parte de 0,5, a leitura fluida soma 0,18, a ociosidade tira até
+    0,18 e alternar entre quatro ou mais itens tira 0,08;
+  - o significado de RF04, RF13 e RNF02 onde aparecem fora do Apêndice M.
+
+Os acréscimos levaram o documento de 162 para 167 páginas no LibreOffice. Para voltar ao limite, foram
+cortadas repetições e frases enxutas no fim dos capítulos 2, 3, 7 e 8 e no Apêndice H, onde uma ou
+duas linhas abriam página nova. Nada de conteúdo saiu: dados, números e fontes ficaram. Os principais
+cortes:
+
+- **7.2:** a segunda execução dos testes ficou numa frase só.
+- **7.1:** a nova medição de 13/11 ficou mais curta.
+- **8.1, item v:** saiu a repetição do número e da data do PR nº 1234, que continuam na 7.2.
+- **Quadro 2:** três células da coluna População foram encurtadas (o detalhe está no texto da 3.1).
+- **Quadro 1 e Quadro 31:** as células acrescentadas ficaram mais curtas.
+- **3.4:** "a lacuna não é de tipologia" foi juntada à frase final.
+
+Ficaram sem explicação, porque o texto não traz o dado e a explicação teria de ser inventada:
+"desenhada e revista", "evidência de domínio", "conjuntos sensíveis", "Metas, Mistério e Squad",
+"chamadas curtas" (na projeção de custo), "adaptador de visão local" e "transferem a forma"
+[conferir com a autora].
+
+Também foram corrigidas duas pontuações na explicação da AUC da 5.5: uma vírgula solta antes da
+citação do OULAD e a frase "0,5 corresponde ao acaso, e 1, a separar todos os casos".
+
+Tamanho: 163 páginas no LibreOffice, uma a mais que antes das duas rodadas, dentro do limite de 165.
+Não foi medido no Docs. Sumário e listas foram conferidos, sem número de página fora do lugar. A versão
+foi subida como edição direta. A versão das 20:15 está marcada no Drive como "Manter indefinidamente".
+
+## 20. Gemini, Codex e acerto@3 (06/12, versão das 20:51 no Drive)
+
+Feito sobre a versão que a autora subiu às 20:45. Ela tinha sido salva pelo Docs, e os três parágrafos
+em Cardo voltaram à fonte do estilo.
+
+- **4.6:** a autora reescreveu a frase da leitura pelas três lentes. Ela agora cita os dois modelos usados
+  (Claude, da Anthropic, e Gemini, do Google). A autora também pôs vírgulas na definição de T e de C, na
+  fórmula de custo da 4.4.
+- **Codex:** ele aparecia como "Codex (OpenAI)", sem dizer o que é. Na 4.4, "agente de programação"
+  ganhou definição: modelo de linguagem que, a partir de instruções, lê o repositório, escreve código e
+  texto e executa testes. Na 4.7, o Codex aparece como agente de programação da OpenAI, do mesmo tipo
+  do Claude usado no desenvolvimento. No item r da 8.1, "o mesmo agente de IA" passou a dizer qual
+  (o Codex).
+- **acerto@3:** os valores conferem com `docs/rag/avaliacao-retrieval-2026-11-10.md` (0,97 = 29 de 30
+  no total, 0,96 nas 27 respondíveis). A definição na 4.7 passou a dizer o que é o 3: os três primeiros
+  resultados.
+
+Tamanho: 163 páginas no LibreOffice.
+
+## 21. Clareza, diagramas e LangGraph (06/12, versão das 22:11 no Drive)
+
+A autora pediu clareza com profundidade ("é um TCC"): definição na primeira vez em que cada termo
+aparece, "determinístico" explicado e o boss e a mistura do material com versão e canal claros.
+
+- **Definições em linha:**
+  - retenção, regra de fronteira, diagnóstico, estado de estudo, data de corte, plano de personalização,
+    E1 e as cinco partes da validação;
+  - faixas, missões, conquistas, moedas, perfil em uso, modo de estudo, tema de apoio e perfil misto
+    (1º e 2º perfis a menos de 10 pontos);
+  - folga do cronômetro, exigência de aprovação, RAG como uma configuração só da API, tema do mapa,
+    estado negativo, guarda de texto, modo de reforço, executor, selo de bônus e marcos;
+  - ocultação dos recortes com menos de cinco alunos, estrato, pré-registro, finalidade, modo foco,
+    sinais de sobrecarga, piloto e classificador de expressão, entre outros.
+- **Motor determinístico:** dá sempre a mesma sugestão para os mesmos dados (resumo, abstract e 1.5).
+- **Boss e mistura do material:**
+  - a voz do boss está no aplicativo desde a versão 1.0.9 (15/11/2026);
+  - a versão em distribuição e mínima é a 1.0.11, pelo teste fechado da Google Play, pelo arquivo de
+    instalação do site e pela web;
+  - a mistura por conteúdo está na mesma versão, desligada por uma chave de configuração no banco.
+- **Ferramentas:** um parágrafo novo no capítulo 5 apresenta LangChain, LangGraph, FastAPI e Pydantic
+  antes do primeiro uso. Expo e React Native ganharam o que cada um faz.
+- **Diagramas:** as Figuras 1, 2, 8 e 19 foram trocadas pelas versões da `main` (Figura 1 com o RAG
+  indexado). As Figuras 2, 4, 5, 9 e 20 mudaram de posição para não deixar página meio vazia.
+- **Compensação:** os acréscimos levaram o documento a 169 páginas. Para voltar a 165, saíram
+  repetições nos capítulos 1, 5 e 7: 1.8 sem a definição de DSR, LTI e menores; conferência da versão,
+  disponibilidade, enquadramento integrativo, emoção e erro de comissão; três modelos, ML, gabarito,
+  limitações da LGPD e incidentes.
+
+Tamanho: 165 páginas no LibreOffice.
+
+## 22. Quadros conferidos com o sistema (06/12, versões das 22:26 e das 22:37 no Drive)
+
+Os 50 quadros foram conferidos contra a `main` (dfa34000) e, onde o código não bastava, contra o banco de
+produção, só para leitura. Quinze foram corrigidos:
+
+- **Quadro 7:** cinco partes com o Guia; Economia ajusta moedas, loja e metas e acompanha o fundo da turma.
+- **Quadro 11:** TTS gemini-3.1-flash-tts-preview, com o 2.5 de reserva; imagem gemini-3.1-flash-image.
+- **Quadros 12, 14, 15 e 17:** toque e rolagem; cadastro no site, trilha de tópicos e ranks da turma;
+  expressão; progresso.
+- **Quadro 18:** o modo de cuidado tem termo próprio. O armazenamento ficou correto: a mídia gerada e o
+  arquivo da pesquisa vão ao R2, e arquivos do professor, fotos e molduras ficam no Storage do Supabase.
+- **Quadro 25:** 75 diagramas, 78 casos de uso, 203 tabelas e 22 fluxos (a seção 4.9 também diz 78).
+- **Quadro 26:** consentimento pedido no app, no primeiro acesso.
+- **Quadros 28, 29 e 31:**
+  - registro da decisão com os campos propostos, e o sistema grava só parte deles;
+  - "Parcial" e "sempre devolve resultados";
+  - o Guardião tenta o RAG antes do Gemini, mas em produção toda busca deu erro 429.
+- **Quadro 49:** o console não tem medida por aba, e da sessão do professor só se sabem o início e o fim.
+- **Voz do Guardião:** não existe voz de reserva na OpenAI desde o nº 1031. O CLAUDE.md foi corrigido
+  no nº 1244.
+
+Na versão das 22:37, a nota do Quadro 32 entrou no parágrafo de abertura do Apêndice I. Ela diz de onde
+vêm as linhas, quem as compilou e o que se resolveu depois:
+- a indexação e a medição do RAG fecharam as pendências dos nº 878 e 948;
+- oito migrações chegaram ao banco de produção;
+- seguem pendentes a coorte, a qualidade das respostas do RAG e a busca na sugestão.
+
+Ficou para a autora: não dá para verificar pelo banco qual analisador de emoção roda em produção (Quadros 9
+e 10), porque isso depende de uma variável do Dokploy.
+
+Tamanho: 165 páginas no LibreOffice.
+
+## 23. Enxugamento sem perder explicação (06/12, versão das 23:07 no Drive)
+
+A autora pediu uma análise para diminuir páginas "tirando as redundâncias sem tirar as explicações que
+o TCC exige". Quatro leituras, uma por bloco (pré-texto e capítulos 1 a 4, capítulo 5, capítulos 6 a 9
+e apêndices), propuseram cortes, e a autora escolheu a opção B: os cortes sem risco no corpo e as
+fusões de apêndices.
+
+**Apêndices, de 14 para 10.** A numeração dos quadros não mudou, porque os apêndices absorvidos não
+tinham quadro. As letras mudaram em todas as remissões, menos dentro do Quadro 33, que segue as letras da
+data.
+
+| Antes | Agora |
+|---|---|
+| A + K (artefatos do Projeto de UX numa frase, com o acesso pela autora) | A |
+| B | B |
+| C + D (intervenções e registro da decisão, numa página) | C |
+| F (checklist do RAG) | D |
+| H (o que o trabalho afirma) | E |
+| I (pull requests) | F |
+| J (declaração de IA) | G |
+| L (Evidence Base) | H |
+| M (requisitos) | I |
+| N + E + G (protocolo, com o plano estatístico e o roteiro do piloto) | J |
+
+- **Plano estatístico no protocolo:** foram junto as definições do intervalo de Wilson e do n efetivo de
+  Kish, o motivo de não dividir a amostra em sete grupos e a explicação da correlação de 0,60.
+- **Roteiro do piloto:** virou um parágrafo, que mantém a escolha de tópicos e perfis com os professores.
+- **Apêndice H (antigo L):**
+  - saiu o exemplo hipotético de consulta, porque a 6.8 já traz um exemplo real (a GS-19);
+  - as duas aberturas viraram uma só;
+  - foi corrigida a contradição sobre a planilha: ela registra a identificação e a decisão, mas não o
+    motivo, e o ¶ da 4.6 agora fala do registro previsto.
+- **Quadros e colunas:**
+  - Quadros 28, 32, 33 e 40: novas larguras de coluna;
+  - Quadro 32: as colunas "Pull request" e "Data" viraram uma só, e a fonte ficou curta, porque a
+    abertura do apêndice já diz a origem das linhas;
+  - Quadro 41: saiu a linha que só remetia ao Quadro 11.
+
+**Corpo, cerca de 150 linhas.**
+- **Capítulos 1 a 4:**
+  - a cautela com o BrainHex, dita quatro vezes na 2.7, ficou numa só;
+  - saíram as repetições de Carvalho et al. (2026), de Chrysafiadi e Virvou (2013), da ética e da técnica
+    da pesquisa de UX;
+  - fase 1 e fase 2 agora são definidas antes do primeiro uso.
+- **Capítulo 5:**
+  - saiu texto que repetia os Quadros 8, 15 e 16;
+  - múltipla escolha e verdadeiro ou falso viraram uma linha só;
+  - "salvar já enfileira" deixou de aparecer três vezes;
+  - a câmera desligada aparece em três lugares, e não mais em sete;
+  - saíram glosas de termos já definidos (a primeira ocorrência ficou).
+- **Capítulos 6 a 9:** saíram as aberturas e as conclusões das QP que repetiam as seções, os limites
+  repetidos e "10 de novembro" repetido. As citações foram mantidas, inclusive Raudenbush e Liu, que
+  seguem no protocolo.
+- **Fim de capítulo:** cortes pequenos recolheram as linhas que abriam página nova no fim dos
+  capítulos 3, 5 e 6.
+
+Todas as citações continuam no texto: três só mudaram de lugar.
+
+**Ficou para a autora decidir:**
+- remover o Quadro 10 (exige renumerar os Quadros 11 a 50);
+- remover o checklist do RAG (Apêndice D);
+- tirar linhas de catálogo do Quadro 32;
+- cortar os percentuais de custo do ¶0442 e a frase de princípio "o professor permanece como agente".
+
+Tamanho: 154 páginas no LibreOffice, contra 165, e cerca de 166 no Docs, contra 176. O número do Docs é
+estimado pela altura da rolagem dividida pela altura da página, sem tocar no texto. O sumário no arquivo
+traz a paginação do LibreOffice.
+
+## 24. Custos, Quadro 32 e larguras (06/12, versão das 23:54 no Drive)
+
+Rodada aprovada pela autora a partir das decisões que tinham ficado em aberto na seção 23.
+
+- **Custos do §5.3:** saíram "menos de um quinto", 15% e 44%. A frase agora diz só a conta de
+  materiais (no máximo 14 por perfil contra 80 por aluno, numa turma de 40 alunos com dois tópicos por
+  mês) e manda o leitor à seção 7.5, onde está a projeção em reais. O número não aparece mais em dois
+  lugares.
+- **Quadro 32:**
+  - saíram só as linhas nº 901 e nº 911, que não sustentam nada no texto;
+  - as linhas nº 636, nº 710 e nº 892 também estavam na lista de corte, mas voltaram, porque são a
+    evidência de afirmações do corpo: os 8 participantes (Quadro 16), o nome que não vai aos prompts
+    (Quadro 18) e os estilos de aprendizagem (conclusão).
+- **Larguras:** os Quadros 36 e 39 ganharam colunas novas, e o Apêndice H passou de 13 para 12 páginas.
+- **Apêndice D (checklist do RAG):** continua onde estava. Movê-lo para dentro do H não economizaria
+  página, porque o H já ocupa 84% da última página, e ainda quebraria a ordem dos Quadros 29 a 39.
+- **Quadro 10 e a frase "o professor permanece como agente":** não foram mexidos. Ainda dependem da
+  autora.
+
+A numeração dos quadros e as remissões não mudaram. Tamanho: 153 páginas no LibreOffice, contra 154 na
+rodada 23.
+
+## 25. Quadro 10 e repetições dos capítulos 7 a 9 (07/12, versão das 00:08 no Drive)
+
+Rodada aprovada pela autora ("pode tirar e seguir"), depois de ela ver no Drive que a rodada 24 só tinha
+tirado uma página.
+
+- **Quadro 10 (modelos treinados e situação de cada um):**
+  - saiu, com a frase que remetia a ele;
+  - os três modelos continuam descritos no texto da 5.5 e no item a) das limitações;
+  - os Quadros 11 a 50 viraram 10 a 49: o número das legendas, as remissões do texto e a lista de quadros
+    foram atualizados juntos. No PDF, a sequência vai de 1 a 49 sem buraco.
+- **"O professor permanece como agente da decisão pedagógica…":** o parágrafo saiu. A mesma ideia está
+  na 2.11, no 5.3 e na conclusão.
+- **Capítulo 7:**
+  - na abertura, saíram "todos os números têm data" e "a validação e os resultados pedagógicos não
+    foram investigados", que já estão no item k das limitações e na 7.3;
+  - a explicação das fragilidades dos três estudos discordantes ficou numa frase;
+  - a repetição da medição de 13/11 ficou numa frase;
+  - os testes pulados da API ficaram numa frase;
+  - saíram a frase do resultado sobre o tipo de jogador que a 7.5 repete, o fecho da 7.4 que repetia a
+    abertura, a migração não conferida em produção e o fecho da discussão que repetia a coluna
+    "Relação" do Quadro 20;
+  - o Quadro 20 ganhou largura na coluna "Achado" (1760 → 2900), que alongava a tabela.
+- **Capítulo 8:**
+  - saiu o parágrafo de abertura da 8.2 que listava as subseções;
+  - a revisão da checagem sem apoio, descrita na 8.2.2 e na 8.2.4, ficou só na 8.2.4, com os critérios;
+  - Bastani et al. (2025) e Pankiewicz e Baker (2024) ficaram numa frase, com a remissão à seção 3.3;
+  - saíram os itens das limitações sobre testes de ponta a ponta (já na 7.2) e sobre indicadores de
+    operação (já no item f). As letras seguintes foram atualizadas, e a remissão "item n" do 7.1 virou
+    "item m";
+  - também saíram a informação ao participante (repetida na 8.2.6), a leitura do tempo ativo (já na E3
+    do Quadro 21) e a frase sobre análise multimodal da 8.3.
+- **Capítulo 9:**
+  - saíram três frases repetidas: a síntese do caminho do trabalho, a aprovação no banco (já na síntese)
+    e "um sistema assim diz ao professor…";
+  - "Nele" virou "Num sistema assim", porque a frase de referência saiu;
+  - a conclusão continua respondendo às quatro QP.
+- **Parágrafos vazios:** saíram dois, um depois da Justificativa e outro no meio das Referências.
+
+Nenhuma citação saiu do texto. Tamanho: 151 páginas no LibreOffice, contra 153, e cerca de 164 no Docs,
+contra cerca de 166, medido pela altura da rolagem dividida pela altura da página, sem tocar no texto.
+
+**Ficou para a autora decidir:** os Quadros 35 a 38 do Apêndice H (cerca de 10 páginas de transcrição
+do repositório) e o Quadro 31 do Apêndice F (6 páginas).

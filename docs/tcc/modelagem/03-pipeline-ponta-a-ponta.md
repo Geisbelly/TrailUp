@@ -1,9 +1,11 @@
 # 3. Pipeline de ponta a ponta
 
+Procedência: código da `main` do Lab em `55d55fa4` e banco de produção (`liatqwotsiphjmnjenwu`) consultado só para leitura, ambos em 06/12/2026.
+
 O ciclo inteiro, do cadastro ao material adaptado e de volta à análise:
 
 ```mermaid
-flowchart LR
+flowchart TB
   P1["P1 Cadastro<br/>e perfil BrainHex"] --> P2["P2 Matrícula"]
   P0["P0 Professor<br/>monta a trilha"] --> P3
   P2 --> P3["P3 Geração da<br/>base por perfil"]
@@ -34,6 +36,7 @@ flowchart LR
   P18["P18 Diagnóstico<br/>do tópico"] --> P4["P4 Estudo"]
   P4 --> P19["P19 Estudo de efetividade<br/>e métricas"]
   P20["P20 Monitor e<br/>marca de deploy"]
+  P21["P21 Desafios<br/>gerados sozinhos"] --> P14
   P12["P12 Notificações"]
   P13["P13 Privacidade"]
 ```
@@ -46,36 +49,36 @@ Cada etapa abaixo traz o diagrama de sequência e onde está no código.
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  actor Prof as Professor
   participant WEB as Console
-  participant DB as Postgres
-  participant W as API · personalizacao_jobs_loop
-  participant MS as microservice
+  participant DB as Banco
+  participant W as API (worker)
+  participant MS as Microsserviço
   participant PDF as BrainHexPDF
-  participant GEM as Gemini
-  participant R2 as R2
 
-  Prof->>WEB: salva tópico/conteúdo/atividade/questão/card
-  WEB->>DB: INSERT/UPDATE (RLS do professor)
-  DB->>DB: gatilho fn_enqueue_class_delta_job<br/>funde no job pending da turma (FOR UPDATE)
-  Note over DB: sem chamada à API: salvar já é o disparo
+  WEB->>DB: professor salva o tópico
+  Note over DB: gatilho enfileira o job,<br/>fundindo-o ao pendente
   loop a cada ciclo do worker
-    W->>DB: reivindica job pending / partial vencido / processing parado
-    W->>DB: cria targets: tópico × perfil (7) × mídia
-    W->>MS: POST /api/personalizar (assíncrono)
-    MS->>GEM: texto por perfil (assinatura editorial)
-    MS->>GEM: TTS com a voz do Guardião
-    MS->>PDF: POST /api/v1/render-and-store
-    PDF->>GEM: deck
-    PDF->>R2: HTML da apresentação
-    MS->>R2: áudio e arquivos
-    MS->>DB: mergePersonalizacaoMateriais → conteudo_personalizado.materiais<br/>(revisao por material)
-    W->>GEM: falas do boss (só perfis com batalha, se o source_hash mudou)
-    W->>DB: target completed / failed (retry até max) · contadores do job
+    W->>DB: reivindica o job
+    W->>DB: cria os alvos:<br/>tópico × perfil × mídia
+    W->>MS: pede a base do perfil
+    Note over MS: com o Gemini: texto<br/>(assinatura editorial) e<br/>áudio (voz do Guardião)
+    MS->>PDF: pede a apresentação
+    Note over PDF: com o Gemini:<br/>deck e HTML
+    Note over MS,PDF: arquivos gravados<br/>no Cloudflare R2
+    MS->>DB: grava os materiais<br/>(revisão por material)
+    W->>DB: fecha o alvo
   end
-  DB->>DB: gatilho trg_conteudo_personalizado_novo_material<br/>→ notificacoes_enfileirar_evento
+  WEB->>DB: professor aprova
+  Note over DB: gatilho avisa o aluno
 ```
+
+Nomes no código, para cada passo:
+
+- **Gatilho:** `fn_enqueue_class_delta_job`, que funde o evento no job `pending` da turma com `FOR UPDATE`. Salvar já é o disparo: o console não chama a API.
+- **Worker:** `personalizacao_jobs_loop` reivindica job `pending`, `partial` vencido ou `processing` parado e cria os targets (tópico × perfil × mídia). O target termina `completed` ou `failed`, com nova tentativa até o máximo.
+- **Microsserviço:** recebe `POST /api/personalizar` (assíncrono), chama o BrainHexPDF por `POST /api/v1/render-and-store` e grava em `conteudo_personalizado.materiais` por `mergePersonalizacaoMateriais`, com `revisao` por material.
+- **Falas do boss:** a API as gera com o Gemini só para os perfis com batalha, e só se o `source_hash` mudou.
+- **Aprovação:** o professor decide pela RPC `personalizacao_decidir`; o aviso de material novo sai na aprovação, não na geração.
 
 - **Deduplicação:** `source_hash` inclui `_PERSONALIZACAO_PIPELINE_VERSION`. Hash igual não gera de novo.
 - **Kinds de job:** `class_delta_sync`, `student_enrollment`, `class_theme_sync`, `full_class_sync`, `student_cleanup`, `manual_retry`, `manual_profile_generate`, `manual_profile_generate_all`. Os manuais furam o circuit breaker.
@@ -127,9 +130,9 @@ sequenceDiagram
   participant R2 as R2
 
   Al->>APP: abre o tópico
-  APP->>DB: SELECT conteudo_personalizado<br/>(turma × tópico × perfil dominante, RLS)
+  APP->>DB: SELECT conteudo_personalizado<br/>(turma × tópico × perfil ativo,<br/>a RLS entrega só o aprovado)
   APP->>DB: personalizacao_sugestao da turma (ordem aconselhada)<br/>a do tópico vem da API: GET /personalizar/sugestao
-  Note over APP: ordem fixa dos formatos, igual para todos;<br/>só a sugestão reordena (desde 25/11)
+  Note over APP: ordem fixa dos formatos, igual para todos:<br/>só a sugestão reordena (desde 25/11)
   APP->>EF: POST com JWT → link curto assinado (u, exp, sig)
   APP->>EF: GET ?path&u&exp&sig
   EF->>R2: URL pré-assinada
@@ -143,7 +146,8 @@ sequenceDiagram
 
 - **Exigência do link assinado:** `GATEWAY_EXIGE_LINK_ASSINADO=true` desde 04/11. Link sem assinatura recebe 401.
 - **Leitura de servidor:** API e microservice não têm sessão de usuário, então pedem o link no mesmo `POST` com a chave de serviço (#974). O `GET` segue sem cabeçalho, e a chave não acompanha o redirecionamento até o R2.
-- **Limite atual:** o app 1.0.6, que está na Play Store, não pede link e fica sem a mídia do gateway até a 1.0.7 ser publicada.
+- **Versão do app:** a versão mínima em produção é a 1.0.11 (`app_config.app_versao_minima`, lida em 06/12/2026); app abaixo dela é mandado atualizar.
+- **Perfil do material:** é o perfil ativo, que o aluno escolhe entre os representativos (`perfisSelecionaveisDoAluno`). A mistura de material por conteúdo existe e está `desligada` em produção (`app_config.mistura_material`).
 - **Código:**
   - `mobile/src/context/TrilhaContext.tsx`
   - `mobile/src/utils/linkDoGateway.ts`
@@ -153,34 +157,36 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-  autonumber
   participant APP as App
-  participant API as API · POST /telemetria/lotes
-  participant DB as Postgres
-  participant W as API · analise_fila_loop
-  participant PL as LinearAnalysisPipeline
-  participant G as graph_ephemeral (LangGraph)
+  participant API as API (lotes)
+  participant DB as Banco
+  participant AN as API (análise)
 
   loop a cada ~60 s de estudo
-    APP->>APP: fecha o lote (dwell/active/idle, toques, scroll, sinais)
+    Note over APP: fecha o lote: tempos,<br/>toques, rolagem, sinais
     alt API alcançável
-      APP->>API: lote
-      API->>DB: telemetria_lotes (via=api)
-    else rede, timeout, 4xx/5xx
-      APP->>DB: INSERT direto (via=direta, fallback_motivo)
+      APP->>API: envia o lote
+      API->>DB: grava (via = api)
+    else rede, prazo ou erro
+      APP->>DB: grava direto (via = direta)
     end
   end
-  DB->>DB: gatilho telemetria_resolver_entidade → time_metric_entries<br/>gatilho trailup_sync_tempo_da_telemetria → tempo_gasto_min
-  DB->>DB: gatilho trg_telemetria_lotes_enfileira_analise
-  W->>DB: fn_telemetria_analise_reivindicar
-  W->>PL: run(lote)
-  PL->>PL: 1 emoção · 2 leitura (WPM por active_sec) · 3 interação<br/>4 desempenho (+ M2) · 5 atenção · 6 decisão
-  PL->>G: ainvoke(estado com emoção, atenção, decisão)
-  G->>G: supervisor → especialistas → executor
-  G->>DB: ia_decision_logs, intervencoes, notificacoes_ia,<br/>aluno_mental_state_history, ai_patch …
-  W->>DB: sai da fila (ou fn_telemetria_analise_falhou → nova tentativa)
-  APP->>APP: usePersonalizationRefresh: ação casa com<br/>refresh_policy.trigger_actions → pede novo ciclo
+  Note over DB: gatilhos: tempo de estudo<br/>e fila de análise
+  AN->>DB: reivindica o lote
+  Note over AN: seis estágios: emoção,<br/>leitura, interação,<br/>desempenho, atenção,<br/>decisão
+  Note over AN: grafo LangGraph:<br/>supervisor, especialistas,<br/>executor
+  AN->>DB: decisões, intervenções,<br/>avisos, estado de estudo
+  AN->>DB: tira o lote da fila<br/>(ou nova tentativa)
+  Note over APP: ação prevista na<br/>política pede novo ciclo
 ```
+
+Nomes no código:
+
+- **Envio:** `POST /api/v1/telemetria/lotes` grava em `telemetria_lotes` com `via = api`; sem a API (rede, prazo, 4xx/5xx), o app grava direto com `via = direta` e `fallback_motivo`.
+- **Gatilhos:** `telemetria_resolver_entidade` (entradas de tempo), `trailup_sync_tempo_da_telemetria` (`tempo_gasto_min`) e `trg_telemetria_lotes_enfileira_analise`.
+- **Análise:** `analise_fila_loop` reivindica por `fn_telemetria_analise_reivindicar` e roda o `LinearAnalysisPipeline` (a leitura mede WPM por `active_sec`; o desempenho pode usar o M2). Depois chama o `graph_ephemeral`.
+- **Gravações:** `ia_decision_logs`, `intervencoes`, `notificacoes_ia`, `aluno_mental_state_history` e `ai_patch`. A falha vai para `fn_telemetria_analise_falhou`, que agenda nova tentativa.
+- **Novo ciclo:** `usePersonalizationRefresh`, quando a ação do aluno casa com `refresh_policy.trigger_actions`.
 
 - **Fechamento da sessão:** é local e imediato (`cicloSessao.ts`). Só o envio do último lote espera a fila.
 - **Lote no worker:** chega sem o frame da câmera, porque o lote gravado não guarda rosto. A emoção por imagem (YuNet + FER+) só roda no envio direto pela API.
@@ -264,22 +270,39 @@ sequenceDiagram
   actor Al as Aluno
   participant APP as App
   participant API as API · POST /personalizar/chat
-  participant LLM as LLMService
-  participant M as Gemini (ou OpenAI + file_search com RAG)
+  participant M as Gemini (ou OpenAI + RAG)
   participant DB as Postgres
 
   Al->>APP: mensagem
-  APP->>API: mensagem + histórico (6) + escopo
-  API->>API: portão de idade (403 para menor)
-  API->>DB: conteúdo do tópico, questões e cards
-  API->>API: separa o gabarito e o verso dos cards (só as guardas veem)
-  API->>LLM: mentor_personalizacao_chat.txt + guia_do_app
-  LLM->>M: saída estruturada
-  M-->>LLM: reply, destinos, ações
-  LLM->>LLM: checar_vazamento_de_gabarito (texto), checar_vazamento_por_decisao<br/>(gemini-decision-1) e checar_grounding_chat com o gabarito (fallback se violar)
-  API->>DB: ia_decision_logs (conversa cifrada em repouso)
-  API-->>APP: reply em seções + destinos válidos do app
+  APP->>API: mensagem + histórico + escopo
+  API->>API: sinal de risco?<br/>texto do CVV vai junto
+  API->>API: modo restrito ou menor:<br/>403, sem modelo
+  alt pergunta de navegação
+    API->>API: texto fixo, sem modelo
+  else
+    API->>DB: tópico, questões, cards,<br/>memória e gostos do aluno
+    API->>API: separa o gabarito<br/>(só as guardas veem)
+    API->>M: saída estruturada<br/>(RAG falhou: Gemini)
+    M-->>API: resposta e registro
+    API->>API: três guardas
+    opt nenhuma resposta válida
+      API->>API: reserva presa ao tópico
+    end
+  end
+  API->>DB: log, registro mascarado,<br/>gostos, momento de cuidado
+  API-->>APP: resposta em seções<br/>e destinos do app
 ```
+
+Nomes no código, para cada passo:
+
+- **Risco:** `sinal_de_risco` e `garantir_cvv` (`risco_no_chat.py`) valem antes do modo restrito e do atalho de navegação: é informação de segurança, não IA.
+- **Barreiras:** `modo_restrito.finalidades_permitidas` e `decidir_rota` respondem 403 a quem está no modo restrito e a menor de idade, antes de ler qualquer contexto.
+- **Navegação:** `resposta_sem_modelo` (`respostas_do_guia.py`) responde "onde fica a Loja" com texto fixo. Mensagem com sinal de risco nunca recebe só essa resposta.
+- **Contexto:** `contexto_chat_materia.py` monta o conteúdo do tópico; `memoria_do_guia` vem de `chat_guia_registros`; os gostos vêm de `aluno_preferencias_guia`, só com a coleta ligada.
+- **Provedor:** `use_rag` quando o RAG está configurado, com `sem_rag_se_falhar=True`: o RAG fora do ar não leva à reserva (#1155).
+- **Guardas:** `checar_vazamento_de_gabarito`, `checar_vazamento_por_decisao` (`gemini-decision-1`) e `checar_grounding_chat`, nessa ordem.
+- **Reserva:** `resposta_de_reserva` (`reserva_do_guia.py`), e o log grava `reserva` como provedor.
+- **Gravações:** `ia_decision_logs` (conversa cifrada em repouso), `chat_guia_registros` (o que a pergunta era, mascarado), `aluno_preferencias_guia` e, com o consentimento do cuidado, o momento em `aluno_momento_cuidado`. Cada uma numa transação própria: a que falha não leva a resposta junto.
 
 ## P11 — O professor muda algo que um aluno já viu
 
@@ -325,6 +348,9 @@ sequenceDiagram
   CRON->>DB: notificacoes_conciliar_push (5 min)
   Note over APP: lembrete diário = notificação local,<br/>dispara com o app fechado
 ```
+
+- **Revisão diária x aviso da IA:** quando a IA já sugeriu o aviso do dia, a revisão diária da rotina cede o lugar (`20261121_03`).
+- **Recibo da Expo:** `notificacoes_conciliar_push` pede o recibo de cada ticket, e só o erro de app desinstalado desativa o aparelho (`20261108_02`).
 
 ## P13 — Privacidade: retenção, exclusão e arquivo da pesquisa
 
@@ -535,7 +561,7 @@ sequenceDiagram
   D->>DB: lê o resultado no painel técnico
 ```
 
-O desenho é prospectivo: a coorte precisa existir antes do estudo começar. A produção tem zero coortes registradas, então o fluxo está pronto e ainda não tem resultado.
+O desenho é prospectivo: a coorte precisa existir antes do estudo começar. O banco de produção tinha zero coortes registradas em 06/12/2026, então o fluxo está pronto e ainda não tem resultado.
 
 ## P20 — Monitor e marca de deploy
 
@@ -562,3 +588,36 @@ sequenceDiagram
 ```
 
 Quem mede a API é o banco, de fora do VPS, então relógio e alerta continuam com a API fora do ar. Se o Supabase cair, nada disso roda. Para esse caso existe a batida externa, ainda não configurada.
+
+## P21 — Desafios gerados sozinhos
+
+O banco decide quais conteúdos entram; a API só leva o pedido à Edge Function e devolve a resposta ao banco; o professor decide antes de o aluno ver.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant W as API · desafios_auto_loop
+  participant DB as Postgres
+  participant EF as Edge Function<br/>generate-content-ai
+  participant G as Gemini
+  participant P as Professor
+
+  W->>DB: fn_desafios_auto_reivindicar
+  Note over DB: conteúdo liberado, parado<br/>há 60 min, sem desafio,<br/>dentro do teto do dia
+  W->>DB: fn_desafios_auto_contexto
+  W->>EF: modo desafios<br/>(chave de serviço)
+  EF->>G: 2 de lógica e<br/>2 cruzadinhas
+  alt resposta boa
+    W->>DB: fn_missao_desafio_<br/>registrar_auto
+    DB->>DB: missões com desafio,<br/>aprovacao = pendente
+  else cota, limite ou edge fora
+    W->>DB: esperando, sem<br/>contar tentativa
+  else erro do conteúdo
+    W->>DB: falhou, espera 2^n h
+  end
+  P->>DB: missao_desafio_decidir<br/>(o grupo inteiro)
+```
+
+- **Regras no banco:** carência (`desafios_auto_carencia_min`), teto do dia (`desafios_auto_por_dia`, contado desde a meia-noite do Pacífico, quando vira a cota do Gemini) e professor com geração automática ligada (`20261120_03`).
+- **Aviso:** conteúdos esperando por erro que não é cota e nenhum desafio gerado na janela abrem a degradação `desafios_auto` no monitor, com e-mail e sino (`20261121_05`).
+- **Código:** `api/app/services/desafios_auto.py`, `frontend/supabase/functions/generate-content-ai`.

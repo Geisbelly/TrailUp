@@ -1,11 +1,11 @@
 # Modelagem do sistema TrailUp
 
-Modelagem completa do sistema para a monografia, em 72 diagramas, com 68 casos de uso especificados, 188 tabelas por domínio e 21 fluxos (P0 a P20). Substitui o capítulo [`04-modelagem-do-sistema.md`](../04-modelagem-do-sistema.md), que é de abril de 2026.
+Modelagem completa do sistema para a monografia, em 75 diagramas, com 78 casos de uso especificados, 203 tabelas por domínio e 22 fluxos (P0 a P21). Substitui o capítulo [`04-modelagem-do-sistema.md`](../04-modelagem-do-sistema.md), que é de abril de 2026.
 
-**Procedência** (05/11/2026):
+**Procedência** (06/12/2026):
 
-- **Código:** lido na `main` do Lab, commit `af371249`.
-- **Banco:** consultado em produção, só leitura, entre as migrações `20261105_26` e `20261105_28`, que entraram durante a revisão. Das duas novas, conferi em produção as tabelas, as colunas, o bucket e as policies:
+- **Código:** lido na `main` do Lab, commit `55d55fa4`.
+- **Banco:** consultado em produção (`liatqwotsiphjmnjenwu`, produção desde 21/11/2026), só leitura. Conferi:
   - chaves estrangeiras (`pg_constraint`);
   - restrições `CHECK` de status;
   - enums;
@@ -18,10 +18,10 @@ Modelagem completa do sistema para a monografia, em 72 diagramas, com 68 casos d
 |---|---|---|
 | [1. Arquitetura](./01-arquitetura.md) | contexto (C4-1), contêineres (C4-2), regra de fronteira, implantação, camadas da API, rotinas do banco | arquitetura e implantação |
 | [2. Casos de uso](./02-casos-de-uso.md) | aluno, professor, dona, visitante e sistema; especificação de todos, exceções e rastreabilidade | requisitos e casos de uso |
-| [3. Pipeline de ponta a ponta](./03-pipeline-ponta-a-ponta.md) | visão do ciclo + fluxos P0–P20 em diagramas de sequência | funcionamento do sistema |
+| [3. Pipeline de ponta a ponta](./03-pipeline-ponta-a-ponta.md) | visão do ciclo + fluxos P0–P21 em diagramas de sequência | funcionamento do sistema |
 | [4. IA: grafo e análise](./04-ia-grafo-e-analise.md) | grafo LangGraph (16 nós), regras de roteamento, pipeline de 6 estágios, escolha do provedor, todas as chamadas ao modelo | modelo adaptativo |
 | [5. Dados](./05-dados.md) | ER por domínio, incluindo economia, arena, social e estudo; apêndice com todas as tabelas | modelo de dados |
-| [6. Estados](./06-estados.md) | jobs, alvos, material, progresso, eventos, notificações, intervenções, gamificação, RAG, diagnóstico, economia, convites, consentimento, monitor | comportamento |
+| [6. Estados](./06-estados.md) | jobs, alvos, material, progresso, eventos, notificações, intervenções, gamificação, RAG, diagnóstico, economia, convites, consentimento, monitor, visibilidade do tópico, desafio automático | comportamento |
 | [7. Classes](./07-classes.md) | Strategy do pipeline, serviços de LLM, camadas do backend, provedor do app, workers, microservice | projeto orientado a objetos |
 
 ## Imagens
@@ -40,6 +40,7 @@ O script extrai os blocos `mermaid` dos capítulos e chama `npx @mermaid-js/merm
 
 - em diagrama de sequência, `;` dentro de mensagem quebra a linha;
 - nota de diagrama de estado não aceita aspas.
+- diagrama largo fica ilegível: o site não encolhe o SVG abaixo de 85% (o resto rola para o lado), e a monografia o põe em 16 cm. Prefira `flowchart TB`, rótulos curtos quebrados com `<br/>`, `direction LR` nos `erDiagram` em estrela e `layout: elk` quando há subgrafos ligados entre si. Em 06/12/2026 os diagramas das Figuras 1, 2, 4, 7, 8, 9, 19 e 20 da monografia foram refeitos assim, e o que saiu do desenho ficou em lista logo abaixo dele.
 
 Para conferir se o apêndice de dados cobre todas as tabelas do banco (só lê, e a URL vem de `DATABASE_URL`):
 
@@ -50,21 +51,24 @@ python docs/tcc/modelagem/conferir_tabelas.py
 ## O que estes diagramas não afirmam
 
 - O pipeline de análise tem **nomes** de algoritmos de ML, mas os estágios são regras. As exceções são a emoção por imagem e o M2. O diagrama 4.2 e o 7.1 marcam o que é regra.
-- O RAG está **implementado e não indexado**. Ele aparece tracejado nos diagramas.
+- O RAG está **implementado e indexado**: as 12 regras derivadas entraram no Vector Store em 10/11/2026, e a recuperação foi medida. Ele **não foi usado em sala**, e a qualidade das respostas não foi medida. Até 06/12/2026 ele aparecia tracejado e "não indexado" no diagrama de contexto (1.1).
 - `agente_emocao` usa `LocalVisionEmotionAdapter` somente com `EMOTION_MODEL_PROVIDER=local_vision`; sem frame, modelo configurado ou resultado visual, informa emoção indisponível. Eventos e telemetria não são proxies de emoção.
 - As transições de missão, desafio de guilda e relação social (6.8) seguem os rótulos dos `CHECK`. Elas não foram auditadas função por função.
 - `missao_aluno.status = 'expirada'` existe no `CHECK`, e nenhuma função grava esse valor.
-- Vários fluxos estão prontos e sem uso real: em 05/11/2026 a produção tinha zero diagnósticos, fundos, desafios, partidas de Elo e coortes. Os diagramas descrevem o comportamento implementado, não uso medido.
+- Vários fluxos estão prontos e quase sem uso real: em 06/12/2026 o banco de produção tinha 3 diagnósticos, 2 fundos e zero desafios de arena, partidas de Elo e coortes. Os diagramas descrevem o comportamento implementado, não uso medido.
 
 ## Correções em relação aos documentos anteriores
 
 | Antes | Medido agora |
 |---|---|
-| `conteudo_personalizado.status` = `falha` | produção grava `failed` (4 `pronto`, 13 `failed`); `falha` é legado |
+| `conteudo_personalizado.status` = `falha` | produção grava `failed`; `falha` é legado |
+| Supabase `xrebtkmdewolzmpsdwgh` como produção (1.4) | produção é `liatqwotsiphjmnjenwu` desde 21/11/2026; o anterior virou o banco de testes |
+| emoção estimada por regra quando não há frame (4.2) | sem frame, a emoção fica indisponível (`UnavailableEmotionAnalyzer`) |
+| sem modelo, "o Guardião não responde" (4.4) | o RAG fora do ar cai no Gemini, e sem resposta válida sai a reserva presa ao tópico |
 | escopos da telemetria: `topic`, `content`, `material` | também `activity` (11 linhas) |
 | job termina `failed` "se falhou" | `failed` só quando **todo** alvo processado falhou; com alvo pendente ou falha parcial, `partial` |
 | sugestão de material lida no Supabase | a do tópico vem da API (`GET /personalizar/sugestao/{aluno}/{tópico}`), e só a da turma vem do Supabase |
-| 171 tabelas, 16 rotinas `pg_cron`, 6 workers | 188 tabelas, 21 rotinas, 7 workers |
+| 171 tabelas, 16 rotinas `pg_cron`, 6 workers | 203 tabelas, 24 rotinas, 8 workers (06/12/2026) |
 | fila `retencao_externa` | a tabela é `retencao_fila_externa`; `retencao_externa_loop` é o worker |
 | `missao_aluno`: `pendente` → `em_andamento` → `concluida` para toda missão | só a missão de guilda passa por `pendente` e `em_andamento`; a individual nasce `concluida` |
 | relação social termina em `declined` ou `blocked` | `declined` volta a `pending` com novo convite; desfazer amizade e desbloquear levam a `declined` |

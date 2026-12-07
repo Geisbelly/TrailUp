@@ -1,5 +1,7 @@
 # 4. IA: grafo, análise e escolha do modelo
 
+Procedência: código da `main` do Lab em `55d55fa4` e banco de produção (`liatqwotsiphjmnjenwu`) consultado só para leitura, ambos em 06/12/2026.
+
 ## 4.1 O grafo LangGraph
 
 O grafo tem 16 nós (`api/app/agent/graph/builder.py`): o supervisor, 13 especialistas e 2 terminais. Todo especialista devolve o controle ao supervisor, e os dois terminais vão direto para o fim.
@@ -14,16 +16,18 @@ Qual workflow roda depende de `workflow_kind` no estado, não da instância.
 ```mermaid
 flowchart LR
   S((START)) --> SUP{supervisor}
-  ANALISE["<b>Workflow de análise</b><br/>10 especialistas<br/>──────────<br/>agente_emocao (LocalVisionEmotionAdapter opt-in; indisponível sem resultado)<br/>agente_perfil · agente_ui<br/>agente_conteudo · agente_geracao_midia<br/>agente_trilha · agente_notificacao<br/>agente_intervencao · agente_cronometro<br/>agente_texto"]
-  PERS["<b>Workflow de personalização</b><br/>workflow_kind = personalizar<br/>──────────<br/>agente_plano_personalizacao<br/>agente_ai_patch<br/>agente_midias_personalizadas"]
   SUP -- "candidatos por regra<br/>(modelo só desempata)" --> ANALISE
-  ANALISE -- "cada especialista<br/>volta ao supervisor" --> SUP
+  ANALISE -- volta --> SUP
   SUP -- "regra fixa" --> PERS
   PERS -- volta --> SUP
+  ANALISE["<b>Workflow de análise</b><br/>10 especialistas<br/>──────────<br/>agente_emocao<br/>agente_perfil<br/>agente_ui<br/>agente_conteudo<br/>agente_geracao_midia<br/>agente_trilha<br/>agente_notificacao<br/>agente_intervencao<br/>agente_cronometro<br/>agente_texto"]
+  PERS["<b>Workflow de<br/>personalização</b><br/>──────────<br/>agente_plano_<br/>personalizacao<br/>agente_ai_patch<br/>agente_midias_<br/>personalizadas"]
   SUP --> EXE[executor] --> E((END))
-  SUP --> PP[persist_personalizacao] --> E
+  SUP --> PP[persist_<br/>personalizacao] --> E
   SUP -- finish --> E
 ```
+
+O `agente_emocao` usa o `LocalVisionEmotionAdapter` só com opt-in e com um frame da câmera; sem frame, ele marca a emoção como indisponível (`estado_sinal = indisponivel`), e nada adiante a trata como sinal.
 
 ### Regras de roteamento da análise (`compute_supervisor_next`)
 
@@ -33,14 +37,14 @@ O supervisor primeiro calcula os **candidatos** por regra. O modelo só é consu
 |---|---|---|
 | `agente_emocao` | há frame de câmera ou eventos novos, e ainda não há emoção | sim |
 | `agente_perfil` | histórico vazio, múltiplo de 10 eventos, ou eventos novos | sim |
-| `agente_ui` | há emoção e ainda não há `ui_config` | não |
+| `agente_ui` | há emoção disponível (`estado_sinal` diferente de `indisponivel`) e ainda não há `ui_config` | não |
 | `agente_conteudo` | há tópico no pedido, tópico concluído, ou média de acertos < 50 | não |
 | `agente_geracao_midia` | há conteúdo adaptado e `gerar_materiais` | não |
 | `agente_trilha` | o perfil foi atualizado | não |
-| `agente_notificacao` | valência ≤ −0,4 ou evento `inatividade` | não |
+| `agente_notificacao` | valência ≤ −0,4, evento `inatividade` ou notificação diária liberada (`notificacao_diaria_liberada`: no máximo uma sugestão por aluno a cada `notificacao_ia_intervalo_horas`) | não |
 | `agente_intervencao` | há turma e recorrência em `memoria_aluno` (3 dos 5 últimos estados com o mesmo negativo) | sim |
 | `agente_cronometro` | há turma e `decidir_desligar_cronometro(tentativas)` decide desligar | não |
-| `agente_texto` | `ui_config.precisa_texto` ou há notificação a redigir | não |
+| `agente_texto` | `ui_config.precisa_texto` ou há notificação a redigir, exceto a diária, que já sai redigida | não |
 
 Sem candidato, o supervisor vai para o `executor` se algum especialista produziu saída, e para `finish` se nenhum produziu. O `executor` grava as saídas pelos repositórios: trilha, notificação, `iaDescricao`, materiais, eventos, intervenção e cronômetro.
 
@@ -63,8 +67,8 @@ Nesse workflow o supervisor não consulta modelo.
 ## 4.2 Pipeline de análise da telemetria
 
 ```mermaid
-flowchart LR
-  L[lote] --> E1["1 Emoção<br/>YuNet + FER+ (ONNX) com frame<br/>regra sem frame"]
+flowchart TB
+  L[lote] --> E1["1 Emoção<br/>YuNet + FER+ (ONNX) com frame<br/>indisponível sem frame"]
   E1 --> E2["2 Leitura<br/>WPM = palavras / active_sec<br/>&lt;120 lenta · &gt;400 por cima"]
   E2 --> E3["3 Interação<br/>regra"]
   E3 --> E4["4 Desempenho<br/>regra"]
@@ -74,7 +78,7 @@ flowchart LR
   E6 --> G[graph_ephemeral]
 ```
 
-Os estágios têm nomes de algoritmos de ML (`DeepFace`, `IsolationForest`, `HiddenMarkov`, `DeepKnowledgeTracing`, `RandomForest`, `XGBoost`), mas, exceto a emoção com imagem, **são regras heurísticas**. O M2 não faz parte do estágio de desempenho: é um portão opcional da decisão, que só pode dispensar uma geração de reforço, e vem desligado (`decision_model_provider = "xgboost"`, que é a regra; `m2gated` liga o portão). Ver o [dossiê, seção 5.3](../sistema-para-a-monografia-2026-11-04.md#53-pipeline-de-análise-da-telemetria-linear_analysis_pipelinepy).
+Sem frame, a emoção não é inferida: o estágio usa o `UnavailableEmotionAnalyzer`, que devolve a emoção como indisponível (antes, uma regra estimava a emoção pelo uso). Os outros estágios têm nomes de algoritmos de ML (`IsolationForest`, `HiddenMarkov`, `DeepKnowledgeTracing`, `RandomForest`, `XGBoost`), mas **são regras heurísticas**. O M2 não faz parte do estágio de desempenho: é um portão opcional da decisão, que só pode dispensar uma geração de reforço, e vem desligado (`decision_model_provider = "xgboost"`, que é a regra; `m2gated` liga o portão). Ver o [dossiê, seção 5.3](../sistema-para-a-monografia-2026-11-04.md#53-pipeline-de-análise-da-telemetria-linear_analysis_pipelinepy).
 
 Ações possíveis da decisão: `reduzir_ruido_visual`, `sugerir_pausa_curta`, `aumentar_dificuldade`, `manter_fluxo_atual`, além das ações de reforço. Modos sugeridos: `reforco`, `desafio` e `imediato`.
 
@@ -82,18 +86,21 @@ Ações possíveis da decisão: `reduzir_ruido_visual`, `sugerir_pausa_curta`, `
 
 ```mermaid
 flowchart TD
-  C[ainvoke_structured] --> M{rota de menor?<br/>sem data ou &lt; 18}
-  M -->|sim| X[MenorSemOpenAIError<br/>nenhuma chamada sai]
+  C[ainvoke_structured] --> M{"menor ou<br/>sem data?"}
+  M -->|sim| X["MenorSemOpenAIError:<br/>nenhuma chamada sai"]
   M -->|não| R{use_rag?}
-  R -->|sim| O["OpenAIRagService<br/>Responses API + file_search<br/>gpt-4o-mini · filtro scope=publico"]
+  R -->|sim| O["OpenAI gpt-4o-mini<br/>+ file_search<br/>(scope = publico)"]
+  O -->|"RAG falhou e<br/>sem_rag_se_falhar"| G
   R -->|não| P{provedor}
-  P -->|gemini| G["Gemini com rodízio de 4 chaves<br/>(tier free)"]
-  P -->|outro| L[LangChain client]
-  O --> V[valida schema Pydantic]
+  P -->|gemini| G["Gemini, rodízio<br/>de 4 chaves<br/>(tier free)"]
+  P -->|outro| L["cliente<br/>LangChain"]
+  O --> V["valida o schema (Pydantic)"]
   G --> V
   L --> V
-  V -->|falha| F[StructuredOutputError → fallback do chamador]
+  V -->|falha| F["StructuredOutputError:<br/>reserva de quem chamou"]
 ```
+
+`MenorSemOpenAIError` vale para aluno sem data de nascimento ou com menos de 18 anos. A chamada RAG usa a Responses API com `file_search`, filtrada por `scope = publico`. O chat do Guia pede `sem_rag_se_falhar`: com o RAG fora do ar, ele responde pelo Gemini com o mesmo conteúdo e as mesmas guardas, e um 429 pausa o RAG no processo (`rag_em_pausa`). De 06/11 a 20/11 toda chamada ao RAG voltou 429, e sem esse desvio toda pergunta recebia a resposta de reserva.
 
 - **Quem pode usar o RAG** (`use_rag`): chat do Guardião, `agente_intervencao` e `agente_notificacao`. O corpus v1, com as 12 regras derivadas (PR #948), foi indexado em 10/11 (#1077), e a busca foi medida no golden set: recall@3 0,87, acerto@3 0,97, MRR 0,89. Até 12/11 não há busca registrada em produção depois da indexação.
 - **Guardrails:** o chat passa por três guardas, nesta ordem: `checar_vazamento_de_gabarito`, `checar_vazamento_por_decisao` e `checar_grounding_chat` (#1059, 07/11; a do meio desde 24/11, #1229). O modelo do chat vê os enunciados, as alternativas sem marcar a certa e a frente dos cards; o gabarito e o verso (`gabarito_protegido`) só vão às guardas. A primeira, determinística, barra a resposta inteira ou um trecho de 8 palavras dela. A segunda pergunta ao `gemini-decision-1` (que não escreve, só dá uma probabilidade) se a fala entrega a resposta por outras palavras, notação, eliminação ou conta feita; fora do ar, ela deixa passar e o juiz confere do mesmo jeito. O juiz recebe o gabarito e reprova a resposta que o entrega. Quando uma guarda reprova, o chamador usa `fallback_factory` e a violação é auditada.
@@ -113,11 +120,16 @@ O grafo é só uma parte. Estas chamadas passam todas por `ainvoke_structured`, 
 | `classe_mapa_tema.py` | tema do mapa da turma | job `class_theme_sync` | tema de reserva (`_build_fallback_theme`) |
 | `missao_diaria_texto.py` | texto da missão diária | `missoes_ia_loop` | fica o texto de molde |
 | `missoes_ia.py` | sugestão de missão ao professor | `missoes_ia_loop` | pedido falha e para |
+| `desafios_auto.py` | desafios de lógica e cruzadinha por conteúdo | `desafios_auto_loop` → edge `generate-content-ai` (modo `desafios`) | espera a virada da cota ou conta tentativa |
 | `diagnostico_topico.py` | perguntas do diagnóstico | `diagnostico_loop` | `sem_ia` na terceira falha |
 | `alteracao_professor.py` | cosmético × relevante | `alteracao_professor_loop` | fica `pendente_analise` |
 | `insights_turma.py` | insights da turma | `POST /insights/turma/{id}/gerar` | nada é gravado |
 | `escriba.py` | resposta da Lumi | `POST /escriba/perguntar` | recusa `EscribaIndisponivel` |
-| rota do chat | resposta do Guardião | `POST /personalizar/chat` | o Guardião não responde |
+| rota do chat | resposta do Guardião e o registro da pergunta | `POST /personalizar/chat` | resposta de reserva presa ao tópico (`reserva_do_guia.py`) |
+
+Duas exceções ao modelo no chat vêm antes dele: a pergunta de navegação recebe texto fixo (`respostas_do_guia.py`), e a mensagem com sinal de risco recebe o texto do CVV mesmo sem modelo e mesmo para quem a IA está barrada (`risco_no_chat.py`).
+
+Os desafios automáticos não passam pelo `ainvoke_structured`: a API pede à edge `generate-content-ai`, que chama o Gemini.
 
 O padrão é o mesmo nos workers: a API só chama o modelo. As regras que não são do modelo (tamanho, catálogo, teto, duplicação) ficam na função do banco que recebe a saída, como `fn_missao_ia_registrar` e `fn_diagnostico_registrar`.
 
