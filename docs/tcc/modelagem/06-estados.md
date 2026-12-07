@@ -1,33 +1,43 @@
 # 6. Diagramas de estado
 
+Procedência: código da `main` do Lab em `55d55fa4` e banco de produção (`liatqwotsiphjmnjenwu`) consultado só para leitura, ambos em 06/12/2026.
+
 Os estados vêm de duas fontes:
 
-- das restrições `CHECK` e do enum `status_atividade`, lidos no banco de produção em 04/11/2026;
+- das restrições `CHECK` e do enum `status_atividade`, lidos no banco de produção (`liatqwotsiphjmnjenwu`) em 06/12/2026;
 - do código, onde o status é texto livre: filas de geração e `conteudo_personalizado`.
 
-As contagens entre parênteses são de produção, em 04/11/2026.
+As contagens são do banco de produção em 06/12/2026. Ele é produção desde 21/11; o banco anterior virou o de testes, então as contagens começam de novo ali.
 
 ## 6.1 Job de geração (`personalizacao_jobs`)
 
 ```mermaid
 stateDiagram-v2
-  [*] --> pending: gatilho do banco ou pedido manual
-  pending --> pending: nova edição da turma funde no mesmo job
-  pending --> processing: worker reivindica
-  processing --> processing: parado além do limite → reivindicado de novo
-  processing --> completed: nenhum alvo falhou nem ficou pendente
-  processing --> partial: alvo pendente, ou parte falhou
-  processing --> failed: todo alvo processado falhou
-  partial --> processing: após partial_retry_delay_sec
+  [*] --> pending: gatilho, RPC<br/>ou pedido manual
+  pending --> processing: worker<br/>reivindica
+  processing --> completed: nenhum alvo<br/>falhou ou pendente
+  processing --> partial: pendente ou<br/>parte falhou
+  processing --> failed: todo alvo<br/>falhou
+  partial --> processing: após o<br/>intervalo
   completed --> [*]
   failed --> [*]
+  note right of pending
+    Nova edição da turma
+    funde no mesmo job.
+  end note
+  note left of processing
+    Parado além do limite,
+    é reivindicado de novo.
+  end note
   note right of failed
-    Um pedido manual (manual_retry) cria job novo
+    manual_retry cria job novo
     e retoma só o que falhou.
   end note
 ```
 
-Produção: 79 `completed`, 16 `failed`, 4 `partial`. Regra do fim em `personalizacao_jobs.py` (`final_status`).
+A volta de `partial` para `processing` espera `partial_retry_delay_sec`.
+
+Produção: 27 `completed`, 4 `failed`, 1 `partial`. Regra do fim em `personalizacao_jobs.py` (`final_status`). O pedido do console entra pela RPC `personalizacao_gerar_em_lote` (`20261115_03`), que cria o mesmo job manual que a API criava.
 
 Só job `pending` aceita fusão. Job em `processing` nunca é reaproveitado, porque o worker já leu o `total_targets` dele.
 
@@ -36,9 +46,9 @@ Só job `pending` aceita fusão. Job em `processing` nunca é reaproveitado, por
 ```mermaid
 stateDiagram-v2
   [*] --> pending
-  pending --> processing: worker
+  pending --> processing: worker, se a<br/>base estiver livre
   processing --> completed
-  processing --> skipped: source_hash igual / nada a gerar
+  processing --> skipped: hash igual, nada a<br/>gerar ou perfil sem aluno
   processing --> pending: erro e attempts < max_retries
   processing --> failed: erro e attempts = max_retries
   processing --> failed: sem cota de TTS
@@ -47,7 +57,10 @@ stateDiagram-v2
   failed --> [*]
 ```
 
-Produção: 52 `completed`, 31 `failed`, 8 `skipped`.
+Produção: 130 `skipped`, 26 `failed`.
+
+- **Uma base por vez:** o worker só passa um alvo para `processing` se nenhum outro da mesma base estiver em `processing` (`tomar_target_para_processar`); o alvo que acha a base ocupada fica `pending` sem gastar tentativa.
+- **Perfil sem aluno:** o alvo de um perfil que ninguém da turma tem termina `skipped`, com o motivo `perfil_sem_aluno_na_turma` (`_pular_base_de_perfil_ausente`).
 
 ## 6.3 Material personalizado (`conteudo_personalizado.status`)
 
@@ -61,9 +74,9 @@ stateDiagram-v2
   pronto --> pronto: regeração in place (sobe materiais.*.revisao)
 ```
 
-Produção: 4 `pronto`, 13 `failed`. Em 12/11: 4 `pronto`, 14 `failed`.
+Produção: 12 `processando_midias` e 14 `failed`, todos com aprovação `pendente`.
 
-**Aprovação, ortogonal ao status** (`conteudo_personalizado.aprovacao`, `20261110_09`, 10/11): todo registro nasce `pendente` e volta a `pendente` quando o material muda (`materiais`, `plano` ou `source_hash`, ou a entrada em `processando_midias`), subindo `conteudo_versao`. Só o professor dono decide, `pendente` → `aprovado` ou `recusado`, pela RPC `personalizacao_decidir`, que recusa a decisão se a versão mudou desde que ele viu. Material em `processando_midias` não pode ser aprovado. O aluno só lê o `aprovado`. Em 12/11, os 18 registros estavam `aprovado`, todos pela migração, que deu esse estado ao legado.
+**Aprovação, ortogonal ao status** (`conteudo_personalizado.aprovacao`, `20261110_09`, 10/11): todo registro nasce `pendente` e volta a `pendente` quando o material muda (`materiais`, `plano` ou `source_hash`, ou a entrada em `processando_midias`), subindo `conteudo_versao`. Só o professor dono decide, `pendente` → `aprovado` ou `recusado`, pela RPC `personalizacao_decidir`, que recusa a decisão se a versão mudou desde que ele viu. Material em `processando_midias` não pode ser aprovado. O aluno só lê o `aprovado`. A migração deu `aprovado` ao material que já existia no banco antigo; no de produção, nenhum registro foi aprovado até 06/12.
 
 O gatilho `trg_conteudo_personalizado_novo_material` avisa o aluno quando o tópico termina para o perfil dele, inclusive se o último conteúdo falhou.
 
@@ -133,7 +146,7 @@ stateDiagram-v2
 
 ## 6.8 Gamificação e social
 
-As transições abaixo foram auditadas nas funções em 05/11/2026, no lugar de seguir só os rótulos do `CHECK`.
+As transições abaixo foram auditadas nas funções em 05/11/2026 (as de 6.15 e 6.16, em 06/12/2026), no lugar de seguir só os rótulos do `CHECK`.
 
 ```mermaid
 stateDiagram-v2
@@ -172,7 +185,7 @@ Aprovação de missão, pedido à IA e os demais estados dos fluxos novos:
 stateDiagram-v2
   state "missoes.aprovacao" as A {
     [*] --> nao_requer: professor criou
-    [*] --> pendente: origem ia
+    [*] --> pendente: origem ia<br/>ou desafio automático
     pendente --> aprovada
     pendente --> recusada: motivo_recusa
   }
@@ -196,7 +209,7 @@ stateDiagram-v2
   completed --> [*]: DELETE da linha → retencao_fila_externa apaga na OpenAI
 ```
 
-Produção em 04/11: nenhuma linha. Em 10/11 o corpus v1 foi indexado: 12 linhas, todas `completed` (#1077).
+Em 10/11 o corpus v1 foi indexado: 12 linhas, todas `completed` (#1077), no banco que hoje é o de testes. No de produção, a tabela estava vazia em 06/12.
 
 ## 6.10 Diagnóstico do tópico (`diagnostico_topico`)
 
@@ -212,7 +225,7 @@ stateDiagram-v2
   respondido --> [*]
 ```
 
-Produção: nenhuma linha em 05/11/2026.
+Produção: 1 `respondido` e 2 `dispensado`.
 
 ## 6.11 Economia
 
@@ -264,7 +277,7 @@ stateDiagram-v2
   rejected --> accepted: aceitar de novo é outra linha
 ```
 
-O registro é só de acréscimo: `registrado_em` vem do servidor, e o estado vigente é a linha mais recente. Nada apaga prova. Ao excluir a conta, a FK usa `SET NULL` e a linha sobrevive sem o titular. Vale o mesmo para `consentimento_professor` (`20261105_27`), criada na `main` e ainda não aplicada em produção na data da medição.
+O registro é só de acréscimo: `registrado_em` vem do servidor, e o estado vigente é a linha mais recente. Nada apaga prova. Ao excluir a conta, a FK usa `SET NULL` e a linha sobrevive sem o titular. Vale o mesmo para `consentimento_professor` (`20261105_27`) e `consentimento_cuidado` (`20261121_01`). Revogar o do cuidado também apaga os momentos de cuidado do aluno.
 
 ## 6.14 Monitor de disponibilidade
 
@@ -288,3 +301,36 @@ stateDiagram-v2
 - Sonda sem resposta fica com `ok` nulo, porque quem falhou foi o medidor.
 - Sonda da marca de deploy também fica com `ok` nulo, com `motivo = 'deploy'`, e aparece no painel como `minutos_deploy`. Valem as três condições: versão nova, sequência curta e versão anterior conhecida.
 - Enquanto a instabilidade do alvo está aberta, as quedas dele não mandam e-mail.
+
+## 6.15 Visibilidade do tópico (`topicos.publicacao`)
+
+```mermaid
+stateDiagram-v2
+  [*] --> rascunho: tópico novo,<br/>da IA ou duplicado
+  rascunho --> publicado: professor publica
+  rascunho --> agendado: professor marca<br/>publicar_em
+  agendado --> publicado: pg_cron, quando<br/>publicar_em vence
+  publicado --> rascunho: professor despublica
+```
+
+- **Quem vê é decidido na leitura** (`app_topico_liberado` contra `now()`), então o agendado aparece no minuto marcado mesmo se a rotina atrasar. A rotina `trailup_topicos_agendados` só grava o estado e recalcula o progresso da turma (`20261110_10`).
+- O aluno vê só "em breve", com a data, pela RPC `topicos_em_breve`. Produção: 15 `publicado`.
+
+## 6.16 Desafio gerado sozinho (`desafios_auto_tentativas.estado`)
+
+```mermaid
+stateDiagram-v2
+  [*] --> gerando: fn_desafios_auto_<br/>reivindicar
+  gerando --> gerado: desafios gravados
+  gerando --> sem_desafio: nada aproveitável
+  gerando --> esperando: cota, limite ou<br/>edge fora do ar
+  gerando --> falhou: erro do conteúdo
+  esperando --> gerando: proxima_em vence
+  falhou --> gerando: espera 2^n h,<br/>até 3 tentativas
+  gerando --> gerando: trava vencida
+  gerado --> [*]
+  sem_desafio --> [*]
+```
+
+- `esperando` não conta tentativa: a falha vale para todo conteúdo e tiraria a fila inteira da lista. `falhou` conta, e na terceira o conteúdo sai da lista (`20261120_03`).
+- O desafio gerado nasce na missão com `aprovacao = pendente` e o professor decide o grupo inteiro (`missao_desafio_decidir`). Produção: 8 conteúdos `gerado`; nas missões com desafio, 60 `pendente` e 28 `aprovada`.

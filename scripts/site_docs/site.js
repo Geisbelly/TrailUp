@@ -1,5 +1,10 @@
 // Comportamento da documentação: menu, sumário, diagramas Mermaid e gráficos.
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+import elkLayouts from "https://cdn.jsdelivr.net/npm/@mermaid-js/layout-elk@0/dist/mermaid-layout-elk.esm.min.mjs";
+
+// Alguns diagramas da modelagem pedem `layout: elk`: sem o carregador, o Mermaid
+// cairia no dagre, que deixa os contêineres largos demais para ler.
+mermaid.registerLayoutLoaders(elkLayouts);
 
 const css = getComputedStyle(document.documentElement);
 const cor = (v) => css.getPropertyValue(v).trim();
@@ -86,6 +91,22 @@ if (pres.length) {
   // Medir o texto antes de a fonte carregar desenha caixas do tamanho errado.
   await document.fonts.ready;
   await mermaid.run({ nodes: pres, suppressErrors: true });
+  // O Mermaid encolhe o SVG até caber na coluna, e num diagrama largo o texto
+  // ficava com 3 ou 4 px. Aqui o SVG não desce de 85% do tamanho natural (texto
+  // de ~12 px); o que passar da coluna rola para o lado dentro de .area.
+  const ESCALA_MINIMA = 0.85;
+  const ajustar = () => {
+    document.querySelectorAll("figure.diagrama pre.mermaid svg").forEach((svg) => {
+      const natural = svg.viewBox?.baseVal?.width;
+      if (!natural) return;
+      svg.style.minWidth = Math.round(natural * ESCALA_MINIMA) + "px";
+      const area = svg.closest(".area");
+      const rola = area && area.scrollWidth > area.clientWidth + 2;
+      svg.closest("figure").classList.toggle("rola", Boolean(rola));
+    });
+  };
+  ajustar();
+  window.addEventListener("resize", ajustar);
 }
 
 const zoom = document.createElement("div");

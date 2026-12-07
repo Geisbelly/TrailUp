@@ -1,6 +1,8 @@
 # 5. Modelo de dados
 
-Os diagramas saem das **chaves estrangeiras reais** de produção (`pg_constraint`, lidas em 05/11/2026). São 188 tabelas e 27 views em `public`, agrupadas aqui por domínio, com 679 funções, 291 policies e 147 gatilhos. Cada diagrama mostra as tabelas centrais e as relações entre elas; colunas aparecem só quando definem o papel da tabela. `alunos.id` e `professor.id` são o próprio `auth.users.id`.
+Procedência: código da `main` do Lab em `55d55fa4` e banco de produção (`liatqwotsiphjmnjenwu`) consultado só para leitura, ambos em 06/12/2026.
+
+Os diagramas saem das **chaves estrangeiras reais** de produção (`pg_constraint`, lidas em 06/12/2026 no banco de produção, `liatqwotsiphjmnjenwu`). São 203 tabelas e 34 views em `public`, agrupadas aqui por domínio, com 791 funções, 331 policies e 162 gatilhos. Cada diagrama mostra as tabelas centrais e as relações entre elas; colunas aparecem só quando definem o papel da tabela. `alunos.id` e `professor.id` são o próprio `auth.users.id`.
 
 O [apêndice](#apêndice-todas-as-tabelas-por-domínio) lista todas as tabelas. `conferir_tabelas.py`, nesta pasta, compara essa lista com o banco e aponta o que ficou de fora.
 
@@ -8,6 +10,7 @@ O [apêndice](#apêndice-todas-as-tabelas-por-domínio) lista todas as tabelas. 
 
 ```mermaid
 erDiagram
+  direction LR
   AUTH_USERS ||--o| ALUNOS : "id"
   AUTH_USERS ||--o| PROFESSOR : "id"
   MATERIA ||--o{ CLASSE : materia_id
@@ -33,6 +36,8 @@ erDiagram
   ALUNOS ||--o{ TRILHA_ALUNO : aluno_id
   ALUNOS ||--o{ TRILHA_CHECKPOINT_NAVEGACAO : aluno_id
   TOPICOS ||--o{ TRILHA_CHECKPOINT_NAVEGACAO : topico_id
+  CLASSE ||--o| CLASSE_ORIENTACAO_IA : classe_id
+  CLASSE ||--o| TRILHA_RASCUNHO : classe_id
 
   CLASSE {
     bigint id PK
@@ -49,12 +54,13 @@ erDiagram
   }
 ```
 
-`questao_gabarito` fica separada de `questoes` para que o aluno leia a questão sem conseguir ler a resposta. `questao_gabarito_revelado` registra o fato de o aluno ter visto o gabarito. `classe_aluno_saidas` guarda quando o aluno saiu da turma, porque essa data conta o prazo de retenção.
+`questao_gabarito` fica separada de `questoes` para que o aluno leia a questão sem conseguir ler a resposta. `questao_gabarito_revelado` registra o fato de o aluno ter visto o gabarito. `classe_aluno_saidas` guarda quando o aluno saiu da turma, porque essa data conta o prazo de retenção. `classe_orientacao_ia` guarda o que o professor pede e o que pede para evitar na IA (`20261115_01`), e `trilha_rascunho` guarda a trilha que a IA está gerando, etapa por etapa, para um erro no meio não perder a cota gasta (`20261110_08`).
 
 ## 5.2 Progresso e avaliação
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ TOPICO_ALUNO : aluno_id
   TOPICOS ||--o{ TOPICO_ALUNO : topico_id
   ALUNOS ||--o{ CONTEUDO_ALUNO : aluno_id
@@ -89,32 +95,31 @@ erDiagram
 ### 5.3.1 Perfil e material
 
 ```mermaid
-erDiagram
-  PERFIL ||--o{ ALUNO_PERFIL : perfil_id
-  ALUNOS ||--o{ ALUNO_PERFIL : aluno_id
-  ALUNOS ||--o{ ALUNO_MENTAL_STATE_HISTORY : aluno_id
-  CLASSE ||--o{ CONTEUDO_PERSONALIZADO : classe_id
-  TOPICOS ||--o{ CONTEUDO_PERSONALIZADO : topico_id
-  CONTEUDOS ||--o{ CONTEUDO_PERSONALIZADO : conteudo_id
-  ALUNOS |o--o{ CONTEUDO_PERSONALIZADO : "aluno_id (nulo = base por perfil)"
-  CONTEUDO_PERSONALIZADO ||--o{ PERSONALIZACAO_ITEM_PROGRESSO : personalizacao_id
-  CONTEUDO_PERSONALIZADO ||--o{ MATERIAIS_GERADOS : personalizacao_id
-  CONTEUDOS ||--o{ BOSS_FALAS : conteudo_id
-
-  CONTEUDO_PERSONALIZADO {
-    jsonb plano
-    jsonb materiais "audio, apresentacao, markdown, cards · revisao por material"
-    jsonb ai_patch "adequação por aluno"
-    text brainhex_profile_key
-    text source_hash "dedup; inclui a versão do pipeline"
-    text status "processando_midias | pronto | failed (falha: legado)"
-  }
+flowchart TB
+  P["perfil"] -->|1:N| AP["aluno_perfil"]
+  A["alunos"] -->|1:N| AP
+  A -->|1:N| MS["aluno_mental_<br/>state_history"]
+  A -.->|"0..1:N<br/>(nulo = base)"| CP
+  C["classe"] -->|1:N| CP
+  T["topicos"] -->|1:N| CP
+  CO["conteudos"] -->|1:N| CP
+  CO -->|1:N| BF["boss_falas"]
+  CP["<b>conteudo_personalizado</b><br/>──────────<br/>plano (jsonb)<br/>materiais (jsonb,<br/>revisão por material)<br/>ai_patch (jsonb,<br/>adequação ao aluno)<br/>brainhex_profile_key<br/>source_hash (deduplicação)<br/>impressao_conteudo,<br/>vinculado_de_id (reuso)<br/>aprovacao, conteudo_versao<br/>status"]
+  CP -->|1:N| IP["personalizacao_<br/>item_progresso"]
+  CP -->|1:N| MG["materiais_<br/>gerados"]
 ```
+
+Desenhado como fluxograma, com a cardinalidade nas setas, porque o `erDiagram` não quebra nome de tabela e saía largo demais para ler. Em `conteudo_personalizado`, `status` vale `processando_midias`, `pronto` ou `failed` (`falha` é legado), e o `source_hash` inclui a versão do pipeline. Mais três coisas:
+
+- **Aprovação:** `aprovacao` vale `pendente`, `aprovado` ou `recusado` (CHECK da tabela), e o aluno só lê o que está `aprovado` (`20261110_09`). `conteudo_versao` sobe a cada mudança de material, plano ou hash.
+- **Reuso:** `impressao_conteudo` é o SHA-256 do que entra na geração, sem ids; conteúdo idêntico de outra turma vira uma linha que aponta para a origem (`vinculado_de_id`, que aponta para outra linha da mesma tabela), sem gerar de novo (`20261104_08`).
+- **Vetor de perfis (fora do diagrama, ligadas só a `alunos`):** `personalizacao_exposicao` registra que material de qual perfil cada aluno viu quando a mistura por conteúdo está ligada (`20261111_02`), e `aluno_perfil_observado` guarda o perfil que o uso sugere, em sombra: ninguém do produto lê (`20261111_05`).
 
 ### 5.3.2 Fila de geração, sugestão e resumo da turma
 
 ```mermaid
 erDiagram
+  direction LR
   CLASSE ||--o{ PERSONALIZACAO_JOBS : classe_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_JOB_TARGETS : job_id
   PERSONALIZACAO_JOBS ||--o{ PERSONALIZACAO_BLOCOS_GERADOS : job_id
@@ -141,6 +146,7 @@ erDiagram
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ DIAGNOSTICO_TOPICO : aluno_id
   TOPICOS ||--o{ DIAGNOSTICO_TOPICO : topico_id
   CLASSE ||--o{ DIAGNOSTICO_TOPICO : classe_id
@@ -167,6 +173,7 @@ erDiagram
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ TELEMETRIA_SESSOES : aluno_id
   TELEMETRIA_SESSOES ||--o{ TELEMETRIA_LOTES : sessao_id
   TELEMETRIA_LOTES ||--o{ TELEMETRIA_TIME_METRIC_ENTRIES : lote_id
@@ -178,6 +185,8 @@ erDiagram
   ALUNOS ||--o{ PROFESSOR_INTERVENCOES_PASSO : aluno_id
   ALUNOS ||--o{ ALTERACAO_ALUNO : aluno_id
   ALTERACAO_PROFESSOR ||--o{ ALTERACAO_ALUNO : alteracao_id
+  ALUNOS ||--o{ CHAT_GUIA_REGISTROS : aluno_id
+  ALUNOS ||--o| ALUNO_PREFERENCIAS_GUIA : aluno_id
 
   TELEMETRIA_LOTES {
     jsonb payload "dwell, active, idle do lote (não acumulado)"
@@ -190,12 +199,15 @@ erDiagram
   }
 ```
 
+`chat_guia_registros` guarda o que cada pergunta ao Guia era (intenção, assunto, conceitos, dificuldade), nunca o texto do aluno (`20261118_01`). `aluno_preferencias_guia` guarda os gostos e o jeito de conversar que funciona com o aluno; só ele lê (`20261124_04`).
+
 ## 5.5 Gamificação
 
 ### 5.5.1 Pontuação, ranking, missões e conquistas
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ EVENTOS_ALUNO : aluno_id
   EVENTOS_PONTUACAO ||..o{ EVENTOS_PONTUACAO_CLASSE : "tipo, sobreposição da turma, sem FK"
   CLASSE ||--o{ EVENTOS_PONTUACAO_CLASSE : classe_id
@@ -215,6 +227,9 @@ erDiagram
   MOLDURAS ||--o{ MOLDURA_ALUNO : moldura_codigo
   MOLDURAS_ACOES ||--o{ MOLDURA_ACAO_ALUNO : acao
   ALUNOS ||--o{ MOLDURA_ACAO_ALUNO : aluno_id
+  MISSOES ||--o{ MISSAO_DESAFIO_TENTATIVA : missao_id
+  MISSOES ||..o| MISSAO_DESAFIO_GABARITO : "desafio_grupo, sem FK"
+  CONTEUDOS ||--o| DESAFIOS_AUTO_TENTATIVAS : conteudo_id
 
   MOLDURAS {
     text codigo PK "não muda depois de criado"
@@ -227,8 +242,11 @@ erDiagram
     text aprovacao "nao_requer | pendente | aprovada | recusada"
     text recompensa_tipo "chave de eventos_pontuacao"
     jsonb criterio "mesmas métricas das conquistas"
+    jsonb desafio "lógica ou cruzadinha, sem a resposta"
   }
 ```
+
+O desafio (lógica ou cruzadinha) é uma missão com `desafio` preenchido; a resposta fica em `missao_desafio_gabarito`, que o cliente não lê, e cada tentativa em `missao_desafio_tentativa` (`20261117_02`). `desafios_auto_tentativas` é o controle da geração automática por conteúdo, sem policy: só as funções do banco a leem (`20261120_03`).
 
 `xp_faixa` guarda piso e título de cada nível. O nível é a posição pelo piso, então não existe tabela de nível por aluno.
 
@@ -236,6 +254,7 @@ erDiagram
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ MOEDAS_LEDGER : aluno_id
   ALUNOS ||--o{ ECONOMIA_AUDITORIA : aluno_id
   CLASSE ||--o{ ECONOMIA_META : classe_id
@@ -274,6 +293,7 @@ Os cinco itens do catálogo são `dica`, `prazo_extra`, `segunda_chance`, `tempo
 
 ```mermaid
 erDiagram
+  direction LR
   CLASSE ||--o{ GUILDAS : classe_id
   CLASSE ||--o| GUILDA_CONFIG_TURMA : classe_id
   GUILDAS ||--o{ GUILDA_MEMBROS : guilda_id
@@ -334,11 +354,13 @@ As mensagens privadas e de guilda são cifradas em repouso (`20261022_05`).
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ NOTIFICACOES_IA : "o que a IA sugeriu"
   ALUNOS ||--o{ NOTIFICACOES_PENDENTES : "a fila"
   ALUNOS ||--o{ NOTIFICACOES_AGENDAMENTOS : "a rotina"
   ALUNOS ||--o{ NOTIFICACOES : "a caixa de entrada"
   ALUNOS ||--o{ EXPO_TOKENS : "um por aparelho"
+  EXPO_TOKENS ||--o{ NOTIFICACOES_PUSH_TICKETS : token
   ALUNOS ||--o{ NOTIFICACOES_PUSH_ENVIOS : aluno_id
   ALUNOS ||--o{ ALUNO_MODO_FOCO : aluno_id
   PROFESSOR ||--o{ PROFESSOR_NOTIFICACOES : professor_id
@@ -353,12 +375,13 @@ erDiagram
   NOTIFICACOES_CATEGORIAS ||--o{ NOTIFICACOES_TIPOS : categoria
 ```
 
-As quatro primeiras têm papéis que não se trocam. Só `notificacoes_ia` recebe escrita da API. `notificacoes_tipos` traz os 28 tipos, com categoria e intervalo mínimo, e `notificacoes_textos_perfil` e `notificacoes_modelos_texto` escrevem cada aviso no tom do perfil. `aluno_notificacao_intensidade` é calculada pelo banco, às 06:10.
+As quatro primeiras têm papéis que não se trocam. Só `notificacoes_ia` recebe escrita da API. `notificacoes_tipos` traz os 28 tipos, com categoria e intervalo mínimo, e `notificacoes_textos_perfil` e `notificacoes_modelos_texto` escrevem cada aviso no tom do perfil. `aluno_notificacao_intensidade` é calculada pelo banco, às 06:10. `notificacoes_push_tickets` guarda o ticket de cada envio à Expo para pedir o recibo depois: só o recibo diz que o app foi desinstalado (`20261108_02`).
 
 ## 5.7 Privacidade, pesquisa e RAG
 
 ```mermaid
 erDiagram
+  direction LR
   ALUNOS ||--o{ CONSENTIMENTO_TELEMETRIA : "aluno_id (SET NULL)"
   ALUNOS ||--o{ CONSENTIMENTO_PESQUISA : "aluno_id (SET NULL)"
   ALUNOS ||--o{ CONSENTIMENTO_RESPONSAVEL : "aluno_id (SET NULL)"
@@ -368,6 +391,11 @@ erDiagram
   ALUNOS ||--o{ PESQUISA_ARQUIVO : aluno_id
   ALUNOS ||--o{ RETENCAO_AVISOS_INATIVIDADE : aluno_id
   ALUNOS ||--o{ CONTATO_ENVIOS : aluno_id
+  ALUNOS ||--o{ CONSENTIMENTO_CUIDADO : "aluno_id (SET NULL)"
+  ALUNOS ||--o{ ALUNO_MOMENTO_CUIDADO : aluno_id
+  CLASSE |o--o{ PESQUISA_AVALIADOR : classe_id
+  PESQUISA_AVALIADOR ||--o{ PESQUISA_ROTEIRO_MARCA : avaliador_id
+  PESQUISA_AVALIADOR ||--o{ PESQUISA_ANOTACAO : avaliador_id
   RETENCAO_POLITICA
   RETENCAO_EXECUCOES
   RETENCAO_FILA_EXTERNA
@@ -387,13 +415,16 @@ erDiagram
 
 - **Consentimentos:** as FKs usam `SET NULL` de propósito, para que a prova de consentimento sobreviva à exclusão da conta. As demais tabelas do aluno usam `CASCADE`.
 - **Exclusões que saem do banco:** apagar uma linha de `rag_openai_files` ou de uma fonte enfileira em `retencao_fila_externa` a remoção fora do banco: R2, Storage, OpenAI ou usuário do Auth.
-- **Política:** `retencao_politica` tem 118 linhas, uma por tabela com dado de pessoa.
+- **Política:** `retencao_politica` tem 130 linhas, uma por tabela com dado de pessoa.
+- **Modo de cuidado:** `consentimento_cuidado` segue o padrão dos outros consentimentos, e `aluno_momento_cuidado` guarda cada momento em que o app tirou a pressão do estudo; revogar apaga os momentos (`20261121_01`, `_02`).
+- **Pesquisa com professores:** `pesquisa_avaliador` liga o avaliador aprovado à turma dele, cópia da turma-modelo; `pesquisa_roteiro_marca` e `pesquisa_anotacao` guardam o que ele marcou no roteiro e anotou (`20261123_01`, `_03`).
 - **`consentimento_professor` e `aluno_nascimento_correcao`:** criadas pela `20261105_27`. A segunda guarda cada correção de data de nascimento feita pela dona e é só de RPC: RLS ligada e sem policy, de propósito.
 
 ## 5.8 Observabilidade
 
 ```mermaid
 erDiagram
+  direction LR
   MONITOR_ALVO ||--o{ MONITOR_SONDA : alvo_id
   MONITOR_ALVO ||..o{ MONITOR_INCIDENTE : "alvo_id, sem FK"
   MONITOR_ALERTA
@@ -434,7 +465,7 @@ erDiagram
 ```
 
 - **Coorte é a turma**, com data de corte. O material-base é compartilhado por perfil e o ranking compara colegas, então sortear dentro da turma contaminaria a comparação.
-- **`metricas_catalogo`** tem 29 métricas: quem enxerga, de onde vem e de quais invariantes depende.
+- **`metricas_catalogo`** tem 36 métricas: quem enxerga, de onde vem e de quais invariantes depende.
 - **`metricas_invariante_amostra`** guarda até 20 ids por rodada. Tem id de aluno, então só o `service_role` lê.
 
 ## 5.10 Configuração e infraestrutura
@@ -450,16 +481,16 @@ erDiagram
 
 | Domínio | Qtd. | Tabelas |
 |---|---:|---|
-| Núcleo acadêmico | 25 | `aluno_cadastro_concluido`, `aluno_introducao`, `aluno_nascimento`, `alunos`, `atividade_conteudos`, `atividades`, `cards`, `classe`, `classe_aluno`, `classe_aluno_saidas`, `classe_arco_narrativo`, `classe_mapa_tema`, `conteudos`, `materia`, `midias`, `professor`, `professor_aluno`, `questao_gabarito`, `questao_gabarito_revelado`, `questoes`, `topico_edges`, `topicos`, `trilha_aluno`, `trilha_checkpoint_navegacao`, `trilha_modelo` |
+| Núcleo acadêmico | 27 | `aluno_cadastro_concluido`, `aluno_introducao`, `aluno_nascimento`, `alunos`, `atividade_conteudos`, `atividades`, `cards`, `classe`, `classe_aluno`, `classe_aluno_saidas`, `classe_arco_narrativo`, `classe_mapa_tema`, `classe_orientacao_ia`, `conteudos`, `materia`, `midias`, `professor`, `professor_aluno`, `questao_gabarito`, `questao_gabarito_revelado`, `questoes`, `topico_edges`, `topicos`, `trilha_aluno`, `trilha_checkpoint_navegacao`, `trilha_modelo`, `trilha_rascunho` |
 | Progresso e avaliação | 15 | `aluno_cronometro`, `aluno_topico_dominio`, `atividade_aluno`, `atividade_aprovacao`, `atividade_prazo_aluno`, `atividade_tempo_aluno`, `atividade_tentativa`, `atividade_tentativas`, `bag_itens`, `conteudo_aluno`, `estudo_intervalos`, `estudo_sessoes`, `questao_aluno`, `topico_aluno`, `topico_aluno_conclusao` |
-| Perfil e personalização | 23 | `alteracao_aluno`, `alteracao_professor`, `aluno_estado_atencao`, `aluno_mental_state_history`, `aluno_perfil`, `aluno_perfil_medida`, `boss_falas`, `cards_personalizados`, `classe_perfil_summary`, `conteudo_demanda_formato`, `conteudo_personalizado`, `diagnostico_topico`, `diagnostico_topico_gabarito`, `fontes_personalizacao`, `materiais_gerados`, `perfil`, `personalizacao_blocos_gerados`, `personalizacao_item_progresso`, `personalizacao_job_targets`, `personalizacao_jobs`, `personalizacao_percurso`, `personalizacao_sugestao`, `personalizacao_sugestao_log` |
-| Telemetria e IA | 12 | `iaDescricao`, `ia_decision_logs`, `ia_uso_llm`, `intervencoes`, `modoOperacao`, `professor_intervencoes_passo`, `telemetria_agregado_turma_dia`, `telemetria_analise_fila`, `telemetria_eventos_app`, `telemetria_lotes`, `telemetria_sessoes`, `telemetria_time_metric_entries` |
-| Pontuação, missões e conquistas | 20 | `conquistas`, `conquistas_aluno`, `conquistas_criterio_log`, `eventos_aluno`, `eventos_pontuacao`, `eventos_pontuacao_classe`, `missao_aluno`, `missoes`, `missoes_ia_execucoes`, `missoes_ia_log`, `missoes_ia_pedidos`, `moldura_acao_aluno`, `moldura_aluno`, `molduras`, `molduras_acoes`, `rank_podio_congelado`, `rank_posicao_anterior`, `rank_tipo`, `ranks`, `xp_faixa` |
+| Perfil e personalização | 25 | `alteracao_aluno`, `alteracao_professor`, `aluno_estado_atencao`, `aluno_mental_state_history`, `aluno_perfil`, `aluno_perfil_medida`, `aluno_perfil_observado`, `boss_falas`, `cards_personalizados`, `classe_perfil_summary`, `conteudo_demanda_formato`, `conteudo_personalizado`, `diagnostico_topico`, `diagnostico_topico_gabarito`, `fontes_personalizacao`, `materiais_gerados`, `perfil`, `personalizacao_blocos_gerados`, `personalizacao_exposicao`, `personalizacao_item_progresso`, `personalizacao_job_targets`, `personalizacao_jobs`, `personalizacao_percurso`, `personalizacao_sugestao`, `personalizacao_sugestao_log` |
+| Telemetria e IA | 14 | `aluno_preferencias_guia`, `chat_guia_registros`, `iaDescricao`, `ia_decision_logs`, `ia_uso_llm`, `intervencoes`, `modoOperacao`, `professor_intervencoes_passo`, `telemetria_agregado_turma_dia`, `telemetria_analise_fila`, `telemetria_eventos_app`, `telemetria_lotes`, `telemetria_sessoes`, `telemetria_time_metric_entries` |
+| Pontuação, missões e conquistas | 23 | `conquistas`, `conquistas_aluno`, `conquistas_criterio_log`, `desafios_auto_tentativas`, `eventos_aluno`, `eventos_pontuacao`, `eventos_pontuacao_classe`, `missao_aluno`, `missao_desafio_gabarito`, `missao_desafio_tentativa`, `missoes`, `missoes_ia_execucoes`, `missoes_ia_log`, `missoes_ia_pedidos`, `moldura_acao_aluno`, `moldura_aluno`, `molduras`, `molduras_acoes`, `rank_podio_congelado`, `rank_posicao_anterior`, `rank_tipo`, `ranks`, `xp_faixa` |
 | Economia e loja | 16 | `economia_auditoria`, `economia_config_escopo`, `economia_meta`, `fundos_turma`, `fundos_turma_contribuicao`, `loja_compras`, `loja_config_classe`, `loja_dica_liberada`, `loja_dotacao`, `loja_formato_escolhido`, `loja_itens`, `loja_limite_uso`, `loja_preco_classe`, `loja_uso_log`, `moedas_ledger`, `plataforma_dev` |
 | Guildas, arena e eventos | 17 | `desafio_participantes`, `evento_inscricoes`, `eventos_classe`, `eventos_classe_missoes`, `eventos_classe_resultado`, `eventos_classe_resultado_guilda`, `guilda_config_turma`, `guilda_convites`, `guilda_desafio_questoes`, `guilda_desafio_respostas`, `guilda_desafios`, `guilda_evento_snapshot`, `guilda_membros`, `guilda_mensagens`, `guildas`, `ranqueada_elo`, `ranqueada_elo_partida` |
 | Social | 3 | `chat_leitura`, `social_mensagens`, `social_relacionamentos` |
-| Notificações | 21 | `aluno_atividade_diaria`, `aluno_modo_foco`, `aluno_notificacao_intensidade`, `aluno_notificacao_intensidade_log`, `aluno_sessoes_app`, `alunos_notificacao_preferencias`, `expo_tokens`, `notificacoes`, `notificacoes_agendamentos`, `notificacoes_categorias`, `notificacoes_config`, `notificacoes_ia`, `notificacoes_material_pronto`, `notificacoes_modelos_texto`, `notificacoes_pendentes`, `notificacoes_push_envios`, `notificacoes_silenciadas`, `notificacoes_silenciamento_log`, `notificacoes_textos_perfil`, `notificacoes_tipos`, `professor_notificacoes` |
-| Privacidade, pesquisa e RAG | 18 | `aluno_nascimento_correcao`, `consentimento_pesquisa`, `consentimento_professor`, `consentimento_responsavel`, `consentimento_telemetria`, `contato_envios`, `contato_publico_envios`, `exclusao_conta_professor`, `pesquisa_anonimizacao`, `pesquisa_arquivo`, `rag_chunks`, `rag_openai_files`, `rag_relacoes`, `retencao_avisos_inatividade`, `retencao_execucoes`, `retencao_fila_externa`, `retencao_politica`, `solicitacoes_exclusao` |
+| Notificações | 22 | `aluno_atividade_diaria`, `aluno_modo_foco`, `aluno_notificacao_intensidade`, `aluno_notificacao_intensidade_log`, `aluno_sessoes_app`, `alunos_notificacao_preferencias`, `expo_tokens`, `notificacoes`, `notificacoes_agendamentos`, `notificacoes_categorias`, `notificacoes_config`, `notificacoes_ia`, `notificacoes_material_pronto`, `notificacoes_modelos_texto`, `notificacoes_pendentes`, `notificacoes_push_envios`, `notificacoes_push_tickets`, `notificacoes_silenciadas`, `notificacoes_silenciamento_log`, `notificacoes_textos_perfil`, `notificacoes_tipos`, `professor_notificacoes` |
+| Privacidade, pesquisa e RAG | 23 | `aluno_momento_cuidado`, `aluno_nascimento_correcao`, `consentimento_cuidado`, `consentimento_pesquisa`, `consentimento_professor`, `consentimento_responsavel`, `consentimento_telemetria`, `contato_envios`, `contato_publico_envios`, `exclusao_conta_professor`, `pesquisa_anonimizacao`, `pesquisa_anotacao`, `pesquisa_arquivo`, `pesquisa_avaliador`, `pesquisa_roteiro_marca`, `rag_chunks`, `rag_openai_files`, `rag_relacoes`, `retencao_avisos_inatividade`, `retencao_execucoes`, `retencao_fila_externa`, `retencao_politica`, `solicitacoes_exclusao` |
 | Observabilidade | 7 | `cliente_erro`, `cliente_sessao`, `monitor_alerta`, `monitor_alvo`, `monitor_consulta`, `monitor_incidente`, `monitor_sonda` |
 | Estudo e métricas | 5 | `estudo_coorte`, `marco_produto`, `metricas_catalogo`, `metricas_invariante_amostra`, `metricas_invariante_resultado` |
 | Configuração e infraestrutura | 6 | `alembic_version`, `app_config`, `checkpoint_blobs`, `checkpoint_migrations`, `checkpoint_writes`, `checkpoints` |
