@@ -1489,3 +1489,97 @@ Correções aplicadas como edição direta, com o acordo da autora:
 - **Sumário:** remedido no Docs, 1.5 passou para a página 20 e 8.3 para a 106.
 
 Tamanho: 165 páginas no LibreOffice e 173 no Docs, iguais à versão anterior.
+
+## 18. Quadros, 2.9 e Resumo (06/12, noite)
+
+A pedido da autora, três ajustes de clareza:
+
+- **Quadro 1 (Perfis BrainHex):** ganhou a coluna "O que motiva o perfil", e a legenda passou a
+  "Perfis BrainHex: motivação, uso possível no TrailUp e o que não pode ser inferido". A frase da 2.7
+  que listava as motivações ficou só com os nomes traduzidos e remete ao quadro. Ela diz também que
+  cada arquétipo nomeia o que dá prazer ao jogador, e não um modo de aprender.
+- **Outros quadros:** o Quadro 28 (registro da decisão adaptativa) ganhou a coluna "O que registra",
+  e o texto avisa que os nomes dos campos ficam em inglês. No Quadro 38, `engajamento_comportamental`
+  ganhou a tradução entre parênteses.
+- **2.9 (rastreamento do conhecimento):** não ficava claro o que eram os "pesos fixos". Agora o texto
+  diz quais são os quatro parâmetros do modelo de Corbett e Anderson (1995), estimados a partir dos dados.
+  Diz também o que o TrailUp faz de fato: parte do domínio já estimado para o tópico, soma 0,08 a cada
+  acerto e tira 0,07 a cada erro. Esses valores foram fixados no projeto, não estimados. O cálculo
+  ignora chute e descuido e estima o domínio por tópico, e não por habilidade.
+- **Resumo e Abstract:** cada um cabe numa página, com cerca de 380 e 360 palavras. Saíram a menção
+  à SUS e a frase "as estruturas das duas fases já estão implementadas". A aprovação do professor
+  aparece como garantida pelo banco, e a arquitetura cabe num parêntese.
+
+## 19. Afirmações sem explicação (06/12, versões das 20:15 e das 20:22 no Drive)
+
+A autora pediu que a monografia inteira fosse revisada atrás de "declarações sem significado ou
+explicação, como o d", de significados que faltavam e de traduções. Foram cerca de 230 ajustes
+pontuais, quase todos um parêntese ou uma oração curta junto do termo, na primeira vez em que ele aparece:
+
+- **Números estatísticos com o que significam:**
+  - d = 0,54 é "pouco mais de meio desvio-padrão". O 0,76 de VanLehn é a média com o tutor 0,76
+    desvio-padrão acima da média sem ele. O 0,7 dos tutores quer dizer que o aluno mediano passaria
+    a superar cerca de três quartos dos colegas sem tutor.
+  - Em r = 0,22, o r vai de −1 a 1, e 0 é nenhuma relação. O p = 0,043 fica abaixo de 0,05, e o
+    p = 0,031 também. "Estatisticamente significativo" ganhou explicação.
+  - Heterogeneidade de 98,84%, poder de 80%, nível de 5%, intervalo de confiança, intervalo de
+    Wilson e n efetivo de Kish também ganharam explicação.
+  - Recall, acerto@3 e MRR da 7.1 aparecem com o que cada valor quer dizer (por exemplo, 29 das 30
+    perguntas).
+  - AUC e erro de calibração aparecem com a escala. "Só efeitos grandes" agora diz o tamanho: de
+    0,35 a 0,66 desvio-padrão. A correlação de 0,60 do Apêndice E ganhou explicação, e o "n mínimo"
+    do Apêndice N virou "número mínimo de alunos".
+- **Termos em inglês e jargão:** foram traduzidos ou explicados RLS, gatilho, worker, deck, prompt, TTS,
+  grounding, cache, source_hash, pull request, integração contínua, migrações, gradient boosting,
+  EdNet, OULAD, Hexad, Design Thinking, Lean UX, metacognição, prática espaçada, complacência com a
+  automação, "em sombra", preprint, ensaio cruzado e intenção de tratar, entre outros.
+- **Regras do sistema que eram citadas sem conteúdo:**
+  - "perfis representativos": os dois de maior afinidade e qualquer outro com 20 ou mais;
+  - os pesos que convertem os eixos do questionário em perfis: eixo principal com peso 1 e
+    secundários de 0,15 a 0,35;
+  - os valores do estágio de atenção: parte de 0,5, a leitura fluida soma 0,18, a ociosidade tira até
+    0,18 e alternar entre quatro ou mais itens tira 0,08;
+  - o significado de RF04, RF13 e RNF02 onde aparecem fora do Apêndice M.
+
+Os acréscimos levaram o documento de 162 para 167 páginas no LibreOffice. Para voltar ao limite, foram
+cortadas repetições e frases enxutas no fim dos capítulos 2, 3, 7 e 8 e no Apêndice H, onde uma ou
+duas linhas abriam página nova. Nada de conteúdo saiu: dados, números e fontes ficaram. Os principais
+cortes:
+
+- **7.2:** a segunda execução dos testes ficou numa frase só.
+- **7.1:** a nova medição de 13/11 ficou mais curta.
+- **8.1, item v:** saiu a repetição do número e da data do PR nº 1234, que continuam na 7.2.
+- **Quadro 2:** três células da coluna População foram encurtadas (o detalhe está no texto da 3.1).
+- **Quadro 1 e Quadro 31:** as células acrescentadas ficaram mais curtas.
+- **3.4:** "a lacuna não é de tipologia" foi juntada à frase final.
+
+Ficaram sem explicação, porque o texto não traz o dado e a explicação teria de ser inventada:
+"desenhada e revista", "evidência de domínio", "conjuntos sensíveis", "Metas, Mistério e Squad",
+"chamadas curtas" (na projeção de custo), "adaptador de visão local" e "transferem a forma"
+[conferir com a autora].
+
+Também foram corrigidas duas pontuações na explicação da AUC da 5.5: uma vírgula solta antes da
+citação do OULAD e a frase "0,5 corresponde ao acaso, e 1, a separar todos os casos".
+
+Tamanho: 163 páginas no LibreOffice, uma a mais que antes das duas rodadas, dentro do limite de 165.
+Não foi medido no Docs. Sumário e listas foram conferidos, sem número de página fora do lugar. A versão
+foi subida como edição direta. A versão das 20:15 está marcada no Drive como "Manter indefinidamente".
+
+## 20. Gemini, Codex e acerto@3 (06/12, versão das 20:51 no Drive)
+
+Feito sobre a versão que a autora subiu às 20:45. Ela tinha sido salva pelo Docs, e os três parágrafos
+em Cardo voltaram à fonte do estilo.
+
+- **4.6:** a autora reescreveu a frase da leitura pelas três lentes. Ela agora cita os dois modelos usados
+  (Claude, da Anthropic, e Gemini, do Google). A autora também pôs vírgulas na definição de T e de C, na
+  fórmula de custo da 4.4.
+- **Codex:** ele aparecia como "Codex (OpenAI)", sem dizer o que é. Na 4.4, "agente de programação"
+  ganhou definição: modelo de linguagem que, a partir de instruções, lê o repositório, escreve código e
+  texto e executa testes. Na 4.7, o Codex aparece como agente de programação da OpenAI, do mesmo tipo
+  do Claude usado no desenvolvimento. No item r da 8.1, "o mesmo agente de IA" passou a dizer qual
+  (o Codex).
+- **acerto@3:** os valores conferem com `docs/rag/avaliacao-retrieval-2026-11-10.md` (0,97 = 29 de 30
+  no total, 0,96 nas 27 respondíveis). A definição na 4.7 passou a dizer o que é o 3: os três primeiros
+  resultados.
+
+Tamanho: 163 páginas no LibreOffice.
