@@ -1780,3 +1780,226 @@ contra cerca de 166, medido pela altura da rolagem dividida pela altura da pági
 
 **Ficou para a autora decidir:** os Quadros 35 a 38 do Apêndice H (cerca de 10 páginas de transcrição
 do repositório) e o Quadro 31 do Apêndice F (6 páginas).
+
+## 26. Tabelas no padrão aberto e sumário pela paginação do Docs (07/12, versão das 00:27 no Drive)
+
+**Tabelas.** As 49 tabelas passaram para o padrão aberto que a ABNT adota das normas de apresentação
+tabular do IBGE, como a autora pediu: "menos escuras e, se possível, sem linhas".
+- Antes: cabeçalho roxo-escuro com letra branca, linhas intercaladas em lilás e bordas roxas por dentro
+  e por fora.
+- Agora:
+  - o cabeçalho fica sem fundo, em negrito preto, inclusive quando se repete no alto da página seguinte;
+  - há um traço cinza-escuro em cima, um abaixo do cabeçalho e um no fim, e nenhuma linha vertical ou
+    entre as linhas;
+  - as linhas pares levam um cinza bem claro (F2F2F2) para que as linhas de texto longas não se
+    misturem.
+- Dar um respiro de 1,4 pt em cada célula, em vez do cinza, custaria 7 páginas e ficou de fora.
+- Nos Quadros 35 e 38, a coluna "Código" ficou mais larga, porque "DAT-05" quebrava em duas linhas, e
+  no 35 "Reprovado" também.
+- O tamanho não mudou: 151 páginas no LibreOffice.
+
+**Sumário, lista de quadros e lista de figuras.**
+- Os números de página vinham da paginação do LibreOffice.
+- Agora vêm do PDF que o próprio Google Docs gera do arquivo (Arquivo > Fazer download > PDF), com 152
+  páginas. Mudaram 46 das 159 entradas, todas em uma página: a partir da seção 1.7, alguns pontos do
+  capítulo 2, a 5.4 e do fim do capítulo 8 aos apêndices.
+- A ordem das entradas continua crescente.
+
+**Correção da medida no Docs.** As rodadas 23 a 25 estimaram o tamanho no Docs pela altura de rolagem do
+editor, e essa conta deu cerca de 164 a 166 páginas. O PDF do Docs tem 152. A diferença é do editor, que
+não pagina como o arquivo impresso. Os números "no Docs" daquelas seções superestimam o tamanho. A
+referência passa a ser o PDF exportado do Docs.
+
+## 27. Ajustes da autora e Apêndice H menor (07/12, versões das 01:22 e 01:26 no Drive)
+
+**Ajustes da autora preservados.** A autora mexeu direto no Drive (versão das 01:16). A versão nova
+parte da revisada e traz por cima o que ela mudou:
+- a largura das colunas das 49 tabelas;
+- o tamanho e o recorte das 20 figuras;
+- "manter com o próximo" nos títulos "Desenho do estudo em sala", "Métricas, metas e análise",
+  "Componentes medidos e pré-requisitos do sistema" e "Limitações do estudo proposto";
+- "Estudo em sala (fase 2)" com quebra de linha antes de "(fase 2)".
+
+Fora do Apêndice H e da numeração dos quadros, o texto é o da versão dela.
+
+**Apêndice H.** Cortes aprovados pela autora:
+- **Antigo Quadro 33 e parágrafo do desenho planejado:** saíram. O que foi implementado está na seção
+  6.4.
+- **Coluna "Resposta esperada" do antigo Quadro 38:** saiu. A frase que apresenta o quadro deixou de
+  citá-la.
+- **Novo título e introdução:** "Apêndice H – Registro da triagem e insumos da Evidence Base". A
+  introdução diz o que o apêndice reúne e remete à seção 6.4.
+- **Renumeração:** os Quadros 34 a 49 passaram a 33 a 48, com as legendas, a lista de quadros e todas as
+  remissões no texto.
+- **Larguras:** as colunas dos quadros de documentos e de regras derivadas foram ajustadas para que
+  códigos e rótulos não quebrem no meio. O quadro de evidências manteve as larguras da autora.
+
+**Tamanho.** No PDF do Docs, o documento passou de 152 para 147 páginas, e o Apêndice H ficou com 9.
+
+**Sumário.** O sumário foi refeito com a paginação desse PDF. Mudaram 8 entradas, todas em uma página:
+1.7, 2.7.1, 2.11 e os Quadros 7, 21, 22, 44 e 45.
+
+**Lista de abreviaturas e siglas (versão das 01:40).** A lista foi conferida contra o texto, de "1
+Introdução" ao fim dos apêndices, sem as referências.
+- **DSR e EEG:** estavam na lista, mas o texto só usava a forma por extenso. A sigla passou a aparecer
+  na primeira ocorrência: "Design Science Research (DSR)", no capítulo 4, e "eletroencefalograma (EEG)",
+  na seção 1.7.
+- **Siglas que faltavam:** entraram 13, em ordem alfabética: DOCX, GB, HMM, HTML, JSON, MP4, NBR, PDF,
+  PPTX, SDK, SVG, TCC e UTC.
+- **Ficaram de fora de propósito:**
+  - nomes próprios (R2, M2, KT3, FER+, TOEIC);
+  - níveis da WCAG (AA, AAA);
+  - siglas que só aparecem em títulos de obras ou eventos dentro dos quadros (IES, UDL, IJERPH, MDPI);
+  - códigos internos já explicados nos quadros (QP1–QP4, RF01, UC01, E1, PD1…).
+- **Tamanho:** a lista continua em duas páginas e o total segue em 147 no PDF do Docs. O sumário
+  foi alinhado de novo à paginação do Docs: são as mesmas 8 entradas.
+
+**Conferência e Quadro 36 (versão das 01:53).** A versão das 01:40 foi conferida pelo PDF do Docs:
+- **Tamanho e páginas:** 147 páginas, nenhuma em branco.
+- **Sumário e listas:** as 158 entradas batem com as páginas.
+- **Numeração:** as legendas vão do Quadro 1 ao 48 e da Figura 1 à 20, e nenhuma remissão aponta para
+  quadro ou figura inexistente.
+- **Remissões renumeradas:** as que citam os Quadros 30 a 48 foram lidas uma a uma, e todas apontam
+  para o quadro certo.
+- **Comparação com a versão da autora (01:16):** palavra por palavra, só mudou o esperado: a
+  renumeração, as siglas e o Apêndice H.
+
+Achado: no Quadro 36 (regras do catálogo do motor), a coluna "Regra" cortava os identificadores no meio
+("engajamento_comp / ortamental"). A coluna foi alargada de 2.100 para 3.100 twips, e o espaço saiu do
+"Enunciado". Os identificadores cabem inteiros, e o documento segue com 147 páginas.
+
+## 28. Quatro ajustes do orientador (07/12, versão das 02:32 no Drive)
+
+O arquivo foi renomeado pela autora para "Monografia TrailUp.docx" (revisão das 01:55, com o conteúdo
+igual ao da versão das 01:53).
+
+1. **Contribuição como integração (seções 1.6 e 9).**
+   - **1.6:** a contribuição deixou de ser "principalmente de engenharia". Passa a ser a integração entre
+     modelagem do estudante e personalização adaptativa, IA generativa, fundamentação em evidências,
+     supervisão do professor, recuperação de conhecimento e representação e interpretação dos dados do
+     estudante.
+   - A implementação aparece como "parte fundamental dessa contribuição, mas não a esgota".
+   - As três partes viraram três frentes da integração. A primeira deixou de se chamar "de engenharia"
+     e passou a "de arquitetura" (a regra de fronteira).
+   - **Capítulo 9:** "Na QP2 está a principal contribuição, que é de engenharia" virou "a contribuição é
+     a integração implementada", e a QP3 "faz parte dessa integração".
+2. **Prontidão parcial (seção 1.3).** "Entrega o sistema pronto para elas" virou "entrega o sistema
+   desenvolvido e uma infraestrutura parcialmente implementada para apoiar essas avaliações; os
+   requisitos que faltam estão documentados como etapas de continuidade (seção 8.2 e Quadro 47)". O
+   texto fica coerente com a 7.4, a 9 e o Quadro 47, que já diziam faltar o grupo e a retenção por aluno.
+3. **Rastreabilidade dos testes (seção 7.2).**
+   - **Conferido no repositório:**
+     - o PR #1234 mudou só cinco arquivos de teste (`api/tests/test_e2e_*`);
+     - de `6350d3c6` até a `main` de 07/12, nenhum arquivo do sistema mudou, só esses testes, a
+       documentação e o gerador do site de documentação (`git diff --stat 6350d3c6 origin/main`);
+     - o commit está no espelho público citado na referência TrailUp (2026a).
+   - **Texto:** a 7.2 passou a dizer isso e a fixar que a versão descrita nos resultados é a do commit
+     `6350d3c6`.
+4. **Segurança do Storage (seção 5.8.2 e Quadro 47).**
+   - **Medido em 07/12, com leitura só de consulta nos dois bancos:**
+     - as cinco pastas do Storage estão públicas nos dois projetos;
+     - no de produção, aberto em 21/11, não há nenhum arquivo nelas;
+     - no projeto usado até 21/11, 1.379 arquivos anteriores ao gateway ainda abrem por link direto.
+   - **Texto:** a limitação, que trazia a situação de 5/11, foi atualizada. Ela diz que fechar as pastas
+     é pré-requisito do uso com estudantes e que as medidas do Quadro 17 não equivalem a conformidade
+     integral de segurança.
+   - **Quadro 47:** ganhou a linha "Pastas do Storage públicas".
+   - **No sistema:** a correção é rodar `trailup_fechar_buckets_privados()` nos dois projetos (ver
+     `docs/lgpd/storage-buckets-e-r2.md`). É mudança em banco real e não foi feita daqui.
+
+**Tamanho.** O texto novo da 7.2 levou o Docs a 148 páginas, com duas linhas vazando no fim do capítulo
+7. Para compensar, a redação foi enxugada sem tirar conteúdo:
+- o texto novo da 7.2 ficou mais curto;
+- a abertura do capítulo 7 passou a dizer "(7.1)" e "a base do protocolo (7.4)";
+- a 7.3 passou a dizer "a pergunta da fase 1".
+
+O documento voltou a 147 páginas no PDF do Docs, e o sumário foi alinhado de novo (7 entradas).
+
+## 29. Pontos do áudio sobre supervisão docente e telemetria (07/12, versão das 12:56 no Drive)
+
+A versão das 10:45 no Drive não era desta rodada. Ela foi baixada e comparada com a das 02:32. O texto é
+o mesmo, e a única mudança real é a largura das colunas do Quadro 15 (1245/7815 para 1365/7695). Essa
+largura foi levada para o pipeline.
+
+O áudio "Supervisão docente e telemetria no TrailUp" foi transcrito localmente (Whisper). Entraram só os
+pontos que as referências já citadas na monografia sustentam:
+
+1. **Limitações (8.1).**
+   - **Item i):** hoje o perfil declarado decide o material e o tom. A telemetria só pesa na ordem dos
+     formatos, e essa ordem é fixada ao entrar no tópico. Uma queda de acerto durante a visita só muda
+     a ordem na visita seguinte.
+   - **Item j):** a revisão não indica onde o material diverge da base. Isso favorece a aprovação por
+     inércia (seção 7.5).
+2. **Trabalhos futuros (8.3).** Três itens respondem a limites da 8.1:
+   - comparar o perfil declarado com o vetor observado e, quando o uso o contradisser, dar mais peso à
+     telemetria (Chrysafiadi; Virvou, 2013), num perfil probabilístico combinado com outras medidas
+     (Bergdahl et al., 2024);
+   - o motor de sugestão reagir à queda de acerto num formato ainda na visita;
+   - a revisão por confiança, que mostra ao professor onde o material diverge das fontes e com que
+     confiança (Goddard; Roudsari; Wyatt, 2012).
+3. **Ficou de fora.** Os outros pontos do áudio não têm referência própria na monografia:
+   - aprovação automática por similaridade semântica;
+   - troca dinâmica do tom do perfil;
+   - limiar de 50% para reordenar;
+   - modo de cuidado como escolha do aluno, com prompts metacognitivos.
+
+**Tamanho.** Os acréscimos levaram o Docs a 148 páginas, com até 9 linhas a mais no fim do capítulo 8.
+Para compensar, saíram repetições do capítulo 8, sem tirar conteúdo:
+- **Abertura da 8.2:** saiu a descrição dos três grupos, que a 8.2.3 repete.
+- **Limites da fase 1:** saiu "não diz se o sistema ensina", que repete a abertura da 8.2.2.
+- **Fim da 8.2.1:** "ficam fixadas antes de qualquer coleta" já estava dito.
+- **Parágrafo "O Apêndice J traz o roteiro…":** saiu, porque a 8.2.3 já remete ao apêndice.
+- **Identificação na fase 1:** saiu "a fase 1 identifica os participantes", que está na 8.2.2.
+- **8.3:** saiu "integração com outros ambientes educacionais", que repete a LTI 1.3. Saiu também
+  "aprofundamento da estratégia de apresentação por perfil", que repete a "comparação entre estratégias
+  de apresentação". Os dois parágrafos viraram um.
+- **Redação mais curta:** o item d) dos cuidados da fase 2 e a frase do adiamento do teste do RAG.
+
+O documento voltou a 147 páginas no PDF do Docs, e o sumário foi alinhado de novo (7 entradas).
+
+### 29a. Modo de cuidado (07/12, versão das 13:33 no Drive)
+
+A pedido da autora, o modo de cuidado também entrou. A versão das 12:56, marcada por ela para manter
+indefinidamente, continua no histórico do arquivo.
+
+- **8.1, item a):** os gatilhos do modo de cuidado (erros seguidos, tempo sem pausa, atividade largada)
+  também são regras de projeto, e o efeito dele sobre o aluno não foi medido.
+- **8.3:** o modo de cuidado vira o quarto item ("Quatro respondem a limites da seção 8.1"). Ele passa a
+  oferecer escolhas ao aluno, como pausar o cronômetro ou revisar com cartões, e apoio para planejar e
+  monitorar o estudo, em vez de decidir por ele (Edisherashvili et al., 2022; Education Endowment
+  Foundation, 2025b; ambos já na seção 2.3). O gatilho não é a câmera (seção 5.7.1), então o risco de
+  falso positivo da expressão facial, citado no áudio, não se aplica.
+- **Compensação, depois do Quadro 22, onde está a folga do capítulo 8 no Docs:**
+  - "a ausência do estudo não é substituída pela pesquisa com usuários de 2025, que só orientou o início
+    do trabalho" virou "a pesquisa com usuários de 2025 não substitui o estudo";
+  - saiu "experimentos com maior número de turmas", que repete o propósito da 8.2.
+
+O documento continua com 147 páginas no PDF do Docs, e o sumário foi alinhado de novo (7 entradas).
+
+### 29b. Aprovação por semelhança e troca dinâmica do tom (07/12, versão das 13:45 no Drive)
+
+A pedido da autora, os dois pontos que tinham ficado de fora entraram no 8.3, presos aos itens a que
+pertencem e escritos como passos posteriores a uma medida:
+
+- **Troca dinâmica do tom:** vem depois da comparação entre o perfil declarado e o vetor observado. O
+  item diz "e só então testar, como hipótese, trocar o tom do perfil durante a visita (seção 7.1)",
+  porque o corpus não sustenta personalizar por tipo de jogador.
+- **Aprovação por semelhança:** vem depois de medir o efeito da revisão por confiança. O item diz
+  "aprovar sozinho o muito semelhante a material já aprovado, com amostra revisada pelo professor, pois
+  semelhança não prova correção (Ji et al., 2023)". Hoje nenhum caminho de geração aprova sozinho
+  (seção 5); o texto trata isso como trabalho futuro, não como estado do sistema.
+
+**Compensação, toda depois do Quadro 22:**
+- Saiu "Uma leitura fica definida de antemão: um resultado favorável por perfil BrainHex é lido contra
+  a RD-02…". A mesma leitura está na 7.5 (exploratória pela PR1), nos moderadores da 8.2.1 e no
+  Apêndice J ("Recorte exploratório (RD-02)").
+- Redação mais curta:
+  - "A primeira, o RAG indexado… já foi cumprida. As outras continuam em aberto:" virou "O RAG indexado
+    e avaliado já existe (seções 6.7 e 7.1); faltam";
+  - a abertura dos dois cenários do relato;
+  - os itens e) e f) dos cuidados da fase 2;
+  - "a correção e a calibração do M2";
+  - o 8.3 abre com "Além da proposta da seção 8.2, ficam…";
+  - o modo de cuidado ficou só com "pausar o cronômetro" como exemplo de escolha.
+
+O documento continua com 147 páginas no PDF do Docs, e o sumário foi alinhado de novo (7 entradas).
