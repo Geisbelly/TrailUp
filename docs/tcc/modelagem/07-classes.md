@@ -1,5 +1,7 @@
 # 7. Diagramas de classes
 
+Procedência: código da `main` do Lab em `55d55fa4` e banco de produção (`liatqwotsiphjmnjenwu`) consultado só para leitura, ambos em 06/12/2026.
+
 O sistema não tem um modelo de objetos de domínio único. O domínio vive no banco (ver o [capítulo 5](./05-dados.md)), e as classes de cada serviço organizam o **comportamento**. Este capítulo mostra as estruturas em que a orientação a objetos é decisão de projeto.
 
 ## 7.1 Pipeline de análise: estratégia por estágio
@@ -8,6 +10,7 @@ O sistema não tem um modelo de objetos de domínio único. O domínio vive no b
 
 ```mermaid
 classDiagram
+  direction LR
   class LinearAnalysisOrchestrator {
     +run(request, state, config) LinearPipelineResult
   }
@@ -210,6 +213,10 @@ classDiagram
     diagnostico_loop
     processar_diagnosticos_uma_vez
   }
+  class DesafiosAuto {
+    desafios_auto_loop
+    processar_uma_vez
+  }
   class RetencaoExterna {
     retencao_externa_loop
     processar_fila_uma_vez
@@ -229,13 +236,15 @@ classDiagram
   Worker <|.. AlteracaoProfessor
   Worker <|.. MissoesIa
   Worker <|.. DiagnosticoTopico
+  Worker <|.. DesafiosAuto
   Worker <|.. RetencaoExterna
   Worker <|.. CheckpointRetention
   MissoesIa --> FuncoesDoBanco
   DiagnosticoTopico --> FuncoesDoBanco
+  DesafiosAuto --> FuncoesDoBanco
 ```
 
-`Worker` é um molde de código, não uma classe base: são funções de módulo com o mesmo formato. O diagrama mostra a convenção. O trio `reivindicar`, `registrar` e `falhou` existe em missões e diagnóstico; os outros workers têm contratos próprios.
+`Worker` é um molde de código, não uma classe base: são funções de módulo com o mesmo formato. O diagrama mostra a convenção. São oito laços no `lifespan`. O trio `reivindicar`, `registrar` e `falhou` existe em missões e diagnóstico; nos desafios automáticos o banco decide quem entra (`fn_desafios_auto_reivindicar`) e recebe a resposta inteira da edge (`fn_missao_desafio_registrar_auto`); os outros workers têm contratos próprios.
 
 ## 7.6 Microservice de mídia
 
@@ -251,6 +260,16 @@ classDiagram
     <<geminiService.ts>>
     texto por perfil
     áudio TTS
+  }
+  class TtsRecovery {
+    <<ttsRecovery.ts>>
+    tenta de novo sem as tags
+    sem cota: a parte falha
+  }
+  class FidelityGuard {
+    <<fidelityGuard.ts>>
+    confere o capítulo
+    contra a fonte
   }
   class ContentGenerationService {
     <<contentGenerationService.ts>>
@@ -271,10 +290,14 @@ classDiagram
     POST /api/v1/render-and-store
   }
   Server --> GeminiService
+  GeminiService --> TtsRecovery
+  GeminiService --> FidelityGuard
   Server --> MediaResume
   Server --> BrainHexPdfClient
   GeminiService --> ContentGenerationService
   BrainHexPdfClient --> BrainHexPDF
 ```
+
+O áudio sai só do Gemini, na voz do Guardião do perfil: não há voz de reserva em outro provedor (`ttsRecovery.ts`; a da OpenAI existiu de 01/11 a 06/11 e foi tirada). Sem cota, a parte de áudio fica como falha e a próxima tentativa sintetiza só o que faltou. `fidelityGuard` roda em cada capítulo depois do lote aceito: cerca código solto e registra o que não bate com a fonte, sem gerar de novo.
 
 `mediaResume` decide o que reaproveitar quando uma geração é retomada: arquivo que já existe não é gerado de novo. O microservice continua dono do merge em `conteudo_personalizado.materiais`, mesmo quando a apresentação vem do BrainHexPDF.
