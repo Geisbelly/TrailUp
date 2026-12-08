@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,1400);
+const L=s=>`<span class="lista">${s.join('<br>')}</span>`;
+no('an',{x:0,y:40,w:250,cor:'ia',icone:'grafo',v:1,titulo:'Workflow de análise',texto:'10 especialistas'+L(['agente_emocao','agente_perfil','agente_ui','agente_conteudo','agente_geracao_midia','agente_trilha','agente_notificacao','agente_intervencao','agente_cronometro','agente_texto'])});
+no('pe',{x:770,y:40,w:230,cor:'prof',icone:'brilho',v:1,titulo:'Workflow de personalização',texto:L(['agente_plano_<br>personalizacao','agente_ai_patch','agente_midias_<br>personalizadas'])});
+const an=document.getElementById('an'),pe=document.getElementById('pe');
+const ymid=an.offsetTop+an.offsetHeight/2;
+no('sup',{x:410,y:0,w:180,cor:'ia',icone:'bussola',cheio:1,v:1,titulo:'supervisor'});
+const sup=document.getElementById('sup');sup.style.top=(ymid-sup.offsetHeight/2)+'px';
+pe.style.top=(ymid-pe.offsetHeight/2)+'px';
+term('st',500,0,'START');
+const st=document.getElementById('st');
+rota('st','sup',{cor:'tinta'});
+// ida e volta: duas linhas horizontais em cada lado
+const sy=sup.offsetTop,sh=sup.offsetHeight;
+rota('sup','an',{p1:[410,sy+sh*.3],p2:[250,sy+sh*.3],para:'r',cor:'ia',rot:'candidatos<br>por regra (modelo<br>só desempata)',rotEm:[330,sy+sh*.3-56],sem:1});
+rota('an','sup',{p1:[250,sy+sh*.72],p2:[410,sy+sh*.72],para:'l',cor:'ia',rot:'volta',rotEm:[330,sy+sh*.72+26],sem:1});
+rota('sup','pe',{p1:[590,sy+sh*.3],p2:[770,sy+sh*.3],para:'l',cor:'prof',rot:'regra fixa',rotEm:[680,sy+sh*.3-26],sem:1});
+rota('pe','sup',{p1:[770,sy+sh*.72],p2:[590,sy+sh*.72],para:'r',cor:'prof',rot:'volta',rotEm:[680,sy+sh*.72+26],sem:1});
+const yb=Math.max(an.offsetTop+an.offsetHeight,pe.offsetTop+pe.offsetHeight)+50;
+no('ex',{x:270,y:yb,w:190,cor:'banco',icone:'salvar',titulo:'executor',mono:1});
+no('pp',{x:530,y:yb,w:250,cor:'banco',icone:'salvar',titulo:'persist_<br>personalizacao',mono:1});
+igualar(['ex','pp']);
+const ex=document.getElementById('ex');const ye=ex.offsetTop+ex.offsetHeight+70;
+term('en',500,ye,'END');
+rota('sup','ex',{fa:.2,via:[{y:yb-28},{x:365}],p2:[365,yb],cor:'banco'});
+rota('sup','pp',{fa:.8,via:[{y:yb-28},{x:655}],p2:[655,yb],cor:'banco'});
+const en=document.getElementById('en');const enb=ponto(en,'l');
+rota('sup','en',{p1:[500,sy+sh],via:[{y:yb-8}],p2:[500,ye],cor:'tinta',rot:'finish',rotEm:[500,yb-40]});
+rota('ex','en',{p1:[365,ex.offsetTop+ex.offsetHeight],via:[{y:enb[1]}],para:'l',p2:enb,cor:'banco'});
+rota('pp','en',{p1:[655,ex.offsetTop+ex.offsetHeight],via:[{y:enb[1]}],para:'r',p2:ponto(en,'r'),cor:'banco'});
+fim();
+});
+</script></body></html>

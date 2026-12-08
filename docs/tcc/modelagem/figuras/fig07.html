@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,1600);
+const E=id=>document.getElementById(id),Bt=id=>E(id).offsetTop+E(id).offsetHeight,Mid=id=>E(id).offsetTop+E(id).offsetHeight/2;
+no('c',{x:340,y:0,w:320,cor:'tinta',icone:'raio',titulo:'ainvoke_structured',mono:1});
+no('m',{x:350,y:Bt('c')+60,w:300,cor:'aluno',icone:'pergunta',titulo:'menor ou sem data?'});
+no('x',{x:690,y:E('m').offsetTop-12,w:310,cor:'lim',icone:'cadeado',titulo:'MenorSemOpenAIError',texto:'nenhuma chamada sai'});
+no('r',{x:380,y:Bt('x')+80,w:240,cor:'aluno',icone:'pergunta',titulo:'use_rag?',mono:1});
+no('o',{x:0,y:Bt('r')+60,w:290,cor:'ia',icone:'livro',titulo:'OpenAI gpt-4o-mini',texto:'+ file_search<br>(scope = publico)'});
+no('p',{x:380,y:Bt('r')+60,w:240,cor:'aluno',icone:'pergunta',titulo:'provedor'});
+E('p').style.top=(Mid('o')-E('p').offsetHeight/2)+'px';
+no('g',{x:360,y:Bt('o')+90,w:280,cor:'ia',icone:'brilho',titulo:'Gemini',texto:'rodízio de 4 chaves<br>(tier free)'});
+no('l',{x:740,y:E('g').offsetTop,w:260,cor:'ext',icone:'servidor',titulo:'cliente LangChain'});
+igualar(['g','l']);
+no('v',{x:310,y:Bt('g')+80,w:380,cor:'prof',icone:'check',titulo:'valida o schema',texto:'Pydantic'});
+no('f',{x:310,y:Bt('v')+70,w:380,cor:'lim',icone:'alerta',titulo:'StructuredOutputError',texto:'reserva de quem chamou'});
+const T='tinta';
+E('x').querySelector('h4').style.fontSize='19px';
+rota('c','m',{cor:T});
+rota('m','x',{de:'r',para:'l',p2:[690,Mid('m')],cor:'lim',rot:'sim',rotEm:[670,Mid('m')-24],sem:1});
+rota('m','r',{cor:T,rot:'não',rotEm:[500,(Bt('m')+E('r').offsetTop)/2]});
+rota('r','o',{de:'l',via:[{x:145}],cor:'ia',rot:'sim',rotEm:[260,Mid('r')]});
+rota('r','p',{cor:T,rot:'não',rotEm:[500,(Bt('r')+E('p').offsetTop)/2]});
+rota('p','g',{cor:'ia',rot:'gemini',rotEm:[500,(Bt('p')+E('g').offsetTop)/2]});
+rota('p','l',{de:'r',via:[{x:870}],cor:'ext',rot:'outro',rotEm:[870,(Bt('p')+E('l').offsetTop)/2]});
+rota('o','g',{p1:[230,Bt('o')],via:[{y:Mid('g')}],para:'l',p2:[360,Mid('g')],cor:'ia',rot:'RAG falhou e<br>sem_rag_se_falhar',rotEm:[230,Bt('o')+52]});
+rota('o','v',{p1:[70,Bt('o')],via:[{y:Mid('v')}],para:'l',p2:[310,Mid('v')],cor:T});
+rota('g','v',{cor:T});
+rota('l','v',{via:[{y:Mid('v')}],para:'r',p2:[690,Mid('v')],cor:T});
+rota('v','f',{cor:'lim',rot:'falha',rotEm:[500,(Bt('v')+E('f').offsetTop)/2]});
+fim();
+});
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,1400);
+const cl=grupo({x:0,y:16,w:1000,h:116,t:'Clientes',cor:'tinta'});
+no('app',{x:30,y:40,w:430,cor:'aluno',icone:'celular',titulo:'App do aluno',texto:'Expo · React Native'});
+no('web',{x:540,y:40,w:430,cor:'prof',icone:'tela',titulo:'Console do professor',texto:'React · Vercel'});
+grupo({x:0,y:250,w:470,h:330,t:'Supabase',cor:'banco'});
+no('db',{x:60,y:282,w:210,cor:'banco',icone:'banco',titulo:'Postgres',texto:'RLS · gatilhos · cron'});
+no('auth',{x:290,y:282,w:150,cor:'banco',icone:'cadeado',titulo:'Auth'});
+no('ef',{x:205,y:470,w:235,cor:'banco',icone:'raio',titulo:'Edge Functions'});
+igualar(['auth','db']);
+grupo({x:530,y:250,w:470,h:330,t:'VPS · Dokploy',cor:'ia'});
+no('api',{x:560,y:282,w:330,cor:'ia',icone:'ia',titulo:'API',texto:'FastAPI · LangGraph'});
+no('ms',{x:560,y:388,w:330,cor:'ia',icone:'fone',titulo:'Microsserviço de mídia'});
+no('pdf',{x:560,y:494,w:330,cor:'ia',icone:'slides',titulo:'BrainHexPDF'});
+const yb=740,wb=220,gb=(1000-4*wb)/3,X=i=>i*(wb+gb);
+no('exp',{x:X(0),y:yb,w:wb,cor:'ext',icone:'sino',titulo:'Expo Push',v:1});
+no('r2',{x:X(1),y:yb,w:wb,cor:'banco',icone:'nuvem',titulo:'Cloudflare R2',v:1});
+no('gem',{x:X(2),y:yb,w:wb,cor:'ia',icone:'brilho',titulo:'Gemini',v:1});
+no('oai',{x:X(3),y:yb,w:wb,cor:'ia',icone:'livro',titulo:'OpenAI · RAG',v:1});
+igualar(['r2','exp','gem','oai']);
+const T='tinta',B=id=>ponto(document.getElementById(id),'b')[1],L=id=>ponto(document.getElementById(id),'l');
+// clientes (o grupo inteiro fala com o Supabase e com a API)
+rota(cl,'db',{p1:[165,132],p2:[165,282],cor:T,rot:'RLS e RPC',rotEm:[165,200]});
+rota(cl,'auth',{p1:[365,132],p2:[365,282],cor:T});
+rota(cl,'ef',{p1:[30,132],via:[{y:510}],para:'l',p2:[205,510],cor:T,rot:'links<br>assinados',rotEm:[95,510]});
+rota(cl,'api',{p1:[725,132],p2:[725,282],cor:T,rot:'telemetria, chat, geração',rotEm:[725,200]});
+// banco
+rota('db','api',{p1:[240,B('db')],via:[{y:430},{x:490},{y:330}],para:'l',p2:[560,330],cor:'banco',rot:'lê e grava',rotEm:[380,430]});
+rota('db','exp',{p1:[180,B('db')],p2:[180,yb],cor:'banco',rot:'push',rotEm:[180,650]});
+rota('ef','r2',{p1:[300,B('ef')],p2:[300,yb],cor:'banco'});
+rota('ef','gem',{p1:[410,B('ef')],via:[{y:700}],p2:[575,yb],cor:'banco'});
+// vps
+rota('api','ms',{cor:'ia'});rota('ms','pdf',{cor:'ia'});
+rota('api','ef',{de:'l',fa:.8,via:[{x:505},{y:510}],para:'r',p2:[440,510],cor:'ia'});
+rota('ms','r2',{de:'l',via:[{x:520},{y:655},{x:445}],p2:[445,yb],cor:'ia'});
+rota('pdf','r2',{de:'l',via:[{x:520},{y:655},{x:445}],p2:[445,yb],cor:'ia'});
+rota('pdf','gem',{p1:[680,B('pdf')],p2:[680,yb],cor:'ia'});
+rota('api','gem',{de:'r',fa:.7,via:[{x:915},{y:690},{x:725}],p2:[725,yb],cor:'ia'});
+rota('ms','gem',{de:'r',via:[{x:915},{y:690},{x:725}],p2:[725,yb],cor:'ia'});
+rota('api','oai',{de:'r',fa:.3,via:[{x:950}],p2:[950,yb],cor:'ia'});
+fim();
+});
+</script></body></html>
