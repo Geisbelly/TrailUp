@@ -28,7 +28,10 @@ button svg { width: 24px; height: 24px; flex: none; }
 #prox { background: #c9a8f5; color: #180f26; border-color: #c9a8f5; font-size: 24px; min-height: 120px; flex: 2.2; }
 #ant { min-height: 120px; }
 #video { flex: none; background: #97e4d2; color: #180f26; border-color: #97e4d2; font-size: 20px; min-height: 68px; }
-#video.oculto { display: none; }
+#v-linha.oculto { display: none; }
+#video { flex: 2; flex-wrap: wrap; }
+#vcheio { flex: 1; min-height: 68px; font-size: 15px; flex-direction: column; gap: 4px; }
+#vcheio.on { background: #f2cd78; color: #180f26; border-color: #f2cd78; }
 #video small { font-weight: 600; font-size: 14px; opacity: .8; }
 .peq { font-size: 14px; padding: 10px 6px; }
 #preto.on { background: #000; border-color: #f2cd78; color: #f2cd78; }
@@ -41,7 +44,10 @@ button svg { width: 24px; height: 24px; flex: none; }
 <div id="aviso"></div>
 <div id="info"><div id="num">–</div><div id="titulo">Aguardando a apresentação</div></div>
 <div id="notas">As notas do slide aparecem aqui.</div>
-<button id="video" class="oculto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Tocar vídeo</span><small id="v-tempo"></small></button>
+<div class="linha oculto" id="v-linha">
+  <button id="video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Tocar vídeo</span><small id="v-tempo"></small></button>
+  <button id="vcheio" aria-label="Tela cheia do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Tela cheia</span></button>
+</div>
 <div class="linha">
   <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
   <button id="prox" aria-label="Próximo">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -85,6 +91,7 @@ async function mandar(cmd, extra) {
 $('prox').onclick = () => mandar('prox');
 $('ant').onclick = () => mandar('ant');
 $('video').onclick = () => mandar('video');
+$('vcheio').onclick = () => mandar('videoCheio');
 $('preto').onclick = () => mandar('preto');
 $('tema').onclick = () => mandar('tema');
 
@@ -120,11 +127,13 @@ function desenhar() {
   $('notas').textContent = estado.nota || 'Sem notas.';
   $('preto').classList.toggle('on', !!estado.preto);
   const v = estado.video;
-  $('video').classList.toggle('oculto', !v);
+  $('v-linha').classList.toggle('oculto', !v);
   if (v) {
     $('video').querySelector('span').textContent = v.tocando ? 'Pausar vídeo' : v.fim ? 'Ver de novo' : v.tempo > 0 ? 'Continuar vídeo' : 'Tocar vídeo';
     $('video').querySelector('svg').innerHTML = v.tocando ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 5v14l12-7z"/>';
     tempoVideo();
+    $('vcheio').classList.toggle('on', !!v.cheio);
+    $('vcheio').querySelector('span').textContent = v.cheio ? 'Sair da tela cheia' : 'Tela cheia';
     aviso(v.bloqueado ? 'O navegador bloqueou o som: clique uma vez na tela do notebook e toque de novo.' : '');
   }
 }
