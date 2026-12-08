@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,3000);
+atores([{id:'web',t:'Console',cor:'prof',icone:'tela'},{id:'db',t:'Banco',cor:'banco',icone:'banco'},{id:'w',t:'API (worker)',cor:'ia',icone:'ia'},{id:'ms',t:'Microsserviço',cor:'ia',icone:'fone'},{id:'pdf',t:'BrainHexPDF',cor:'ia',icone:'slides'}],1000,192);
+msg('web','db','professor salva o tópico');
+snota('db',null,'gatilho enfileira o job, fundindo-o ao pendente');
+quadro('loop · a cada ciclo do worker','ia',[[null,()=>{
+ msg('w','db','reivindica o job');
+ msg('w','db','cria os alvos:<br>tópico × perfil × mídia');
+ msg('w','ms','pede a base do perfil');
+ snota('ms',null,'com o Gemini: texto (assinatura editorial)<br>e áudio (voz do Guardião)');
+ msg('ms','pdf','pede a apresentação');
+ snota('pdf',null,'com o Gemini: deck e HTML');
+ snota('ms','pdf','arquivos gravados no Cloudflare R2');
+ msg('ms','db','grava os materiais<br>(revisão por material)');
+ msg('w','db','fecha o alvo');
+}]]);
+msg('web','db','professor aprova',{cor:'prof'});
+snota('db',null,'gatilho avisa o aluno; ele vê só a versão<br>aprovada, em tópico publicado');
+seqFim();
+});
+</script></body></html>

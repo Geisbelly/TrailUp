@@ -42,6 +42,15 @@ O script extrai os blocos `mermaid` dos capítulos e chama `npx @mermaid-js/merm
 - nota de diagrama de estado não aceita aspas.
 - diagrama largo fica ilegível: o site não encolhe o SVG abaixo de 85% (o resto rola para o lado), e a monografia o põe em 16 cm. Prefira `flowchart TB`, rótulos curtos quebrados com `<br/>`, `direction LR` nos `erDiagram` em estrela e `layout: elk` quando há subgrafos ligados entre si. Em 06/12/2026 os diagramas das Figuras 1, 2, 4, 7, 8, 9, 19 e 20 da monografia foram refeitos assim, e o que saiu do desenho ficou em lista logo abaixo dele.
 
+As figuras-diagrama da monografia (Figuras 1, 2, 4, 6, 7, 8, 11 e 12, numeração de 07/12/2026) são desenhos no estilo dos slides da defesa, em `figuras/`: cards facetados, ícone em hexágono, ligações em ângulo reto e rótulos em pílula. Cada `figNN.html` repete o conteúdo do bloco `mermaid` correspondente (01-01, 01-02, 03-03, 04-01, 04-04, 03-06, 05-03 e 06-01). **Mudou o bloco, mude a figura**: o desenho não é gerado do Mermaid. As cores seguem a apresentação: azul é aluno, verde é professor, lilás é IA, dourado é banco, coral é falha ou limite, e cinza é serviço externo. `kit.js` e `kit.css` são as peças (nó, grupo, rota, rótulo e, nas sequências, atores, mensagens, notas e quadros `loop`/`alt`). As fontes Inter e Space Grotesk (licença OFL) estão em `figuras/fontes/`.
+
+```bash
+node docs/tcc/modelagem/figuras/foto.cjs          # todas, em figuras/png/
+node docs/tcc/modelagem/figuras/foto.cjs fig04    # só uma
+```
+
+Na troca dentro do `.docx`, a largura vai até 16 cm e a altura nunca passa da que a figura ocupava, para a monografia não crescer. Abaixo de uns 19 px no desenho (1000 px de largura), o texto fica menor que 7 pt na página.
+
 Para conferir se o apêndice de dados cobre todas as tabelas do banco (só lê, e a URL vem de `DATABASE_URL`):
 
 ```bash
