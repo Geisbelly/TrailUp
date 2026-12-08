@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,3000);
+atores([{id:'app',t:'App',cor:'aluno',icone:'celular'},{id:'api',t:'API (lotes)',cor:'ia',icone:'servidor'},{id:'db',t:'Banco',cor:'banco',icone:'banco'},{id:'an',t:'API (análise)',cor:'ia',icone:'ia'}],1000,210);
+quadro('loop · a cada ~60 s de estudo','aluno',[[null,()=>{
+ snota('app',null,'fecha o lote: tempos, toques,<br>rolagem, sinais',{m:40});
+ const y0=SQ.y;SQ.y+=0;
+ quadro('alt · API alcançável','ia',[[null,()=>{
+   msg('app','api','envia o lote');
+   msg('api','db','grava (via = api)');
+ }],['rede, prazo ou erro',()=>{
+   msg('app','db','grava direto (via = direta)',{cor:'aluno'});
+ }]]);
+}]]);
+snota('db',null,'gatilhos: tempo de estudo e fila de análise');
+msg('an','db','reivindica o lote');
+snota('an',null,'seis estágios: emoção, leitura,<br>interação, desempenho,<br>atenção, decisão',{m:40});
+snota('an',null,'grafo LangGraph: supervisor,<br>especialistas, executor',{m:40});
+msg('an','db','decisões, intervenções,<br>avisos, estado de estudo');
+msg('an','db','tira o lote da fila<br>(ou nova tentativa)');
+snota('app',null,'ação prevista na política<br>pede novo ciclo',{m:40});
+seqFim();
+});
+</script></body></html>

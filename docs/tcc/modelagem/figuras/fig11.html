@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,1400);
+const E=id=>document.getElementById(id),Bt=id=>E(id).offsetTop+E(id).offsetHeight,Mid=id=>E(id).offsetTop+E(id).offsetHeight/2,Cx=id=>E(id).offsetLeft+E(id).offsetWidth/2;
+const ent=(id,x,y,w,t,cor)=>{const e=no(id,{x,y,w,cor:cor||'banco',titulo:t});e.classList.add('ent');return e};
+// topo: o que gera a linha personalizada
+ent('cl',300,0,125,'classe');ent('tp',440,0,135,'topicos');ent('co',590,0,150,'conteudos');
+ent('bf',790,0,210,'boss_falas','ia');
+igualar(['cl','tp','co','bf']);
+const L=s=>`<span class="lista">${s.join('<br>')}</span>`;
+const cp=no('cp',{x:300,y:Bt('co')+90,w:440,cor:'ia',icone:'tabela',v:1,titulo:'conteudo_personalizado',texto:L(['plano (jsonb)','materiais (jsonb, revisão por material)','ai_patch (jsonb, adequação ao aluno)','brainhex_profile_key','source_hash (deduplicação)','impressao_conteudo,','vinculado_de_id (reuso)','aprovacao, conteudo_versao','status'])});cp.classList.add('ent');
+// esquerda: aluno e perfil
+ent('pf',0,0,200,'perfil');
+ent('ap',0,Bt('pf')+80,200,'aluno_perfil');
+ent('al',0,Bt('ap')+80,200,'alunos','aluno');
+ent('ms',0,Bt('al')+80,200,'aluno_mental_<br>state_history');
+// direita: o que pende da linha
+ent('ip',790,E('cp').offsetTop+60,210,'personalizacao_<br>item_progresso','prof');
+ent('mg',790,Bt('ip')+50,210,'materiais_<br>gerados','prof');
+const T='tinta',r=(x,y,t)=>rotulo(x,y,t,'tinta');
+rota('pf','ap',{cor:T,rot:'1:N',rotEm:[100,(Bt('pf')+E('ap').offsetTop)/2]});
+rota('al','ap',{de:'t',para:'b',cor:T,rot:'1:N',rotEm:[100,(Bt('ap')+E('al').offsetTop)/2]});
+rota('al','ms',{cor:T,rot:'1:N',rotEm:[100,(Bt('al')+E('ms').offsetTop)/2]});
+rota('al','cp',{de:'r',para:'l',p2:[300,Mid('al')],cor:'aluno',tr:1});
+rotulo(250,Mid('al')-58,'0..1:N<br>(nulo =<br>base)','aluno',1);
+for(const id of ['cl','tp','co'])rota(id,'cp',{p1:[Cx(id),Bt(id)],p2:[Cx(id),E('cp').offsetTop],cor:T,rot:'1:N',rotEm:[Cx(id),(Bt(id)+E('cp').offsetTop)/2]});
+rota('co','bf',{de:'r',para:'l',cor:'ia'});rotulo(765,Mid('co')+24,'1:N','ia',1);
+rota('cp','ip',{p1:[740,Mid('ip')],para:'l',p2:[790,Mid('ip')],cor:'prof'});rotulo(765,Mid('ip')-24,'1:N','prof',1);
+rota('cp','mg',{p1:[740,Mid('mg')],para:'l',p2:[790,Mid('mg')],cor:'prof'});rotulo(765,Mid('mg')-24,'1:N','prof',1);
+fim();
+});
+</script></body></html>

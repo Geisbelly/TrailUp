@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,1400);
+const E=id=>document.getElementById(id),Bt=id=>E(id).offsetTop+E(id).offsetHeight,Mid=id=>E(id).offsetTop+E(id).offsetHeight/2,Cx=id=>E(id).offsetLeft+E(id).offsetWidth/2;
+const est=(id,x,y,w,cor,icone)=>{const e=no(id,{x,y,w,cor,icone,titulo:id});e.classList.add('ent');return e};
+term('ini',500,0);
+est('pending',370,110,260,'banco','fila');
+est('processing',370,0,260,'ia','refazer');E('processing').style.top=(Bt('pending')+110)+'px';
+const yr=Bt('processing')+170;
+est('completed',0,yr,260,'prof','check');
+est('partial',370,yr,260,'banco','alerta');
+est('failed',740,yr,260,'lim','x');
+const ye=Bt('completed')+70;
+dotFim('f1',130,ye);dotFim('f2',770,ye);
+// notas
+const n1=nota({x:680,y:E('pending').offsetTop,w:320,t:'Nova edição da turma<br>funde no mesmo job.'});
+const n2=nota({x:0,y:E('processing').offsetTop,w:320,t:'Parado além do limite,<br>é reivindicado de novo.'});
+const n3=nota({x:810,y:Bt('failed')+30,w:190,t:'manual_retry cria<br>job novo e retoma<br>só o que falhou.'});
+[n1,n2,n3].forEach(n=>n.style.boxSizing='border-box');
+n1.style.top=(Mid('pending')-n1.offsetHeight/2)+'px';n2.style.top=(Mid('processing')-n2.offsetHeight/2)+'px';
+// ligações
+const T='tinta';
+rota('ini','pending',{p1:[500,26],cor:T,rot:'gatilho, RPC ou pedido manual',rotEm:[500,68]});
+rota('pending','processing',{cor:T,rot:'worker reivindica',rotEm:[500,(Bt('pending')+E('processing').offsetTop)/2]});
+const yb=Bt('processing'),ym=(yb+yr)/2;
+rota('processing','completed',{p1:[400,yb],via:[{y:ym}],p2:[130,yr],cor:'prof'});
+rotulo(235,ym,'nenhum alvo falhou<br>ou pendente','prof');
+rota('processing','failed',{p1:[600,yb],via:[{y:ym}],p2:[870,yr],cor:'lim'});
+rotulo(750,ym,'todo alvo<br>falhou','lim');
+rota('processing','partial',{p1:[465,yb],p2:[465,yr],cor:'banco'});
+rota('partial','processing',{de:'t',para:'b',p1:[535,yr],p2:[535,yb],cor:'banco'});
+rotulo(450,ym+58,'pendente ou<br>parte falhou','banco',1).style.transform='translate(-100%,-50%)';
+rotulo(550,ym+58,'após o<br>intervalo','banco',1).style.transform='translate(0,-50%)';
+rota('completed','f1',{p2:[130,ye],cor:T});
+rota('failed','f2',{p1:[770,Bt('failed')],p2:[770,ye],cor:T});
+SV.insertAdjacentHTML('beforeend',`<line x1="900" y1="${Bt('failed')}" x2="900" y2="${Bt('failed')+30}" stroke="#d6a23a" stroke-width="2" stroke-dasharray="4 4"/>`);
+const tr=(x1,y,x2)=>SV.insertAdjacentHTML('beforeend',`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#d6a23a" stroke-width="2" stroke-dasharray="4 4"/>`);
+tr(630,Mid('pending'),680);tr(320,Mid('processing'),370);
+fim();
+});
+</script></body></html>

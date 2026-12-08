@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="kit.css"></head><body><div id="fig"></div>
+<script src="kit.js"></script><script>
+pronto(()=>{
+inicio(1000,900);
+no('al',{x:10,y:10,w:290,cor:'aluno',icone:'aluno',titulo:'Aluno universitário'});
+no('pr',{x:355,y:10,w:290,cor:'prof',icone:'prof',titulo:'Professor'});
+no('dn',{x:700,y:10,w:290,cor:'banco',icone:'dona',titulo:'Responsável pelo projeto'});
+no('tu',{x:380,y:225,w:240,cor:'ia',icone:'brilho',g:1,titulo:'TrailUp',cheio:1});
+const y3=420,w3=184,g3=(1000-20-5*w3)/4;
+no('gm',{x:10,y:y3,w:w3,cor:'ia',icone:'brilho',titulo:'Google Gemini',texto:'texto, TTS, imagem, decisão',v:1});
+no('oa',{x:10+(w3+g3),y:y3,w:w3,cor:'ia',icone:'livro',titulo:'OpenAI',texto:'RAG nas 12 regras (Vector Store) e gpt-4o-mini',v:1});
+no('ex',{x:10+2*(w3+g3),y:y3,w:w3,cor:'ext',icone:'sino',titulo:'Expo Push',v:1});
+no('go',{x:10+3*(w3+g3),y:y3,w:w3,cor:'ext',icone:'chave',titulo:'Google OAuth',v:1});
+no('ma',{x:10+4*(w3+g3),y:y3,w:w3,cor:'ext',icone:'email',titulo:'Google Apps Script',texto:'e-mail',v:1});
+igualar(['gm','oa','ex','go','ma']);igualar(['al','pr','dn']);
+liga('al','tu',{de:'b',para:'l',cor:'aluno',rot:'estuda, joga, conversa<br>com o Guardião',pos:.42});
+liga('pr','tu',{cor:'prof',rot:'monta trilhas,<br>acompanha a turma',pos:.45});
+liga('dn','tu',{de:'b',para:'r',cor:'banco',rot:'aprova professores,<br>painel técnico',pos:.42});
+liga('tu','gm',{fa:.1,cor:'ia',curva:.35});
+liga('tu','oa',{fa:.3,cor:'ia',curva:.35});
+liga('tu','ex',{fa:.5,curva:.35});liga('tu','go',{fa:.7,curva:.35});liga('tu','ma',{fa:.9,curva:.35});
+fim();
+});
+</script></body></html>
