@@ -798,6 +798,13 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <aside>[25 s] Nome, curso e orientador. Em uma frase: o TrailUp é uma plataforma em que a IA prepara o material para cada perfil de aluno, o professor aprova o que chega à turma e cada decisão se apoia na literatura. Primeiro, o vídeo.</aside>
 </section>
 
+<section id="video" style="padding-top:64px; gap:22px;">
+<div class="head"><p class="kicker">O problema, em 3 minutos</p><h2>Conheça o TrailUp</h2></div>
+<video src="assets/apresentacao-trailup.mp4" poster="assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o mesmo conteúdo da aula chega de um jeito diferente para cada aluno, e o professor revisa o material antes de publicar" style="width:1180px; height:664px; object-fit:contain; align-self:center;"></video>
+<img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
+<aside>[3 min] O vídeo não começa sozinho: toque com o play do passador (F5 ou Esc), o botão do celular ou um clique no vídeo. Com ele tocando, avançar pausa; parado, avançar vai ao slide seguinte. Ele abre em tela cheia e volta ao slide no fim; para sair antes, tecla V. Ao terminar: "o vídeo mostra a ideia; agora, o problema com dados".</aside>
+</section>
+
 <section id="contexto">
 <div class="head"><p class="kicker">O problema</p><h2>Heterogeneidade e <em class="a">continuidade do estudo</em></h2></div>
 <div class="row" style="gap:48px; align-items:center;"><div class="col" style="flex:1; gap:30px;"><p style="font-size:48px; line-height:1.3;">Mesma turma: <b>conhecimentos, ritmos e tempos</b> diferentes</p><p style="font-size:48px; line-height:1.3;">Mesmo material para todos</p></div><div class="card c-lim frag" style="width:640px; flex:none; gap:16px; padding:32px 36px;"><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Ingressantes de 2015, após dez anos</p><div class="row" style="gap:40px; align-items:flex-end;"><div class="col" style="gap:2px;"><span class="n-g c-lim" style="font-size:130px;">60%</span><p style="font-size:33px;">saíram do curso</p></div><div class="col" style="gap:2px;"><span class="n-g c-prof" style="font-size:130px;">39%</span><p style="font-size:33px;">concluíram</p></div></div><p style="font-size:30px; opacity:.85;">A taxa situa o problema, não indica as causas</p></div></div>
@@ -955,13 +962,6 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <p class="fonte">Fonte: monografia, seções 4.4 e 4.7.</p>
 <img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
 <aside>[45 s] Os testes automatizados rodam a cada pull request, com análise estática e verificação de tipos, e cada requisito está ligado aos testes que o verificam (Apêndice I). [passo] Na busca do RAG, 30 perguntas de referência sobre as 12 regras, medidas por recall, acerto nos três primeiros e MRR, sempre comparadas ao acaso. Isso mede se a busca acha a regra certa, não a qualidade da resposta gerada.</aside>
-</section>
-
-<section id="video" style="padding-top:64px; gap:22px;">
-<div class="head"><p class="kicker">O produto final</p><h2>Conheça o TrailUp</h2></div>
-<video src="assets/apresentacao-trailup.mp4" poster="assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o mesmo conteúdo da aula chega de um jeito diferente para cada aluno, e o professor revisa o material antes de publicar" style="width:1180px; height:664px; object-fit:contain; align-self:center;"></video>
-<img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
-<aside>[3 min] O vídeo não começa sozinho: toque com o play do passador (F5 ou Esc), o botão do celular ou um clique no vídeo. Com ele tocando, avançar pausa; parado, avançar vai ao slide seguinte. Ele abre em tela cheia e volta ao slide no fim; para sair antes, tecla V. Ao terminar: "o vídeo mostra a ideia; agora, o problema com dados".</aside>
 </section>
 
 <section id="mvp-aluno">
@@ -1545,7 +1545,7 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <script src="../controle/ponte.js"></script>
 <script>
 
-const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Riscos da IA na educação", "id": "riscos"}, {"nome": "Estudos anteriores", "id": "est-jogador"}, {"nome": "Lacuna e pergunta", "id": "lacuna"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "O produto final", "id": "video"}, {"nome": "Resultados", "id": "resultados"}, {"nome": "Limitações", "id": "limitacoes-op"}, {"nome": "Trabalhos futuros", "id": "futuros"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Perguntas da banca", "id": "obrigado"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Apoio às perguntas", "id": "problema"}];
+const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "Vídeo", "id": "video"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Riscos da IA na educação", "id": "riscos"}, {"nome": "Estudos anteriores", "id": "est-jogador"}, {"nome": "Lacuna e pergunta", "id": "lacuna"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "O produto final", "id": "mvp-aluno"}, {"nome": "Resultados", "id": "resultados"}, {"nome": "Limitações", "id": "limitacoes-op"}, {"nome": "Trabalhos futuros", "id": "futuros"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Perguntas da banca", "id": "obrigado"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Apoio às perguntas", "id": "problema"}];
 const raiz = document.documentElement;
 const palco = document.getElementById('palco');
 const slides = [...palco.querySelectorAll(':scope > section')];
