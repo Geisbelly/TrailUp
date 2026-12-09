@@ -602,8 +602,11 @@ def construir(saida: Path) -> None:
     shutil.copy(AQUI / "trailup-estrela.png", saida / "assets" / "trailup-estrela.png")
     # controle remoto da apresentação do TCC (o celular lê o QR do slide e abre esta página)
     (saida / "controle").mkdir(exist_ok=True)
-    for nome in ("index.html", "ponte.js"):
+    for nome in ("index.html", "ponte.js", "qrcode.js"):
         shutil.copy(AQUI / "controle" / nome, saida / "controle" / nome)
+    # os slides da apresentação do TCC (sem o banco de perguntas da banca, que fica só no notebook)
+    shutil.rmtree(saida / "apresentacao", ignore_errors=True)
+    shutil.copytree(AQUI / "apresentacao", saida / "apresentacao")
     guardioes.copiar_midia(RAIZ, saida / "documentacao")
     gamificacao.copiar_midia(RAIZ, saida / "documentacao")
 
