@@ -37,6 +37,25 @@ button svg { width: 24px; height: 24px; flex: none; }
 #preto.on { background: #000; border-color: #f2cd78; color: #f2cd78; }
 #aviso { display: none; background: #ffae97; color: #180f26; border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; }
 #aviso.on { display: block; }
+/* treino da banca: as perguntas vêm da apresentação, uma por vez */
+#treino { display: none; flex: 1; min-height: 80px; flex-direction: column; gap: 10px; }
+body.treinando #treino { display: flex; }
+body.treinando #notas, body.treinando #nav, body.treinando #v-linha, body.treinando #b-treino { display: none; }
+#tr-topo { display: flex; gap: 8px; align-items: center; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #f2cd78; font-weight: 700; }
+#tr-topo .cresce { flex: 1; }
+#tr-tempo { font-size: 22px; letter-spacing: 0; color: #faf5ff; font-variant-numeric: tabular-nums; }
+#tr-tempo.longo { color: #f2cd78; } #tr-tempo.demais { color: #ffae97; }
+#tr-corpo { flex: 1; min-height: 0; overflow-y: auto; background: rgba(44,30,68,.66); border: 1px solid rgba(210,183,233,.2); border-radius: 16px; padding: 12px 14px; font-size: var(--tam, 17px); line-height: 1.45; color: #e7def2; user-select: text; -webkit-user-select: text; display: flex; flex-direction: column; gap: 10px; }
+#tr-p { font-size: 1.2em; font-weight: 700; color: #faf5ff; line-height: 1.3; }
+#tr-r { font-weight: 700; color: #faf5ff; }
+#tr-pts { margin-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+#tr-cuidado { color: #ffae97; }
+#tr-onde { font-size: .82em; opacity: .75; }
+#tr-dica { opacity: .7; }
+#tr-av { background: #c9a8f5; color: #180f26; border-color: #c9a8f5; font-size: 20px; min-height: 72px; flex: 2; }
+#tr-ok { background: rgba(151,228,210,.18); border-color: #97e4d2; }
+#tr-rever { background: rgba(255,174,151,.15); border-color: #ffae97; }
+#b-treino.on { background: #f2cd78; color: #180f26; border-color: #f2cd78; }
 </style>
 </head>
 <body>
@@ -44,11 +63,18 @@ button svg { width: 24px; height: 24px; flex: none; }
 <div id="aviso"></div>
 <div id="info"><div id="num">–</div><div id="titulo">Aguardando a apresentação</div></div>
 <div id="notas">As notas do slide aparecem aqui.</div>
+<div id="treino">
+  <div id="tr-topo"><span id="tr-tema"></span><span id="tr-num"></span><span class="cresce"></span><span id="tr-tempo">00:00</span></div>
+  <div id="tr-corpo"><p id="tr-p"></p><p id="tr-dica">Responda em voz alta antes de ver a resposta.</p><p id="tr-r"></p><ul id="tr-pts"></ul><p id="tr-cuidado"></p><p id="tr-onde"></p></div>
+  <div class="linha"><button id="tr-ant" aria-label="Pergunta anterior">←</button><button id="tr-av">Ver resposta</button></div>
+  <div class="linha"><button id="tr-ok" class="peq">Acertei</button><button id="tr-rever" class="peq">Rever depois</button><button id="tr-slide" class="peq">Slide de apoio</button></div>
+  <div class="linha"><button id="tr-tema-b" class="peq">Tema: todos</button><button id="tr-sair" class="peq">Sair do treino</button></div>
+</div>
 <div class="linha oculto" id="v-linha">
   <button id="video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Tocar vídeo</span><small id="v-tempo"></small></button>
   <button id="vcheio" aria-label="Tela cheia do vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Tela cheia</span></button>
 </div>
-<div class="linha">
+<div class="linha" id="nav">
   <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
   <button id="prox" aria-label="Próximo">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
 </div>
@@ -59,6 +85,7 @@ button svg { width: 24px; height: 24px; flex: none; }
   <button id="menos" class="peq" aria-label="Diminuir notas">A−</button>
   <button id="mais" class="peq" aria-label="Aumentar notas">A+</button>
 </div>
+<div class="linha"><button id="b-treino" class="peq">Treino da banca</button></div>
 <script src="ponte.js"></script>
 <script>
 const chave = new URLSearchParams(location.search).get('k') || '';
@@ -94,6 +121,15 @@ $('video').onclick = () => mandar('video');
 $('vcheio').onclick = () => mandar('videoCheio');
 $('preto').onclick = () => mandar('preto');
 $('tema').onclick = () => mandar('tema');
+const treinar = acao => mandar('treino', { acao });
+$('b-treino').onclick = () => treinar('alternar');
+$('tr-av').onclick = () => treinar('avancar');
+$('tr-ant').onclick = () => treinar('ant');
+$('tr-ok').onclick = () => treinar('ok');
+$('tr-rever').onclick = () => treinar('rever');
+$('tr-slide').onclick = () => treinar('slide');
+$('tr-tema-b').onclick = () => treinar('tema');
+$('tr-sair').onclick = () => treinar('fechar');
 
 let tam = 17;
 $('mais').onclick = () => { tam = Math.min(30, tam + 2); document.body.style.setProperty('--tam', tam + 'px'); };
@@ -110,8 +146,28 @@ $('cron').onclick = alternarCron;
 setInterval(() => {
   const s = Math.floor((acum + (t0 ? Date.now() - t0 : 0)) / 1000);
   $('tempo').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  tempoVideo();
+  tempoVideo(); tempoTreino();
 }, 500);
+function tempoTreino() {
+  const t = estado && estado.treino; if (!t) return;
+  const s = Math.floor(t.seg + (Date.now() - recebidoEm) / 1000), el = $('tr-tempo');
+  el.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  el.classList.toggle('longo', s >= 60 && s < 90); el.classList.toggle('demais', s >= 90);
+}
+function desenharTreino(t) {
+  document.body.classList.toggle('treinando', !!t);
+  $('b-treino').classList.toggle('on', !!t);
+  $('b-treino').textContent = t ? 'Sair do treino' : 'Treino da banca';
+  if (!t) return;
+  $('tr-tema').textContent = t.pTema; $('tr-num').textContent = `${t.n} de ${t.total}` + (t.marca === 'ok' ? ' · acertei' : t.marca === 'rever' ? ' · rever' : '');
+  $('tr-p').textContent = t.p; $('tr-dica').style.display = t.mostra ? 'none' : '';
+  $('tr-r').textContent = t.r || ''; $('tr-cuidado').textContent = t.cuidado ? 'Cuidado: ' + t.cuidado : '';
+  $('tr-pts').replaceChildren(...(t.pts || []).map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
+  $('tr-onde').textContent = t.mostra ? `Monografia: seção ${t.onde}` + (t.apoio ? ` · Slide de apoio: ${t.apoio}` : '') + ` · Placar: ${t.placar.ok} acertei, ${t.placar.rever} rever, de ${t.placar.total}` : '';
+  $('tr-av').textContent = !t.tela ? 'Voltar à pergunta' : t.mostra ? 'Próxima pergunta' : 'Ver resposta';
+  $('tr-tema-b').textContent = 'Tema: ' + (t.tema === 'Todos' ? 'todos' : t.tema);
+  tempoTreino();
+}
 
 // no modo pela internet o tempo do vídeo só chega no play e na pausa: o celular conta o resto
 function tempoVideo() {
@@ -122,6 +178,7 @@ function tempoVideo() {
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function desenhar() {
   if (!estado) return;
+  desenharTreino(estado.treino || null);
   $('num').textContent = `Slide ${estado.atual + 1} de ${estado.n}` + (estado.passos ? ` · passo ${estado.passo}/${estado.passos}` : '');
   $('titulo').textContent = estado.titulo || '';
   $('notas').textContent = estado.nota || 'Sem notas.';
