@@ -326,27 +326,28 @@ video { background: #0e0818; border-radius: 20px; box-shadow: 0 30px 70px rgba(6
 #notas small { display: block; font: 600 12px "Space Grotesk", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #8a6be0; margin-bottom: 6px; }
 /* treino da banca */
 #treino { position: fixed; inset: 0; display: none; place-items: center; background: color-mix(in srgb, var(--fundo-pag, #120b1f) 82%, transparent); backdrop-filter: blur(8px); z-index: 36; color: var(--ui-fg); padding: 28px; }
-#treino.on { display: grid; }
-#treino .tr-caixa { width: min(1240px, 96vw); max-height: 94vh; overflow: auto; background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 22px; padding: 28px 36px; box-shadow: 0 14px 40px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 16px; font-family: "Space Grotesk", sans-serif; }
-#treino .tr-topo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #8a6be0; font-weight: 700; }
-#treino .tr-topo .cresce { flex: 1; }
-#treino .tr-marca { padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; }
-#treino .tr-marca.ok { color: #1f9d7a; } #treino .tr-marca.rever { color: #d2603a; }
-#treino .tr-tempo { font: 700 30px "Space Grotesk", sans-serif; letter-spacing: 0; color: var(--ui-fg); }
-#treino .tr-tempo.longo { color: #c9961f; } #treino .tr-tempo.demais { color: #d2603a; }
-#treino .tr-p { font: 700 34px/1.25 "Space Grotesk", sans-serif; }
-#treino .tr-dica { font-size: 18px; opacity: .75; }
-#treino .tr-resp { display: none; flex-direction: column; gap: 10px; border-top: 1px solid var(--ui-line); padding-top: 14px; }
+#treino.on, #treino-carregar.on { display: grid; }
+#treino-carregar { position: fixed; inset: 0; display: none; place-items: center; background: color-mix(in srgb, var(--fundo-pag, #120b1f) 82%, transparent); backdrop-filter: blur(8px); z-index: 37; color: var(--ui-fg); padding: 28px; }
+:is(#treino, #treino-carregar) .tr-caixa { width: min(1240px, 96vw); max-height: 94vh; overflow: auto; background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 22px; padding: 28px 36px; box-shadow: 0 14px 40px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 16px; font-family: "Space Grotesk", sans-serif; }
+:is(#treino, #treino-carregar) .tr-topo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #8a6be0; font-weight: 700; }
+:is(#treino, #treino-carregar) .tr-topo .cresce { flex: 1; }
+:is(#treino, #treino-carregar) .tr-marca { padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; }
+:is(#treino, #treino-carregar) .tr-marca.ok { color: #1f9d7a; } :is(#treino, #treino-carregar) .tr-marca.rever { color: #d2603a; }
+:is(#treino, #treino-carregar) .tr-tempo { font: 700 30px "Space Grotesk", sans-serif; letter-spacing: 0; color: var(--ui-fg); }
+:is(#treino, #treino-carregar) .tr-tempo.longo { color: #c9961f; } :is(#treino, #treino-carregar) .tr-tempo.demais { color: #d2603a; }
+:is(#treino, #treino-carregar) .tr-p { font: 700 34px/1.25 "Space Grotesk", sans-serif; }
+:is(#treino, #treino-carregar) .tr-dica { font-size: 18px; opacity: .75; }
+:is(#treino, #treino-carregar) .tr-resp { display: none; flex-direction: column; gap: 10px; border-top: 1px solid var(--ui-line); padding-top: 14px; }
 #treino.mostra .tr-resp { display: flex; } #treino.mostra .tr-dica { display: none; }
-#treino .tr-r { font-size: 23px; line-height: 1.4; font-weight: 600; }
-#treino .tr-pts { margin: 0 0 0 24px; font-size: 20px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
-#treino .tr-cuidado { font-size: 19px; line-height: 1.4; color: #d2603a; }
-#treino .tr-onde { font-size: 16px; opacity: .75; }
-#treino .tr-bts { display: flex; gap: 8px; flex-wrap: wrap; }
-#treino .tr-bts button { font: 600 15px "Space Grotesk", sans-serif; color: inherit; background: transparent; border: 1px solid var(--ui-line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
-#treino .tr-bts button:hover { border-color: #8a6be0; }
-#treino .tr-bts kbd { font: inherit; opacity: .6; margin-left: 6px; }
-#treino .tr-vazio { font-size: 20px; }
+:is(#treino, #treino-carregar) .tr-r { font-size: 23px; line-height: 1.4; font-weight: 600; }
+:is(#treino, #treino-carregar) .tr-pts { margin: 0 0 0 24px; font-size: 20px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+:is(#treino, #treino-carregar) .tr-cuidado { font-size: 19px; line-height: 1.4; color: #d2603a; }
+:is(#treino, #treino-carregar) .tr-onde { font-size: 16px; opacity: .75; }
+:is(#treino, #treino-carregar) .tr-bts { display: flex; gap: 8px; flex-wrap: wrap; }
+:is(#treino, #treino-carregar) .tr-bts button { font: 600 15px "Space Grotesk", sans-serif; color: inherit; background: transparent; border: 1px solid var(--ui-line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+:is(#treino, #treino-carregar) .tr-bts button:hover { border-color: #8a6be0; }
+:is(#treino, #treino-carregar) .tr-bts kbd { font: inherit; opacity: .6; margin-left: 6px; }
+:is(#treino, #treino-carregar) .tr-vazio { font-size: 20px; }
 /* visão geral */
 #geral { position: fixed; inset: 0; background: var(--fundo-pag); overflow: auto; padding: 32px 40px 100px; display: none; z-index: 30; }
 #geral.on { display: block; }
@@ -1145,8 +1146,54 @@ let atual = 0, passo = 0, janelaAp = null;
 
 // ---------- treino da banca (tecla Q, celular e modo apresentador) ----------
 // as perguntas ficam neste notebook (banca.js); ao celular vai só a pergunta da vez
-const BANCA = window.BANCA || [];
-const TEMAS = ['Todos', ...new Set(BANCA.map(q => q.tema))];
+// No site publicado o banca.js não vai junto: a tecla Q pede o arquivo do notebook, e o navegador
+// guarda as perguntas (só neste aparelho) até alguém apagar pelo botão do treino.
+const CHAVE_BANCA = 'trailup-banca-v1';
+function bancaValida(b) { return Array.isArray(b) && b.length > 0 && b.every(q => q && typeof q.id === 'string' && typeof q.p === 'string' && typeof q.r === 'string'); }
+function bancaGuardada() { try { const b = JSON.parse(localStorage.getItem(CHAVE_BANCA) || 'null'); return bancaValida(b) ? b : []; } catch (e) { return []; } }
+let BANCA = bancaValida(window.BANCA) ? window.BANCA : bancaGuardada();
+const bancaDoNavegador = () => !bancaValida(window.BANCA) && BANCA.length > 0;
+let TEMAS = ['Todos', ...new Set(BANCA.map(q => q.tema))];
+function usarBanca(b) {
+  BANCA = b; TEMAS = ['Todos', ...new Set(BANCA.map(q => q.tema))];
+  treino.tema = 'Todos'; treino.fila = []; treino.pos = 0;
+}
+// lê o banca.js (window.BANCA = [...]) sem tocar no window da página
+function lerArquivoBanca(texto) {
+  const w = {};
+  try { new Function('window', texto)(w); } catch (e) { return null; }
+  if (bancaValida(w.BANCA)) return w.BANCA;
+  try { const j = JSON.parse(texto); return bancaValida(j) ? j : null; } catch (e) { return null; }
+}
+function pedirBanca() {
+  let el = document.getElementById('treino-carregar');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'treino-carregar'; el.className = 'ui';
+    el.innerHTML = `<div class="tr-caixa">
+      <div class="tr-topo"><span>Treino da banca</span></div>
+      <h3 class="tr-p">Escolha o banca.js do notebook</h3>
+      <p class="tr-dica">As perguntas não são publicadas no site. Escolha o arquivo banca.js da pasta TrailUp-apresentacao: ele fica guardado só neste navegador, e o botão “Apagar do navegador” do treino o tira daqui.</p>
+      <p class="tr-cuidado tr-erro"></p>
+      <div class="tr-bts"><button data-c="escolher">Escolher o banca.js</button><button data-c="fechar">Cancelar<kbd>Esc</kbd></button></div>
+      <input type="file" accept=".js,.json,text/javascript,application/json" hidden></div>`;
+    const inp = el.querySelector('input');
+    el.addEventListener('click', e => {
+      e.stopPropagation(); const b = e.target.closest('button[data-c]'); if (!b) return;
+      if (b.dataset.c === 'escolher') inp.click(); else el.classList.remove('on');
+    });
+    document.addEventListener('keydown', e => { if (el.classList.contains('on') && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); el.classList.remove('on'); } }, true);
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+      const b = lerArquivoBanca(await f.text());
+      if (!b) { el.querySelector('.tr-erro').textContent = 'Esse arquivo não tem as perguntas da banca. Escolha o banca.js da pasta da apresentação.'; return; }
+      try { localStorage.setItem(CHAVE_BANCA, JSON.stringify(b)); } catch (e) {}
+      usarBanca(b); el.classList.remove('on'); acaoTreino('abrir');
+    });
+    document.body.append(el);
+  }
+  el.querySelector('.tr-erro').textContent = '';
+  el.classList.add('on');
+}
 const CHAVE_TREINO = 'trailup-treino-v1';
 const treino = { on: false, tema: 'Todos', fila: [], pos: 0, mostra: false, desde: 0, tela: true, marcas: {}, voltar: null };
 try { treino.marcas = JSON.parse(localStorage.getItem(CHAVE_TREINO) || '{}') || {}; } catch (e) {}
@@ -1162,7 +1209,12 @@ const perguntaDaVez = () => treino.fila[treino.pos];
 let treinoAp = null, treinoApEm = 0; // o que o modo apresentador recebe
 function novaPergunta() { treino.mostra = false; treino.desde = Date.now(); treino.tela = true; }
 function acaoTreino(a) {
-  if (!BANCA.length) return;
+  if (!BANCA.length) { if (a === 'abrir' || a === 'alternar') pedirBanca(); return; }
+  if (a === 'esquecer') {
+    try { localStorage.removeItem(CHAVE_BANCA); } catch (e) {}
+    if (treino.on) acaoTreino('fechar');
+    usarBanca(bancaValida(window.BANCA) ? window.BANCA : []); desenharTreino(); enviarEstado(); return;
+  }
   if (a === 'alternar') a = treino.on ? 'fechar' : 'abrir';
   if (a === 'abrir') { treino.on = true; if (!treino.fila.length) montarFila(); novaPergunta(); treino.voltar = [atual, passo]; treino.navegou = false; }
   else if (a === 'fechar') { treino.on = false; if (treino.voltar && treino.navegou) ir(treino.voltar[0], treino.voltar[1]); }
@@ -1205,6 +1257,7 @@ function montarTreino() {
       <button data-a="rever">Rever depois<kbd>R</kbd></button>
       <button data-a="tema">Tema<kbd>E</kbd></button>
       <button data-a="fechar">Sair<kbd>Q</kbd></button>
+      <button data-a="esquecer" class="tr-esquecer">Apagar do navegador</button>
     </div></div>`;
   el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button[data-a]'); if (b) acaoTreino(b.dataset.a); });
   document.body.append(el);
@@ -1219,6 +1272,7 @@ function desenharTreino() {
   el.classList.toggle('on', treino.on && treino.tela && !ehAp);
   const bt = document.getElementById('b-treino'); if (bt) bt.classList.toggle('ativo', treino.on);
   el.classList.toggle('mostra', treino.mostra);
+  el.querySelector('.tr-esquecer').hidden = !bancaDoNavegador();
   const q = perguntaDaVez(); if (!q) return;
   const $t = c => el.querySelector(c);
   $t('.tr-tema').textContent = treino.tema === 'Todos' ? q.tema : treino.tema + ' (filtro)';
