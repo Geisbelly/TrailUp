@@ -157,13 +157,13 @@ function tempoTreino() {
 function desenharTreino(t) {
   document.body.classList.toggle('treinando', !!t);
   $('b-treino').classList.toggle('on', !!t);
-  $('b-treino').textContent = t ? 'Sair do treino' : 'Treino da banca';
+  $('b-treino').textContent = t ? 'Sair do treino' : (estado && estado.treinoNome) || 'Treino da banca';
   if (!t) return;
   $('tr-tema').textContent = t.pTema; $('tr-num').textContent = `${t.n} de ${t.total}` + (t.marca === 'ok' ? ' · acertei' : t.marca === 'rever' ? ' · rever' : '');
   $('tr-p').textContent = t.p; $('tr-dica').style.display = t.mostra ? 'none' : '';
   $('tr-r').textContent = t.r || ''; $('tr-cuidado').textContent = t.cuidado ? 'Cuidado: ' + t.cuidado : '';
   $('tr-pts').replaceChildren(...(t.pts || []).map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
-  $('tr-onde').textContent = t.mostra ? `Monografia: seção ${t.onde}` + (t.apoio ? ` · Slide de apoio: ${t.apoio}` : '') + ` · Placar: ${t.placar.ok} acertei, ${t.placar.rever} rever, de ${t.placar.total}` : '';
+  $('tr-onde').textContent = t.mostra ? `${t.ondeRot || 'Monografia: seção'} ${t.onde}` + (t.apoio ? ` · Slide de apoio: ${t.apoio}` : '') + ` · Placar: ${t.placar.ok} acertei, ${t.placar.rever} rever, de ${t.placar.total}` : '';
   $('tr-av').textContent = !t.tela ? 'Voltar à pergunta' : t.mostra ? 'Próxima pergunta' : 'Ver resposta';
   $('tr-tema-b').textContent = 'Tema: ' + (t.tema === 'Todos' ? 'todos' : t.tema);
   tempoTreino();

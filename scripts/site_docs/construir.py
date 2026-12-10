@@ -607,6 +607,9 @@ def construir(saida: Path) -> None:
     # os slides da apresentação do TCC (sem o banco de perguntas da banca, que fica só no notebook)
     shutil.rmtree(saida / "apresentacao", ignore_errors=True)
     shutil.copytree(AQUI / "apresentacao", saida / "apresentacao")
+    # apresentação final de Desenvolvimento de Sistemas: usa os arquivos e o controle do TCC
+    shutil.rmtree(saida / "apresentacao-dsi", ignore_errors=True)
+    shutil.copytree(AQUI / "apresentacao-dsi", saida / "apresentacao-dsi", ignore=shutil.ignore_patterns("fonte"))
     guardioes.copiar_midia(RAIZ, saida / "documentacao")
     gamificacao.copiar_midia(RAIZ, saida / "documentacao")
 
