@@ -73,11 +73,11 @@ slide("capa", f'''<img class="fundo" src="{A}/cenas/journey-dawn.webp" alt=""><d
       "Abrir dizendo, em uma frase, o que é o TrailUp: uma plataforma de estudo em que a IA prepara o material para cada perfil de aluno e o professor aprova o que chega à turma. Apresentar o grupo pelos nomes e dizer que cada bloco tem uma pessoa falando, mas qualquer um responde sobre qualquer parte.",
       classe="marca", quem=FALA["abertura"], seg=40, secao="Capa", estilo="justify-content:center; gap:20px;")
 
-slide("roteiro", f'''{head("Roteiro", "Três blocos, <em>uma história</em>")}
+slide("roteiro", f'''{head("Roteiro", "Produto, processo e uso de IA")}
 <div class="row" style="gap:30px; align-items:stretch;">
   <div class="lado" style="--c:var(--b1); flex:1;"><p class="tit">{ic("prof", "", "s")}1 · Produto</p><p><b>O que foi construído</b></p><p class="muted">Problema e valor · demo ao vivo · spec → funcionalidade · arquitetura · qualidade e limites</p><p class="cor" style="--c:var(--b1); font-weight:700;">{FALA["produto"]}</p></div>
   <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit">{ic("git", "", "s")}2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">{FALA["processo"]}</p></div>
-  <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit">{ic("ia", "", "s")}3 · Uso de IA</p><p><b>Critério de primeira classe</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">{FALA["ia"]}</p></div>
+  <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit">{ic("ia", "", "s")}3 · Uso de IA</p><p><b>O que a IA fez e o que não fez</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">{FALA["ia"]}</p></div>
 </div>''',
       "Os três blocos que o professor pediu, na ordem. Dizer quem conduz cada um. A faixa no alto de cada slide mostra em que bloco estamos.",
       quem=FALA["abertura"], seg=30)
@@ -106,10 +106,10 @@ slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes<
   <div class="card c-prof" style="flex:1; gap:16px;">{ic("valor", "c-prof")}<h3>O que fazemos diferente</h3>
     <p>A IA gera o material em <b>texto, áudio e slides</b> para cada perfil da turma</p>
     <p>O <b>professor aprova</b> antes de o aluno ver</p>
-    <p class="muted">Resultado esperado: o aluno estuda no formato que funciona para ele</p></div>
+    <p class="muted">O que esperamos: estudar no formato que funciona para o aluno (ainda não medido)</p></div>
 </div>
 <p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>''',
-      "[1 min; o vídeo a seguir completa o porquê] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.",
+      "[1 min; o vídeo a seguir completa o porquê] Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.",
       bloco="1", quem=FALA["produto"], seg=60, secao="Produto")
 
 slide("video-trailup", f'''{head("1 · Produto · Por que existe", "Conheça o <em>TrailUp</em>")}
@@ -169,7 +169,7 @@ slide("rastreabilidade", f'''{head("1 · Produto", "Cada funcionalidade <em>volt
       f"Para cada coisa mostrada na demo, de onde ela veio. As specs ficam em docs/superpowers/specs/ e cada uma tem PR e teste. {F['rastreabilidade_nota']}",
       bloco="1", quem=FALA["produto2"], seg=60)
 
-slide("arquitetura", f'''{head("1 · Produto", "A API pensa, o banco <em>guarda e entrega</em>")}
+slide("arquitetura", f'''{head("1 · Produto", "A API cuida só da IA; o resto é <em>banco</em>")}
 <div class="diag">
   <svg class="lig" viewBox="0 0 1920 1080"><path class="p-banco" d="M530 395 H690"/><path class="p-banco" d="M530 625 H690"/><path class="p-ia" d="M1170 365 H1330"/><path class="p-ia" d="M1570 425 V495"/><path class="p-ia" d="M1570 615 V685"/><path class="p-prof" d="M930 670 V745"/><path class="p-prof" d="M1330 575 Q1250 805 1170 805"/></svg>
   <div class="no-d c-aluno" style="left:110px; top:335px; width:420px;">{ic("cel", "c-aluno")}<div><h3>App do aluno</h3><p>Expo · React Native</p></div></div>
@@ -186,7 +186,7 @@ slide("arquitetura", f'''{head("1 · Produto", "A API pensa, o banco <em>guarda 
       f"A regra que organiza tudo: a API é só para IA (LangGraph, RAG, geração, decisão). Todo o resto, inclusive fila, agendamento e entrega, é banco: o app e o console falam direto com o Supabase, autorizados por RLS. Dois motivos: a API pode cair, o banco não; e é um salto a menos. A API pega a fila, decide, e o microservice gera a mídia; o arquivo vai ao R2. O LLM é o Gemini (free tier) e o RAG para a busca nos documentos. {F['mcp_nota']} Hospedagem: console no Vercel, API e microservice no Dokploy, banco no Supabase; CI no GitHub Actions.",
       bloco="1", quem=FALA["produto2"], seg=90, classe="topo")
 
-slide("qualidade", f'''{head("1 · Produto", "Qualidade que <em>dá para conferir</em> e dado protegido")}
+slide("qualidade", f'''{head("1 · Produto", "Testes, CI e proteção de dados")}
 <div class="row" style="gap:24px; align-items:stretch;">
   <div class="tile c-prof" style="flex:1;">{ic("teste", "c-prof", "s")}<h3>Testes</h3><p>{F["testes"]}</p></div>
   <div class="tile c-prof" style="flex:1;">{ic("ci", "c-prof", "s")}<h3>CI e erros</h3><p>{F["ci"]}</p></div>
@@ -199,7 +199,7 @@ slide("qualidade", f'''{head("1 · Produto", "Qualidade que <em>dá para conferi
 lim = "".join(f'<tr class="{"desvio" if i < 2 else ""}"><td>{a}</td><td>{b}</td></tr>' for i, (a, b) in enumerate(F["limitacoes"]))
 slide("limitacoes", f'''{head("1 · Produto", "O que <em>ainda não está bom</em>")}
 <table class="tabela"><thead><tr><th>Limitação</th><th>O que faremos</th></tr></thead><tbody>{lim}</tbody></table>''',
-      f"Honestidade conta a favor. {F['limitacoes_nota']}",
+      f"{F['limitacoes_nota']}",
       bloco="1", quem=FALA["produto2"], seg=60)
 
 # ================= 2 · PROCESSO =================
@@ -264,13 +264,13 @@ chk = "".join(f'<div class="check"><span class="v {c}">{"✓" if c == "" else "!
 slide("dod", f'''{head("2 · Processo", f"Definição de Pronto num <em>PR real</em>: {F['dod_pr']}")}
 <div class="row" style="gap:34px; align-items:stretch;">
   <div class="col" style="flex:1.4; gap:18px;">{chk}</div>
-  <div class="card c-aluno" style="flex:1; gap:16px;">{ic("lupa", "c-aluno", "s")}<h3>Na demonstração</h3><p>Abrir o PR já integrado</p><p>Percorrer cada item com a evidência</p><p>Mostrar a revisão e os checks</p>
+  <div class="card c-aluno" style="flex:1; gap:16px;">{ic("lupa", "c-aluno", "s")}<h3>O PR real</h3><p>Integrado em 10/11, com os resultados dos testes no corpo do PR</p>
     <p class="muted" style="margin-top:auto;">PR #1100 no repositório do grupo (privado): abrir na conta de quem apresenta</p></div>
 </div>''',
       F["dod_nota"], bloco="2", quem=FALA["processo2"], seg=60)
 
 pes = "".join(f'<div class="pessoa" style="--c:{c};"><span class="ini">{ini}</span><div><b>{n}</b><p>{area}</p></div></div>' for n, ini, area, c in M)
-slide("equipe", f'''{head("2 · Processo", "O histórico do repositório <em>conta a mesma história</em>")}
+slide("equipe", f'''{head("2 · Processo", "Quem fez o quê, segundo o git")}
 <div class="row" style="gap:34px; align-items:stretch;">
   <div class="col" style="flex:1; gap:20px;">
     <div class="bloco c-aluno">{ic("git", "c-aluno", "s")}<div><p class="rot">Commits e branches</p><p>{F["evid_commits"]}</p></div></div>
@@ -282,7 +282,7 @@ slide("equipe", f'''{head("2 · Processo", "O histórico do repositório <em>con
       F["equipe_nota"], bloco="2", quem=FALA["processo2"], seg=60)
 
 # ================= 3 · USO RESPONSÁVEL DE IA =================
-abertura("b3", 3, "Uso responsável de IA", "Critério de primeira classe", ["Onde usamos e onde não", "Como verificamos", "Riscos encontrados", "Domínio individual"], FALA["ia"], "journey-dawn.webp")
+abertura("b3", 3, "Uso responsável de IA", "O que a IA fez e o que não fez", ["Onde usamos e onde não", "Como verificamos", "Riscos encontrados", "Domínio individual"], FALA["ia"], "journey-dawn.webp")
 
 usa = "".join(f"<p>• {x}</p>" for x in F["ia_usa"])
 nao = "".join(f"<p>• {x}</p>" for x in F["ia_nao"])
@@ -290,8 +290,7 @@ slide("nao-ia", f'''{head("3 · Uso de IA", "Onde usamos IA e onde <em>deliberad
 <div class="row" style="gap:28px; align-items:stretch;">
   <div class="lado c-ia" style="flex:1;"><p class="tit">{ic("ia", "c-ia", "s")}Onde usamos</p>{usa}</div>
   <div class="lado c-lim" style="flex:1.15;"><p class="tit">{ic("proibido", "c-lim", "s")}Onde não, de propósito</p>{nao}</div>
-</div>
-<p class="fonte">Cada exclusão tem motivo: risco, custo do erro ou necessidade de domínio humano.</p>''',
+</div>''',
       F["ia_nota"], bloco="3", quem=FALA["ia"], seg=75, secao="Uso de IA")
 
 ver = "".join(f"<p>• {x}</p>" for x in F["verificacao"])
@@ -307,7 +306,7 @@ temas = [("Arquitetura", "api", "Por que API e banco separados?"), ("Fluxo princ
          ("Testes", "teste", "Como provamos que funciona"), ("Segurança", "escudo", "RLS, segredos e dados")]
 td = "".join(f'<button class="card tema-d" data-treino-tema="{t}">{ic(i, "c-ia")}<h3>{t}</h3><p>{d}</p></button>' for t, i, d in temas)
 slide("dominio", f'''{head("3 · Domínio individual", "Qualquer membro explica <em>qualquer trecho</em>")}
-<p class="muted" style="font-size:34px;">O antídoto contra “a IA fez e eu não sei como funciona”.</p>
+<p class="muted" style="font-size:34px;">Todos do grupo respondem sobre qualquer parte do código, inclusive a que a IA escreveu.</p>
 <div class="row" style="gap:24px; align-items:stretch;">{td}</div>
 <div class="faixa"><span class="ic c-ia s">{I["mic"]}</span><p><b>Perguntas?</b> O professor escolhe o tema e quem responde.</p></div>''',
       "Encerramento. Convidar o professor a escolher um tema e uma pessoa do grupo. Clicar no tema abre o treino com as perguntas daquele tema (o celular mostra a resposta de apoio só para quem apresenta). Tecla Q abre e fecha o treino.",
