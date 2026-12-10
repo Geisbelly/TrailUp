@@ -92,7 +92,7 @@ def abertura(id_, n, titulo, sub, itens, quem, cena):
 
 
 # ================= 1 · PRODUTO =================
-abertura("b1", 1, "Produto", "O que foi construído", ["Problema e valor", "Demo ao vivo", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
+abertura("b1", 1, "Produto", "O que foi construído", ["Problema e valor", "Demo ao vivo e tour gravado", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
 
 slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes</em>, um material só")}
 <div class="row" style="gap:28px; align-items:stretch;">
@@ -125,15 +125,37 @@ slide("demo", f'''{head("1 · Produto · Demo ao vivo", "Do conteúdo do profess
 </div>
 <div class="row" style="gap:20px; flex-wrap:wrap;">
   <a class="acao" href="https://trailup.vercel.app" target="_blank" rel="noopener">{I["externo"]}Abrir o console</a>
-  <a class="acao sec" href="#plano-b" data-ir="plano-b">{I["play"]}Plano B: vídeo</a>
+  <a class="acao sec" href="#tour-prof" data-ir="tour-prof">{I["play"]}Plano B: tour gravado</a>
 </div>''',
-      f"[até 5 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, o botão Plano B leva ao vídeo do mesmo fluxo.",
-      bloco="1", quem=FALA["demo"], seg=300)
+      f"[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).",
+      bloco="1", quem=FALA["demo"], seg=180)
 
-slide("plano-b", f'''{head("1 · Produto · Plano B", "O mesmo fluxo, <em>gravado</em>")}
-<video src="{A}/apresentacao-trailup.mp4" poster="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-claro="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="{A}/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo do TrailUp: o mesmo conteúdo chega de um jeito diferente para cada aluno, e o professor revisa antes de publicar" style="width:1240px; height:698px; object-fit:contain; align-self:center;"></video>''',
-      "Só se a demo ao vivo falhar. O vídeo não começa sozinho: play do passador (F5), botão do celular ou clique. Tocando, avançar pausa; parado, avança. Se a demo ao vivo deu certo, pule este slide (avançar com ele parado passa direto).",
-      bloco="1", classe="sem-pg")
+B = "assets"
+def video_tema(nome, rotulo):
+    return (f'<video src="{B}/{nome}-claro.mp4" data-src-claro="{B}/{nome}-claro.mp4" data-src-escuro="{B}/{nome}-escuro.mp4" '
+            f'poster="{B}/{nome}-claro.jpg" data-capa-claro="{B}/{nome}-claro.jpg" data-capa-escuro="{B}/{nome}-escuro.jpg" '
+            f'controls preload="metadata" playsinline muted aria-label="{rotulo}" '
+            'style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>')
+
+slide("tour-prof", f'''{head("1 · Produto · Tour gravado", "Console do professor, <em>em 50 segundos</em>")}
+{video_tema("tour-professor", "Tour do console do professor: login, trilha da turma, material por perfil, texto e slides gerados e aprovação")}''',
+      "Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a trilha da turma por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Estrategista; os slides gerados abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.",
+      bloco="1", quem=FALA["demo"], seg=55)
+
+slide("tour-aluno", f'''{head("1 · Produto · Tour gravado", "App do aluno, <em>do login à atividade</em>")}
+{video_tema("tour-aluno", "Tour do app do aluno na web: login, turma, trilha, texto e áudio do perfil e uma atividade")}''',
+      "Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Estrategista); o áudio narrado pelo Guardião do perfil; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.",
+      bloco="1", quem=FALA["demo"], seg=45)
+
+def tela(arq, leg, w, h):
+    return f'<figure class="tela"><img src="{B}/{arq}" alt="{leg}" style="width:{w}px; height:{h}px;"><figcaption>{leg}</figcaption></figure>'
+slide("telas", f'''{head("1 · Produto · Telas", "O que cada um <em>vê na tela</em>")}
+<div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
+  <div class="col" style="gap:18px;">{tela("print-console-perfis.jpg", "Console: o material de cada perfil e o estado de cada formato", 540, 304)}{tela("print-console-aprovacao.jpg", "Console: aprovar, recusar ou tirar do ar", 540, 304)}</div>
+  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Texto do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
+</div>''',
+      "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, texto do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
+      bloco="1", quem=FALA["demo"], seg=30, classe="topo")
 
 linhas = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="mono">{c}</td></tr>' for a, b, c in F["rastreabilidade"])
 slide("rastreabilidade", f'''{head("1 · Produto", "Cada funcionalidade <em>volta a uma spec</em>")}

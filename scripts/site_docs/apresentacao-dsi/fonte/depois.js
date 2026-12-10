@@ -94,3 +94,19 @@ addEventListener('keydown', e => {
 // o controle do celular mostra "Onde:" e o nome do treino deste deck
 const estadoTreinoOriginal = estadoTreino;
 estadoTreino = () => { const e = estadoTreinoOriginal(); return e ? { ...e, ondeRot: 'Onde:' } : e; };
+
+// vídeo com versão clara e escura: a fonte acompanha o tema, sem perder o ponto nem parar o que toca
+(() => {
+  const trocar = () => {
+    const t = document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro';
+    document.querySelectorAll('video[data-src-claro]').forEach(v => {
+      const s = v.dataset[t === 'claro' ? 'srcClaro' : 'srcEscuro'];
+      if (v.getAttribute('src') === s) return;
+      const tocando = !v.paused, tempo = v.currentTime;
+      v.setAttribute('src', s); v.load();
+      if (tempo) v.addEventListener('loadedmetadata', () => { v.currentTime = tempo; if (tocando) v.play().catch(() => {}); }, { once: true });
+    });
+  };
+  new MutationObserver(trocar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+  trocar();
+})();

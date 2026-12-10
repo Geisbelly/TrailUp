@@ -2,15 +2,14 @@
 F = {
     # nome, iniciais, área (git log por pasta), cor
     "membros": [
-        ("Geisbelly Victória Feitosa Moraes Domiciano", "GV", "API, banco e IA · 766 commits · integração e verificação", "var(--ia)"),
+        ("Geisbelly Victória Feitosa Moraes Domiciano", "GV", "API, banco e IA · 800 commits · integração e verificação", "var(--ia)"),
         ("JP", "JP", "Frente B · console do professor · 171 commits", "var(--prof)"),
         ("Rafael Nunes Tavares", "RT", "Frente E · app e web do aluno · 147 commits", "var(--aluno)"),
-        ("Guilherme Domiciano Feitosa Silva", "GD", "API e mobile · 75 commits (set.)", "var(--banco)"),
         ("Luis", "LU", "Frentes C e D · modelos e RAG · 26 commits", "var(--lim)"),
     ],
     # sugestão de quem fala cada parte (pela área de cada um no git); o grupo ajusta
     "falas": {"abertura": "Geisbelly", "produto": "Geisbelly", "demo": "JP e Rafael", "produto2": "Geisbelly",
-              "processo": "Guilherme", "processo2": "Rafael", "ia": "Luis"},
+              "processo": "JP", "processo2": "Rafael", "ia": "Luis"},
 
     "demo_onde": "Ambiente publicado: console em trailup.vercel.app e app 1.0.11. Turma e aluno de teste preparados antes; plano B em vídeo",
     "demo_erro": "API fora do ar: o console lê direto do Supabase e mostra o último resumo. Sem cota de áudio: a parte falha com motivo e a nova tentativa refaz só ela",
@@ -92,7 +91,7 @@ F = {
     "evid_commits": "1.094 commits; branches curtas por tarefa (feat/, fix/, docs/) que entram na main por PR",
     "evid_prs": "147 issues fechadas, ligadas às frentes da sprint; o board do GitHub Projects ligado ao repositório",
     "equipe_fonte": "Fonte: git log origin/main por pasta de topo; donos das frentes em docs/sprint/sprint-planning-2.md.",
-    "equipe_nota": "A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), API e mobile em setembro (Guilherme), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).",
+    "equipe_nota": "A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).",
 
     "ia_usa": [
         "<b>No produto:</b> gerar o material por perfil, o Guia do aluno e a Lumi do professor, o juiz que confere a resposta",

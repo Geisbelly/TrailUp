@@ -885,6 +885,10 @@ h3 { font-size: 34px; }
 .passo .num { --c: var(--bloco, var(--ia)); }
 .passo[style*="--c"] .num { --c: inherit; }
 .no-d h3 { font-size: 30px; } .no-d p { font-size: 23px; }
+/* telas paradas do sistema */
+.telas .tela { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.telas .tela img { object-fit: cover; object-position: top; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--bloco, var(--ia)) 45%, transparent); box-shadow: 0 10px 30px rgba(20, 10, 40, .25); }
+.telas .tela figcaption { font-size: 22px; line-height: 1.25; max-width: 540px; opacity: .85; }
 
 </style>
 </head>
@@ -923,7 +927,7 @@ h3 { font-size: 34px; }
 <p class="kicker" style="margin-top:30px;">Apresentação final do projeto · Desenvolvimento de Sistemas 2026/2</p>
 <h1 style="font-size:96px; width:1300px; line-height:1.08;">Produto, processo e uso responsável de IA</h1>
 <p class="sub" style="font-family:Inter, sans-serif; font-size:34px;">O que construímos, como construímos e como verificamos o que a IA gerou</p>
-<div class="bloco-itens" style="margin-top:26px;"><span>Geisbelly Victória Feitosa Moraes Domiciano</span><span>JP</span><span>Rafael Nunes Tavares</span><span>Guilherme Domiciano Feitosa Silva</span><span>Luis</span></div>
+<div class="bloco-itens" style="margin-top:26px;"><span>Geisbelly Victória Feitosa Moraes Domiciano</span><span>JP</span><span>Rafael Nunes Tavares</span><span>Luis</span></div>
 <p class="pg"></p>
 <aside>Abrir dizendo, em uma frase, o que é o TrailUp: uma plataforma de estudo em que a IA prepara o material para cada perfil de aluno e o professor aprova o que chega à turma. Apresentar o grupo pelos nomes e dizer que cada bloco tem uma pessoa falando, mas qualquer um responde sobre qualquer parte.</aside>
 </section>
@@ -932,7 +936,7 @@ h3 { font-size: 34px; }
 <div class="head"><p class="kicker">Roteiro</p><h2>Três blocos, <em>uma história</em></h2></div>
 <div class="row" style="gap:30px; align-items:stretch;">
   <div class="lado" style="--c:var(--b1); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>1 · Produto</p><p><b>O que foi construído</b></p><p class="muted">Problema e valor · demo ao vivo · spec → funcionalidade · arquitetura · qualidade e limites</p><p class="cor" style="--c:var(--b1); font-weight:700;">Geisbelly</p></div>
-  <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span>2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">Guilherme</p></div>
+  <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span>2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">JP</p></div>
   <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>3 · Uso de IA</p><p><b>Critério de primeira classe</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">Luis</p></div>
 </div>
 <p class="pg"></p>
@@ -941,7 +945,7 @@ h3 { font-size: 34px; }
 
 <section id="b1" class="marca" data-bloco="1" data-quem="Geisbelly" data-seg="8" style="justify-content:center; gap:22px;">
 <img class="fundo" src="../apresentacao/assets/cenas/journey-forest.webp" alt=""><div class="veu"></div>
-<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e valor</span><span>Demo ao vivo</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
+<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e valor</span><span>Demo ao vivo e tour gravado</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
 <p class="pg"></p>
 <aside>Abertura do bloco 1. Geisbelly assume a fala.</aside>
 </section>
@@ -966,7 +970,7 @@ h3 { font-size: 34px; }
 <aside>[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.</aside>
 </section>
 
-<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="300">
+<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="180">
 <div class="head"><p class="kicker">1 · Produto · Demo ao vivo</p><h2>Do conteúdo do professor <em>ao celular do aluno</em></h2></div>
 <div class="fluxo">
   <div class="passo"><span class="num">1</span><h3>Entrar</h3><p>Console web e app do aluno, no ambiente publicado</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
@@ -980,17 +984,34 @@ h3 { font-size: 34px; }
 </div>
 <div class="row" style="gap:20px; flex-wrap:wrap;">
   <a class="acao" href="https://trailup.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Abrir o console</a>
-  <a class="acao sec" href="#plano-b" data-ir="plano-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Plano B: vídeo</a>
+  <a class="acao sec" href="#tour-prof" data-ir="tour-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Plano B: tour gravado</a>
 </div>
 <p class="pg"></p>
-<aside>[até 5 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, o botão Plano B leva ao vídeo do mesmo fluxo.</aside>
+<aside>[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).</aside>
 </section>
 
-<section id="plano-b" class="sem-pg" data-bloco="1">
-<div class="head"><p class="kicker">1 · Produto · Plano B</p><h2>O mesmo fluxo, <em>gravado</em></h2></div>
-<video src="../apresentacao/assets/apresentacao-trailup.mp4" poster="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="../apresentacao/assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo do TrailUp: o mesmo conteúdo chega de um jeito diferente para cada aluno, e o professor revisa antes de publicar" style="width:1240px; height:698px; object-fit:contain; align-self:center;"></video>
+<section id="tour-prof" data-bloco="1" data-quem="JP e Rafael" data-seg="55">
+<div class="head"><p class="kicker">1 · Produto · Tour gravado</p><h2>Console do professor, <em>em 50 segundos</em></h2></div>
+<video src="assets/tour-professor-claro.mp4" data-src-claro="assets/tour-professor-claro.mp4" data-src-escuro="assets/tour-professor-escuro.mp4" poster="assets/tour-professor-claro.jpg" data-capa-claro="assets/tour-professor-claro.jpg" data-capa-escuro="assets/tour-professor-escuro.jpg" controls preload="metadata" playsinline muted aria-label="Tour do console do professor: login, trilha da turma, material por perfil, texto e slides gerados e aprovação" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
+<p class="pg"></p>
+<aside>Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a trilha da turma por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Estrategista; os slides gerados abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.</aside>
+</section>
 
-<aside>Só se a demo ao vivo falhar. O vídeo não começa sozinho: play do passador (F5), botão do celular ou clique. Tocando, avançar pausa; parado, avança. Se a demo ao vivo deu certo, pule este slide (avançar com ele parado passa direto).</aside>
+<section id="tour-aluno" data-bloco="1" data-quem="JP e Rafael" data-seg="45">
+<div class="head"><p class="kicker">1 · Produto · Tour gravado</p><h2>App do aluno, <em>do login à atividade</em></h2></div>
+<video src="assets/tour-aluno-claro.mp4" data-src-claro="assets/tour-aluno-claro.mp4" data-src-escuro="assets/tour-aluno-escuro.mp4" poster="assets/tour-aluno-claro.jpg" data-capa-claro="assets/tour-aluno-claro.jpg" data-capa-escuro="assets/tour-aluno-escuro.jpg" controls preload="metadata" playsinline muted aria-label="Tour do app do aluno na web: login, turma, trilha, texto e áudio do perfil e uma atividade" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
+<p class="pg"></p>
+<aside>Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Estrategista); o áudio narrado pelo Guardião do perfil; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.</aside>
+</section>
+
+<section id="telas" class="topo" data-bloco="1" data-quem="JP e Rafael" data-seg="30">
+<div class="head"><p class="kicker">1 · Produto · Telas</p><h2>O que cada um <em>vê na tela</em></h2></div>
+<div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
+  <div class="col" style="gap:18px;"><figure class="tela"><img src="assets/print-console-perfis.jpg" alt="Console: o material de cada perfil e o estado de cada formato" style="width:540px; height:304px;"><figcaption>Console: o material de cada perfil e o estado de cada formato</figcaption></figure><figure class="tela"><img src="assets/print-console-aprovacao.jpg" alt="Console: aprovar, recusar ou tirar do ar" style="width:540px; height:304px;"><figcaption>Console: aprovar, recusar ou tirar do ar</figcaption></figure></div>
+  <div class="row" style="gap:18px; align-items:flex-start;"><figure class="tela"><img src="assets/print-aluno-trilha.jpg" alt="Trilha" style="width:196px; height:425px;"><figcaption>Trilha</figcaption></figure><figure class="tela"><img src="assets/print-aluno-texto.jpg" alt="Texto do perfil" style="width:196px; height:425px;"><figcaption>Texto do perfil</figcaption></figure><figure class="tela"><img src="assets/print-aluno-audio.jpg" alt="Áudio do Guardião" style="width:196px; height:425px;"><figcaption>Áudio do Guardião</figcaption></figure><figure class="tela"><img src="assets/print-aluno-atividade.jpg" alt="Atividade" style="width:196px; height:425px;"><figcaption>Atividade</figcaption></figure></div>
+</div>
+<p class="pg"></p>
+<aside>Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, texto do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.</aside>
 </section>
 
 <section id="rastreabilidade" data-bloco="1" data-quem="Geisbelly" data-seg="60">
@@ -1039,14 +1060,14 @@ h3 { font-size: 34px; }
 <aside>Honestidade conta a favor. As duas primeiras são de processo e estão em vermelho porque são as mais sérias: o grupo não revisou PR de colega, e o CI ficou um mês sem cota. As outras são do produto: plano gratuito, dívidas da regra de fronteira registradas no próprio CLAUDE.md e o RAG sem medição.</aside>
 </section>
 
-<section id="b2" class="marca" data-bloco="2" data-quem="Guilherme" data-seg="8" style="justify-content:center; gap:22px;">
+<section id="b2" class="marca" data-bloco="2" data-quem="JP" data-seg="8" style="justify-content:center; gap:22px;">
 <img class="fundo" src="../apresentacao/assets/cenas/journey-lanterns.webp" alt=""><div class="veu"></div>
 <div class="bloco-n">2</div><div class="bloco-t">Processo</div><p class="bloco-s">Como foi construído</p><div class="bloco-itens"><span>Sprints</span><span>Spec antes do código</span><span>CLAUDE.md</span><span>Loop com IA</span><span>Definição de Pronto</span><span>Evidências</span></div>
 <p class="pg"></p>
-<aside>Abertura do bloco 2. Guilherme assume a fala.</aside>
+<aside>Abertura do bloco 2. JP assume a fala.</aside>
 </section>
 
-<section id="sprints" data-bloco="2" data-quem="Guilherme" data-seg="60" data-secao="Processo">
+<section id="sprints" data-bloco="2" data-quem="JP" data-seg="60" data-secao="Processo">
 <div class="head"><p class="kicker">2 · Processo</p><h2>Planejado <em>vs.</em> entregue</h2></div>
 <table class="tabela" style="font-size:25px;"><thead><tr><th>Marco</th><th>Planejado</th><th>Entregue</th><th>Desvio e explicação</th></tr></thead><tbody><tr class="desvio"><td>Sprint 2 · W40</td><td>5 frentes (A–E), DoD de 8 itens</td><td>21% · Frente B em 0%</td><td>Redesign no código, mas sem passar pela DoD</td></tr><tr class="desvio"><td>W42</td><td>Fechar as frentes A e E</td><td>47% · 139 PRs na semana</td><td>Gargalo virou verificação, não implementação</td></tr><tr class=""><td>W43</td><td>Verificar o que já estava na main</td><td>70,9% · A e E fechadas</td><td>#56 e #147 prontas, esperando verificação</td></tr><tr class="desvio"><td>W44</td><td>Decidir o RAG, avançar o console</td><td>86% · RAG decidido em 24/10</td><td>Vector Store da OpenAI; #63 encerrada; CI parado por cobrança</td></tr></tbody></table>
 <p class="fonte">Fonte: docs/sprint/sprint-planning-2.md (triagem de 18/09) e relatórios semanais W40 a W44.</p>
@@ -1054,7 +1075,7 @@ h3 { font-size: 34px; }
 <aside>A Sprint 2 dividiu o trabalho em cinco frentes, cada uma com dono, e uma Definição de Pronto com oito itens. O desvio que se repete é este: o código chegava à main mais rápido do que a verificação. Na W40 a Frente B estava em 0% com o redesign já no código, porque nada tinha passado pela DoD. Na W42 o próprio relatório diz que o gargalo era verificação e vínculo, não implementação. Na W44 o RAG foi decidido e o CI parou por cobrança.</aside>
 </section>
 
-<section id="spec" data-bloco="2" data-quem="Guilherme" data-seg="60">
+<section id="spec" data-bloco="2" data-quem="JP" data-seg="60">
 <div class="head"><p class="kicker">2 · Processo</p><h2>A spec vem <em>antes</em> do código, e muda com ele</h2></div>
 <div class="row" style="gap:28px; align-items:stretch;">
   <div class="card c-aluno" style="flex:.8; gap:14px;"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><h3>As specs reais</h3><p><b>62 specs</b> em docs/superpowers/specs/, de 26/07 a 20/11</p><p class="muted">Critérios de aceite escritos antes do código; histórico no git</p></div>
@@ -1131,11 +1152,11 @@ h3 { font-size: 34px; }
     <div class="bloco c-aluno"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span><div><p class="rot">Commits e branches</p><p>1.094 commits; branches curtas por tarefa (feat/, fix/, docs/) que entram na main por PR</p></div></div>
     <div class="bloco c-aluno"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/><path d="M18 9V6"/></svg></span><div><p class="rot">PRs e issues</p><p>147 issues fechadas, ligadas às frentes da sprint; o board do GitHub Projects ligado ao repositório</p></div></div>
   </div>
-  <div class="col" style="flex:1.15; gap:20px;"><div class="pessoa" style="--c:var(--ia);"><span class="ini">GV</span><div><b>Geisbelly Victória Feitosa Moraes Domiciano</b><p>API, banco e IA · 766 commits · integração e verificação</p></div></div><div class="pessoa" style="--c:var(--prof);"><span class="ini">JP</span><div><b>JP</b><p>Frente B · console do professor · 171 commits</p></div></div><div class="pessoa" style="--c:var(--aluno);"><span class="ini">RT</span><div><b>Rafael Nunes Tavares</b><p>Frente E · app e web do aluno · 147 commits</p></div></div><div class="pessoa" style="--c:var(--banco);"><span class="ini">GD</span><div><b>Guilherme Domiciano Feitosa Silva</b><p>API e mobile · 75 commits (set.)</p></div></div><div class="pessoa" style="--c:var(--lim);"><span class="ini">LU</span><div><b>Luis</b><p>Frentes C e D · modelos e RAG · 26 commits</p></div></div></div>
+  <div class="col" style="flex:1.15; gap:20px;"><div class="pessoa" style="--c:var(--ia);"><span class="ini">GV</span><div><b>Geisbelly Victória Feitosa Moraes Domiciano</b><p>API, banco e IA · 800 commits · integração e verificação</p></div></div><div class="pessoa" style="--c:var(--prof);"><span class="ini">JP</span><div><b>JP</b><p>Frente B · console do professor · 171 commits</p></div></div><div class="pessoa" style="--c:var(--aluno);"><span class="ini">RT</span><div><b>Rafael Nunes Tavares</b><p>Frente E · app e web do aluno · 147 commits</p></div></div><div class="pessoa" style="--c:var(--lim);"><span class="ini">LU</span><div><b>Luis</b><p>Frentes C e D · modelos e RAG · 26 commits</p></div></div></div>
 </div>
 <p class="fonte">Fonte: git log origin/main por pasta de topo; donos das frentes em docs/sprint/sprint-planning-2.md.</p>
 <p class="pg"></p>
-<aside>A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), API e mobile em setembro (Guilherme), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).</aside>
+<aside>A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).</aside>
 </section>
 
 <section id="b3" class="marca" data-bloco="3" data-quem="Luis" data-seg="8" style="justify-content:center; gap:22px;">
@@ -2046,6 +2067,22 @@ addEventListener('keydown', e => {
 // o controle do celular mostra "Onde:" e o nome do treino deste deck
 const estadoTreinoOriginal = estadoTreino;
 estadoTreino = () => { const e = estadoTreinoOriginal(); return e ? { ...e, ondeRot: 'Onde:' } : e; };
+
+// vídeo com versão clara e escura: a fonte acompanha o tema, sem perder o ponto nem parar o que toca
+(() => {
+  const trocar = () => {
+    const t = document.documentElement.dataset.tema === 'escuro' ? 'escuro' : 'claro';
+    document.querySelectorAll('video[data-src-claro]').forEach(v => {
+      const s = v.dataset[t === 'claro' ? 'srcClaro' : 'srcEscuro'];
+      if (v.getAttribute('src') === s) return;
+      const tocando = !v.paused, tempo = v.currentTime;
+      v.setAttribute('src', s); v.load();
+      if (tempo) v.addEventListener('loadedmetadata', () => { v.currentTime = tempo; if (tocando) v.play().catch(() => {}); }, { once: true });
+    });
+  };
+  new MutationObserver(trocar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+  trocar();
+})();
 
 </script>
 </body>
