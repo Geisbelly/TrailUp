@@ -92,7 +92,7 @@ def abertura(id_, n, titulo, sub, itens, quem, cena):
 
 
 # ================= 1 · PRODUTO =================
-abertura("b1", 1, "Produto", "O que foi construído", ["Problema e valor", "Demo ao vivo e tour gravado", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
+abertura("b1", 1, "Produto", "O que foi construído", ["Problema e vídeo do TrailUp", "Demo ao vivo e tour gravado", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
 
 slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes</em>, um material só")}
 <div class="row" style="gap:28px; align-items:stretch;">
@@ -109,8 +109,13 @@ slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes<
     <p class="muted">Resultado esperado: o aluno estuda no formato que funciona para ele</p></div>
 </div>
 <p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>''',
-      "[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.",
-      bloco="1", quem=FALA["produto"], seg=120, secao="Produto")
+      "[1 min; o vídeo a seguir completa o porquê] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.",
+      bloco="1", quem=FALA["produto"], seg=60, secao="Produto")
+
+slide("video-trailup", f'''{head("1 · Produto · Por que existe", "Conheça o <em>TrailUp</em>")}
+<video src="{A}/apresentacao-trailup.mp4" poster="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-claro="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="{A}/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o que é, por que existe, o mesmo conteúdo chegando de um jeito diferente para cada aluno e o professor revisando antes de publicar" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>''',
+      "[3 min, com som] O vídeo do TrailUp: o que é, por que existe e como o mesmo conteúdo chega de um jeito diferente para cada aluno, com o professor revisando antes de publicar. Conferir o volume da sala antes. O vídeo não começa sozinho: play do passador, botão do celular ou clique. Se o tempo apertar, pare depois da parte do problema e siga para a demo.",
+      bloco="1", quem=FALA["produto"], seg=180)
 
 slide("demo", f'''{head("1 · Produto · Demo ao vivo", "Do conteúdo do professor <em>ao celular do aluno</em>")}
 <div class="fluxo">
@@ -127,8 +132,8 @@ slide("demo", f'''{head("1 · Produto · Demo ao vivo", "Do conteúdo do profess
   <a class="acao" href="https://trailup.vercel.app" target="_blank" rel="noopener">{I["externo"]}Abrir o console</a>
   <a class="acao sec" href="#tour-prof" data-ir="tour-prof">{I["play"]}Plano B: tour gravado</a>
 </div>''',
-      f"[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).",
-      bloco="1", quem=FALA["demo"], seg=180)
+      f"[até 2 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).",
+      bloco="1", quem=FALA["demo"], seg=120)
 
 B = "assets"
 def video_tema(nome, rotulo):

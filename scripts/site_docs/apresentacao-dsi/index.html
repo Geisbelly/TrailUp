@@ -945,12 +945,12 @@ h3 { font-size: 34px; }
 
 <section id="b1" class="marca" data-bloco="1" data-quem="Geisbelly" data-seg="8" style="justify-content:center; gap:22px;">
 <img class="fundo" src="../apresentacao/assets/cenas/journey-forest.webp" alt=""><div class="veu"></div>
-<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e valor</span><span>Demo ao vivo e tour gravado</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
+<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e vídeo do TrailUp</span><span>Demo ao vivo e tour gravado</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
 <p class="pg"></p>
 <aside>Abertura do bloco 1. Geisbelly assume a fala.</aside>
 </section>
 
-<section id="problema" data-bloco="1" data-quem="Geisbelly" data-seg="120" data-secao="Produto">
+<section id="problema" data-bloco="1" data-quem="Geisbelly" data-seg="60" data-secao="Produto">
 <div class="head"><p class="kicker">1 · Produto</p><h2>Mesma turma, <em>alunos diferentes</em>, um material só</h2></div>
 <div class="row" style="gap:28px; align-items:stretch;">
   <div class="card c-aluno" style="flex:1; gap:16px;"><span class="ic c-aluno "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Quem usa</h3>
@@ -967,10 +967,17 @@ h3 { font-size: 34px; }
 </div>
 <p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>
 <p class="pg"></p>
-<aside>[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.</aside>
+<aside>[1 min; o vídeo a seguir completa o porquê] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.</aside>
 </section>
 
-<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="180">
+<section id="video-trailup" data-bloco="1" data-quem="Geisbelly" data-seg="180">
+<div class="head"><p class="kicker">1 · Produto · Por que existe</p><h2>Conheça o <em>TrailUp</em></h2></div>
+<video src="../apresentacao/assets/apresentacao-trailup.mp4" poster="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="../apresentacao/assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o que é, por que existe, o mesmo conteúdo chegando de um jeito diferente para cada aluno e o professor revisando antes de publicar" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
+<p class="pg"></p>
+<aside>[3 min, com som] O vídeo do TrailUp: o que é, por que existe e como o mesmo conteúdo chega de um jeito diferente para cada aluno, com o professor revisando antes de publicar. Conferir o volume da sala antes. O vídeo não começa sozinho: play do passador, botão do celular ou clique. Se o tempo apertar, pare depois da parte do problema e siga para a demo.</aside>
+</section>
+
+<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="120">
 <div class="head"><p class="kicker">1 · Produto · Demo ao vivo</p><h2>Do conteúdo do professor <em>ao celular do aluno</em></h2></div>
 <div class="fluxo">
   <div class="passo"><span class="num">1</span><h3>Entrar</h3><p>Console web e app do aluno, no ambiente publicado</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
@@ -987,7 +994,7 @@ h3 { font-size: 34px; }
   <a class="acao sec" href="#tour-prof" data-ir="tour-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Plano B: tour gravado</a>
 </div>
 <p class="pg"></p>
-<aside>[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).</aside>
+<aside>[até 2 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).</aside>
 </section>
 
 <section id="tour-prof" data-bloco="1" data-quem="JP e Rafael" data-seg="55">
