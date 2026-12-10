@@ -22,6 +22,7 @@ function registro(parcial: Partial<RegistroAprovacao> & { id: number }): Registr
     aprovacaoMotivo: null,
     versao: 1,
     formatos: ["markdown"],
+    temMaterial: true,
     ...parcial,
   };
 }
@@ -37,7 +38,7 @@ describe("mapearRegistroAprovacao", () => {
     ).toEqual({
       id: 7, topicoId: 10, conteudoId: null, alunoId: null, perfil: "socializer", status: "pronto",
       aprovacao: "aprovado", aprovacaoEm: "2026-11-10T12:00:00Z", aprovacaoMotivo: null, versao: 3,
-      formatos: ["audio"],
+      formatos: ["audio"], temMaterial: true,
     });
   });
 
@@ -116,7 +117,7 @@ describe("resumir", () => {
         registro({ id: 3, aprovacao: "aprovado" }),
         registro({ id: 4, aprovacao: "recusado" }),
       ]),
-    ).toEqual({ total: 4, pendentes: 2, aprovados: 1, recusados: 1, emGeracao: 1, prontosParaAprovar: 1 });
+    ).toEqual({ total: 4, pendentes: 2, aprovados: 1, recusados: 1, emGeracao: 1, semMaterial: 0, prontosParaAprovar: 1 });
   });
 });
 
@@ -160,5 +161,47 @@ describe("estadoPorPerfil", () => {
 
   it("perfil sem registro não tem selo", () => {
     expect(estadoPorPerfil(lote, 99)).toEqual({});
+  });
+});
+
+describe("material que a geração não deixou", () => {
+  const falhouSemNada = { id: 9, topico_id: 10, brainhex_profile_key: "seeker", status: "failed", aprovacao: "pendente",
+    formatos_gerados: ["cards"], status_markdown: null, status_audio: "failed", status_apresentacao: null };
+
+  it("falhou sem material não tem o que aprovar", () => {
+    expect(mapearRegistroAprovacao(falhouSemNada)?.temMaterial).toBe(false);
+  });
+
+  it("falhou, mas uma tentativa anterior deixou texto pronto: há o que aprovar", () => {
+    expect(mapearRegistroAprovacao({ ...falhouSemNada, status_markdown: "completed" })?.temMaterial).toBe(true);
+    expect(mapearRegistroAprovacao({ ...falhouSemNada, status_audio: "partial" })?.temMaterial).toBe(true);
+  });
+
+  it("pronto vale por si, mesmo sem o estado de cada formato", () => {
+    expect(mapearRegistroAprovacao({ id: 1, status: "pronto" })?.temMaterial).toBe(true);
+  });
+
+  it("não pede aprovação: o grupo fica sem material, fora dos pendentes e das decisões", () => {
+    const r = [registro({ id: 1, status: "failed", temMaterial: false })];
+    const [g] = agruparPorTopicoEPerfil(r);
+    expect(g.estado).toBe("sem_material");
+    expect(g.pendentes).toBe(0);
+    expect(g.semMaterial).toBe(1);
+    expect(itensParaDecidir(r, "aprovado")).toEqual([]);
+    expect(itensParaDecidir(r, "recusado")).toEqual([]);
+    expect(resumir(r)).toMatchObject({ pendentes: 0, prontosParaAprovar: 0, semMaterial: 1 });
+  });
+
+  it("no grupo misto, só o que tem material espera decisão", () => {
+    const r = [registro({ id: 1 }), registro({ id: 2, status: "failed", temMaterial: false })];
+    const [g] = agruparPorTopicoEPerfil(r);
+    expect(g.estado).toBe("pendente");
+    expect(g.pendentes).toBe(1);
+    expect(itensParaDecidir(r, "aprovado")).toEqual([{ id: 1, versao: 1 }]);
+  });
+
+  it("gerando continua gerando, mesmo ao lado de um que falhou", () => {
+    const r = [registro({ id: 1, status: "processando_midias" }), registro({ id: 2, status: "failed", temMaterial: false })];
+    expect(agruparPorTopicoEPerfil(r)[0].estado).toBe("em_geracao");
   });
 });
