@@ -92,7 +92,7 @@ def abertura(id_, n, titulo, sub, itens, quem, cena):
 
 
 # ================= 1 · PRODUTO =================
-abertura("b1", 1, "Produto", "O que foi construído", ["Problema e valor", "Demo ao vivo e tour gravado", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
+abertura("b1", 1, "Produto", "O que foi construído", ["Problema e vídeo do TrailUp", "Demo ao vivo e tour gravado", "Spec → funcionalidade", "Arquitetura", "Qualidade e segurança", "Limitações"], FALA["produto"], "journey-forest.webp")
 
 slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes</em>, um material só")}
 <div class="row" style="gap:28px; align-items:stretch;">
@@ -109,8 +109,13 @@ slide("problema", f'''{head("1 · Produto", "Mesma turma, <em>alunos diferentes<
     <p class="muted">Resultado esperado: o aluno estuda no formato que funciona para ele</p></div>
 </div>
 <p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>''',
-      "[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.",
-      bloco="1", quem=FALA["produto"], seg=120, secao="Produto")
+      "[1 min; o vídeo a seguir completa o porquê] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.",
+      bloco="1", quem=FALA["produto"], seg=60, secao="Produto")
+
+slide("video-trailup", f'''{head("1 · Produto · Por que existe", "Conheça o <em>TrailUp</em>")}
+<video src="{A}/apresentacao-trailup.mp4" poster="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-claro="{A}/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="{A}/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o que é, por que existe, o mesmo conteúdo chegando de um jeito diferente para cada aluno e o professor revisando antes de publicar" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>''',
+      "[3 min, com som] O vídeo do TrailUp: o que é, por que existe e como o mesmo conteúdo chega de um jeito diferente para cada aluno, com o professor revisando antes de publicar. Conferir o volume da sala antes. O vídeo não começa sozinho: play do passador, botão do celular ou clique. Se o tempo apertar, pare depois da parte do problema e siga para a demo.",
+      bloco="1", quem=FALA["produto"], seg=180)
 
 slide("demo", f'''{head("1 · Produto · Demo ao vivo", "Do conteúdo do professor <em>ao celular do aluno</em>")}
 <div class="fluxo">
@@ -127,8 +132,8 @@ slide("demo", f'''{head("1 · Produto · Demo ao vivo", "Do conteúdo do profess
   <a class="acao" href="https://trailup.vercel.app" target="_blank" rel="noopener">{I["externo"]}Abrir o console</a>
   <a class="acao sec" href="#tour-prof" data-ir="tour-prof">{I["play"]}Plano B: tour gravado</a>
 </div>''',
-      f"[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).",
-      bloco="1", quem=FALA["demo"], seg=180)
+      f"[até 2 min] Demo no ambiente publicado, com dados de teste preparados antes. {F['demo_roteiro']} Caminho de erro: {F['demo_erro_nota']} Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).",
+      bloco="1", quem=FALA["demo"], seg=120)
 
 B = "assets"
 def video_tema(nome, rotulo):
@@ -137,14 +142,14 @@ def video_tema(nome, rotulo):
             f'controls preload="metadata" playsinline muted aria-label="{rotulo}" '
             'style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>')
 
-slide("tour-prof", f'''{head("1 · Produto · Tour gravado", "Console do professor, <em>em 50 segundos</em>")}
+slide("tour-prof", f'''{head("1 · Produto · Tour gravado", "Console do professor, <em>em menos de um minuto</em>")}
 {video_tema("tour-professor", "Tour do console do professor: login, trilha da turma, material por perfil, texto e slides gerados e aprovação")}''',
-      "Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a trilha da turma por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Estrategista; os slides gerados abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.",
+      "Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a visão geral; a trilha da turma (Banco de Dados) por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Explorador; os slides gerados no formato atual do deck, abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.",
       bloco="1", quem=FALA["demo"], seg=55)
 
 slide("tour-aluno", f'''{head("1 · Produto · Tour gravado", "App do aluno, <em>do login à atividade</em>")}
-{video_tema("tour-aluno", "Tour do app do aluno na web: login, turma, trilha, texto e áudio do perfil e uma atividade")}''',
-      "Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Estrategista); o áudio narrado pelo Guardião do perfil; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.",
+{video_tema("tour-aluno", "Tour do app do aluno na web: login, turma, trilha, texto, apresentação e áudio do perfil e uma atividade")}''',
+      "Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Explorador); a apresentação na cor e na voz do perfil; o áudio narrado pela Amara, guia do Explorador; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.",
       bloco="1", quem=FALA["demo"], seg=45)
 
 def tela(arq, leg, w, h):
@@ -152,9 +157,9 @@ def tela(arq, leg, w, h):
 slide("telas", f'''{head("1 · Produto · Telas", "O que cada um <em>vê na tela</em>")}
 <div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
   <div class="col" style="gap:18px;">{tela("print-console-perfis.jpg", "Console: o material de cada perfil e o estado de cada formato", 540, 304)}{tela("print-console-aprovacao.jpg", "Console: aprovar, recusar ou tirar do ar", 540, 304)}</div>
-  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Texto do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
+  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Apresentação do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
 </div>''',
-      "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, texto do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
+      "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, apresentação do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
       bloco="1", quem=FALA["demo"], seg=30, classe="topo")
 
 linhas = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="mono">{c}</td></tr>' for a, b, c in F["rastreabilidade"])
@@ -260,7 +265,7 @@ slide("dod", f'''{head("2 · Processo", f"Definição de Pronto num <em>PR real<
 <div class="row" style="gap:34px; align-items:stretch;">
   <div class="col" style="flex:1.4; gap:18px;">{chk}</div>
   <div class="card c-aluno" style="flex:1; gap:16px;">{ic("lupa", "c-aluno", "s")}<h3>Na demonstração</h3><p>Abrir o PR já integrado</p><p>Percorrer cada item com a evidência</p><p>Mostrar a revisão e os checks</p>
-    <a class="acao" href="{F['dod_url']}" target="_blank" rel="noopener" style="margin-top:auto; align-self:flex-start;">{I["externo"]}Abrir o PR</a></div>
+    <p class="muted" style="margin-top:auto;">PR #1100 no repositório do grupo (privado): abrir na conta de quem apresenta</p></div>
 </div>''',
       F["dod_nota"], bloco="2", quem=FALA["processo2"], seg=60)
 
