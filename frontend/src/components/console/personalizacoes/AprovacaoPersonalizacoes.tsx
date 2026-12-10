@@ -45,6 +45,7 @@ const ESTADO_VISUAL: Record<EstadoDoGrupo, { rotulo: string; classe: string }> =
   recusado: { rotulo: "Recusado · aluno não vê", classe: "border-destructive/50 text-destructive" },
   misto: { rotulo: "Parte aprovada", classe: "border-info/50 text-info" },
   em_geracao: { rotulo: "Gerando", classe: "text-muted-foreground" },
+  sem_material: { rotulo: "Nada para aprovar ainda", classe: "text-muted-foreground" },
 };
 
 function nomeDoPerfil(perfil: string): string {
@@ -55,8 +56,12 @@ function corDoPerfil(perfil: string): string | undefined {
   return COR_DO_PERFIL[perfil as BrainHexProfileKey]?.marca;
 }
 
-/** Selo do estado de aprovação; com `onClick`, leva à aba Aprovação. */
+/**
+ * Selo do estado de aprovação; com `onClick`, leva à aba Aprovação. Sem material gerado não há
+ * selo: o status da geração ("Falhou") já diz o que houve, e não existe decisão a pedir.
+ */
 export function SeloAprovacao({ estado, onClick }: { estado: EstadoDoGrupo; onClick?: () => void }) {
+  if (estado === "sem_material") return null;
   const visual = ESTADO_VISUAL[estado];
   const selo = (
     <Badge variant="outline" className={`gap-1 whitespace-nowrap ${visual.classe}`}>
@@ -214,6 +219,11 @@ export function AprovacaoPersonalizacoes({
           <Badge variant="outline" className={ESTADO_VISUAL.aprovado.classe}>{resumo.aprovados} aprovados</Badge>
           <Badge variant="outline" className={ESTADO_VISUAL.recusado.classe}>{resumo.recusados} recusados</Badge>
           {resumo.emGeracao > 0 && <Badge variant="outline">{resumo.emGeracao} gerando</Badge>}
+          {resumo.semMaterial > 0 && (
+            <Badge variant="outline" className={ESTADO_VISUAL.sem_material.classe}>
+              {resumo.semMaterial} sem material gerado
+            </Badge>
+          )}
         </CardContent>
       </Card>
 
@@ -276,6 +286,8 @@ export function AprovacaoPersonalizacoes({
                           {porAluno > 0 && ` (${porAluno} adequado${porAluno === 1 ? "" : "s"} a alunos)`}
                           {g.pendentes > 0 && ` · ${g.pendentes} esperando`}
                           {g.emGeracao > 0 && ` · ${g.emGeracao} gerando`}
+                          {g.semMaterial > 0 &&
+                            ` · ${g.semMaterial} sem material gerado (a geração falhou; reprocesse para ter o que aprovar)`}
                         </p>
                         {motivoRecusa && <p className="text-xs text-muted-foreground">Motivo da recusa: {motivoRecusa}</p>}
                       </div>

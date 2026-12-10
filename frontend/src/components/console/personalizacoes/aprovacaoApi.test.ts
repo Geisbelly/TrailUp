@@ -51,6 +51,10 @@ describe("lerAprovacoesDaTurma", () => {
     expect(lidos.at(-1)?.aprovacao).toBe("aprovado");
     expect(chamadas).toContainEqual(["from", ["conteudo_personalizado"]]);
     expect(chamadas).toContainEqual(["eq", ["classe_id", 32]]);
+    // Só o estado de cada formato sai de `materiais`, nunca o conteúdo.
+    const [colunas] = chamadas.find(([m]) => m === "select")?.[1] as [string];
+    expect(colunas).toContain("status_markdown:materiais->markdown->metadata->>status");
+    expect(colunas).not.toMatch(/(^|,\s*)materiais(\s*,|$)/);
     expect(chamadas.filter(([m]) => m === "range").map(([, a]) => a)).toEqual([
       [0, 999],
       [1000, 1999],
