@@ -260,7 +260,7 @@ slide("dod", f'''{head("2 · Processo", f"Definição de Pronto num <em>PR real<
 <div class="row" style="gap:34px; align-items:stretch;">
   <div class="col" style="flex:1.4; gap:18px;">{chk}</div>
   <div class="card c-aluno" style="flex:1; gap:16px;">{ic("lupa", "c-aluno", "s")}<h3>Na demonstração</h3><p>Abrir o PR já integrado</p><p>Percorrer cada item com a evidência</p><p>Mostrar a revisão e os checks</p>
-    <a class="acao" href="{F['dod_url']}" target="_blank" rel="noopener" style="margin-top:auto; align-self:flex-start;">{I["externo"]}Abrir o PR</a></div>
+    <p class="muted" style="margin-top:auto;">PR #1100 no repositório do grupo (privado): abrir na conta de quem apresenta</p></div>
 </div>''',
       F["dod_nota"], bloco="2", quem=FALA["processo2"], seg=60)
 
