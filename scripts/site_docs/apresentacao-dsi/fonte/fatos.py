@@ -2,14 +2,14 @@
 F = {
     # nome, iniciais, área (donos das frentes na sprint; commits por autor no git), cor
     "membros": [
-        ("Geisbelly Victória Feitosa Moraes Domiciano", "GV", "API, banco e IA · 796 commits · integração e verificação", "var(--ia)"),
-        ("JP", "JP", "Frente B · console do professor · 171 commits", "var(--prof)"),
+        ("Geisbelly V. F. M. Domiciano", "GV", "API, banco e IA · 796 commits · integração e verificação", "var(--ia)"),
+        ("João Pedro Ribeiro Batista Araújo", "JP", "Frente B · console do professor · 171 commits", "var(--prof)"),
         ("Rafael Nunes Tavares", "RT", "Frente E · app e web do aluno · 147 commits", "var(--aluno)"),
-        ("Luis", "LU", "Frentes C e D · modelos e RAG · 26 commits", "var(--lim)"),
+        ("Luís Fernando Borges Lima", "LF", "Frentes C e D · modelos e RAG · 26 commits", "var(--lim)"),
     ],
     # sugestão de quem fala cada parte (pela área de cada um no git); o grupo ajusta
     "falas": {"abertura": "Geisbelly", "produto": "Geisbelly", "demo": "JP e Rafael", "produto2": "Geisbelly",
-              "processo": "JP", "processo2": "Rafael", "ia": "Luis"},
+              "processo": "JP", "processo2": "Rafael", "ia": "Luís"},
 
     "demo_onde": "Ambiente publicado: console em trailup.vercel.app e app 1.0.11. Turma e aluno de teste preparados antes; plano B em vídeo",
     "demo_erro": "API fora do ar: o console lê direto do Supabase e mostra o último resumo. Sem cota de áudio: a parte falha com motivo e a nova tentativa refaz só ela",
@@ -90,7 +90,7 @@ F = {
     "evid_commits": "1.215 commits; branches curtas por tarefa (feat/, fix/, docs/) que entram na main por PR",
     "evid_prs": "147 issues fechadas, ligadas às frentes da sprint; o board do GitHub Projects ligado ao repositório",
     "equipe_fonte": "Fonte: git log origin/main (00bc3326, 10/12), por autor, juntando os e-mails de cada pessoa. 75 commits da identidade «Domiciano» não estão atribuídos. Donos das frentes: docs/sprint/sprint-planning-2.md.",
-    "equipe_nota": "A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).",
+    "equipe_nota": "A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luís), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).",
 
     "ia_usa": [
         "<b>No produto:</b> gerar o material por perfil, o Guia do aluno e a Lumi do professor, o juiz que confere a resposta",
@@ -105,7 +105,7 @@ F = {
         "<b>Menores de 18 anos</b> e risco no chat: nenhuma chamada sai, e o CVV vem antes do modelo",
         "<b>Navegação simples:</b> texto fixo, sem modelo nem cota",
     ],
-    "ia_nota": "No produto, a IA gera e conversa; no desenvolvimento, escreve código e testes, revisada por teste e medição. As skills ficam entre o pedido e o código: cada uma é um roteiro com etapas e critérios de saída. O ambiente do Luis tem 16: planejamento (brainstorming, product-discovery, srs, plan, grill-me, architecture-design, adr), implementação (implementation, code-craft, code-smells, frontend-craft, design-principles, debugging), revisão (code-standards, pull-request) e documentação (documentation-style). Elas não estão versionadas no repositório, ao contrário do CLAUDE.md, e isso fica como limitação: quem clonar o projeto não as recebe. O que fica de fora da IA tem motivo: o que o aluno vê é decisão do professor, porque o erro custa caro; a ordem do material é determinística, porque no teste ela acertou mais; o gabarito nunca vai ao prompt, porque modelo que vê a resposta acaba dizendo; menor de idade não usa IA, e o aviso do CVV é texto fixo antes de qualquer modelo; navegação não gasta cota.",
+    "ia_nota": "No produto, a IA gera e conversa; no desenvolvimento, escreve código e testes, revisada por teste e medição. As skills ficam entre o pedido e o código: cada uma é um roteiro com etapas e critérios de saída. O ambiente do Luís tem 16: planejamento (brainstorming, product-discovery, srs, plan, grill-me, architecture-design, adr), implementação (implementation, code-craft, code-smells, frontend-craft, design-principles, debugging), revisão (code-standards, pull-request) e documentação (documentation-style). Elas não estão versionadas no repositório, ao contrário do CLAUDE.md, e isso fica como limitação: quem clonar o projeto não as recebe. O que fica de fora da IA tem motivo: o que o aluno vê é decisão do professor, porque o erro custa caro; a ordem do material é determinística, porque no teste ela acertou mais; o gabarito nunca vai ao prompt, porque modelo que vê a resposta acaba dizendo; menor de idade não usa IA, e o aviso do CVV é texto fixo antes de qualquer modelo; navegação não gasta cota.",
 
     "verificacao": [
         "Testes automatizados antes do merge (e, sem CI, os mesmos comandos rodados localmente)",
