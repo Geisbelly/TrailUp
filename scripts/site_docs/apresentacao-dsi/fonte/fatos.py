@@ -8,7 +8,7 @@ F = {
         ("Luís Fernando Borges Lima", "LF", "Frentes C e D · modelos e RAG · 26 commits", "var(--lim)"),
     ],
     # sugestão de quem fala cada parte (pela área de cada um no git); o grupo ajusta
-    "falas": {"abertura": "Geisbelly", "produto": "Geisbelly", "demo": "JP e Rafael", "produto2": "Geisbelly",
+    "falas": {"abertura": "Geisbelly", "produto": "Geisbelly e Rafael", "demo": "JP e Rafael", "produto2": "Geisbelly e Rafael",
               "processo": "JP", "processo2": "Rafael", "ia": "Luís"},
 
     "demo_onde": "Ambiente publicado: console em trailup.vercel.app e app 1.0.11. Turma e aluno de teste preparados antes; plano B em vídeo",
