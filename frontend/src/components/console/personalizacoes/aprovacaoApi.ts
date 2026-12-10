@@ -13,9 +13,14 @@ import {
   type RegistroAprovacao,
 } from "./aprovacao";
 
+// De `materiais` vem só o estado de cada formato (caminho JSON do PostgREST), nunca o conteúdo:
+// é o que diz se a geração deixou algo para o professor aprovar.
 export const COLUNAS_DA_APROVACAO =
   "id, topico_id, conteudo_id, aluno_id, brainhex_profile_key, status, aprovacao, aprovacao_em, " +
-  "aprovacao_motivo, conteudo_versao, formatos_gerados";
+  "aprovacao_motivo, conteudo_versao, formatos_gerados, " +
+  "status_markdown:materiais->markdown->metadata->>status, " +
+  "status_audio:materiais->audio->metadata->>status, " +
+  "status_apresentacao:materiais->apresentacao->metadata->>status";
 
 const PAGINA = 1000;
 

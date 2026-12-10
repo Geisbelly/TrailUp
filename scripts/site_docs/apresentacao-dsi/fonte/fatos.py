@@ -77,7 +77,6 @@ F = {
     },
 
     "dod_pr": "#1100",
-    "dod_url": "https://github.com/BitStudioLabs/trail-up/pull/1100",
     "dod": [
         ("Spec e critérios de aceite atendidos", "Aprovação do material pelo professor; nenhum caminho de geração aprova sozinho", ""),
         ("Testes automatizados passando", "pytest 4.007 · frontend 2.004 · mobile 1.621, rodados e registrados no PR; e2e de RLS com 15 cenários", ""),

@@ -21,9 +21,15 @@ export type RegistroAprovacao = {
   /** A versão que o professor está vendo; a decisão é recusada se o material mudou depois. */
   versao: number;
   formatos: string[];
+  /**
+   * Existe material para o professor conferir. Falso quando a geração falhou antes de produzir
+   * texto, áudio ou apresentação: não há o que aprovar, e pedir a decisão confunde (o console
+   * mostrava "Falhou" e "Esperando sua aprovação" no mesmo perfil).
+   */
+  temMaterial: boolean;
 };
 
-export type EstadoDoGrupo = EstadoAprovacao | "misto" | "em_geracao";
+export type EstadoDoGrupo = EstadoAprovacao | "misto" | "em_geracao" | "sem_material";
 
 export type GrupoAprovacao = {
   chave: string;
@@ -34,6 +40,7 @@ export type GrupoAprovacao = {
   aprovados: number;
   recusados: number;
   emGeracao: number;
+  semMaterial: number;
   estado: EstadoDoGrupo;
 };
 
@@ -43,7 +50,9 @@ export type ResumoAprovacao = {
   aprovados: number;
   recusados: number;
   emGeracao: number;
-  /** Pendentes que já podem ser aprovados (fora de geração). */
+  /** Registros sem material gerado (falharam antes de produzir algo): não entram em decisão. */
+  semMaterial: number;
+  /** Pendentes que já podem ser aprovados (fora de geração e com material). */
   prontosParaAprovar: number;
 };
 
@@ -65,17 +74,36 @@ export function emGeracao(registro: Pick<RegistroAprovacao, "status">): boolean 
   return registro.status === "processando_midias";
 }
 
+/** Estados de `materiais.<tipo>.metadata.status` que querem dizer "há material aqui". */
+const MATERIAL_GERADO = new Set(["completed", "partial"]);
+
+/** As colunas que `aprovacaoApi.ts` lê de dentro de `materiais` (só o estado, nunca o conteúdo). */
+export const ESTADOS_DOS_MATERIAIS = ["status_markdown", "status_audio", "status_apresentacao"] as const;
+
+/** Nada a aprovar enquanto gera, nem quando a geração não deixou material nenhum. */
+export function aprovavel(registro: Pick<RegistroAprovacao, "status" | "temMaterial">): boolean {
+  return !emGeracao(registro) && registro.temMaterial;
+}
+
+function temMaterialGerado(bruto: Record<string, unknown>, status: string): boolean {
+  // `pronto` é o fim normal da geração e vale por si. Fora dele (falhou), só conta o que o próprio
+  // material diz: uma tentativa antiga pode ter deixado texto pronto mesmo com a nova falhando.
+  if (status === "pronto") return true;
+  return ESTADOS_DOS_MATERIAIS.some((coluna) => MATERIAL_GERADO.has(String(bruto[coluna] ?? "").toLowerCase()));
+}
+
 export function mapearRegistroAprovacao(bruto: Record<string, unknown>): RegistroAprovacao | null {
   const id = Number(bruto.id);
   if (!Number.isInteger(id) || id <= 0) return null;
   const aprovacao = String(bruto.aprovacao ?? "pendente") as EstadoAprovacao;
+  const status = String(bruto.status ?? "");
   return {
     id,
     topicoId: numeroOuNulo(bruto.topico_id),
     conteudoId: numeroOuNulo(bruto.conteudo_id),
     alunoId: typeof bruto.aluno_id === "string" && bruto.aluno_id ? bruto.aluno_id : null,
     perfil: normalizarPerfil(bruto.brainhex_profile_key),
-    status: String(bruto.status ?? ""),
+    status,
     // Estado desconhecido é tratado como pendente: na dúvida, o aluno não vê.
     aprovacao: ESTADOS.includes(aprovacao) ? aprovacao : "pendente",
     aprovacaoEm: typeof bruto.aprovacao_em === "string" ? bruto.aprovacao_em : null,
@@ -84,12 +112,13 @@ export function mapearRegistroAprovacao(bruto: Record<string, unknown>): Registr
     formatos: Array.isArray(bruto.formatos_gerados)
       ? (bruto.formatos_gerados as unknown[]).filter((f): f is string => typeof f === "string")
       : [],
+    temMaterial: temMaterialGerado(bruto, status),
   };
 }
 
 function estadoDoGrupo(g: Omit<GrupoAprovacao, "estado">): EstadoDoGrupo {
-  const decididos = g.registros.length - g.emGeracao;
-  if (decididos === 0) return "em_geracao";
+  const decididos = g.registros.length - g.emGeracao - g.semMaterial;
+  if (decididos === 0) return g.emGeracao > 0 ? "em_geracao" : "sem_material";
   if (g.pendentes > 0) return "pendente";
   if (g.recusados === decididos) return "recusado";
   if (g.aprovados === decididos && g.emGeracao === 0) return "aprovado";
@@ -106,10 +135,11 @@ export function agruparPorTopicoEPerfil(
     const chave = `${r.topicoId ?? "sem-topico"}:${r.perfil}`;
     const g = grupos.get(chave) ?? {
       chave, topicoId: r.topicoId, perfil: r.perfil, registros: [],
-      pendentes: 0, aprovados: 0, recusados: 0, emGeracao: 0,
+      pendentes: 0, aprovados: 0, recusados: 0, emGeracao: 0, semMaterial: 0,
     };
     g.registros.push(r);
     if (emGeracao(r)) g.emGeracao += 1;
+    else if (!r.temMaterial) g.semMaterial += 1;
     else if (r.aprovacao === "pendente") g.pendentes += 1;
     else if (r.aprovacao === "aprovado") g.aprovados += 1;
     else g.recusados += 1;
@@ -136,10 +166,16 @@ export function agruparPorTopicoEPerfil(
 
 export function resumir(registros: RegistroAprovacao[]): ResumoAprovacao {
   const resumo: ResumoAprovacao = {
-    total: registros.length, pendentes: 0, aprovados: 0, recusados: 0, emGeracao: 0, prontosParaAprovar: 0,
+    total: registros.length, pendentes: 0, aprovados: 0, recusados: 0, emGeracao: 0, semMaterial: 0,
+    prontosParaAprovar: 0,
   };
   for (const r of registros) {
     if (emGeracao(r)) resumo.emGeracao += 1;
+    else if (!r.temMaterial) {
+      // Sem material não espera decisão: não conta como pendente nem como decidido.
+      resumo.semMaterial += 1;
+      continue;
+    }
     if (r.aprovacao === "pendente") {
       resumo.pendentes += 1;
       if (!emGeracao(r)) resumo.prontosParaAprovar += 1;
@@ -150,14 +186,16 @@ export function resumir(registros: RegistroAprovacao[]): ResumoAprovacao {
 }
 
 /**
- * O que entra numa decisão. Aprovar pega só o que ainda não está aprovado e já terminou de
- * gerar (o banco recusa aprovar material em geração). Recusar e devolver para pendente pegam
- * o que ainda não está naquele estado.
+ * O que entra numa decisão. Aprovar pega só o que ainda não está aprovado, já terminou de
+ * gerar (o banco recusa aprovar material em geração) e deixou material. Recusar também ignora
+ * o que não tem material: não há o que recusar. Devolver para pendente pega o que ainda não
+ * está nesse estado.
  */
 export function itensParaDecidir(registros: RegistroAprovacao[], decisao: Decisao): ItemDecisao[] {
   return registros
     .filter((r) => r.aprovacao !== decisao)
-    .filter((r) => decisao !== "aprovado" || !emGeracao(r))
+    .filter((r) => decisao !== "aprovado" || aprovavel(r))
+    .filter((r) => decisao !== "recusado" || r.temMaterial)
     .map((r) => ({ id: r.id, versao: r.versao }));
 }
 
