@@ -945,12 +945,12 @@ h3 { font-size: 34px; }
 
 <section id="b1" class="marca" data-bloco="1" data-quem="Geisbelly" data-seg="8" style="justify-content:center; gap:22px;">
 <img class="fundo" src="../apresentacao/assets/cenas/journey-forest.webp" alt=""><div class="veu"></div>
-<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e valor</span><span>Demo ao vivo e tour gravado</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
+<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e vídeo do TrailUp</span><span>Demo ao vivo e tour gravado</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
 <p class="pg"></p>
 <aside>Abertura do bloco 1. Geisbelly assume a fala.</aside>
 </section>
 
-<section id="problema" data-bloco="1" data-quem="Geisbelly" data-seg="120" data-secao="Produto">
+<section id="problema" data-bloco="1" data-quem="Geisbelly" data-seg="60" data-secao="Produto">
 <div class="head"><p class="kicker">1 · Produto</p><h2>Mesma turma, <em>alunos diferentes</em>, um material só</h2></div>
 <div class="row" style="gap:28px; align-items:stretch;">
   <div class="card c-aluno" style="flex:1; gap:16px;"><span class="ic c-aluno "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Quem usa</h3>
@@ -967,10 +967,17 @@ h3 { font-size: 34px; }
 </div>
 <p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>
 <p class="pg"></p>
-<aside>[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.</aside>
+<aside>[1 min; o vídeo a seguir completa o porquê] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, o vídeo do TrailUp e depois a demo.</aside>
 </section>
 
-<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="180">
+<section id="video-trailup" data-bloco="1" data-quem="Geisbelly" data-seg="180">
+<div class="head"><p class="kicker">1 · Produto · Por que existe</p><h2>Conheça o <em>TrailUp</em></h2></div>
+<video src="../apresentacao/assets/apresentacao-trailup.mp4" poster="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="../apresentacao/assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo de apresentação do TrailUp: o que é, por que existe, o mesmo conteúdo chegando de um jeito diferente para cada aluno e o professor revisando antes de publicar" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
+<p class="pg"></p>
+<aside>[3 min, com som] O vídeo do TrailUp: o que é, por que existe e como o mesmo conteúdo chega de um jeito diferente para cada aluno, com o professor revisando antes de publicar. Conferir o volume da sala antes. O vídeo não começa sozinho: play do passador, botão do celular ou clique. Se o tempo apertar, pare depois da parte do problema e siga para a demo.</aside>
+</section>
+
+<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="120">
 <div class="head"><p class="kicker">1 · Produto · Demo ao vivo</p><h2>Do conteúdo do professor <em>ao celular do aluno</em></h2></div>
 <div class="fluxo">
   <div class="passo"><span class="num">1</span><h3>Entrar</h3><p>Console web e app do aluno, no ambiente publicado</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
@@ -987,31 +994,31 @@ h3 { font-size: 34px; }
   <a class="acao sec" href="#tour-prof" data-ir="tour-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Plano B: tour gravado</a>
 </div>
 <p class="pg"></p>
-<aside>[até 3 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).</aside>
+<aside>[até 2 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, os dois slides seguintes mostram o mesmo fluxo gravado (botão Plano B).</aside>
 </section>
 
 <section id="tour-prof" data-bloco="1" data-quem="JP e Rafael" data-seg="55">
-<div class="head"><p class="kicker">1 · Produto · Tour gravado</p><h2>Console do professor, <em>em 50 segundos</em></h2></div>
+<div class="head"><p class="kicker">1 · Produto · Tour gravado</p><h2>Console do professor, <em>em menos de um minuto</em></h2></div>
 <video src="assets/tour-professor-claro.mp4" data-src-claro="assets/tour-professor-claro.mp4" data-src-escuro="assets/tour-professor-escuro.mp4" poster="assets/tour-professor-claro.jpg" data-capa-claro="assets/tour-professor-claro.jpg" data-capa-escuro="assets/tour-professor-escuro.jpg" controls preload="metadata" playsinline muted aria-label="Tour do console do professor: login, trilha da turma, material por perfil, texto e slides gerados e aprovação" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
 <p class="pg"></p>
-<aside>Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a trilha da turma por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Estrategista; os slides gerados abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.</aside>
+<aside>Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a visão geral; a trilha da turma (Banco de Dados) por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Explorador; os slides gerados no formato atual do deck, abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.</aside>
 </section>
 
 <section id="tour-aluno" data-bloco="1" data-quem="JP e Rafael" data-seg="45">
 <div class="head"><p class="kicker">1 · Produto · Tour gravado</p><h2>App do aluno, <em>do login à atividade</em></h2></div>
-<video src="assets/tour-aluno-claro.mp4" data-src-claro="assets/tour-aluno-claro.mp4" data-src-escuro="assets/tour-aluno-escuro.mp4" poster="assets/tour-aluno-claro.jpg" data-capa-claro="assets/tour-aluno-claro.jpg" data-capa-escuro="assets/tour-aluno-escuro.jpg" controls preload="metadata" playsinline muted aria-label="Tour do app do aluno na web: login, turma, trilha, texto e áudio do perfil e uma atividade" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
+<video src="assets/tour-aluno-claro.mp4" data-src-claro="assets/tour-aluno-claro.mp4" data-src-escuro="assets/tour-aluno-escuro.mp4" poster="assets/tour-aluno-claro.jpg" data-capa-claro="assets/tour-aluno-claro.jpg" data-capa-escuro="assets/tour-aluno-escuro.jpg" controls preload="metadata" playsinline muted aria-label="Tour do app do aluno na web: login, turma, trilha, texto, apresentação e áudio do perfil e uma atividade" style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>
 <p class="pg"></p>
-<aside>Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Estrategista); o áudio narrado pelo Guardião do perfil; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.</aside>
+<aside>Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Explorador); a apresentação na cor e na voz do perfil; o áudio narrado pela Amara, guia do Explorador; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.</aside>
 </section>
 
 <section id="telas" class="topo" data-bloco="1" data-quem="JP e Rafael" data-seg="30">
 <div class="head"><p class="kicker">1 · Produto · Telas</p><h2>O que cada um <em>vê na tela</em></h2></div>
 <div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
   <div class="col" style="gap:18px;"><figure class="tela"><img src="assets/print-console-perfis.jpg" alt="Console: o material de cada perfil e o estado de cada formato" style="width:540px; height:304px;"><figcaption>Console: o material de cada perfil e o estado de cada formato</figcaption></figure><figure class="tela"><img src="assets/print-console-aprovacao.jpg" alt="Console: aprovar, recusar ou tirar do ar" style="width:540px; height:304px;"><figcaption>Console: aprovar, recusar ou tirar do ar</figcaption></figure></div>
-  <div class="row" style="gap:18px; align-items:flex-start;"><figure class="tela"><img src="assets/print-aluno-trilha.jpg" alt="Trilha" style="width:196px; height:425px;"><figcaption>Trilha</figcaption></figure><figure class="tela"><img src="assets/print-aluno-texto.jpg" alt="Texto do perfil" style="width:196px; height:425px;"><figcaption>Texto do perfil</figcaption></figure><figure class="tela"><img src="assets/print-aluno-audio.jpg" alt="Áudio do Guardião" style="width:196px; height:425px;"><figcaption>Áudio do Guardião</figcaption></figure><figure class="tela"><img src="assets/print-aluno-atividade.jpg" alt="Atividade" style="width:196px; height:425px;"><figcaption>Atividade</figcaption></figure></div>
+  <div class="row" style="gap:18px; align-items:flex-start;"><figure class="tela"><img src="assets/print-aluno-trilha.jpg" alt="Trilha" style="width:196px; height:425px;"><figcaption>Trilha</figcaption></figure><figure class="tela"><img src="assets/print-aluno-texto.jpg" alt="Apresentação do perfil" style="width:196px; height:425px;"><figcaption>Apresentação do perfil</figcaption></figure><figure class="tela"><img src="assets/print-aluno-audio.jpg" alt="Áudio do Guardião" style="width:196px; height:425px;"><figcaption>Áudio do Guardião</figcaption></figure><figure class="tela"><img src="assets/print-aluno-atividade.jpg" alt="Atividade" style="width:196px; height:425px;"><figcaption>Atividade</figcaption></figure></div>
 </div>
 <p class="pg"></p>
-<aside>Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, texto do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.</aside>
+<aside>Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, apresentação do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.</aside>
 </section>
 
 <section id="rastreabilidade" data-bloco="1" data-quem="Geisbelly" data-seg="60">
@@ -1139,7 +1146,7 @@ h3 { font-size: 34px; }
 <div class="row" style="gap:34px; align-items:stretch;">
   <div class="col" style="flex:1.4; gap:18px;"><div class="check"><span class="v ">✓</span><div>Spec e critérios de aceite atendidos<small>Aprovação do material pelo professor; nenhum caminho de geração aprova sozinho</small></div></div><div class="check"><span class="v ">✓</span><div>Testes automatizados passando<small>pytest 4.007 · frontend 2.004 · mobile 1.621, rodados e registrados no PR; e2e de RLS com 15 cenários</small></div></div><div class="check"><span class="v parcial">!</span><div>Sem segredos nem dependências não verificadas<small>Nenhum arquivo de dependência no diff, mas o checklist do template não foi marcado</small></div></div><div class="check"><span class="v ">✓</span><div>Documentação e CLAUDE.md atualizados<small>A seção de aprovação do CLAUDE.md entrou no mesmo PR</small></div></div><div class="check"><span class="v parcial">!</span><div>CI verde<small>Job changes em falha: Actions sem cota naquela semana</small></div></div><div class="check"><span class="v nao">×</span><div>Código revisado por outra pessoa<small>0 revisões. É a lacuna da nossa DoD</small></div></div></div>
   <div class="card c-aluno" style="flex:1; gap:16px;"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Na demonstração</h3><p>Abrir o PR já integrado</p><p>Percorrer cada item com a evidência</p><p>Mostrar a revisão e os checks</p>
-    <a class="acao" href="https://github.com/BitStudioLabs/trail-up/pull/1100" target="_blank" rel="noopener" style="margin-top:auto; align-self:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Abrir o PR</a></div>
+    <p class="muted" style="margin-top:auto;">PR #1100 no repositório do grupo (privado): abrir na conta de quem apresenta</p></div>
 </div>
 <p class="pg"></p>
 <aside>O PR #1100 (10/11) põe a aprovação do professor entre a IA e o aluno. Percorrer o checklist com a evidência de cada item. Três estão cumpridos. Sem dependência nova (nenhum package.json, requirements ou pyproject no diff), mas o checklist do template não foi marcado no corpo do PR. O CI estava em falha por falta de cota, então os testes foram rodados localmente e o resultado está no corpo do PR. O último não foi cumprido: nenhuma revisão por outra pessoa. Dizer isso aqui, sem rodeio, e apontar a ação já listada nas limitações. O próprio PR registra o que não verificou: a tela do console no navegador.</aside>
