@@ -137,14 +137,14 @@ def video_tema(nome, rotulo):
             f'controls preload="metadata" playsinline muted aria-label="{rotulo}" '
             'style="width:1160px; height:653px; object-fit:contain; align-self:center; border-radius:18px;"></video>')
 
-slide("tour-prof", f'''{head("1 · Produto · Tour gravado", "Console do professor, <em>em 50 segundos</em>")}
+slide("tour-prof", f'''{head("1 · Produto · Tour gravado", "Console do professor, <em>em menos de um minuto</em>")}
 {video_tema("tour-professor", "Tour do console do professor: login, trilha da turma, material por perfil, texto e slides gerados e aprovação")}''',
-      "Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a trilha da turma por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Estrategista; os slides gerados abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.",
+      "Tour curto do console, gravado no ambiente de testes com uma conta de demonstração. Sem som: quem fala narra. Login; a visão geral; a trilha da turma (Banco de Dados) por tópicos; o comparativo dos 7 perfis com o estado de cada formato; o texto gerado para o Explorador; os slides gerados no formato atual do deck, abertos no próprio console; e a aprovação: nada chega ao aluno sem a decisão do professor. Também é o plano B da demo ao vivo. O vídeo não começa sozinho: play do passador, botão do celular ou clique.",
       bloco="1", quem=FALA["demo"], seg=55)
 
 slide("tour-aluno", f'''{head("1 · Produto · Tour gravado", "App do aluno, <em>do login à atividade</em>")}
-{video_tema("tour-aluno", "Tour do app do aluno na web: login, turma, trilha, texto e áudio do perfil e uma atividade")}''',
-      "Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Estrategista); o áudio narrado pelo Guardião do perfil; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.",
+{video_tema("tour-aluno", "Tour do app do aluno na web: login, turma, trilha, texto, apresentação e áudio do perfil e uma atividade")}''',
+      "Mesma turma, agora pelo lado da aluna, na versão web do app. Login; escolha da turma; a trilha mostra onde ela parou; o texto gerado para o perfil dela (Explorador); a apresentação na cor e na voz do perfil; o áudio narrado pela Amara, guia do Explorador; e uma atividade do tópico. O que ela recebe é o material que a professora aprovou no vídeo anterior.",
       bloco="1", quem=FALA["demo"], seg=45)
 
 def tela(arq, leg, w, h):
@@ -152,9 +152,9 @@ def tela(arq, leg, w, h):
 slide("telas", f'''{head("1 · Produto · Telas", "O que cada um <em>vê na tela</em>")}
 <div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
   <div class="col" style="gap:18px;">{tela("print-console-perfis.jpg", "Console: o material de cada perfil e o estado de cada formato", 540, 304)}{tela("print-console-aprovacao.jpg", "Console: aprovar, recusar ou tirar do ar", 540, 304)}</div>
-  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Texto do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
+  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Apresentação do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
 </div>''',
-      "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, texto do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
+      "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, apresentação do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
       bloco="1", quem=FALA["demo"], seg=30, classe="topo")
 
 linhas = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="mono">{c}</td></tr>' for a, b, c in F["rastreabilidade"])
