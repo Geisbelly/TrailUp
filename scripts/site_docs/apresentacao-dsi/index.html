@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrailUp – Apresentação final de Desenvolvimento de Sistemas</title>
+<link rel="icon" href="../apresentacao/assets/marca/estrela.png">
+<style>
+
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-ext-367ba6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-bec94a.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-ext-367ba6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-bec94a.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-ext-367ba6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/Inter-latin-bec94a.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-ext-012a46.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-1d9f0c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-ext-012a46.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-1d9f0c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-ext-012a46.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../apresentacao/assets/fonts/SpaceGrotesk-latin-1d9f0c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 500; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 500; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 700; font-display: block; src: url(../apresentacao/assets/fonts/cinzel-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* paleta do site (immersive.css): tinta #180f26, lilás, menta e coral; dourado dos objetos */
+:root, [data-tema="escuro"], .marca {
+  --bg: #180f26; --bg2: #221634; --surface: rgba(44, 30, 68, .66); --surface-2: rgba(60, 42, 92, .55);
+  --line: rgba(210, 183, 233, .20); --line-2: rgba(210, 183, 233, .38);
+  --text: #faf5ff; --text-2: #e7def2; --muted: #c9c0d6; --foot: #a497bb;
+  --lil: #c9a8f5; --mint: #97e4d2; --warn: #ffae97; --gold: #f2cd78;
+  --tag-fg: #180f26; --tag-bg: #c9a8f5; --tag-m: #97e4d2; --tag-w: #ffae97;
+  --shot-bg: #0e0818; --sombra: 0 14px 40px rgba(6, 2, 14, .45); --sombra-h: 0 24px 54px rgba(6, 2, 14, .6);
+  --fundo-pag: #0b0614; --brilho: rgba(169, 134, 216, .18); --cena-op: .34; --veu-cena: #180f26;
+  --ui-bg: rgba(24, 15, 38, .92); --ui-fg: #faf5ff; --ui-line: rgba(210, 183, 233, .25);
+}
+[data-tema="claro"], [data-tema="claro"] .marca {
+  --bg: #f6f0fb; --bg2: #ece2f7; --surface: rgba(255, 255, 255, .86); --surface-2: rgba(244, 236, 252, .9);
+  --line: #ddcdf0; --line-2: #c3a9e6;
+  --text: #1c1230; --text-2: #2e2445; --muted: #54486b; --foot: #6a5f82;
+  --lil: #5b3a94; --mint: #0b6e5c; --warn: #a8442a; --gold: #8a6410;
+  --tag-fg: #ffffff; --tag-bg: #5b3a94; --tag-m: #0b6e5c; --tag-w: #a8442a;
+  --shot-bg: #ece4f7; --sombra: 0 12px 32px rgba(60, 30, 110, .12); --sombra-h: 0 20px 44px rgba(60, 30, 110, .22);
+  --fundo-pag: #e4dbf1; --brilho: rgba(91, 58, 148, .10); --cena-op: .16; --veu-cena: #f6f0fb;
+  --ui-bg: rgba(255, 255, 255, .94); --ui-fg: #1c1230; --ui-line: #ddcdf0;
+}
+html, body { width: 100%; height: 100%; background: var(--fundo-pag); overflow: hidden; font-family: "Inter", sans-serif; }
+#palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; counter-reset: page; }
+#palco > section, .miniatura > section {
+  counter-increment: page; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  background: var(--bg); color: var(--text); font-size: 30px; line-height: 1.35; isolation: isolate;
+  padding: 92px 128px 150px 128px; display: flex; flex-direction: column; gap: 34px; overflow: hidden;
+  background-image: radial-gradient(1100px 700px at 100% 0%, var(--brilho), transparent 70%), radial-gradient(900px 500px at 0% 100%, color-mix(in srgb, var(--mint) 8%, transparent), transparent 70%);
+}
+/* cena da floresta ao pé do slide, sumindo para cima */
+#palco > section::before, .miniatura > section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--cena, url(../apresentacao/assets/cenas/journey-forest.webp)) center bottom / cover no-repeat;
+  opacity: var(--cena-op); -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%);
+}
+[data-tema="claro"] #palco > section:not(.marca)::before, [data-tema="claro"] .miniatura > section:not(.marca)::before { filter: saturate(.7) brightness(1.6); }
+#palco > section { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+#palco > section.on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+section aside { display: none; }
+h1, h2 { font-family: "Cinzel", Georgia, serif; color: var(--text); letter-spacing: .5px; }
+h1 { font-size: 92px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 52px; font-weight: 600; line-height: 1.15; }
+h3 { font-family: "Inter", sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--text); }
+p { font-size: 30px; }
+b { font-weight: 700; color: var(--text); }
+.kicker { display: flex; align-items: center; gap: 14px; font-family: "Inter", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--mint); }
+.kicker::before { content: ""; width: 11px; height: 11px; background: var(--mint); transform: rotate(45deg); box-shadow: 0 0 12px var(--mint); flex: none; }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.muted { color: var(--muted); } .lil { color: var(--lil); } .mint { color: var(--mint); } .warn { color: var(--warn); } .gold { color: var(--gold); }
+.small { font-size: 25px; } .xs { font-size: 21px; }
+.fonte { position: absolute; left: 128px; top: 930px; width: 1460px; font-size: 21px; color: var(--foot); line-height: 1.25; }
+.pg { position: absolute; left: 1632px; top: 930px; width: 160px; font-size: 22px; color: var(--foot); text-align: right; font-family: "Cinzel", serif; font-weight: 600; }
+.pg::after { content: counter(page); }
+.selo { position: absolute; left: 1740px; top: 64px; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(201,168,245,.8)); animation: pisca 4s ease-in-out infinite; }
+[data-tema="claro"] .selo:not(.marca .selo) { filter: brightness(0) saturate(100%) invert(22%) sepia(40%) saturate(2400%) hue-rotate(250deg) drop-shadow(0 0 6px rgba(91,58,148,.4)); }
+.row { display: flex; gap: 32px; } .col { display: flex; flex-direction: column; gap: 20px; } .grow { flex: 1; } .center { align-items: center; justify-content: center; text-align: center; }
+.card { position: relative; background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 30px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--sombra); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--sombra-h); border-color: var(--line-2); }
+.card.hl { border-color: color-mix(in srgb, var(--lil) 70%, transparent); } .card.ok { border-color: color-mix(in srgb, var(--mint) 70%, transparent); } .card.no { border-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+.card.gl { border-color: color-mix(in srgb, var(--gold) 65%, transparent); }
+.tag { font-family: "Inter", sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--tag-fg); background: var(--tag-bg); border-radius: 999px; padding: 5px 16px; align-self: flex-start; }
+.tag.m { background: var(--tag-m); } .tag.w { background: var(--tag-w); }
+.big { font-family: "Cinzel", serif; font-size: 84px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, var(--text) 10%, var(--lil)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.big.m { background-image: linear-gradient(180deg, var(--text) 10%, var(--mint)); }
+.big.g { background-image: linear-gradient(180deg, var(--gold), var(--warn)); }
+.cite { font-size: 21px; color: var(--mint); font-weight: 700; letter-spacing: .3px; }
+.shot { border-radius: 18px; border: 1.5px solid var(--line-2); object-fit: contain; background: var(--shot-bg); box-shadow: var(--sombra-h); }
+video { background: #0e0818; border-radius: 20px; box-shadow: 0 30px 70px rgba(6,2,14,.6), 0 0 0 1.5px var(--line-2); }
+.ir { cursor: pointer; }
+/* ---------- ícones em medalhão ---------- */
+.ic { --c: var(--mint); flex: none; display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; color: var(--c);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 8%, transparent) 70%);
+  border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 22%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 18%, transparent); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.ic svg { width: 40px; height: 40px; }
+.ic.l { --c: var(--lil); } .ic.w { --c: var(--warn); } .ic.g { --c: var(--gold); }
+.ic.s { width: 54px; height: 54px; } .ic.s svg { width: 28px; height: 28px; }
+.ic.xl { width: 128px; height: 128px; } .ic.xl svg { width: 64px; height: 64px; }
+.ic.lg { width: 100px; height: 100px; } .ic.lg svg { width: 52px; height: 52px; }
+.card:hover .ic, .no-f:hover .ic, .marco:hover .ic { transform: scale(1.1) rotate(-6deg); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+.svgi { width: 1em; height: 1em; vertical-align: -.12em; }
+/* objetos dourados e guardiões */
+.obj { object-fit: contain; filter: drop-shadow(0 10px 24px rgba(242, 205, 120, .35)); }
+.flutua { animation: flutua 6s ease-in-out infinite; }
+.flutua.d2 { animation-delay: -2s; } .flutua.d3 { animation-delay: -4s; }
+.gua { object-fit: contain; object-position: bottom; filter: drop-shadow(0 18px 26px rgba(6,2,14,.55)); transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s; }
+/* linha que flui: traço tracejado que corre */
+.fio { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14; animation: corre 1.1s linear infinite; }
+.fio.l { stroke: var(--lil); } .fio.g { stroke: var(--gold); } .fio.w { stroke: var(--warn); }
+.ponta { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.seta { width: 96px; height: 40px; flex: none; align-self: center; }
+.trilho { position: absolute; pointer-events: none; overflow: visible; }
+.desenha { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+/* nós de fluxo */
+.no-f { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; flex: 1; min-width: 0; }
+.no-f p { font-size: 25px; line-height: 1.25; }
+.no-f h3 { font-size: 27px; }
+/* listas de achados com ícone */
+.item { display: flex; align-items: center; gap: 20px; }
+.item p { font-size: 26px; line-height: 1.3; }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 999px; background: var(--surface-2); border: 1.5px solid var(--line); font-size: 23px; font-weight: 600; color: var(--text-2); }
+.chip .svgi { color: var(--mint); }
+.faixa { display: flex; align-items: center; gap: 26px; padding: 22px 32px; border-radius: 22px; background: linear-gradient(90deg, color-mix(in srgb, var(--lil) 20%, transparent), color-mix(in srgb, var(--mint) 12%, transparent)); border: 1.5px solid color-mix(in srgb, var(--lil) 50%, transparent); }
+.faixa.w { background: linear-gradient(90deg, color-mix(in srgb, var(--warn) 18%, transparent), transparent); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.faixa p { font-size: 27px; }
+/* anel de porcentagem */
+.anel { width: 230px; height: 230px; flex: none; position: relative; }
+.anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anel .base { fill: none; stroke: var(--line); stroke-width: 16; }
+.anel .val { fill: none; stroke: url(#grad-anel); stroke: var(--warn); stroke-width: 16; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.anel .big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; }
+/* barra comparativa */
+.barra-c { height: 26px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.barra-c > i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, var(--lil), var(--mint)); transform-origin: left; transform: scaleX(0); }
+.barra-c.acaso > i { background: var(--foot); }
+/* ---------- marca: capa, aberturas de seção e encerramento ---------- */
+.marca { background: #180f26 !important; }
+.marca::before { display: none; }
+.marca .fundo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: -2; }
+.marca .veu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(24,15,38,.96) 0%, rgba(24,15,38,.82) 42%, rgba(24,15,38,.18) 100%), linear-gradient(to top, rgba(24,15,38,.9), transparent 40%); }
+.marca .logo { display: flex; align-items: center; gap: 22px; }
+.marca .logo img { width: 92px; height: 92px; filter: drop-shadow(0 0 22px rgba(255,255,255,.75)) drop-shadow(0 0 50px rgba(201,168,245,.8)); animation: estrela 5s ease-in-out infinite; }
+.marca .logo span { font-family: "Cinzel", serif; font-size: 46px; font-weight: 700; color: #fff4ff; letter-spacing: 1px; }
+.marca h1 { font-size: 120px; text-shadow: 0 4px 30px rgba(24,13,41,.7); }
+.marca .sub { font-family: "Cinzel", serif; font-size: 38px; line-height: 1.35; color: #fff0fb; width: 1120px; text-shadow: 0 2px 14px #201131; }
+.marca .estrela-grande { position: absolute; right: 230px; top: 270px; width: 360px; height: 360px; filter: drop-shadow(0 0 30px rgba(255,255,255,.7)) drop-shadow(0 0 90px rgba(201,168,245,.9)); animation: estrela 6s ease-in-out infinite; }
+.marca .num-sec { font-family: "Cinzel", serif; font-size: 220px; font-weight: 700; line-height: .9; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(201,168,245,.25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.marca .obj-sec { position: absolute; right: 250px; top: 300px; width: 400px; height: 400px; object-fit: contain; filter: drop-shadow(0 20px 50px rgba(242,205,120,.45)); animation: flutua 7s ease-in-out infinite; }
+/* borboletas e folhas do atlas do site */
+.borb { position: absolute; width: 64px; height: 64px; background: url(../apresentacao/assets/cenas/forest-life.webp) 100% 0 / 200% 200% no-repeat; pointer-events: none; filter: drop-shadow(0 0 12px rgba(255, 220, 140, .8)); animation: voo 14s ease-in-out infinite; }
+.borb.b2 { background-position: 100% 100%; width: 48px; height: 48px; animation-duration: 18s; animation-delay: -6s; }
+.borb.b3 { width: 40px; height: 40px; animation-duration: 22s; animation-delay: -11s; }
+.borb::after { content: ""; }
+.folha { position: absolute; width: 46px; height: 46px; background: url(../apresentacao/assets/cenas/forest-life.webp) 0 100% / 200% 200% no-repeat; pointer-events: none; animation: cai 16s linear infinite; opacity: .9; }
+.folha.f2 { animation-duration: 21s; animation-delay: -8s; width: 34px; height: 34px; }
+.brilhos { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.brilhos i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 10px 3px rgba(255, 230, 160, .8); animation: vagalume 5s ease-in-out infinite; }
+/* emblemas e guardiões dos perfis */
+.perfis { display: flex; gap: 14px; align-items: flex-end; }
+.perfil { --cor: var(--lil); flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 16px; border-radius: 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--cor) 26%, transparent), var(--surface) 70%); border: 1.5px solid color-mix(in srgb, var(--cor) 45%, transparent); box-shadow: var(--sombra); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.perfil img { width: 190px; height: 250px; }
+.perfil:hover { transform: translateY(-12px); box-shadow: 0 20px 50px color-mix(in srgb, var(--cor) 45%, transparent); }
+.perfil:hover img { transform: scale(1.06); }
+.perfil b { font-family: "Cinzel", serif; font-size: 25px; }
+.perfil span { font-size: 20px; color: var(--muted); }
+/* passo a passo */
+.frag { opacity: 0; transform: translateY(20px) scale(.98); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.frag.vis { opacity: 1; transform: none; }
+/* ---------- animações ---------- */
+@keyframes sobe { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes surge { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes estrela { 0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 22px rgba(255,255,255,.7)) drop-shadow(0 0 50px rgba(201,168,245,.7)); } 50% { transform: scale(1.06) rotate(8deg); filter: drop-shadow(0 0 34px rgba(255,255,255,.95)) drop-shadow(0 0 90px rgba(201,168,245,1)); } }
+@keyframes pisca { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1) rotate(10deg); } }
+@keyframes corre { to { stroke-dashoffset: -32; } }
+@keyframes risca { to { stroke-dashoffset: 0; } }
+@keyframes enche { to { stroke-dashoffset: var(--fim, 40); } }
+@keyframes cresce { to { transform: scaleX(1); } }
+@keyframes voo { 0% { transform: translate(0, 0) rotate(-8deg) scale(1); } 25% { transform: translate(-140px, -90px) rotate(6deg) scale(.92); } 50% { transform: translate(-60px, -200px) rotate(-10deg) scale(1.05); } 75% { transform: translate(90px, -110px) rotate(8deg) scale(.95); } 100% { transform: translate(0, 0) rotate(-8deg) scale(1); } }
+@keyframes cai { 0% { transform: translate(0, -80px) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(-260px, 1100px) rotate(540deg); opacity: 0; } }
+@keyframes vagalume { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-24px); } }
+#palco > section.on .anima { animation: sobe .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
+#palco > section.on .anima.ic, #palco > section.on .anima.pop { animation-name: surge; }
+#palco > section.on .desenha { animation: risca 1.6s cubic-bezier(.6,.1,.2,1) .4s forwards; }
+#palco > section.on .anel .val { animation: enche 1.6s cubic-bezier(.2,.7,.2,1) .5s forwards; }
+#palco > section.on .barra-c > i { animation: cresce 1.4s cubic-bezier(.2,.7,.2,1) .6s forwards; }
+.miniatura .desenha { stroke-dashoffset: 0; } .miniatura .anel .val { stroke-dashoffset: var(--fim, 40); } .miniatura .barra-c > i { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  #palco > section.on .anima, .flutua, .borb, .folha, .brilhos i, .selo, .marca .logo img, .marca .estrela-grande, .marca .obj-sec, .fio { animation: none !important; }
+  #palco > section .desenha { stroke-dashoffset: 0; } #palco > section .anel .val { stroke-dashoffset: var(--fim, 40); } #palco > section .barra-c > i { transform: none; }
+  .frag, #palco > section, .card, .perfil, .ic { transition: none; }
+}
+
+/* ---------- controles ---------- */
+.ui { font-family: "Inter", sans-serif; color: var(--ui-fg); }
+#barra { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 0); display: flex; align-items: center; gap: 6px;
+  background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 999px; padding: 6px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  backdrop-filter: blur(10px); transition: opacity .3s, transform .3s; z-index: 20; }
+#barra.oculta { opacity: 0; transform: translate(-50%, 20px); pointer-events: none; }
+#barra button, #ap button { width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; }
+#barra button:hover, #ap button:hover { background: color-mix(in srgb, #8a6be0 22%, transparent); }
+#barra button svg, #ap button svg { width: 20px; height: 20px; }
+#barra button.ativo { background: color-mix(in srgb, #8a6be0 30%, transparent); }
+#contador { font: 600 14px "Space Grotesk", sans-serif; min-width: 62px; text-align: center; font-variant-numeric: tabular-nums; }
+.sep { width: 1px; height: 24px; background: var(--ui-line); margin: 0 4px; }
+/* a trilha de progresso */
+#trilha { position: relative; width: 640px; height: 40px; margin: 0 8px; }
+#trilha .caminho { position: absolute; left: 0; right: 0; top: 19px; border-top: 2px dashed color-mix(in srgb, var(--ui-fg) 30%, transparent); }
+#trilha .feito { position: absolute; left: 0; top: 18px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #96e2c9, #b99ae6); transition: width .5s ease; }
+#trilha .marco { position: absolute; top: 12px; width: 16px; height: 16px; margin-left: -8px; border-radius: 999px; border: 2px solid #8a6be0; background: var(--ui-bg); cursor: pointer; padding: 0; transition: transform .2s, background .2s; }
+#trilha .marco.passou { background: #8a6be0; }
+#trilha .marco:hover { transform: scale(1.35); }
+#trilha .marco span { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 12px Inter, sans-serif; background: var(--ui-bg); border: 1px solid var(--ui-line); padding: 3px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#trilha .marco:hover span { opacity: 1; }
+#trilha .estrela { position: absolute; top: 4px; width: 32px; height: 32px; margin-left: -16px; transition: left .5s cubic-bezier(.3,.8,.3,1); pointer-events: none; filter: drop-shadow(0 0 6px rgba(185,154,230,.9)); }
+#progresso { position: fixed; left: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #96e2c9, #b99ae6); transition: width .5s ease; z-index: 19; }
+/* notas */
+#notas { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); width: min(1100px, 92vw); max-height: 34vh; overflow: auto;
+  background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 18px; padding: 18px 24px; font-size: 19px; line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25); backdrop-filter: blur(10px); display: none; z-index: 21; }
+#notas.on { display: block; }
+#notas small { display: block; font: 600 12px "Space Grotesk", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #8a6be0; margin-bottom: 6px; }
+/* treino da banca */
+#treino { position: fixed; inset: 0; display: none; place-items: center; background: color-mix(in srgb, var(--fundo-pag, #120b1f) 82%, transparent); backdrop-filter: blur(8px); z-index: 36; color: var(--ui-fg); padding: 28px; }
+#treino.on { display: grid; }
+#treino .tr-caixa { width: min(1240px, 96vw); max-height: 94vh; overflow: auto; background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 22px; padding: 28px 36px; box-shadow: 0 14px 40px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 16px; font-family: "Space Grotesk", sans-serif; }
+#treino .tr-topo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: #8a6be0; font-weight: 700; }
+#treino .tr-topo .cresce { flex: 1; }
+#treino .tr-marca { padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; }
+#treino .tr-marca.ok { color: #1f9d7a; } #treino .tr-marca.rever { color: #d2603a; }
+#treino .tr-tempo { font: 700 30px "Space Grotesk", sans-serif; letter-spacing: 0; color: var(--ui-fg); }
+#treino .tr-tempo.longo { color: #c9961f; } #treino .tr-tempo.demais { color: #d2603a; }
+#treino .tr-p { font: 700 34px/1.25 "Space Grotesk", sans-serif; }
+#treino .tr-dica { font-size: 18px; opacity: .75; }
+#treino .tr-resp { display: none; flex-direction: column; gap: 10px; border-top: 1px solid var(--ui-line); padding-top: 14px; }
+#treino.mostra .tr-resp { display: flex; } #treino.mostra .tr-dica { display: none; }
+#treino .tr-r { font-size: 23px; line-height: 1.4; font-weight: 600; }
+#treino .tr-pts { margin: 0 0 0 24px; font-size: 20px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+#treino .tr-cuidado { font-size: 19px; line-height: 1.4; color: #d2603a; }
+#treino .tr-onde { font-size: 16px; opacity: .75; }
+#treino .tr-bts { display: flex; gap: 8px; flex-wrap: wrap; }
+#treino .tr-bts button { font: 600 15px "Space Grotesk", sans-serif; color: inherit; background: transparent; border: 1px solid var(--ui-line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+#treino .tr-bts button:hover { border-color: #8a6be0; }
+#treino .tr-bts kbd { font: inherit; opacity: .6; margin-left: 6px; }
+#treino .tr-vazio { font-size: 20px; }
+/* visão geral */
+#geral { position: fixed; inset: 0; background: var(--fundo-pag); overflow: auto; padding: 32px 40px 100px; display: none; z-index: 30; }
+#geral.on { display: block; }
+#geral h4 { font: 700 22px "Space Grotesk", sans-serif; margin: 18px 0 12px; color: var(--ui-fg); }
+#geral .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); gap: 18px; }
+.mini { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; cursor: pointer; border: 2px solid var(--ui-line); background: var(--bg); transition: transform .2s, border-color .2s; }
+.mini:hover { transform: scale(1.04); border-color: #8a6be0; }
+.mini.atual { border-color: #96e2c9; box-shadow: 0 0 0 3px rgba(150,226,201,.5); }
+.miniatura { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+.mini b { position: absolute; left: 8px; bottom: 6px; font: 700 13px "Space Grotesk", sans-serif; background: var(--ui-bg); color: var(--ui-fg); padding: 2px 8px; border-radius: 6px; }
+/* ajuda, tela preta, apontador, ir para */
+#ajuda { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.45); z-index: 40; }
+#ajuda.on { display: grid; }
+#ajuda div { background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 18px; padding: 26px 32px; min-width: 460px; font-size: 16px; line-height: 2; }
+#ajuda h4 { font: 700 20px "Space Grotesk", sans-serif; margin-bottom: 8px; }
+kbd { display: inline-block; min-width: 28px; text-align: center; font: 600 13px "Space Grotesk", sans-serif; border: 1px solid var(--ui-line); border-bottom-width: 3px; border-radius: 6px; padding: 0 6px; margin-right: 10px; }
+#preto { position: fixed; inset: 0; background: #000; display: none; z-index: 50; cursor: none; }
+#preto.on { display: block; }
+#laser { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 999px; background: radial-gradient(circle, #ff4d6d 0 35%, rgba(255,77,109,.35) 60%, transparent 70%); pointer-events: none; z-index: 45; display: none; }
+body.laser #laser { display: block; } body.laser { cursor: none; }
+#irpara { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); font: 700 28px "Space Grotesk", sans-serif; background: var(--ui-bg); border: 1px solid var(--ui-line); border-radius: 14px; padding: 8px 20px; display: none; z-index: 41; }
+#irpara.on { display: block; }
+body.cursor-oculto, body.cursor-oculto * { cursor: none !important; }
+/* ---------- modo apresentador ---------- */
+body.modo-ap { overflow: hidden; background: #120b1e; color: #f4effc; }
+body.modo-ap #palco, body.modo-ap #barra, body.modo-ap #progresso { display: none; }
+#ap { position: fixed; inset: 0; display: none; grid-template-columns: 1.65fr 1fr; grid-template-rows: auto 1fr auto; gap: 16px; padding: 18px; color: #f4effc; font-family: Inter, sans-serif; }
+body.modo-ap #ap { display: grid; }
+#ap .rot { font: 600 12px "Space Grotesk", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #96e2c9; margin-bottom: 6px; }
+#ap .quadro { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 2px solid #3a2c5c; background: #160e24; }
+#ap-atual { grid-column: 1; grid-row: 1 / 3; display: flex; flex-direction: column; }
+#ap-atual .quadro { border-color: #96e2c9; }
+#ap-lado { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+#ap-relogios { display: flex; gap: 12px; }
+#ap-relogios > div { flex: 1; background: #1d1430; border: 1px solid #3a2c5c; border-radius: 12px; padding: 10px 14px; }
+#ap-tempo, #ap-hora { font: 700 34px "Space Grotesk", sans-serif; font-variant-numeric: tabular-nums; }
+#ap-notas { flex: 1; min-height: 0; overflow: auto; background: #1d1430; border: 1px solid #3a2c5c; border-radius: 12px; padding: 16px 18px; font-size: var(--tam-notas, 22px); line-height: 1.5; }
+#ap-base { grid-column: 1 / 3; display: flex; align-items: center; gap: 10px; background: #1d1430; border: 1px solid #3a2c5c; border-radius: 999px; padding: 6px 12px; }
+#ap-base .info { font: 600 16px "Space Grotesk", sans-serif; margin: 0 10px; }
+#ap-passos { font-size: 14px; color: #bdb2d6; }
+#ap button.texto { width: auto; padding: 0 14px; font: 600 14px Inter, sans-serif; }
+#ap .cresce { flex: 1; }
+/* ---------- impressão / PDF ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  #palco { position: static; transform: none !important; }
+  #palco > section { position: relative; opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+  .frag { opacity: 1; transform: none; }
+  .ui, #barra, #progresso, #notas, #geral, #ajuda, #laser, #irpara, #ap { display: none !important; }
+}
+
+/* ================= v4: afirmação + evidência, limpo e didático ================= */
+/* cores por papel: as mesmas em todo o deck (sinalização) */
+:root, [data-tema="escuro"], .marca { --ia: #c9a8f5; --prof: #7fe0c4; --aluno: #8fb8ff; --lim: #ffae97; --banco: #f2cd78; }
+[data-tema="claro"], [data-tema="claro"] .marca { --ia: #6a45c6; --prof: #0d8068; --aluno: #2563c9; --lim: #c2471f; --banco: #a07510;
+  --bg: #fbf8fe; --surface: #ffffff; --line: #e6dcf3; --line-2: #cdb8ea; --muted: #4c4263; }
+
+/* slides de conteúdo sem a cena da floresta: fundo limpo, só a assinatura da marca */
+#palco > section:not(.marca)::before, .miniatura > section:not(.marca)::before {
+  inset: 0 0 auto 0; height: 10px; opacity: 1; -webkit-mask-image: none; mask-image: none; filter: none !important;
+  background: linear-gradient(90deg, var(--ia), var(--prof) 50%, var(--aluno)); }
+#palco > section:not(.marca), .miniatura > section:not(.marca) {
+  padding: 84px 120px 140px; gap: 40px;
+  background-image: radial-gradient(900px 600px at 100% 0%, color-mix(in srgb, var(--ia) 7%, transparent), transparent 70%); }
+/* título = a afirmação do slide, numa frase */
+section:not(.marca) h2 { font-family: "Space Grotesk", "Inter", sans-serif; font-size: 58px; font-weight: 700; line-height: 1.12; letter-spacing: -.8px; max-width: 1560px; }
+section:not(.marca) h2 em { font-style: normal; color: var(--ia); }
+section:not(.marca) h2 em.p { color: var(--prof); } section:not(.marca) h2 em.a { color: var(--aluno); } section:not(.marca) h2 em.w { color: var(--lim); }
+section:not(.marca) .kicker { font-size: 20px; letter-spacing: 3px; color: var(--foot); }
+section:not(.marca) .kicker::before { background: var(--ia); box-shadow: none; width: 10px; height: 10px; }
+.head { gap: 16px; }
+.fonte { top: 950px; font-size: 20px; }
+.pg { top: 950px; }
+.selo { top: 56px; }
+h3 { font-size: 32px; }
+
+/* papéis */
+.c-ia { --c: var(--ia); } .c-prof { --c: var(--prof); } .c-aluno { --c: var(--aluno); } .c-lim { --c: var(--lim); } .c-banco { --c: var(--banco); }
+.ic.c-ia, .ic.c-prof, .ic.c-aluno, .ic.c-lim, .ic.c-banco { color: var(--c); }
+.cor { color: var(--c); }
+
+/* ator: um nó grande, com ícone, nome e uma linha */
+.ator { --c: var(--ia); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; flex: 1; }
+.ator .ic { width: 150px; height: 150px; } .ator .ic svg { width: 76px; height: 76px; }
+.ator h3 { font-size: 36px; color: var(--c); }
+.ator p { font-size: 27px; color: var(--muted); line-height: 1.3; max-width: 380px; }
+.ator img.rosto { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+
+/* seta grossa, para o olho seguir */
+.seta-g { flex: none; align-self: center; width: 120px; height: 48px; }
+.seta-g path { fill: none; stroke: var(--line-2); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* caixa de destaque com borda lateral colorida */
+.bloco { --c: var(--ia); position: relative; background: var(--surface); border: 1.5px solid var(--line); border-left: 8px solid var(--c); border-radius: 18px; padding: 24px 30px; display: flex; gap: 22px; align-items: center; box-shadow: var(--sombra); }
+.bloco p { font-size: 29px; line-height: 1.3; }
+.bloco .rot { font-size: 19px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+
+/* tela com marcadores numerados */
+.tela { position: relative; flex: none; }
+.tela img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 18px; border: 1.5px solid var(--line-2); box-shadow: var(--sombra-h); background: var(--shot-bg); }
+.marcador { --c: var(--ia); position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 30px "Space Grotesk", sans-serif; color: #fff; background: var(--c); border: 4px solid #fff; box-shadow: 0 6px 18px rgba(20, 8, 40, .35), 0 0 0 6px color-mix(in srgb, var(--c) 30%, transparent); }
+.num { --c: var(--ia); flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 27px "Space Grotesk", sans-serif; color: #fff; background: var(--c); }
+.leg { display: flex; gap: 20px; align-items: flex-start; }
+.leg h3 { font-size: 30px; } .leg p { font-size: 25px; color: var(--muted); line-height: 1.3; }
+
+/* ladrilho (limites) */
+.tile { --c: var(--lim); background: var(--surface); border: 1.5px solid var(--line); border-top: 6px solid var(--c); border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--sombra); }
+.tile h3 { font-size: 30px; } .tile p { font-size: 24px; color: var(--muted); line-height: 1.3; }
+
+/* número grande e limpo */
+.n-g { font: 700 96px/1 "Space Grotesk", sans-serif; letter-spacing: -2px; color: var(--c, var(--ia)); font-variant-numeric: tabular-nums; }
+.n-m { font: 700 64px/1 "Space Grotesk", sans-serif; letter-spacing: -1px; color: var(--c, var(--ia)); font-variant-numeric: tabular-nums; }
+
+/* alunos diferentes (problema) */
+.aluno-p { --c: var(--aluno); display: flex; flex-direction: column; align-items: center; gap: 10px; width: 190px; }
+.aluno-p .ic { width: 96px; height: 96px; } .aluno-p .ic svg { width: 50px; height: 50px; }
+.aluno-p p { font-size: 23px; text-align: center; color: var(--muted); line-height: 1.2; }
+.copia { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 10px; background: var(--surface); border: 1.5px dashed var(--line-2); font-size: 20px; color: var(--muted); }
+
+/* palavra riscada */
+.riscado { position: relative; color: var(--muted); }
+.riscado::after { content: ""; position: absolute; left: -4px; right: -4px; top: 52%; height: 4px; border-radius: 2px; background: var(--lim); transform: rotate(-3deg); }
+
+/* diagrama posicionado */
+.diag { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.diag > * { pointer-events: auto; }
+.no-d { --c: var(--ia); position: absolute; display: flex; align-items: center; gap: 20px; padding: 20px 26px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--c) 60%, var(--line)); border-radius: 22px; box-shadow: var(--sombra); }
+.no-d h3 { font-size: 31px; color: var(--text); } .no-d p { font-size: 22px; color: var(--muted); line-height: 1.25; }
+.no-d .ic { width: 84px; height: 84px; } .no-d .ic svg { width: 44px; height: 44px; }
+.no-d.grande { flex-direction: column; text-align: center; justify-content: center; padding: 30px; border-width: 3px; }
+.lig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.lig path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.lig .p-prof { stroke: var(--prof); } .lig .p-ia { stroke: var(--ia); } .lig .p-banco { stroke: var(--banco); }
+.rot-lig { position: absolute; font-size: 22px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: var(--bg); border: 1.5px solid currentColor; }
+.ext { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 20px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1.5px solid var(--line); }
+
+/* exemplo corrido */
+.etapa { --c: var(--ia); flex: 1; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; }
+.etapa .palco-e { width: 100%; height: 300px; border-radius: 22px; background: color-mix(in srgb, var(--c) 9%, var(--surface)); border: 2px solid color-mix(in srgb, var(--c) 40%, var(--line)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.etapa h3 { font-size: 30px; } .etapa p { font-size: 24px; color: var(--muted); line-height: 1.3; }
+.etapa .quem { font-size: 19px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
+.doc { width: 230px; padding: 22px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line-2); box-shadow: var(--sombra); text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.doc b { font-size: 22px; } .doc i { display: block; height: 10px; border-radius: 5px; background: var(--line); }
+.leque { position: relative; width: 300px; height: 230px; }
+.leque img { position: absolute; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--cor); background: var(--surface); }
+.estado { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 20px; font-weight: 700; }
+.estado.pend { color: var(--banco); border: 2px solid var(--banco); } .estado.ok { color: #fff; background: var(--prof); border: 2px solid var(--prof); }
+.fmt { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; font-size: 19px; font-weight: 600; background: var(--surface); border: 1.5px solid var(--line); }
+
+/* duas colunas comparativas */
+.lado { --c: var(--prof); flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 30px 34px; border-radius: 24px; background: color-mix(in srgb, var(--c) 7%, var(--surface)); border: 2px solid color-mix(in srgb, var(--c) 45%, var(--line)); }
+.lado .tit { display: flex; align-items: center; gap: 16px; font: 700 26px "Space Grotesk", sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--c); }
+.lado.vazio { border-style: dashed; }
+
+/* linha do tempo do futuro */
+.marco-t { --c: var(--ia); flex: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; }
+.marco-t .ponto { width: 44px; height: 44px; border-radius: 50%; background: var(--c); border: 6px solid var(--bg); box-shadow: 0 0 0 3px var(--c); z-index: 1; }
+.marco-t.futuro .ponto { background: var(--bg); }
+.marco-t h3 { font-size: 32px; } .marco-t p { font-size: 25px; color: var(--muted); line-height: 1.3; max-width: 420px; }
+.marco-t .quando { font: 700 20px "Space Grotesk", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
+
+/* guardiões no slide dos perfis: maiores e sem caixa pesada */
+.perfil { background: linear-gradient(180deg, color-mix(in srgb, var(--cor) 18%, transparent), transparent 75%); box-shadow: none; }
+.perfil img { width: 200px; height: 270px; }
+.perfil b { font-family: "Space Grotesk", sans-serif; font-size: 27px; color: var(--cor); }
+[data-tema="claro"] .perfil b { filter: brightness(.8); }
+
+/* lista curta das referências: sem a cena */
+.refs { --cena: none; }
+
+/* papéis por último: vencem o --c padrão dos componentes */
+.c-ia { --c: var(--ia); } .c-prof { --c: var(--prof); } .c-aluno { --c: var(--aluno); } .c-lim { --c: var(--lim); } .c-banco { --c: var(--banco); }
+
+/* ================= v5: tudo no traço facetado das artes (low-poly, violeta e ouro) ================= */
+/* variáveis do traço, nos dois modos */
+:root, [data-tema="escuro"] {
+  --ouro: #e0b45a; --ouro-t: #e9c46e; --tinta: #faf5ff; --borda-base: #4b3a6e;
+  --fundo-cor: #1c1230; --fundo-img: url(../apresentacao/assets/tema/fundo-facetado-escuro.jpg);
+  --painel-a: #2b1f45; --painel-b: #251a3c; --emb-filtro: grayscale(1) brightness(1.25) sepia(1) hue-rotate(218deg) saturate(2.2);
+}
+[data-tema="claro"] {
+  --borda-base: #d8c8ee; --fundo-cor: #f7f2fb; --fundo-img: url(../apresentacao/assets/tema/fundo-facetado.jpg);
+  --painel-a: #fffefc; --painel-b: #faf6fd; --emb-filtro: grayscale(1) brightness(.62) sepia(1) hue-rotate(218deg) saturate(2.6) contrast(1.05);
+  --ia: #5b3fb8; --prof: #1d6b62; --aluno: #2c4a9a; --lim: #a9452a; --banco: #8a6214; --ouro: #b8862b; --ouro-t: #80590f; --tinta: #241a3d;
+  --mint: #1d6b62; --lil: #5b3fb8; --gold: #8a6214; --warn: #a9452a;
+  --text: #241a3d; --text-2: #2f2548; --muted: #4a4061; --foot: #62577a;
+  --bg: #f7f2fb; --surface: #fffdfb; --line: #e2d6f0; --line-2: #cbb6e4;
+}
+/* fundo desenhado: facetas claras e a serra ao pé, no lugar do degradê */
+#palco > section:not(.marca), .miniatura > section:not(.marca) { background: var(--fundo-cor) var(--fundo-img) center / cover no-repeat; }
+#palco > section:not(.marca)::before, .miniatura > section:not(.marca)::before { display: none; }
+
+/* letra: Cinzel nos títulos, como na capa e no app; Inter no corpo */
+section:not(.marca) h2 { font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 50px; line-height: 1.2; letter-spacing: 0; color: var(--tinta); }
+section:not(.marca) h2 em { color: var(--ia); }
+h3 { color: var(--tinta); }
+.n-g, .n-m, .big { font-family: "Cinzel", Georgia, serif !important; letter-spacing: 0 !important; }
+.pg { color: var(--ouro-t); }
+section:not(.marca) .kicker { color: var(--ouro-t); }
+.kicker::before, section:not(.marca) .kicker::before { width: 18px !important; height: 18px !important; transform: none !important; box-shadow: none !important; background: var(--ouro) !important;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+[data-tema="claro"] .selo:not(.marca .selo) { filter: brightness(0) saturate(100%) invert(52%) sepia(68%) saturate(560%) hue-rotate(8deg) brightness(.95); }
+
+/* painéis facetados: cantos cortados, filete na cor do papel e duas facetas de luz */
+.card, .bloco, .tile, .lado, .no-d, .etapa .palco-e, .doc, .faixa {
+  --k: 16px; --borda: color-mix(in srgb, var(--c, var(--ia)) 42%, var(--borda-base));
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: var(--borda) !important; isolation: isolate;
+  clip-path: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k));
+}
+.card, .bloco, .tile, .lado, .etapa .palco-e, .doc, .faixa { position: relative; }
+.card::before, .bloco::before, .tile::before, .lado::before, .no-d::before, .etapa .palco-e::before, .doc::before, .faixa::before {
+  content: ""; position: absolute; inset: 2px; z-index: -1; pointer-events: none;
+  clip-path: polygon(calc(var(--k) - 1px) 0, calc(100% - var(--k) + 1px) 0, 100% calc(var(--k) - 1px), 100% calc(100% - var(--k) + 1px), calc(100% - var(--k) + 1px) 100%, calc(var(--k) - 1px) 100%, 0 calc(100% - var(--k) + 1px), 0 calc(var(--k) - 1px));
+  background: linear-gradient(128deg, var(--painel-a) 0 46%, color-mix(in srgb, var(--c, var(--ia)) 5%, var(--painel-b)) 46% 100%);
+}
+.bloco { --borda: color-mix(in srgb, var(--c) 70%, var(--borda-base)); }
+.bloco::before { inset: 2px 2px 2px 9px; }
+.tile::before { inset: 7px 2px 2px 2px; }
+.tile { --borda: color-mix(in srgb, var(--c) 75%, var(--borda-base)); }
+.no-d.grande { --k: 22px; }
+.no-d.grande::before { inset: 3px; }
+.doc { --k: 10px; } .doc::before { background: var(--painel-a); }
+.lado.vazio { --borda: color-mix(in srgb, var(--c) 30%, var(--borda-base)); }
+.lado.vazio::before { background: repeating-linear-gradient(128deg, var(--painel-a) 0 18px, var(--painel-b) 18px 36px); }
+
+/* ícones como gemas facetadas (hexágono em seis tons da mesma cor) */
+.ic { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #fff !important;
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  background: conic-gradient(from -30deg,
+    color-mix(in srgb, var(--c) 72%, #fff) 0 60deg, color-mix(in srgb, var(--c) 88%, #fff) 60deg 120deg,
+    var(--c) 120deg 180deg, color-mix(in srgb, var(--c) 78%, #000) 180deg 240deg,
+    color-mix(in srgb, var(--c) 88%, #000) 240deg 300deg, color-mix(in srgb, var(--c) 92%, #fff) 300deg 360deg) !important; }
+.ic svg { filter: drop-shadow(0 1px 1px rgba(20, 10, 40, .35)); }
+.card:hover .ic, .no-f:hover .ic, .marco:hover .ic { transform: scale(1.08); box-shadow: none; }
+
+/* números e marcadores: gema pequena */
+.num, .marcador { border: 0 !important; border-radius: 0 !important; font-family: "Cinzel", Georgia, serif !important; font-weight: 700 !important;
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  background: conic-gradient(from -30deg, color-mix(in srgb, var(--c) 75%, #fff) 0 120deg, var(--c) 120deg 240deg, color-mix(in srgb, var(--c) 80%, #000) 240deg 360deg) !important; }
+.marcador { box-shadow: none !important; width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+
+/* etiquetas com pontas cortadas */
+.tag, .estado, .ext, .fmt, .copia, .chip, .rot-lig { border-radius: 0 !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); padding-left: 20px !important; padding-right: 20px !important; }
+.chip .svgi { color: var(--ouro-t); }
+
+/* telas e vídeo com moldura reta e filete dourado */
+.tela img, .shot { border-radius: 4px !important; border: 2px solid color-mix(in srgb, var(--ouro) 55%, var(--borda-base)) !important; box-shadow: 0 10px 26px rgba(60, 30, 110, .14) !important; }
+video { border-radius: 4px; }
+
+/* setas e trilhas na tinta dourada */
+.seta-g path { stroke: color-mix(in srgb, var(--ouro) 70%, var(--line-2)); stroke-width: 5; }
+.barra-c { border-radius: 0; } .barra-c > i { border-radius: 0; background: linear-gradient(90deg, var(--ia), var(--ouro)); }
+.marco-t .ponto { border-radius: 0; transform: rotate(45deg); width: 38px; height: 38px; }
+
+/* perfis: emblemas numa cor só, em gemas iguais */
+.perfis { gap: 18px; align-items: stretch; }
+.perfil { --cor: var(--ia); background: none !important; border: 0 !important; box-shadow: none !important; padding: 0; gap: 10px; }
+.perfil .gema { width: 168px; height: 168px; display: grid; place-items: center;
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  background: conic-gradient(from -30deg, var(--painel-a) 0 60deg, color-mix(in srgb, var(--ia) 6%, var(--painel-a)) 60deg 120deg, color-mix(in srgb, var(--ia) 10%, var(--painel-b)) 120deg 180deg, color-mix(in srgb, var(--ia) 16%, var(--painel-b)) 180deg 240deg, color-mix(in srgb, var(--ia) 8%, var(--painel-b)) 240deg 300deg, color-mix(in srgb, var(--ia) 3%, var(--painel-a)) 300deg 360deg); }
+.emb { object-fit: contain; filter: var(--emb-filtro); }
+.perfil .emb { width: 112px; height: 112px; }
+.perfil b { font-family: "Cinzel", Georgia, serif; font-size: 26px; color: var(--tinta); filter: none !important; }
+.perfil span:not(.gema) { font-size: 21px; color: var(--muted); }
+.perfil:hover { transform: translateY(-8px); box-shadow: none; }
+.ref-gua { flex: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ref-gua .trio { display: flex; gap: 8px; }
+.rosto-g { width: 104px; height: 104px; object-fit: cover; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+.ref-gua figcaption { font-size: 19px; color: var(--muted); text-align: center; line-height: 1.25; }
+
+/* exemplo: leque de emblemas, aluna com o guia do perfil */
+.leque img.emb { width: 90px; height: 90px; border: 0; border-radius: 0; background: none; }
+.rosto-h { width: 124px; height: 124px; object-fit: cover; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); background: var(--painel-b); }
+
+/* Lumi no console e no encerramento */
+.lumi-c { display: flex; align-items: center; gap: 18px; margin-left: 72px; }
+.lumi-c img { width: 120px; height: 120px; object-fit: cover; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); background: var(--painel-b); }
+.lumi-c p { font-family: "Cinzel", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--ia); }
+
+/* gemas douradas: ouro vivo nos dois modos, ícone em tinta escura para não sumir */
+.ic.c-banco, .ic.g { --c: #d6a23a; color: #2a1d42 !important; }
+.ic.c-banco svg, .ic.g svg { filter: drop-shadow(0 1px 0 rgba(255, 240, 200, .55)); stroke-width: 2.4; }
+
+
+/* capa e encerramento seguem o tema */
+[data-tema="claro"] .marca { background: #f6f0fb !important; }
+[data-tema="claro"] .marca .veu { background: linear-gradient(90deg, rgba(246,240,251,.97) 0%, rgba(246,240,251,.86) 42%, rgba(246,240,251,.25) 100%), linear-gradient(to top, rgba(246,240,251,.9), transparent 40%); }
+[data-tema="claro"] .marca .logo span { color: #1c1230; }
+[data-tema="claro"] .marca .logo img { filter: brightness(0) saturate(100%) invert(52%) sepia(68%) saturate(560%) hue-rotate(8deg) brightness(.95) drop-shadow(0 0 18px rgba(242,205,120,.6)); }
+[data-tema="claro"] .marca h1 { text-shadow: none; }
+[data-tema="claro"] .marca .sub { color: #2e2445; text-shadow: none; }
+.sem-pg { counter-increment: none !important; }
+.escolha-tema { flex: 1; display: flex; align-items: center; justify-content: center; gap: 22px; font: 700 44px "Cinzel", serif; color: var(--text); background: var(--surface); border: 3px solid var(--line-2); border-radius: 26px; cursor: pointer; box-shadow: var(--sombra); transition: transform .2s, border-color .2s; }
+.escolha-tema svg { width: 54px; height: 54px; }
+.escolha-tema:hover { transform: translateY(-3px); }
+[data-tema="claro"] .escolha-tema[data-escolha="claro"], [data-tema="escuro"] .escolha-tema[data-escolha="escuro"] { border-color: var(--lil); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lil) 30%, transparent), var(--sombra-h); }
+
+/* controle remoto */
+#b-cel { position: relative; }
+#b-cel .selo-cel { position: absolute; right: 7px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #97e4d2; box-shadow: 0 0 8px #97e4d2; display: none; }
+#b-cel.ligado .selo-cel { display: block; }
+#conectar { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.5); z-index: 45; }
+#conectar.on { display: grid; }
+#conectar .cx-caixa { position: relative; background: var(--ui-bg); color: var(--ui-fg); border: 1px solid var(--ui-line); border-radius: 20px; padding: 26px 32px; width: min(920px, 92vw); max-height: 92vh; overflow: auto; font: 16px/1.55 Inter, sans-serif; }
+#conectar h3 { font: 700 24px "Cinzel", serif; margin-bottom: 14px; }
+#conectar h4 { font: 700 17px Inter, sans-serif; margin-bottom: 8px; color: var(--lil); }
+#conectar .cx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+#conectar .cx-col p, #conectar ol { margin-bottom: 10px; } #conectar p, #conectar li { font-size: 15px; line-height: 1.5; } #conectar ol { padding-left: 20px; }
+#conectar .cx-qr { width: 230px; height: 230px; display: block; border-radius: 12px; margin: 4px 0 10px; overflow: hidden; }
+#conectar .cx-qr-svg svg { width: 100%; height: 100%; display: block; }
+#conectar .cx-novo { font: 600 14px Inter, sans-serif; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--ui-line); background: var(--surface-2); color: var(--ui-fg); cursor: pointer; }
+#conectar .cx-url { font: 600 13px ui-monospace, monospace; word-break: break-all; color: var(--muted); }
+#conectar code { font: 600 14px ui-monospace, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
+#conectar kbd { display: inline-block; min-width: 26px; padding: 0 6px; border: 1px solid var(--ui-line); border-radius: 6px; text-align: center; font: 600 13px Inter, sans-serif; }
+#cx-status { font-weight: 700; color: var(--warn); } #cx-status.ok { color: var(--mint); }
+#conectar .fechar { position: absolute; right: 14px; top: 10px; border: 0; background: none; color: inherit; font-size: 30px; cursor: pointer; }
+#aviso-tela { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); background: var(--ui-bg); color: var(--ui-fg); border: 1px solid var(--ui-line); border-radius: 999px; padding: 10px 22px; font: 600 16px Inter, sans-serif; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#aviso-tela.on { opacity: 1; }
+/* a estrela da marca fica parada em todo o deck */
+.marca .logo img, .marca .estrela-grande, .selo, img[src*="estrela"] { animation: none !important; }
+
+/* apontador vindo da janela do apresentador */
+body.laser-remoto #laser { display: block; width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+#q-atual.apontando { cursor: crosshair; }
+#ap-ponto { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle, #ff4d6d 0 35%, rgba(255,77,109,.35) 60%, transparent 70%); pointer-events: none; display: none; z-index: 5; }
+#q-atual { position: relative; }
+#ap button.ativo { background: #ff4d6d; color: #fff; }
+
+/* vídeo em tela cheia */
+#tela-video { position: fixed; inset: 0; background: #000; z-index: 44; display: none; }
+#tela-video.on { display: block; }
+#tela-video video { width: 100%; height: 100%; object-fit: contain; display: block; }
+body.com-video-cheio #barra, body.com-video-cheio #progresso { display: none !important; }
+
+/* limitações */
+.apoio .pg { display: none; }
+.apoio .lado p:not(.tit) { font-size: 29px; line-height: 1.3; }
+.apoio .lado { gap: 16px; padding: 30px 32px; }
+.lim-t { padding: 24px 26px !important; gap: 14px !important; }
+.lim-t h3 { font-size: 29px !important; } .lim-t p { font-size: 23px !important; line-height: 1.32; }
+.lim-t .ic { width: 52px; height: 52px; flex: none; }
+.lim-col { flex: 1; gap: 18px; padding: 28px 30px; align-items: flex-start; }
+.lim-col h3 { font-size: 31px; }
+.lim-col ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.lim-col li { font-size: 24px; line-height: 1.34; color: var(--text-2); padding-left: 20px; position: relative; }
+.lim-col li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--lim)); }
+
+/* regras derivadas */
+.rd-fluxo { display: flex; align-items: center; gap: 12px; }
+.rd-fluxo .chip { font-size: 20px; padding: 8px 16px; white-space: nowrap; }
+.rd-seta { width: 26px; height: 26px; color: var(--lil); flex: none; }
+.rd-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rd-card { gap: 5px !important; padding: 13px 18px !important; align-items: flex-start; }
+.rd-cod { font: 700 14px "Inter", sans-serif; letter-spacing: 2px; color: var(--c); }
+.rd-regra { font-size: 20px; font-weight: 700; line-height: 1.24; color: var(--text); }
+.rd-fonte, .rd-uso { font-size: 16px; line-height: 1.3; color: var(--muted); }
+.rd-fonte b, .rd-uso b { color: var(--text-2); }
+
+/* objetivo geral: só a frase, centralizada */
+#resumo { justify-content: center; }
+.obj-geral { flex: 1; align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; max-width: 1480px; margin: 0 auto; }
+.obj-geral .ic { margin-bottom: 26px; }
+.obj-geral .kicker { justify-content: center; margin-bottom: 34px; }
+
+.obj-geral .obj-frase { font-family: "Space Grotesk", "Inter", sans-serif; font-size: 50px; line-height: 1.34; font-weight: 600; color: var(--text); letter-spacing: -0.5px; text-wrap: balance; }
+.obj-geral strong { font-weight: 800; }
+.obj-geral em { font-style: normal; }
+.obj-geral em.ia { color: var(--ia); } .obj-geral em.p { color: var(--prof); } .obj-geral em.w { color: var(--lim); }
+
+/* legibilidade (09/12): letras maiores, mesmo estilo */
+section:not(.marca) h2 { font-size: 56px; }
+section .kicker, section:not(.marca) .kicker { font-size: 24px; }
+.xs { font-size: 25px; } .small { font-size: 28px; }
+.fonte { font-size: 23px; } .pg { font-size: 24px; }
+.tag { font-size: 23px; } .cite { font-size: 24px; }
+.bloco p { font-size: 31px; } .bloco .rot { font-size: 23px; }
+.no-f p { font-size: 28px; } .no-f h3 { font-size: 31px; }
+.item p { font-size: 29px; } .chip { font-size: 26px; } .faixa p { font-size: 30px; }
+.perfil b { font-size: 29px; } .perfil span:not(.gema) { font-size: 24px; }
+.aluno-p p { font-size: 27px; } .copia { font-size: 23px; }
+.no-d h3 { font-size: 33px; } .no-d p { font-size: 26px; } .rot-lig { font-size: 25px; } .ext { font-size: 24px; }
+.etapa h3 { font-size: 32px; } .etapa p { font-size: 28px; } .etapa .quem { font-size: 23px; }
+.doc b { font-size: 26px; } .estado { font-size: 24px; } .fmt { font-size: 23px; }
+.leg h3 { font-size: 32px; } .leg p { font-size: 28px; } .tile h3 { font-size: 32px; } .tile p { font-size: 28px; }
+.marco-t p { font-size: 28px; } .ator p { font-size: 29px; }
+.ref-gua figcaption { font-size: 23px; } .lumi-c p { font-size: 28px; }
+.apoio .lado p:not(.tit) { font-size: 30px; }
+.lim-t h3 { font-size: 31px !important; } .lim-t p { font-size: 27px !important; }
+.lim-col h3 { font-size: 33px; } .lim-col li { font-size: 28px; }
+.rd-fluxo .chip { font-size: 23px; } .rd-regra { font-size: 25px; } .rd-fonte, .rd-uso { font-size: 21px; }
+.rd-cod { font-size: 19px; } .rd-regra { font-size: 29px; } .rd-fonte { font-size: 24px; } .rd-card { gap: 8px !important; padding: 18px 22px !important; }
+.copia { font-size: 21px; white-space: nowrap; }
+.lim-t h3 { font-size: 33px !important; } .lim-t p { font-size: 30px !important; } .lim-col li { font-size: 30px; } .rd-regra { font-size: 31px; }
+#limitacoes .lim-t h3 { font-size: 30px !important; white-space: nowrap; }
+#metodo-regras { gap:14px !important; } #metodo-regras .rd-card { padding:12px 20px !important; gap:4px !important; } #metodo-regras .rd-regra { font-size:28px !important; line-height:1.18 !important; }
+
+/* enxuto: letra maior */
+.xs { font-size: 27px; }
+.fonte { font-size: 24px; }
+.leg h3 { font-size: 34px; }
+.leg p, .etapa p, .marco-t p { font-size: 29px; }
+.lado .tit { font-size: 27px; }
+.lim-col li { font-size: 34px !important; line-height: 1.3 !important; }
+.lim-col h3 { font-size: 36px !important; }
+
+/* ================= DSI: ajustes para a sala ================= */
+/* A sala não é a banca: projetor de sala com luz acesa, gente sentada no fundo e cinco pessoas falando.
+   Por isso, em relação ao TCC: títulos em Space Grotesk (leem melhor de longe que a Cinzel, que fica na capa
+   e nas aberturas), corpo maior, menos textura no fundo, uma cor por bloco e a faixa "onde estamos" no alto. */
+:root, [data-tema="escuro"] { --b1: #7fe0c4; --b2: #8fb8ff; --b3: #c9a8f5; }
+[data-tema="claro"] { --b1: #146a5e; --b2: #2b52a8; --b3: #5b3fb8; }
+section[data-bloco="1"] { --bloco: var(--b1); } section[data-bloco="2"] { --bloco: var(--b2); } section[data-bloco="3"] { --bloco: var(--b3); }
+
+#palco > section:not(.marca), .miniatura > section:not(.marca) { padding: 118px 110px 120px; gap: 36px; font-size: 32px; }
+/* fundo facetado mais apagado: o texto é que tem de aparecer no projetor */
+#palco > section:not(.marca)::after, .miniatura > section:not(.marca)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--fundo-cor); opacity: .55; }
+[data-tema="escuro"] #palco > section:not(.marca)::after, [data-tema="escuro"] .miniatura > section:not(.marca)::after { opacity: .45; }
+section:not(.marca) h2 { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.1; letter-spacing: -.8px; }
+section:not(.marca) h2 em { color: var(--bloco, var(--ia)); }
+section:not(.marca) .kicker { font-size: 22px; color: var(--bloco, var(--ouro-t)); }
+.kicker::before, section:not(.marca) .kicker::before { background: var(--bloco, var(--ouro)) !important; }
+p { font-size: 32px; }
+.small { font-size: 27px; } .xs { font-size: 24px; }
+.fonte { top: 975px; font-size: 22px; left: 110px; }
+.pg { top: 975px; left: 1650px; }
+h3 { font-size: 34px; }
+.card p, .lado p, .tile p, .bloco p { font-size: 29px; line-height: 1.3; }
+.tile h3 { font-size: 32px; }
+
+/* faixa dos três blocos, no alto de todo slide de conteúdo */
+.blocos { position: absolute; left: 110px; top: 40px; display: flex; gap: 10px; font: 700 19px "Inter", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.blocos span { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 8px; color: var(--muted); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); opacity: .7; }
+.blocos span i { font-style: normal; display: grid; place-items: center; width: 30px; height: 30px; color: #fff; background: var(--muted);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+.blocos span[data-b="1"] { --c: var(--b1); } .blocos span[data-b="2"] { --c: var(--b2); } .blocos span[data-b="3"] { --c: var(--b3); }
+.blocos span.feito { opacity: .85; } .blocos span.feito i { background: var(--c); }
+.blocos span.aqui { opacity: 1; color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.blocos span.aqui i { background: var(--c); }
+[data-tema="claro"] .blocos span.aqui i, [data-tema="claro"] .blocos span.feito i { color: #fff; }
+[data-tema="escuro"] .blocos span.aqui i, [data-tema="escuro"] .blocos span.feito i { color: #180f26; }
+
+/* tabela legível de longe */
+.tabela { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 27px; }
+.tabela th { text-align: left; font: 700 19px "Inter", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--bloco, var(--ia)); padding: 0 22px 2px; }
+.tabela td { background: var(--surface); padding: 16px 22px; line-height: 1.25; vertical-align: top; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+.tabela td:first-child { border-left: 6px solid var(--bloco, var(--ia)); font-weight: 700; color: var(--text); }
+.tabela td:last-child { border-right: 1.5px solid var(--line); }
+.tabela td.mono, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; }
+.tabela td .muted { font-size: .9em; }
+.tabela tr.desvio td:first-child { border-left-color: var(--lim); }
+
+/* painel de código (CLAUDE.md, diff) */
+.codigo { --k: 14px; background: #150d22; color: #efe6fb; font: 500 25px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 28px 34px; white-space: pre-wrap;
+  clip-path: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k));
+  border-left: 8px solid var(--bloco, var(--ia)); }
+.codigo .h { color: #f2cd78; font-weight: 700; } .codigo .c { color: #a497bb; } .codigo .novo { color: #97e4d2; } .codigo .velho { color: #ffae97; text-decoration: line-through; }
+.codigo .mais { color: #97e4d2; } .codigo .menos { color: #ffae97; }
+
+/* passos de fluxo grandes (demo, loop) */
+.fluxo { display: flex; align-items: stretch; gap: 0; }
+.passo { --c: var(--bloco, var(--ia)); flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 0 8px; }
+.passo .num { width: 74px; height: 74px; font-size: 36px; }
+.passo h3 { font-size: 34px; color: var(--c); } .passo p { font-size: 26px; color: var(--muted); line-height: 1.28; }
+.fluxo .seta-g { margin-top: 14px; align-self: flex-start; }
+
+/* checklist da DoD */
+.check { display: flex; align-items: flex-start; gap: 18px; font-size: 29px; line-height: 1.3; }
+.check .v { flex: none; width: 46px; height: 46px; display: grid; place-items: center; color: #fff; background: var(--prof);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); font-weight: 700; font-size: 26px; }
+.check .v.parcial { background: var(--banco); } .check .v.nao { background: var(--lim); }
+.check small { display: block; font-size: 22px; color: var(--muted); margin-top: 2px; }
+
+/* botões de ação no slide (abrir o sistema, treino) */
+.acao { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; font: 700 26px "Inter", sans-serif; text-decoration: none; cursor: pointer; border: 0;
+  color: #fff; background: var(--bloco, var(--ia)); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+[data-tema="escuro"] .acao { color: #180f26; }
+.acao.sec { color: var(--text); background: color-mix(in srgb, var(--bloco, var(--ia)) 18%, var(--surface)); }
+.acao svg { width: 28px; height: 28px; }
+.acao:hover { filter: brightness(1.08); }
+
+/* temas do domínio individual */
+.tema-d { font: inherit; color: inherit; --c: var(--b3); flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 34px 20px; cursor: pointer; text-align: center; }
+.tema-d .ic { width: 120px; height: 120px; } .tema-d .ic svg { width: 60px; height: 60px; }
+.tema-d h3 { font-size: 36px; } .tema-d p { font-size: 24px; color: var(--muted); }
+
+/* pessoas */
+.pessoa { display: flex; align-items: center; gap: 20px; }
+.pessoa .ini { flex: none; width: 64px; height: 64px; display: grid; place-items: center; font: 700 26px "Space Grotesk", sans-serif; color: #fff; background: var(--c, var(--ia));
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+[data-tema="escuro"] .pessoa .ini { color: #180f26; }
+.pessoa b { font-size: 28px; } .pessoa p { font-size: 23px; color: var(--muted); line-height: 1.25; }
+
+/* aberturas de bloco */
+.marca .bloco-n { font: 700 260px/0.9 "Cinzel", serif; background: linear-gradient(180deg, rgba(255,255,255,.95), color-mix(in srgb, var(--bloco) 40%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-tema="claro"] .marca .bloco-n { background-image: linear-gradient(180deg, #241a3d, color-mix(in srgb, var(--bloco) 70%, transparent)); }
+.marca .bloco-t { font: 700 92px/1.05 "Cinzel", serif; color: #fff4ff; }
+[data-tema="claro"] .marca .bloco-t { color: #1c1230; }
+.marca .bloco-s { font: 500 36px/1.35 "Inter", sans-serif; color: #e7def2; max-width: 1100px; }
+[data-tema="claro"] .marca .bloco-s { color: #2e2445; }
+.marca .bloco-itens { display: flex; gap: 14px; flex-wrap: wrap; max-width: 1150px; }
+.marca .bloco-itens span { font: 600 24px "Inter", sans-serif; padding: 8px 22px; color: #fff4ff; background: rgba(255,255,255,.1);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+[data-tema="claro"] .marca .bloco-itens span { color: #241a3d; background: rgba(91,63,184,.12); }
+
+/* guias do modo apresentador */
+#ap-guia { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+#ap-guia > div { background: #1d1430; border: 1px solid #3a2c5c; border-radius: 12px; padding: 10px 14px; }
+#ap-guia b { font: 700 24px "Space Grotesk", sans-serif; color: #f4effc; white-space: nowrap; }
+#ap-guia .g-quem b { color: #f2cd78; }
+#g-ritmo.ok { color: #97e4d2; } #g-ritmo.atento { color: #f2cd78; } #g-ritmo.atrasado { color: #ffae97; }
+#ap-guia .g-prox { grid-column: 1 / 4; font: 600 16px Inter, sans-serif; color: #c9c0d6; padding: 8px 14px; }
+#ap-guia .g-prox.passa { color: #180f26; background: #f2cd78; border-color: #f2cd78; }
+/* roteiro de falas (tecla G) */
+#roteiro { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.5); z-index: 42; }
+#roteiro.on { display: grid; }
+#roteiro .rt-caixa { background: var(--ui-bg); color: var(--ui-fg); border: 1px solid var(--ui-line); border-radius: 18px; padding: 24px 30px; width: min(1100px, 94vw); max-height: 90vh; overflow: auto; font: 16px/1.5 Inter, sans-serif; }
+#roteiro h4 { font: 700 22px "Space Grotesk", sans-serif; margin-bottom: 12px; }
+#roteiro table { width: 100%; border-collapse: collapse; }
+#roteiro th { text-align: left; font: 700 12px Inter, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; opacity: .7; padding: 6px 8px; }
+#roteiro td { padding: 8px; border-top: 1px solid var(--ui-line); }
+#roteiro tr[data-i] { cursor: pointer; } #roteiro tr[data-i]:hover td { background: color-mix(in srgb, #8a6be0 14%, transparent); }
+#roteiro p { margin-top: 12px; opacity: .75; }
+#ap-notas { white-space: pre-wrap; }
+#notas { white-space: pre-wrap; }
+
+/* corpo centrado na altura: sobra menos vazio embaixo no projetor */
+#palco > section[data-bloco]:not(.marca), .miniatura > section[data-bloco]:not(.marca) { justify-content: center; }
+#palco > section.topo[data-bloco]:not(.marca), .miniatura > section.topo[data-bloco]:not(.marca) { justify-content: flex-start; }
+.passo .num { --c: var(--bloco, var(--ia)); }
+.passo[style*="--c"] .num { --c: inherit; }
+.no-d h3 { font-size: 30px; } .no-d p { font-size: 23px; }
+
+</style>
+</head>
+<body>
+<div id="palco">
+<section id="descanso" class="marca sem-pg" style="justify-content:center; align-items:center; text-align:center; gap:30px;">
+<img class="fundo" src="../apresentacao/assets/cenas/journey-dawn.webp" alt=""><div class="veu" style="background:radial-gradient(900px 600px at 50% 50%, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 92%, transparent));"></div><div class="borb" style="left:1380px; top:300px;"></div><div class="borb b2" style="left:420px; top:720px;"></div>
+<div class="logo" style="flex-direction:column; gap:30px;"><img src="../apresentacao/assets/marca/estrela.png" alt="" style="width:170px; height:170px;"><span style="font-size:110px;">TrailUp</span></div>
+<p class="kicker" style="font-size:30px;">Apresentação final · Desenvolvimento de Sistemas</p>
+
+<aside>Tela de espera enquanto a turma se acomoda e o projetor esquenta. Seta para a direita leva à escolha do tema.</aside>
+</section>
+
+<section id="tema" class="sem-pg">
+<div class="head"><p class="kicker">Antes de começar</p><h2>Qual versão está <em>mais fácil de ler</em> do fundo da sala?</h2></div>
+<div class="row" style="gap:40px; align-items:stretch;">
+  <div class="card" style="flex:1.25; gap:18px; padding:34px 38px;">
+    <p class="kicker">Amostra</p>
+    <p style="font-size:36px; line-height:1.3;"><b>Texto principal</b> como nos slides, e <span class="muted">texto de apoio mais claro</span>.</p>
+    <p class="xs muted">Rodapé e fonte, no menor tamanho usado.</p>
+    <table class="tabela" style="font-size:24px;"><tr><td>Tabela</td><td class="mono">RF-01 · #1161</td></tr></table>
+  </div>
+  <div class="col" style="flex:1; gap:24px;">
+    <button class="escolha-tema" data-escolha="claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span>Claro</span></button>
+    <button class="escolha-tema" data-escolha="escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Escuro</span></button>
+    <p class="xs muted" style="text-align:center;">Tecla T alterna em qualquer slide.</p>
+  </div>
+</div>
+
+<aside>Perguntar à turma (ou ao professor) qual lê melhor daí, com a luz da sala como está. Sala com luz acesa costuma pedir o claro. A escolha vale para o resto, inclusive a capa.</aside>
+</section>
+
+<section id="capa" class="marca" data-quem="Geisbelly" data-seg="40" data-secao="Capa" style="justify-content:center; gap:20px;">
+<img class="fundo" src="../apresentacao/assets/cenas/journey-dawn.webp" alt=""><div class="veu"></div><div class="borb" style="left:1500px; top:760px;"></div><div class="borb b2" style="left:1180px; top:860px;"></div><div class="folha" style="left:1600px; top:0;"></div>
+<div class="logo"><img src="../apresentacao/assets/marca/estrela.png" alt=""><span>TrailUp</span></div>
+<p class="kicker" style="margin-top:30px;">Apresentação final do projeto · Desenvolvimento de Sistemas 2026/2</p>
+<h1 style="font-size:96px; width:1300px; line-height:1.08;">Produto, processo e uso responsável de IA</h1>
+<p class="sub" style="font-family:Inter, sans-serif; font-size:34px;">O que construímos, como construímos e como verificamos o que a IA gerou</p>
+<div class="bloco-itens" style="margin-top:26px;"><span>Geisbelly Victória Feitosa Moraes Domiciano</span><span>JP</span><span>Rafael Nunes Tavares</span><span>Guilherme Domiciano Feitosa Silva</span><span>Luis</span></div>
+<p class="pg"></p>
+<aside>Abrir dizendo, em uma frase, o que é o TrailUp: uma plataforma de estudo em que a IA prepara o material para cada perfil de aluno e o professor aprova o que chega à turma. Apresentar o grupo pelos nomes e dizer que cada bloco tem uma pessoa falando, mas qualquer um responde sobre qualquer parte.</aside>
+</section>
+
+<section id="roteiro" data-quem="Geisbelly" data-seg="30">
+<div class="head"><p class="kicker">Roteiro</p><h2>Três blocos, <em>uma história</em></h2></div>
+<div class="row" style="gap:30px; align-items:stretch;">
+  <div class="lado" style="--c:var(--b1); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>1 · Produto</p><p><b>O que foi construído</b></p><p class="muted">Problema e valor · demo ao vivo · spec → funcionalidade · arquitetura · qualidade e limites</p><p class="cor" style="--c:var(--b1); font-weight:700;">Geisbelly</p></div>
+  <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span>2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">Guilherme</p></div>
+  <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit"><span class="ic  s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>3 · Uso de IA</p><p><b>Critério de primeira classe</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">Luis</p></div>
+</div>
+<p class="pg"></p>
+<aside>Os três blocos que o professor pediu, na ordem. Dizer quem conduz cada um. A faixa no alto de cada slide mostra em que bloco estamos.</aside>
+</section>
+
+<section id="b1" class="marca" data-bloco="1" data-quem="Geisbelly" data-seg="8" style="justify-content:center; gap:22px;">
+<img class="fundo" src="../apresentacao/assets/cenas/journey-forest.webp" alt=""><div class="veu"></div>
+<div class="bloco-n">1</div><div class="bloco-t">Produto</div><p class="bloco-s">O que foi construído</p><div class="bloco-itens"><span>Problema e valor</span><span>Demo ao vivo</span><span>Spec → funcionalidade</span><span>Arquitetura</span><span>Qualidade e segurança</span><span>Limitações</span></div>
+<p class="pg"></p>
+<aside>Abertura do bloco 1. Geisbelly assume a fala.</aside>
+</section>
+
+<section id="problema" data-bloco="1" data-quem="Geisbelly" data-seg="120" data-secao="Produto">
+<div class="head"><p class="kicker">1 · Produto</p><h2>Mesma turma, <em>alunos diferentes</em>, um material só</h2></div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="card c-aluno" style="flex:1; gap:16px;"><span class="ic c-aluno "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><h3>Quem usa</h3>
+    <p><b>Aluno de graduação</b> no celular, entre aulas e em casa</p><p><b>Professor</b> no console web, montando a trilha da turma</p>
+    <p class="muted">Hoje: o mesmo PDF e a mesma lista para todos</p></div>
+  <div class="card c-lim" style="flex:1; gap:16px;"><span class="ic c-lim "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></span><h3>A dor</h3>
+    <p>Conhecimento, ritmo e tempo diferentes recebem <b>o mesmo material</b></p>
+    <p>Adaptar à mão para cada aluno <b>não cabe no tempo</b> do professor</p>
+    <p class="muted">Ingressantes de 2015: 60% saíram do curso em dez anos (Inep, 2025)</p></div>
+  <div class="card c-prof" style="flex:1; gap:16px;"><span class="ic c-prof "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 9l7 .5-5.5 4.5L18 21l-6-3.5L6 21l1.5-7L2 9.5 9 9z"/></svg></span><h3>O que fazemos diferente</h3>
+    <p>A IA gera o material em <b>texto, áudio e slides</b> para cada perfil da turma</p>
+    <p>O <b>professor aprova</b> antes de o aluno ver</p>
+    <p class="muted">Resultado esperado: o aluno estuda no formato que funciona para ele</p></div>
+</div>
+<p class="fonte">Evidência da dor: Inep (2025, p. 77). A taxa situa o problema; não afirmamos que a personalização a reduza.</p>
+<p class="pg"></p>
+<aside>[cerca de 3 min no total do problema] Sem pitch longo. Quem é o usuário: aluno no celular e professor no console. A dor: numa mesma turma, conhecimentos, ritmos e tempos diferentes recebem o mesmo material, e adaptar à mão não cabe no tempo do professor. Evidência: 60% dos ingressantes de 2015 tinham saído do curso dez anos depois; a taxa situa o problema, não indica a causa. Por que esta solução: a IA prepara o material por perfil, e o professor decide o que chega ao aluno. Daqui, direto para a demo.</aside>
+</section>
+
+<section id="demo" data-bloco="1" data-quem="JP e Rafael" data-seg="300">
+<div class="head"><p class="kicker">1 · Produto · Demo ao vivo</p><h2>Do conteúdo do professor <em>ao celular do aluno</em></h2></div>
+<div class="fluxo">
+  <div class="passo"><span class="num">1</span><h3>Entrar</h3><p>Console web e app do aluno, no ambiente publicado</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo"><span class="num">2</span><h3>Iniciar</h3><p>Professor salva um conteúdo e pede a geração em lote</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo"><span class="num">3</span><h3>Processar</h3><p>Banco enfileira, API decide, microservice gera por perfil</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo"><span class="num">4</span><h3>Ver o resultado</h3><p>Professor aprova e o aluno recebe no formato dele</p></div>
+</div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="bloco c-prof" style="flex:1;"><span class="ic c-prof s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><div><p class="rot">Onde rodar</p><p>Ambiente publicado: console em trailup.vercel.app e app 1.0.11. Turma e aluno de teste preparados antes; plano B em vídeo</p></div></div>
+  <div class="bloco c-lim" style="flex:1;"><span class="ic c-lim s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l22 22M16.7 11.1A10.9 10.9 0 0 1 19 12.5M5 12.5a10.9 10.9 0 0 1 5.2-2.4M10.7 5A16 16 0 0 1 22.6 9M1.4 9a15.9 15.9 0 0 1 4.7-2.9M8.5 16.1a5 5 0 0 1 7 0M12 20h.01"/></svg></span><div><p class="rot">Caminho de erro</p><p>API fora do ar: o console lê direto do Supabase e mostra o último resumo. Sem cota de áudio: a parte falha com motivo e a nova tentativa refaz só ela</p></div></div>
+</div>
+<div class="row" style="gap:20px; flex-wrap:wrap;">
+  <a class="acao" href="https://trailup.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Abrir o console</a>
+  <a class="acao sec" href="#plano-b" data-ir="plano-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Plano B: vídeo</a>
+</div>
+<p class="pg"></p>
+<aside>[até 5 min] Demo no ambiente publicado, com dados de teste preparados antes. JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele. Caminho de erro: se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio. Se a rede da sala falhar, o botão Plano B leva ao vídeo do mesmo fluxo.</aside>
+</section>
+
+<section id="plano-b" class="sem-pg" data-bloco="1">
+<div class="head"><p class="kicker">1 · Produto · Plano B</p><h2>O mesmo fluxo, <em>gravado</em></h2></div>
+<video src="../apresentacao/assets/apresentacao-trailup.mp4" poster="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-claro="../apresentacao/assets/apresentacao-trailup-capa-clara.jpg" data-capa-escuro="../apresentacao/assets/apresentacao-trailup-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo do TrailUp: o mesmo conteúdo chega de um jeito diferente para cada aluno, e o professor revisa antes de publicar" style="width:1240px; height:698px; object-fit:contain; align-self:center;"></video>
+
+<aside>Só se a demo ao vivo falhar. O vídeo não começa sozinho: play do passador (F5), botão do celular ou clique. Tocando, avançar pausa; parado, avança. Se a demo ao vivo deu certo, pule este slide (avançar com ele parado passa direto).</aside>
+</section>
+
+<section id="rastreabilidade" data-bloco="1" data-quem="Geisbelly" data-seg="60">
+<div class="head"><p class="kicker">1 · Produto</p><h2>Cada funcionalidade <em>volta a uma spec</em></h2></div>
+<table class="tabela"><thead><tr><th>Funcionalidade demonstrada</th><th>Spec de origem</th><th>Evidência</th></tr></thead><tbody><tr><td>Professor salva → geração por perfil</td><td>class-delta pelo banco (20260827_03)</td><td class="mono">#1100 · fn_enqueue_class_delta_job</td></tr><tr><td>Professor aprova antes do aluno ver</td><td>aprovação do material (20261110_09)</td><td class="mono">#1100 · e2e de RLS, 15 cenários</td></tr><tr><td>Ordem do material por aluno</td><td>spec 2026-11-01-recomendacao…</td><td class="mono">#804 → #1231 · motor 12 × 9</td></tr><tr><td>Nova tentativa retoma só o que falhou</td><td>retomada de mídia (#652)</td><td class="mono">mediaResume.ts · testes do microservice</td></tr></tbody></table>
+<div class="bloco c-lim"><span class="ic c-lim s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></span><div><p class="rot">Fora do escopo, e por quê (registrado, não só falado)</p><p>Mistura de material por conteúdo (nasce desligada até o professor aprovar as bases) e o vetor de perfil observado (só em sombra, ninguém do produto lê): risco pedagógico sem dado medido</p></div></div>
+<p class="pg"></p>
+<aside>Para cada coisa mostrada na demo, de onde ela veio. As specs ficam em docs/superpowers/specs/ e cada uma tem PR e teste. 62 specs em docs/superpowers/specs/, de julho a novembro. O que ficou fora está registrado no CLAUDE.md e nas specs, com o motivo.</aside>
+</section>
+
+<section id="arquitetura" class="topo" data-bloco="1" data-quem="Geisbelly" data-seg="90">
+<div class="head"><p class="kicker">1 · Produto</p><h2>A API pensa, o banco <em>guarda e entrega</em></h2></div>
+<div class="diag">
+  <svg class="lig" viewBox="0 0 1920 1080"><path class="p-banco" d="M530 395 H690"/><path class="p-banco" d="M530 625 H690"/><path class="p-ia" d="M1170 365 H1330"/><path class="p-ia" d="M1570 425 V495"/><path class="p-ia" d="M1570 615 V685"/><path class="p-prof" d="M930 670 V745"/><path class="p-prof" d="M1330 575 Q1250 805 1170 805"/></svg>
+  <div class="no-d c-aluno" style="left:110px; top:335px; width:420px;"><span class="ic c-aluno "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>App do aluno</h3><p>Expo · React Native</p></div></div>
+  <div class="no-d c-aluno" style="left:110px; top:565px; width:420px;"><span class="ic c-aluno "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h3>Console do professor</h3><p>Vite · React · Vercel</p></div></div>
+  <div class="no-d grande c-banco" style="left:690px; top:300px; width:480px; height:370px;"><span class="ic c-banco "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg></span><h3>Supabase</h3><p>Postgres · RLS · triggers e fila · Auth · Realtime · Edge Functions · pg_cron</p></div>
+  <div class="no-d c-ia" style="left:1330px; top:300px; width:490px;"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><div><h3>API</h3><p>FastAPI + LangGraph · Dokploy</p></div></div>
+  <div class="no-d c-ia" style="left:1330px; top:495px; width:490px;"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 8l5 3-5 3z"/><path d="M8 21h8"/></svg></span><div><h3>Microservice + BrainHexPDF</h3><p>texto, áudio e slides por perfil</p></div></div>
+  <div class="no-d c-lim" style="left:1330px; top:685px; width:490px;"><span class="ic c-lim "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><div><h3>Gemini · RAG (OpenAI)</h3><p>gerar, conversar, julgar, decidir</p></div></div>
+  <div class="no-d c-prof" style="left:690px; top:745px; width:480px;"><span class="ic c-prof "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l-4-4-4 4M12 12v9"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></svg></span><div><h3>Cloudflare R2</h3><p>mídia gerada, por URL assinada</p></div></div>
+  <span class="rot-lig" style="left:540px; top:490px; color:var(--banco);">direto, com RLS</span>
+  <span class="rot-lig" style="left:1200px; top:300px; color:var(--ia);">fila</span>
+  <div class="row" style="position:absolute; left:110px; top:905px; gap:16px;"><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg>CI: GitHub Actions a cada PR</span><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>MCP e skills: fora do produto, só no desenvolvimento</span></div>
+</div>
+<p class="pg"></p>
+<aside>A regra que organiza tudo: a API é só para IA (LangGraph, RAG, geração, decisão). Todo o resto, inclusive fila, agendamento e entrega, é banco: o app e o console falam direto com o Supabase, autorizados por RLS. Dois motivos: a API pode cair, o banco não; e é um salto a menos. A API pega a fila, decide, e o microservice gera a mídia; o arquivo vai ao R2. O LLM é o Gemini (free tier) e o RAG para a busca nos documentos. MCP e skills não fazem parte do produto: são ferramentas do desenvolvimento (Claude Code com o CLAUDE.md e o MCP do GitHub Projects, .mcp-tracker.json). No produto, o LLM aparece em quatro papéis: gerar material, conversar (Guia do aluno e Lumi do professor), julgar a própria resposta e decidir (gemini-decision-1). Hospedagem: console no Vercel, API e microservice no Dokploy, banco no Supabase; CI no GitHub Actions.</aside>
+</section>
+
+<section id="qualidade" data-bloco="1" data-quem="Geisbelly" data-seg="60">
+<div class="head"><p class="kicker">1 · Produto</p><h2>Qualidade que <em>dá para conferir</em> e dado protegido</h2></div>
+<div class="row" style="gap:24px; align-items:stretch;">
+  <div class="tile c-prof" style="flex:1;"><span class="ic c-prof s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6L4 18a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 18L15 8V2"/><path d="M8 2h8M7 14h10"/></svg></span><h3>Testes</h3><p><b>4.748 aprovados</b> na API (CI de 06/12) · 1.100 arquivos de teste em 6 pacotes · e2e de RLS com o papel de verdade</p></div>
+  <div class="tile c-prof" style="flex:1;"><span class="ic c-prof s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/><path d="M18 9V6"/></svg></span><h3>CI e erros</h3><p>GitHub Actions a cada PR: lint, tipos, testes e build por serviço · <b>parado por cota</b> de 07/11 a 06/12</p></div>
+  <div class="tile c-ia" style="flex:1;"><span class="ic c-ia s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Segurança</h3><p>Supabase Auth (JWT) · <b>RLS é a autorização</b> · segredos no .env, Vault e secrets das Edge Functions · entrada do chat limitada e validada</p></div>
+  <div class="tile c-banco" style="flex:1;"><span class="ic c-banco s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h3>Dados pessoais</h3><p>Telemetria só com termo aceito · IA só para maiores · prazos de retenção · exclusão a pedido, com cópia anônima só para quem consentiu pesquisa</p></div>
+</div>
+<p class="pg"></p>
+<aside>Testes: Na última execução completa da API no CI, em 06/12, foram 4.748 aprovados e 1.633 ignorados, mais o Alembic aplicado num Postgres descartável. Arquivos de teste: 492 na API, 267 no mobile, 242 no frontend, 47 no microservice, 25 no BrainHexPDF e 25 nas Edge Functions. O que é crítico (RLS, aprovação, gabarito) tem e2e contra Postgres. CI: Sete jobs com filtro por caminho: docs (encoding), api (ruff, pytest, Alembic), microservice, brainhexpdf, frontend (eslint, vitest, Playwright, build) e mobile. Limite honesto: o merge não é bloqueado pelo CI, e de 07/11 a 06/12 o Actions ficou sem cota. Nesse período rodamos os mesmos comandos localmente e registramos o resultado no corpo do PR. Segurança: anon e authenticated têm GRANT nas tabelas, então a RLS é a única barreira, e conferimos com o papel de verdade, não lendo a policy. Segredos nunca no repositório. Dados pessoais: LGPD com base no consentimento; o termo do aluno tem versão; menor precisa do responsável; o Guia não guarda o texto do aluno, só a classificação mascarada.</aside>
+</section>
+
+<section id="limitacoes" data-bloco="1" data-quem="Geisbelly" data-seg="60">
+<div class="head"><p class="kicker">1 · Produto</p><h2>O que <em>ainda não está bom</em></h2></div>
+<table class="tabela"><thead><tr><th>Limitação</th><th>O que faremos</th></tr></thead><tbody><tr class="desvio"><td>Nenhum dos últimos 300 PRs teve revisão de outra pessoa</td><td>Revisão por par obrigatória antes do merge</td></tr><tr class="desvio"><td>CI sem cota de 07/11 a 06/12, e o merge não depende dele</td><td>Proteção de branch exigindo o CI verde</td></tr><tr class=""><td>Gemini e Supabase no plano gratuito: áudio limitado por dia, egress já restringiu tudo de 20/11 a 03/12</td><td>Pool de conexões (#1169); retomada só do que falhou</td></tr><tr class=""><td>Leituras que ainda passam pela API (perfis, telemetria)</td><td>Descer para o banco; já registrado como dívida no CLAUDE.md</td></tr><tr class=""><td>RAG indexado em 10/11, sem uso medido em sala</td><td>Medir com turma real antes de afirmar efeito</td></tr></tbody></table>
+<p class="pg"></p>
+<aside>Honestidade conta a favor. As duas primeiras são de processo e estão em vermelho porque são as mais sérias: o grupo não revisou PR de colega, e o CI ficou um mês sem cota. As outras são do produto: plano gratuito, dívidas da regra de fronteira registradas no próprio CLAUDE.md e o RAG sem medição.</aside>
+</section>
+
+<section id="b2" class="marca" data-bloco="2" data-quem="Guilherme" data-seg="8" style="justify-content:center; gap:22px;">
+<img class="fundo" src="../apresentacao/assets/cenas/journey-lanterns.webp" alt=""><div class="veu"></div>
+<div class="bloco-n">2</div><div class="bloco-t">Processo</div><p class="bloco-s">Como foi construído</p><div class="bloco-itens"><span>Sprints</span><span>Spec antes do código</span><span>CLAUDE.md</span><span>Loop com IA</span><span>Definição de Pronto</span><span>Evidências</span></div>
+<p class="pg"></p>
+<aside>Abertura do bloco 2. Guilherme assume a fala.</aside>
+</section>
+
+<section id="sprints" data-bloco="2" data-quem="Guilherme" data-seg="60" data-secao="Processo">
+<div class="head"><p class="kicker">2 · Processo</p><h2>Planejado <em>vs.</em> entregue</h2></div>
+<table class="tabela" style="font-size:25px;"><thead><tr><th>Marco</th><th>Planejado</th><th>Entregue</th><th>Desvio e explicação</th></tr></thead><tbody><tr class="desvio"><td>Sprint 2 · W40</td><td>5 frentes (A–E), DoD de 8 itens</td><td>21% · Frente B em 0%</td><td>Redesign no código, mas sem passar pela DoD</td></tr><tr class="desvio"><td>W42</td><td>Fechar as frentes A e E</td><td>47% · 139 PRs na semana</td><td>Gargalo virou verificação, não implementação</td></tr><tr class=""><td>W43</td><td>Verificar o que já estava na main</td><td>70,9% · A e E fechadas</td><td>#56 e #147 prontas, esperando verificação</td></tr><tr class="desvio"><td>W44</td><td>Decidir o RAG, avançar o console</td><td>86% · RAG decidido em 24/10</td><td>Vector Store da OpenAI; #63 encerrada; CI parado por cobrança</td></tr></tbody></table>
+<p class="fonte">Fonte: docs/sprint/sprint-planning-2.md (triagem de 18/09) e relatórios semanais W40 a W44.</p>
+<p class="pg"></p>
+<aside>A Sprint 2 dividiu o trabalho em cinco frentes, cada uma com dono, e uma Definição de Pronto com oito itens. O desvio que se repete é este: o código chegava à main mais rápido do que a verificação. Na W40 a Frente B estava em 0% com o redesign já no código, porque nada tinha passado pela DoD. Na W42 o próprio relatório diz que o gargalo era verificação e vínculo, não implementação. Na W44 o RAG foi decidido e o CI parou por cobrança.</aside>
+</section>
+
+<section id="spec" data-bloco="2" data-quem="Guilherme" data-seg="60">
+<div class="head"><p class="kicker">2 · Processo</p><h2>A spec vem <em>antes</em> do código, e muda com ele</h2></div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="card c-aluno" style="flex:.8; gap:14px;"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><h3>As specs reais</h3><p><b>62 specs</b> em docs/superpowers/specs/, de 26/07 a 20/11</p><p class="muted">Critérios de aceite escritos antes do código; histórico no git</p></div>
+  <div class="col" style="flex:2; gap:18px;">
+    <p class="kicker" style="color:var(--b2);">Caso: a spec mudou e o código acompanhou</p>
+    <div class="fluxo">
+      <div class="passo"><span class="num">1</span><h3>Spec v1</h3><p>Perfil e modo do aluno também reordenam os formatos (#804, 01/11)</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+      <div class="passo" style="--c:var(--lim);"><span class="num" style="--c:var(--lim);">2</span><h3>O que aprendemos</h3><p>Perfil e modo são hipótese sem evidência. No teste de 25/11, o motor acertou 12 de 12 cenários e o gemini-decision-1, 9</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+      <div class="passo" style="--c:var(--prof);"><span class="num" style="--c:var(--prof);">3</span><h3>Spec v2 + código</h3><p>Adendo na spec: perfil e modo viram só desempate. O mesmo commit muda o motor, o app, os testes e o CLAUDE.md (#1231)</p></div>
+    </div>
+  </div>
+</div>
+<p class="pg"></p>
+<aside>62 specs, todas no repositório, com critérios de aceite. O caso: a spec da recomendação (01/11, #804) deixava o perfil e o modo do aluno reordenarem o material. O catálogo de evidências trata os dois como hipótese, e num teste de 25/11 o motor determinístico acertou 12 cenários contra 9 do modelo de decisão. A spec ganhou um adendo, e o mesmo commit (6350d3c6, #1231, 16 arquivos) mudou o motor, o app, os testes e subiu a versão do catálogo.</aside>
+</section>
+
+<section id="agents" data-bloco="2" data-quem="Rafael" data-seg="60">
+<div class="head"><p class="kicker">2 · Processo</p><h2>O CLAUDE.md é o <em>AGENTS.md</em> do projeto</h2></div>
+<div class="row" style="gap:34px; align-items:stretch;">
+  <div class="codigo" style="flex:1.2;"><span class="h"># CLAUDE.md — TrailUp</span>
+<span class="h">## Regra de fronteira</span>
+- A API é para IA. Todo o resto é via banco.
+<span class="h">## Convenções</span>
+- Encoding UTF-8 sem BOM, sempre.
+- RLS é a autorização, não defesa extra.
+<span class="h">## Adicionadas depois de um erro</span>
+- <span class="novo">Nada de SET de sessão pela porta 6543.</span>  <span class="c"># 02/11 · #810</span>
+- <span class="novo">storage.objects não diz se o material existe.</span>  <span class="c"># 28/09 · #227</span>
+- <span class="novo">Tabela nova e policy no mesmo commit.</span>  <span class="c"># 09/10 · #327</span></div>
+  <div class="col" style="flex:1; gap:22px;">
+    <div class="bloco c-aluno"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span><div><p class="rot">Como evoluiu</p><p>Primeiro commit em 25/08 (e1803a83). Hoje são <b>160 commits</b> e 1.805 linhas</p></div></div>
+    <div class="bloco c-lim"><span class="ic c-lim s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><p class="rot">Regras nascidas de erros</p><p>Cada regra nova cita o incidente: a API em 502, as gerações marcadas como falha, a tabela que ninguém lia</p></div></div>
+  </div>
+</div>
+<p class="pg"></p>
+<aside>O arquivo de contexto que todo agente lê antes de mexer no código (Claude Code lê o CLAUDE.md; é o equivalente do AGENTS.md). O CLAUDE.md começou com a arquitetura e as regras de fronteira. Cresceu cada vez que algo deu errado. Três exemplos, cada um com o commit que acrescentou a regra: o SET de sessão que deixou o pooler somente leitura e a API em 502 (#810); a checagem em storage.objects que reprovou 100% das gerações novas (#227); a tabela criada sem policy, que ficou fechada para todos em silêncio (#327). 931 dos 1.094 commits têm coautoria do Claude, então o arquivo é o que mais influencia o código.</aside>
+</section>
+
+<section id="loop" data-bloco="2" data-quem="Rafael" data-seg="90">
+<div class="head"><p class="kicker">2 · Processo</p><h2>Quando a IA errou: <em>a URL que não estava morta</em></h2></div>
+<div class="fluxo">
+  <div class="passo"><span class="num">1</span><h3>Prompt</h3><p>Corrigir o material de id 3680, que aparecia como URL morta no console</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo" style="--c:var(--lim);"><span class="num" style="--c:var(--lim);">2</span><h3>Saída</h3><p>Conferir storage.objects antes de aceitar a geração como concluída (6f160d4d)</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo" style="--c:var(--banco);"><span class="num" style="--c:var(--banco);">3</span><h3>Revisão</h3><p>Medindo: 6 de 6 linhas sem objeto no Storage, mas os arquivos existiam no R2</p></div><svg class="seta-g" viewBox="0 0 120 48" aria-hidden="true"><path d="M6 24h100M88 8l18 16-18 16"/></svg>
+  <div class="passo" style="--c:var(--prof);"><span class="num" style="--c:var(--prof);">4</span><h3>Correção</h3><p>Tirar a checagem, reparar só as linhas afetadas e corrigir o leitor do frontend (#227)</p></div>
+</div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="codigo" style="flex:1.3; font-size:23px;"><span class="c">-- merge_personalizacao_materiais_v2 (resumo do diff)</span>
+<span class="menos">- IF NOT EXISTS (SELECT 1 FROM storage.objects …) THEN</span>
+<span class="menos">-   status := 'failed';</span>
+<span class="mais">+ -- quem sabe se o upload deu certo é quem sobe o arquivo</span>
+<span class="mais">+ -- (o material novo vai só para o R2)</span></div>
+  <div class="bloco c-aluno" style="flex:1;"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><p class="rot">Regra que entrou no CLAUDE.md</p><p>“storage.objects não diz mais se um material existe”: nada de SELECT em storage.objects para validar, nem URL pública direta</p></div></div>
+</div>
+<p class="pg"></p>
+<aside>O caso mais bem documentado. Pedido: o material 3680 aparecia como URL morta. A IA diagnosticou que o arquivo não existia e acrescentou à função do banco uma checagem em storage.objects (commit 6f160d4d, 22/09). Isso reprovou 100% das gerações novas, porque desde a migração o material vai só para o R2. Percebemos medindo: 6 de 6 linhas sem objeto no Storage, mas os arquivos estavam no R2 (baixados pelo gateway, 3 a 4,5 KB cada). O diagnóstico também estava errado: quem procurava no lugar errado era o frontend. Correção no mesmo PR #227 (ff43122f), e a regra entrou no CLAUDE.md. A lição para o processo: a mudança tinha sido “testada direto contra produção”. Hoje o teste roda no banco de dev.</aside>
+</section>
+
+<section id="dod" data-bloco="2" data-quem="Rafael" data-seg="60">
+<div class="head"><p class="kicker">2 · Processo</p><h2>Definição de Pronto num <em>PR real</em>: #1100</h2></div>
+<div class="row" style="gap:34px; align-items:stretch;">
+  <div class="col" style="flex:1.4; gap:18px;"><div class="check"><span class="v ">✓</span><div>Spec e critérios de aceite atendidos<small>Aprovação do material pelo professor; nenhum caminho de geração aprova sozinho</small></div></div><div class="check"><span class="v ">✓</span><div>Testes automatizados passando<small>pytest 4.007 · frontend 2.004 · mobile 1.621, rodados e registrados no PR; e2e de RLS com 15 cenários</small></div></div><div class="check"><span class="v parcial">!</span><div>Sem segredos nem dependências não verificadas<small>Nenhum arquivo de dependência no diff, mas o checklist do template não foi marcado</small></div></div><div class="check"><span class="v ">✓</span><div>Documentação e CLAUDE.md atualizados<small>A seção de aprovação do CLAUDE.md entrou no mesmo PR</small></div></div><div class="check"><span class="v parcial">!</span><div>CI verde<small>Job changes em falha: Actions sem cota naquela semana</small></div></div><div class="check"><span class="v nao">×</span><div>Código revisado por outra pessoa<small>0 revisões. É a lacuna da nossa DoD</small></div></div></div>
+  <div class="card c-aluno" style="flex:1; gap:16px;"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Na demonstração</h3><p>Abrir o PR já integrado</p><p>Percorrer cada item com a evidência</p><p>Mostrar a revisão e os checks</p>
+    <a class="acao" href="https://github.com/BitStudioLabs/trail-up/pull/1100" target="_blank" rel="noopener" style="margin-top:auto; align-self:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Abrir o PR</a></div>
+</div>
+<p class="pg"></p>
+<aside>O PR #1100 (10/11) põe a aprovação do professor entre a IA e o aluno. Percorrer o checklist com a evidência de cada item. Três estão cumpridos. Sem dependência nova (nenhum package.json, requirements ou pyproject no diff), mas o checklist do template não foi marcado no corpo do PR. O CI estava em falha por falta de cota, então os testes foram rodados localmente e o resultado está no corpo do PR. O último não foi cumprido: nenhuma revisão por outra pessoa. Dizer isso aqui, sem rodeio, e apontar a ação já listada nas limitações. O próprio PR registra o que não verificou: a tela do console no navegador.</aside>
+</section>
+
+<section id="equipe" data-bloco="2" data-quem="Rafael" data-seg="60">
+<div class="head"><p class="kicker">2 · Processo</p><h2>O histórico do repositório <em>conta a mesma história</em></h2></div>
+<div class="row" style="gap:34px; align-items:stretch;">
+  <div class="col" style="flex:1; gap:20px;">
+    <div class="bloco c-aluno"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></svg></span><div><p class="rot">Commits e branches</p><p>1.094 commits; branches curtas por tarefa (feat/, fix/, docs/) que entram na main por PR</p></div></div>
+    <div class="bloco c-aluno"><span class="ic c-aluno s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/><path d="M18 9V6"/></svg></span><div><p class="rot">PRs e issues</p><p>147 issues fechadas, ligadas às frentes da sprint; o board do GitHub Projects ligado ao repositório</p></div></div>
+  </div>
+  <div class="col" style="flex:1.15; gap:20px;"><div class="pessoa" style="--c:var(--ia);"><span class="ini">GV</span><div><b>Geisbelly Victória Feitosa Moraes Domiciano</b><p>API, banco e IA · 766 commits · integração e verificação</p></div></div><div class="pessoa" style="--c:var(--prof);"><span class="ini">JP</span><div><b>JP</b><p>Frente B · console do professor · 171 commits</p></div></div><div class="pessoa" style="--c:var(--aluno);"><span class="ini">RT</span><div><b>Rafael Nunes Tavares</b><p>Frente E · app e web do aluno · 147 commits</p></div></div><div class="pessoa" style="--c:var(--banco);"><span class="ini">GD</span><div><b>Guilherme Domiciano Feitosa Silva</b><p>API e mobile · 75 commits (set.)</p></div></div><div class="pessoa" style="--c:var(--lim);"><span class="ini">LU</span><div><b>Luis</b><p>Frentes C e D · modelos e RAG · 26 commits</p></div></div></div>
+</div>
+<p class="fonte">Fonte: git log origin/main por pasta de topo; donos das frentes em docs/sprint/sprint-planning-2.md.</p>
+<p class="pg"></p>
+<aside>A divisão foi por frente, cada uma com um dono: console do professor (JP), app e web do aluno (Rafael), modelos e RAG (Luis), API e mobile em setembro (Guilherme), e a integração, o banco e a verificação final (Geisbelly). Coordenação: triagem da sprint, relatório semanal e o CLAUDE.md como regra comum. Conflitos de merge: cada PR parte da main, e quando duas PRs pegavam o mesmo número de migration, a segunda renumerava (aconteceu 7 vezes).</aside>
+</section>
+
+<section id="b3" class="marca" data-bloco="3" data-quem="Luis" data-seg="8" style="justify-content:center; gap:22px;">
+<img class="fundo" src="../apresentacao/assets/cenas/journey-dawn.webp" alt=""><div class="veu"></div>
+<div class="bloco-n">3</div><div class="bloco-t">Uso responsável de IA</div><p class="bloco-s">Critério de primeira classe</p><div class="bloco-itens"><span>Onde usamos e onde não</span><span>Como verificamos</span><span>Riscos encontrados</span><span>Domínio individual</span></div>
+<p class="pg"></p>
+<aside>Abertura do bloco 3. Luis assume a fala.</aside>
+</section>
+
+<section id="nao-ia" data-bloco="3" data-quem="Luis" data-seg="75" data-secao="Uso de IA">
+<div class="head"><p class="kicker">3 · Uso de IA</p><h2>Onde usamos IA e onde <em>deliberadamente não</em></h2></div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="lado c-ia" style="flex:1;"><p class="tit"><span class="ic c-ia s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>Onde usamos</p><p>• <b>No produto:</b> gerar o material por perfil, o Guia do aluno e a Lumi do professor, o juiz que confere a resposta</p><p>• <b>No desenvolvimento:</b> código e testes com Claude Code (931 commits com coautoria), rascunho de spec e documentação</p><p>• <b>Na depuração:</b> investigar incidentes, sempre medindo antes de corrigir</p></div>
+  <div class="lado c-lim" style="flex:1.15;"><p class="tit"><span class="ic c-lim s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></span>Onde não, de propósito</p><p>• <b>Decidir o que o aluno vê:</b> o professor aprova tudo o que a IA gera</p><p>• <b>Ordenar o material:</b> motor determinístico (12 × 9 contra o modelo)</p><p>• <b>Corrigir conta e gabarito:</b> mathjs e RPC no banco; o gabarito nunca entra no prompt</p><p>• <b>Menores de 18 anos</b> e risco no chat: nenhuma chamada sai, e o CVV vem antes do modelo</p><p>• <b>Navegação simples:</b> texto fixo, sem modelo nem cota</p></div>
+</div>
+<p class="fonte">Cada exclusão tem motivo: risco, custo do erro ou necessidade de domínio humano.</p>
+<p class="pg"></p>
+<aside>Onde usamos: no produto, a IA gera e conversa. No desenvolvimento, escreve código e testes, sempre revisada por teste e medição. Onde não usamos, de propósito, e por quê: o que o aluno vê é decisão do professor (custo do erro alto); a ordem do material é um motor determinístico, porque no teste ele acertou mais (12 contra 9); conta e gabarito são corrigidos sem IA, e o gabarito nunca vai ao prompt, porque modelo que vê a resposta acaba dizendo; menor de idade não usa IA, e o aviso do CVV é texto fixo antes de qualquer modelo; e pergunta de navegação não gasta cota.</aside>
+</section>
+
+<section id="verificacao" data-bloco="3" data-quem="Luis" data-seg="75">
+<div class="head"><p class="kicker">3 · Uso de IA</p><h2>Como verificamos e <em>o que encontramos</em></h2></div>
+<div class="row" style="gap:28px; align-items:stretch;">
+  <div class="lado c-prof" style="flex:.8;"><p class="tit"><span class="ic c-prof s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span>Verificação</p><p>• Testes automatizados antes do merge (e, sem CI, os mesmos comandos rodados localmente)</p><p>• Medir antes de corrigir: papel simulado na RLS, banco de dev</p><p>• Guardas do chat testadas com casos fixos, sem gastar cota</p><p>• Dependência nova revisada no PR</p></div>
+  <div style="flex:1.5;"><table class="tabela" style="font-size:24px;"><thead><tr><th>Risco</th><th>O que ocorreu</th><th>Como mitigamos</th></tr></thead><tbody><tr><td>Diagnóstico errado validado em produção</td><td>Checagem da IA reprovou 100% das gerações (#227)</td><td>Medir antes; regra no CLAUDE.md; teste só no dev</td></tr><tr><td>Código que vaza a resposta</td><td>O chat podia entregar o gabarito (#1059)</td><td>Gabarito fora do prompt; três guardas em sequência</td></tr><tr><td>Dado sensível no prompt</td><td>Preferências do aluno no Guia</td><td>Mascarador e IA só para maiores; o bloqueio de tema sensível ainda é prompt</td></tr><tr><td>Licença incompatível</td><td>Base EdNet KT3 do modelo M2 é CC BY-NC</td><td>Ficou como gate antes do deploy</td></tr><tr><td>Inventar conteúdo</td><td>O schema forçava “Resumo de…” sem arquivo (#1113)</td><td>Mídia só com arquivo do professor ou link</td></tr></tbody></table></div>
+</div>
+<p class="pg"></p>
+<aside>Cinco riscos reais, cada um com o que aconteceu e a mitigação. Não encontramos caso de dependência alucinada, e dizemos isso em vez de inventar um. O mais instrutivo é o primeiro: a saída da IA parecia certa e foi aplicada em produção; a medição mostrou o contrário. Hoje nenhum teste roda em produção. O terceiro tem uma mitigação incompleta: a proibição de dado sensível no Guia é instrução de prompt, não filtro, e o mascarador só tira nome, contato e documento.</aside>
+</section>
+
+<section id="dominio" data-bloco="3" data-quem="Luis" data-seg="60" data-secao="Perguntas">
+<div class="head"><p class="kicker">3 · Domínio individual</p><h2>Qualquer membro explica <em>qualquer trecho</em></h2></div>
+<p class="muted" style="font-size:34px;">O antídoto contra “a IA fez e eu não sei como funciona”.</p>
+<div class="row" style="gap:24px; align-items:stretch;"><button class="card tema-d" data-treino-tema="Arquitetura"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3>Arquitetura</h3><p>Por que API e banco separados?</p></button><button class="card tema-d" data-treino-tema="Fluxo principal"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>Fluxo principal</h3><p>Do conteúdo ao celular</p></button><button class="card tema-d" data-treino-tema="Testes"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6L4 18a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 18L15 8V2"/><path d="M8 2h8M7 14h10"/></svg></span><h3>Testes</h3><p>Como provamos que funciona</p></button><button class="card tema-d" data-treino-tema="Segurança"><span class="ic c-ia "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Segurança</h3><p>RLS, segredos e dados</p></button></div>
+<div class="faixa"><span class="ic c-ia s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span><p><b>Perguntas?</b> O professor escolhe o tema e quem responde.</p></div>
+<p class="pg"></p>
+<aside>Encerramento. Convidar o professor a escolher um tema e uma pessoa do grupo. Clicar no tema abre o treino com as perguntas daquele tema (o celular mostra a resposta de apoio só para quem apresenta). Tecla Q abre e fecha o treino.</aside>
+</section>
+
+</div>
+<script src="../controle/qrcode.js"></script>
+<script src="../controle/ponte.js"></script>
+<script>
+// Treino de domínio individual: "qualquer membro explica qualquer trecho do código".
+// Tecla Q (ou o botão no celular). Cada tema do último slide abre o treino filtrado.
+window.BANCA = [
+  { id: 'arq-1', tema: 'Arquitetura', p: 'Por que existe um microservice separado da API em Python?',
+    r: 'A API orquestra e decide; o microservice gera a mídia base por perfil.',
+    pts: ['API (FastAPI + LangGraph) lê o contexto do aluno, decide formatos e dispara a geração', 'Microservice (Node/TS, api-brainhex) gera texto, áudio TTS e slides por perfil BrainHex', 'A apresentação (deck + HTML) é delegada ao BrainHexPDF, que sobe o arquivo no R2', 'O caminho Python (MultiOutputPipeline) é só fallback: não duplicar geração pesada'],
+    onde: 'CLAUDE.md, "Sistema de personalização", item 1 · microservice/server.ts', apoio: 'arquitetura' },
+  { id: 'arq-2', tema: 'Arquitetura', p: 'O que pode ficar na API e o que vai para o banco?',
+    r: 'A API é só para IA (LangGraph, RAG, geração, decisão adaptativa). Encanamento vai para o Postgres.',
+    pts: ['CRUD, fila, agendamento, contador, entrega: função/RPC, trigger e RLS no Supabase', 'Motivo 1: a API pode estar fora do ar (Dokploy, mesmo VPS do microservice); o banco não', 'Motivo 2: um salto a menos; mobile → Supabase já é autenticado e tem Realtime', 'Exemplo: salvar no editor de trilha É o disparo (trigger fn_enqueue_class_delta_job)'],
+    cuidado: 'POST /telemetria/lotes é dívida conhecida, não precedente.',
+    onde: 'CLAUDE.md, "Regra de fronteira"', apoio: 'arquitetura' },
+  { id: 'arq-3', tema: 'Arquitetura', p: 'O que acontece com o console do professor se a API cair?',
+    r: 'O que é leitura vai direto ao Supabase; a API só recalcula em segundo plano.',
+    pts: ['Aba Turma lê classe_perfil_summary direto, com RLS do professor', 'Perfis por tópico: tenta a API e cai para o Supabase (personalizacaoFallback.ts)', 'O contraste WCAG foi portado 1:1 e conferido byte a byte contra a função Python', 'O contexto do aluno fica na API de propósito: é contexto para o raciocínio da IA'],
+    onde: 'frontend/src/.../personalizacoesApi.ts · personalizacaoFallback.ts', apoio: 'limitacoes' },
+  { id: 'flu-1', tema: 'Fluxo principal', p: 'Do professor salvar um conteúdo até o aluno ver o material: o que acontece?',
+    r: 'O banco enfileira, a API gera por perfil, o professor aprova e só então o aluno vê.',
+    pts: ['Salvar em tópicos/conteúdos dispara trigger que cria ou funde um job class_delta_sync', 'O worker da API pega o job e chama o microservice por tópico × perfil da turma', 'A mídia vai para o R2; a linha em conteudo_personalizado nasce "pendente"', 'O professor aprova pela RPC personalizacao_decidir; a policy RESTRICTIVE libera ao aluno', 'A aprovação dispara o aviso "Material novo para você"'],
+    onde: 'CLAUDE.md, tabelas de personalização · migrations 20260827_03 e 20261110_09', apoio: 'demo' },
+  { id: 'flu-2', tema: 'Fluxo principal', p: 'Para quais perfis a turma gera material?',
+    r: 'Para os perfis que os alunos da turma têm: principal, secundário e representativos.',
+    pts: ['Ordem: afinidade DESC (nulo conta 0), nome ASC', 'Representativo: afinidade ≥ 20 ou > 0 entre os 2 primeiros', 'Aluno sem linha em aluno_perfil conta como mastermind', 'Turma vazia não gera base; perfil novo na matrícula enfileira a base dele'],
+    onde: 'mobile/src/utils/brainHex.ts · app/services/perfil_vetor.py · app_vetor_perfil (banco)', apoio: 'rastreabilidade' },
+  { id: 'flu-3', tema: 'Fluxo principal', p: 'Uma geração falhou no áudio. A nova tentativa refaz tudo?',
+    r: 'Não. Ela retoma só o que falhou nesta geração.',
+    pts: ['Checkpoint antes do TTS e dos decks: texto e roteiro de cada parte ficam salvos', 'Na nova tentativa o TTS roda só nas partes sem arquivo', 'O caminho do arquivo embute a generation_key: é ele que prova que é desta geração', 'Sem cota de TTS: falha com [sem_cota_tts] e não queima as 3 tentativas'],
+    onde: 'microservice/src/services/mediaResume.ts · CLAUDE.md item 6 (#652)', apoio: 'limitacoes' },
+  { id: 'tes-1', tema: 'Testes', p: 'Como vocês provam que a RLS de uma tabela nova funciona?',
+    r: 'Com o papel de verdade, numa transação que é desfeita, não lendo a policy.',
+    pts: ['BEGIN; SET LOCAL ROLE authenticated; SET LOCAL request.jwt.claims = {sub: aluno}', 'SELECT count(*) na tabela: 0 aqui é o bug (RLS sem policy fecha em silêncio)', 'ROLLBACK no fim', 'Tabela nova e policy nascem no mesmo commit'],
+    onde: 'CLAUDE.md, "Tabela nova nasce com RLS ligada"', apoio: 'qualidade' },
+  { id: 'tes-2', tema: 'Testes', p: 'Como testam as guardas do chat sem gastar cota do modelo?',
+    r: 'Com casos fixos contra as guardas determinísticas, sem chamar modelo.',
+    pts: ['tests/avaliacao/casos.json roda contra as guardas de texto', 'Furo conhecido fica em erros_conhecidos.json: o teste exige que continue errando', 'Quando alguém conserta, o caso falha e sai da lista', 'O juiz de grounding fica fora porque medi-lo gasta cota'],
+    onde: 'api/tests/test_avaliacao_das_guardas.py', apoio: 'verificacao' },
+  { id: 'tes-3', tema: 'Testes', p: 'Um teste de migration passou. Isso prova que a migration funciona?',
+    r: 'Não sozinho: ela precisa dos gatilhos e CHECKs do caminho real e de ensaio no banco de dev.',
+    pts: ['Fixture sem os triggers dá verde em código que aborta no primeiro uso', 'Migration se ensaia no banco de dev, nunca em produção', 'Depois do merge, conferir alembic heads: duas cabeças derrubam a API no boot'],
+    onde: 'CLAUDE.md, "Dois ambientes" e "essa janela derruba a API"', apoio: 'limitacoes' },
+  { id: 'seg-1', tema: 'Segurança', p: 'Quem decide o que um aluno pode ler?',
+    r: 'A RLS do Postgres é a autorização, não uma defesa extra.',
+    pts: ['anon e authenticated têm GRANT nas tabelas: a RLS é a única barreira', 'Aluno vê o próprio dado, colegas da turma e o conteúdo das turmas dele', 'Professor vê o que é das turmas que criou (classe.professor_id = auth.uid())', 'Predicados usam helpers SECURITY DEFINER para evitar recursão de RLS'],
+    onde: 'CLAUDE.md, "RLS é a autorização" · migrations 20260826_08 a _10', apoio: 'qualidade' },
+  { id: 'seg-2', tema: 'Segurança', p: 'Como o chat do Guia evita entregar a resposta de uma questão?',
+    r: 'O modelo nunca vê o gabarito; só as guardas veem.',
+    pts: ['O modelo recebe enunciado e alternativas, sem marcar a certa', 'O gabarito vai em contexto["gabarito_protegido"], lido só pelas guardas', 'Três camadas: comparação de texto (grátis), Decision do Gemini, juiz com o gabarito', 'Vazou: o modelo tenta de novo pedindo uma dica sem citar a resposta'],
+    cuidado: 'Não pôr o gabarito no prompt "para ele saber o que não dizer".',
+    onde: 'app/services/contexto_chat_materia.py · CLAUDE.md, "Guardrails dos chats"', apoio: 'nao-ia' },
+  { id: 'seg-3', tema: 'Segurança', p: 'Onde ficam os segredos do projeto?',
+    r: 'Fora do repositório: .env local, Vault do Supabase e secrets das Edge Functions.',
+    pts: ['Chaves e URLs de banco só no .env, nunca em doc, commit ou chat', 'URL e segredo do e-mail (Apps Script) ficam no Vault', 'Credenciais do R2 só nos secrets da Edge Function storage-upload-url', 'Quem gera arquivo pede uma URL assinada de PUT e sobe direto'],
+    onde: 'CLAUDE.md, "Convenções" (R2, e-mail)', apoio: 'qualidade' },
+  { id: 'seg-4', tema: 'Segurança', p: 'Que dados pessoais vocês coletam e por quanto tempo?',
+    r: 'Telemetria de estudo com consentimento, com prazo e exclusão a pedido.',
+    pts: ['Termo próprio do aluno (consentimento_telemetria); menor precisa do responsável', 'IA só para maiores: menores ficam no modo restrito', 'Registros do Guia guardam a classificação mascarada, nunca o texto do aluno (395 dias)', 'Pedido de exclusão apaga o identificável; a pesquisa fica só com cópia anônima de quem consentiu'],
+    onde: 'docs/lgpd/ · CLAUDE.md (chat_guia_registros, pesquisa_arquivo)', apoio: 'qualidade' },
+];
+
+</script>
+<script>
+// ---------- DSI: antes do motor do TCC ----------
+// MAPA da trilha de progresso: cada slide com data-secao abre uma parada.
+// Faixa dos três blocos no alto de cada slide de conteúdo (onde estamos na fala).
+(function () {
+  const secoes = [...document.querySelectorAll('#palco > section')];
+  window.MAPA_DSI = secoes.filter(s => s.dataset.secao).map(s => ({ nome: s.dataset.secao, id: s.id }));
+  const BLOCOS = [['1', 'Produto'], ['2', 'Processo'], ['3', 'Uso de IA']];
+  secoes.forEach(s => {
+    const b = s.dataset.bloco; if (!b || s.classList.contains('marca')) return;
+    const faixa = document.createElement('div'); faixa.className = 'blocos'; faixa.setAttribute('aria-hidden', 'true');
+    faixa.innerHTML = BLOCOS.map(([n, nome]) => `<span class="${n === b ? 'aqui' : +n < +b ? 'feito' : ''}" data-b="${n}"><i>${n}</i>${nome}</span>`).join('');
+    s.prepend(faixa);
+  });
+})();
+// ?tema=escuro ou ?tema=claro já abre no tema pedido (útil para testar no projetor da sala)
+{ const t = new URLSearchParams(location.search).get('tema'); if (t === 'claro' || t === 'escuro') try { localStorage.setItem('trailup-dsi-tema-v1', t); } catch (e) {} }
+
+</script>
+<script>
+
+
+const MAPA = window.MAPA_DSI;
+const raiz = document.documentElement;
+const palco = document.getElementById('palco');
+const slides = [...palco.querySelectorAll(':scope > section')];
+const N = slides.length;
+MAPA.forEach(m => { m.inicio = slides.findIndex(x => x.id === m.id); });
+const ehAp = new URLSearchParams(location.search).has('apresentador');
+let atual = 0, passo = 0, janelaAp = null;
+
+// ---------- treino da banca (tecla Q, celular e modo apresentador) ----------
+// as perguntas ficam neste notebook (banca.js); ao celular vai só a pergunta da vez
+// No site publicado o banca.js não vai junto: a tecla Q pede o arquivo do notebook, e o navegador
+// guarda as perguntas (só neste aparelho) até alguém apagar pelo botão do treino.
+const CHAVE_BANCA = 'trailup-dsi-banca-v1';
+function bancaValida(b) { return Array.isArray(b) && b.length > 0 && b.every(q => q && typeof q.id === 'string' && typeof q.p === 'string' && typeof q.r === 'string'); }
+function bancaGuardada() { try { const b = JSON.parse(localStorage.getItem(CHAVE_BANCA) || 'null'); return bancaValida(b) ? b : []; } catch (e) { return []; } }
+let BANCA = bancaValida(window.BANCA) ? window.BANCA : bancaGuardada();
+const bancaDoNavegador = () => !bancaValida(window.BANCA) && BANCA.length > 0;
+let TEMAS = ['Todos', ...new Set(BANCA.map(q => q.tema))];
+function usarBanca(b) {
+  BANCA = b; TEMAS = ['Todos', ...new Set(BANCA.map(q => q.tema))];
+  treino.tema = 'Todos'; treino.fila = []; treino.pos = 0;
+}
+// lê o banca.js (window.BANCA = [...]) sem tocar no window da página
+function lerArquivoBanca(texto) {
+  const w = {};
+  try { new Function('window', texto)(w); } catch (e) { return null; }
+  if (bancaValida(w.BANCA)) return w.BANCA;
+  try { const j = JSON.parse(texto); return bancaValida(j) ? j : null; } catch (e) { return null; }
+}
+function pedirBanca() {
+  let el = document.getElementById('treino-carregar');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'treino-carregar'; el.className = 'ui';
+    el.innerHTML = `<div class="tr-caixa">
+      <div class="tr-topo"><span>Treino · domínio individual</span></div>
+      <h3 class="tr-p">Escolha o banca.js do notebook</h3>
+      <p class="tr-dica">As perguntas não são publicadas no site. Escolha o arquivo banca.js da pasta TrailUp-apresentacao: ele fica guardado só neste navegador, e o botão “Apagar do navegador” do treino o tira daqui.</p>
+      <p class="tr-cuidado tr-erro"></p>
+      <div class="tr-bts"><button data-c="escolher">Escolher o banca.js</button><button data-c="fechar">Cancelar<kbd>Esc</kbd></button></div>
+      <input type="file" accept=".js,.json,text/javascript,application/json" hidden></div>`;
+    const inp = el.querySelector('input');
+    el.addEventListener('click', e => {
+      e.stopPropagation(); const b = e.target.closest('button[data-c]'); if (!b) return;
+      if (b.dataset.c === 'escolher') inp.click(); else el.classList.remove('on');
+    });
+    document.addEventListener('keydown', e => { if (el.classList.contains('on') && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); el.classList.remove('on'); } }, true);
+    inp.addEventListener('change', async () => {
+      const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+      const b = lerArquivoBanca(await f.text());
+      if (!b) { el.querySelector('.tr-erro').textContent = 'Esse arquivo não tem as perguntas da banca. Escolha o banca.js da pasta da apresentação.'; return; }
+      try { localStorage.setItem(CHAVE_BANCA, JSON.stringify(b)); } catch (e) {}
+      usarBanca(b); el.classList.remove('on'); acaoTreino('abrir');
+    });
+    document.body.append(el);
+  }
+  el.querySelector('.tr-erro').textContent = '';
+  el.classList.add('on');
+}
+const CHAVE_TREINO = 'trailup-dsi-treino-v1';
+const treino = { on: false, tema: 'Todos', fila: [], pos: 0, mostra: false, desde: 0, tela: true, marcas: {}, voltar: null };
+try { treino.marcas = JSON.parse(localStorage.getItem(CHAVE_TREINO) || '{}') || {}; } catch (e) {}
+function salvarMarcas() { try { localStorage.setItem(CHAVE_TREINO, JSON.stringify(treino.marcas)); } catch (e) {} }
+// as marcadas para rever vêm primeiro, depois as nunca respondidas, por último as que você acertou
+function montarFila() {
+  const peso = q => treino.marcas[q.id] === 'rever' ? 0 : treino.marcas[q.id] ? 2 : 1;
+  treino.fila = BANCA.filter(q => treino.tema === 'Todos' || q.tema === treino.tema)
+    .map(q => [peso(q), Math.random(), q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  treino.pos = 0;
+}
+const perguntaDaVez = () => treino.fila[treino.pos];
+let treinoAp = null, treinoApEm = 0; // o que o modo apresentador recebe
+function novaPergunta() { treino.mostra = false; treino.desde = Date.now(); treino.tela = true; }
+function acaoTreino(a) {
+  if (!BANCA.length) { if (a === 'abrir' || a === 'alternar') pedirBanca(); return; }
+  if (a === 'esquecer') {
+    try { localStorage.removeItem(CHAVE_BANCA); } catch (e) {}
+    if (treino.on) acaoTreino('fechar');
+    usarBanca(bancaValida(window.BANCA) ? window.BANCA : []); desenharTreino(); enviarEstado(); return;
+  }
+  if (a === 'alternar') a = treino.on ? 'fechar' : 'abrir';
+  if (a === 'abrir') { treino.on = true; if (!treino.fila.length) montarFila(); novaPergunta(); treino.voltar = [atual, passo]; treino.navegou = false; }
+  else if (a === 'fechar') { treino.on = false; if (treino.voltar && treino.navegou) ir(treino.voltar[0], treino.voltar[1]); }
+  else if (a === 'resposta') treino.mostra = !treino.mostra;
+  else if (a === 'avancar') { if (!treino.tela) treino.tela = true; else if (!treino.mostra) treino.mostra = true; else return acaoTreino('prox'); }
+  else if (a === 'prox' || a === 'ant') { const n = treino.fila.length; treino.pos = (treino.pos + (a === 'prox' ? 1 : n - 1)) % n; novaPergunta(); }
+  else if (a === 'ok' || a === 'rever') { const q = perguntaDaVez(); if (q) { treino.marcas[q.id] = a; salvarMarcas(); } return acaoTreino('prox'); }
+  else if (a === 'tema') { treino.tema = TEMAS[(TEMAS.indexOf(treino.tema) + 1) % TEMAS.length]; montarFila(); novaPergunta(); }
+  else if (a === 'slide') { const q = perguntaDaVez(), i = q ? idx(q.apoio) : -1; if (i >= 0) { treino.tela = false; treino.navegou = true; ir(i, grupos[i].length); } }
+  else if (a === 'tela') treino.tela = !treino.tela;
+  else if (a === 'zerar') { treino.marcas = {}; salvarMarcas(); montarFila(); novaPergunta(); }
+  desenharTreino(); enviarEstado();
+}
+function placarTreino() {
+  let ok = 0, rever = 0; BANCA.forEach(q => { if (treino.marcas[q.id] === 'ok') ok++; else if (treino.marcas[q.id] === 'rever') rever++; });
+  return { ok, rever, total: BANCA.length };
+}
+function estadoTreino() {
+  if (!treino.on) return null;
+  const q = perguntaDaVez(); if (!q) return null;
+  const i = idx(q.apoio);
+  return { n: treino.pos + 1, total: treino.fila.length, tema: treino.tema, pTema: q.tema, p: q.p, mostra: treino.mostra,
+    r: treino.mostra ? q.r : '', pts: treino.mostra ? q.pts : [], cuidado: treino.mostra ? q.cuidado || '' : '',
+    onde: q.onde || '', apoio: i >= 0 ? tituloDe(i) : '', marca: treino.marcas[q.id] || '',
+    seg: Math.floor((Date.now() - treino.desde) / 1000), tela: treino.tela, placar: placarTreino() };
+}
+const mmssT = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function montarTreino() {
+  const el = document.createElement('div'); el.id = 'treino'; el.className = 'ui';
+  el.innerHTML = `<div class="tr-caixa">
+    <div class="tr-topo"><span>Treino · domínio individual</span><span class="tr-tema"></span><span class="tr-num"></span><span class="tr-marca"></span><span class="cresce"></span><span class="tr-placar"></span><span class="tr-tempo">00:00</span></div>
+    <h3 class="tr-p"></h3>
+    <p class="tr-dica">Quem for sorteado responde em voz alta, em até um minuto, e só então vê a resposta.</p>
+    <div class="tr-resp"><p class="tr-r"></p><ul class="tr-pts"></ul><p class="tr-cuidado"></p><p class="tr-onde"></p></div>
+    <div class="tr-bts">
+      <button data-a="avancar"><span class="tr-rot-av">Ver resposta</span><kbd>→</kbd></button>
+      <button data-a="ant">Anterior<kbd>←</kbd></button>
+      <button data-a="slide">Slide de apoio<kbd>A</kbd></button>
+      <button data-a="ok">Acertei<kbd>K</kbd></button>
+      <button data-a="rever">Rever depois<kbd>R</kbd></button>
+      <button data-a="tema">Tema<kbd>E</kbd></button>
+      <button data-a="fechar">Sair<kbd>Q</kbd></button>
+      <button data-a="esquecer" class="tr-esquecer">Apagar do navegador</button>
+    </div></div>`;
+  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button[data-a]'); if (b) acaoTreino(b.dataset.a); });
+  document.body.append(el);
+  setInterval(() => {
+    if (!treino.on) return;
+    const s = Math.floor((Date.now() - treino.desde) / 1000), t = el.querySelector('.tr-tempo');
+    t.textContent = mmssT(s); t.classList.toggle('longo', s >= 60 && s < 90); t.classList.toggle('demais', s >= 90);
+  }, 500);
+}
+function desenharTreino() {
+  const el = document.getElementById('treino'); if (!el) return;
+  el.classList.toggle('on', treino.on && treino.tela && !ehAp);
+  const bt = document.getElementById('b-treino'); if (bt) bt.classList.toggle('ativo', treino.on);
+  el.classList.toggle('mostra', treino.mostra);
+  el.querySelector('.tr-esquecer').hidden = !bancaDoNavegador();
+  const q = perguntaDaVez(); if (!q) return;
+  const $t = c => el.querySelector(c);
+  $t('.tr-tema').textContent = treino.tema === 'Todos' ? q.tema : treino.tema + ' (filtro)';
+  $t('.tr-num').textContent = `${treino.pos + 1} de ${treino.fila.length}`;
+  const m = treino.marcas[q.id]; $t('.tr-marca').textContent = m === 'ok' ? 'acertei' : m === 'rever' ? 'rever' : 'nova';
+  $t('.tr-marca').className = 'tr-marca ' + (m || '');
+  const pl = placarTreino(); $t('.tr-placar').textContent = `${pl.ok} acertei · ${pl.rever} rever · ${pl.total}`;
+  $t('.tr-p').textContent = q.p; $t('.tr-r').textContent = q.r;
+  $t('.tr-pts').replaceChildren(...q.pts.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+  $t('.tr-cuidado').textContent = q.cuidado ? 'Cuidado: ' + q.cuidado : '';
+  const i = idx(q.apoio); $t('.tr-onde').textContent = `Onde: ${q.onde}` + (i >= 0 ? ` · Slide de apoio: ${tituloDe(i)}` : '');
+  $t('.tr-rot-av').textContent = treino.mostra ? 'Próxima' : 'Ver resposta';
+  $t('.tr-tempo').textContent = mmssT(Math.floor((Date.now() - treino.desde) / 1000));
+}
+// teclas dentro do treino; devolve true quando a tecla foi usada
+function teclaTreino(k, mandar) {
+  const t = { ArrowRight: 'avancar', ArrowDown: 'avancar', PageDown: 'avancar', ' ': 'avancar', Enter: 'avancar',
+    ArrowLeft: 'ant', ArrowUp: 'ant', PageUp: 'ant', a: 'slide', A: 'slide', k: 'ok', K: 'ok', r: 'rever', R: 'rever',
+    e: 'tema', E: 'tema', q: 'fechar', Q: 'fechar', Escape: 'fechar' }[k];
+  if (!t) return false;
+  mandar('treino', { acao: t }); return true;
+}
+
+
+// tema
+const temaSalvo = (() => { try { return localStorage.getItem('trailup-dsi-tema-v1'); } catch (e) { return null; } })();
+aplicarTema(temaSalvo || 'claro');
+function aplicarTema(t) {
+  raiz.dataset.tema = t;
+  document.querySelectorAll('video[data-capa-claro]').forEach(v => { v.poster = v.dataset[t === 'claro' ? 'capaClaro' : 'capaEscuro']; });
+  try { localStorage.setItem('trailup-dsi-tema-v1', t); } catch (e) {}
+  const b = document.getElementById('b-tema'); if (b) b.innerHTML = t === 'claro' ? ICO.lua : ICO.sol;
+}
+
+// passos (revelação) por slide: grupos de elementos .frag; data-junto junta ao anterior
+const grupos = slides.map(s => {
+  const g = [];
+  s.querySelectorAll('.frag').forEach(el => { if (el.dataset.junto && g.length) g[g.length - 1].push(el); else g.push([el]); });
+  return g;
+});
+// elementos que entram animados, na ordem do documento
+slides.forEach(s => {
+  let i = 0;
+  s.querySelectorAll('.head, .card, .perfil, .shot, .tela, video, .faixa, .no-f, .item, .ic, .chip, .pop, .fonte, .marco, .gua, .obj, .ator, .tile, .marcador').forEach(el => {
+    if (el.closest('.frag') || el.classList.contains('frag')) return;
+    if (el.parentElement.closest('.anima')) return;
+    el.classList.add('anima'); el.style.setProperty('--i', i++);
+  });
+});
+
+function ajustar() {
+  const e = Math.min(innerWidth / 1920, innerHeight / 1080);
+  palco.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+}
+function mostrarPassos(i, p) {
+  grupos[i].forEach((g, k) => g.forEach(el => el.classList.toggle('vis', k < p)));
+}
+function contar(sec) {
+  sec.querySelectorAll('[data-n]').forEach(el => {
+    const alvo = +el.dataset.n, suf = el.dataset.suf || '', t0 = performance.now(), dur = 1100;
+    const passo = t => {
+      const k = Math.min(1, (t - t0) / dur), v = Math.round(alvo * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v.toLocaleString('pt-BR') + suf;
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = alvo.toLocaleString('pt-BR') + suf;
+    else requestAnimationFrame(passo);
+  });
+}
+function ir(i, p = 0, anima = true) {
+  i = Math.max(0, Math.min(N - 1, i));
+  const mudou = i !== atual || !slides[i].classList.contains('on');
+  if (i !== atual) videoBloqueado = false;
+  if (videoCheio && i !== videoCheio.slide) sairVideoCheio();
+  atual = i; passo = Math.max(0, Math.min(grupos[i].length, p));
+  slides.forEach((s, k) => s.classList.toggle('on', k === atual));
+  mostrarPassos(atual, passo);
+  if (mudou) {
+    palco.querySelectorAll('video').forEach(v => { if (!slides[atual].contains(v)) v.pause(); });
+    if (anima) { const s = slides[atual]; s.querySelectorAll('.anima').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }); contar(s); }
+  }
+  atualizarUI();
+  history.replaceState(null, '', location.search + '#' + (atual + 1));
+  enviarEstado();
+}
+// ---------- vídeo em tela cheia ----------
+// O palco é escalado com transform, e position: fixed dentro dele não cobre a janela.
+// Por isso o vídeo é levado para uma camada própria no body e devolvido depois.
+let videoCheio = null;
+function videoDe(i) { return slides[i].querySelector('video') || (videoCheio && videoCheio.slide === i ? videoCheio.v : null); }
+function entrarVideoCheio(v, gesto) {
+  if (videoCheio || !v) return;
+  let tela = document.getElementById('tela-video');
+  if (!tela) { tela = document.createElement('div'); tela.id = 'tela-video'; document.body.append(tela); }
+  videoCheio = { v, slide: atual, pai: v.parentNode, prox: v.nextSibling, estilo: v.getAttribute('style') };
+  v.removeAttribute('style'); tela.append(v); tela.classList.add('on'); document.body.classList.add('com-video-cheio');
+  // com gesto (teclado ou passador) dá para pôr o navegador em tela cheia também
+  if (gesto && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  enviarEstado();
+}
+function sairVideoCheio() {
+  if (!videoCheio) return;
+  const { v, pai, prox, estilo } = videoCheio;
+  pai.insertBefore(v, prox); if (estilo) v.setAttribute('style', estilo);
+  document.getElementById('tela-video').classList.remove('on'); document.body.classList.remove('com-video-cheio');
+  videoCheio = null; enviarEstado();
+}
+function alternarVideoCheio(gesto = true) {
+  const v = videoDe(atual); if (!v) return;
+  videoCheio ? sairVideoCheio() : entrarVideoCheio(v, gesto);
+}
+function proximo() {
+  // slide do vídeo: "próximo" nunca dá play (só o botão de play toca); com o vídeo tocando, pausa, para um clique sem querer não pular; parado, avança
+  const v = videoDe(atual);
+  if (v && passo >= grupos[atual].length && !v.paused) { v.pause(); return; }
+  if (passo < grupos[atual].length) ir(atual, passo + 1); else if (atual < N - 1) ir(atual + 1, 0);
+}
+let videoBloqueado = false;
+function tocarVideo(v) {
+  videoBloqueado = false;
+  const pr = v.play();
+  if (pr && pr.catch) pr.catch(() => { videoBloqueado = true; enviarEstado(); avisoTela('Clique uma vez na tela para liberar o som do vídeo e toque de novo.'); });
+}
+function avisoTela(txt) {
+  let el = document.getElementById('aviso-tela');
+  if (!el) { el = document.createElement('div'); el.id = 'aviso-tela'; el.className = 'ui'; document.body.append(el); }
+  el.textContent = txt; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 5000);
+}
+function anterior() { if (passo > 0) ir(atual, passo - 1); else if (atual > 0) ir(atual - 1, grupos[atual - 1].length); }
+function notaDe(i) { const a = slides[i].querySelector('aside'); return a ? a.textContent.trim() : ''; }
+function secaoDe(i) { let k = 0; MAPA.forEach((m, j) => { if (i >= m.inicio) k = j; }); return k; }
+function idx(id) { return slides.findIndex(s => s.id === id); }
+
+// ---------- interface ----------
+const ICO = {"cel": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M11 18h2\"/></svg>", "ant": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"15 18 9 12 15 6\"/></svg>", "prox": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg>", "grade": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "notas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"/><line x1=\"8\" y1=\"17\" x2=\"13\" y2=\"17\"/></svg>", "ap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><line x1=\"6\" y1=\"8\" x2=\"12\" y2=\"8\"/><line x1=\"6\" y1=\"12\" x2=\"10\" y2=\"12\"/></svg>", "laser": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/></svg>", "tela": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3\"/></svg>", "ajuda": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/></svg>", "sol": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg>", "lua": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>"};
+function atualizarUI() {
+  const c = document.getElementById('contador'); if (!c) return;
+  c.textContent = `${atual + 1} / ${N}`;
+  const pct = N > 1 ? atual / (N - 1) * 100 : 0;
+  document.getElementById('progresso').style.width = pct + '%';
+  document.querySelector('#trilha .feito').style.width = pct + '%';
+  document.querySelector('#trilha .estrela').style.left = pct + '%';
+  document.querySelectorAll('#trilha .marco').forEach((m, j) => m.classList.toggle('passou', atual >= MAPA[j].inicio));
+  const nt = document.getElementById('notas');
+  nt.innerHTML = `<small>Notas · slide ${atual + 1}${grupos[atual].length ? ` · passo ${passo}/${grupos[atual].length}` : ''}</small>` + (notaDe(atual) || 'Sem notas.').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.mini').forEach((m, j) => m.classList.toggle('atual', j === atual));
+}
+function montarUI() {
+  const barra = document.createElement('div'); barra.id = 'barra'; barra.className = 'ui';
+  const marcos = MAPA.map((m, j) => `<button class="marco" style="left:${N > 1 ? m.inicio / (N - 1) * 100 : 0}%" data-ir="${m.inicio}" aria-label="Ir para ${m.nome}"><span>${m.nome}</span></button>`).join('');
+  barra.innerHTML = `
+    <button id="b-ant" title="Anterior (←)" aria-label="Anterior">${ICO.ant}</button>
+    <span id="contador"></span>
+    <button id="b-prox" title="Próximo (→)" aria-label="Próximo">${ICO.prox}</button>
+    <div id="trilha"><div class="caminho"></div><div class="feito"></div>${marcos}<img class="estrela" src="../apresentacao/assets/marca/estrela.png" alt=""></div>
+    <span class="sep"></span>
+    <button id="b-geral" title="Visão geral (O)" aria-label="Visão geral">${ICO.grade}</button>
+    <button id="b-notas" title="Notas (N)" aria-label="Notas">${ICO.notas}</button>
+    <button id="b-ap" title="Modo apresentador (P)" aria-label="Modo apresentador">${ICO.ap}</button>
+    <button id="b-laser" title="Apontador (L)" aria-label="Apontador">${ICO.laser}</button>
+    <button id="b-cel" title="Celular e passador (C)" aria-label="Conectar celular ou passador">${ICO.cel}<i class="selo-cel"></i></button>
+    <button id="b-tema" title="Tema claro/escuro (T)" aria-label="Tema"></button>
+    <button id="b-tela" title="Tela cheia (F)" aria-label="Tela cheia">${ICO.tela}</button>
+    <button id="b-treino" title="Treino de domínio individual (Q)" aria-label="Treino da banca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg></button>
+    <button id="b-ajuda" title="Atalhos (?)" aria-label="Atalhos">${ICO.ajuda}</button>`;
+  document.body.append(barra);
+  for (const [id, html] of [['progresso', ''], ['notas', ''], ['geral', ''], ['preto', ''], ['laser', ''], ['irpara', '']]) {
+    const d = document.createElement('div'); d.id = id; d.className = 'ui'; d.innerHTML = html; document.body.append(d);
+  }
+  const aj = document.createElement('div'); aj.id = 'ajuda'; aj.className = 'ui';
+  aj.innerHTML = `<div><h4>Atalhos</h4>
+    <kbd>→</kbd><kbd>Espaço</kbd>próximo passo ou slide<br>
+    <kbd>←</kbd>voltar<br><kbd>Home</kbd><kbd>End</kbd>primeiro e último<br>
+    <kbd>3</kbd><kbd>Enter</kbd>ir para o slide 3<br>
+    <kbd>F</kbd>tela cheia · <kbd>T</kbd>tema · <kbd>N</kbd>notas<br>
+    <kbd>P</kbd>modo apresentador · <kbd>O</kbd>visão geral<br>
+    <kbd>L</kbd>apontador · <kbd>B</kbd>tela preta · <kbd>?</kbd>esta ajuda<br><kbd>C</kbd>celular e passador · <kbd>F5</kbd>play/pausa do vídeo<br><kbd>V</kbd>vídeo em tela cheia (tocar já abre em tela cheia)<br><kbd>Q</kbd>treino de domínio: <kbd>→</kbd>resposta e próxima · <kbd>A</kbd>slide de apoio · <kbd>K</kbd>acertei · <kbd>R</kbd>rever · <kbd>E</kbd>tema</div>`;
+  document.body.append(aj);
+  aplicarTema(raiz.dataset.tema);
+  const on = (id, f) => document.getElementById(id).addEventListener('click', e => { e.stopPropagation(); f(); });
+  on('b-ant', anterior); on('b-prox', proximo);
+  on('b-geral', alternarGeral); on('b-notas', () => alternar('notas', 'b-notas'));
+  on('b-ap', abrirApresentador); on('b-laser', alternarLaser);
+  on('b-tema', () => { aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro'); enviarEstado(); });
+  on('b-tela', telaCheia); on('b-ajuda', () => alternar('ajuda')); on('b-cel', abrirConectar);
+  on('b-treino', () => acaoTreino('alternar')); montarTreino();
+  document.querySelectorAll('#trilha .marco').forEach(m => m.addEventListener('click', e => { e.stopPropagation(); ir(+m.dataset.ir); }));
+  aj.addEventListener('click', () => aj.classList.remove('on'));
+  document.getElementById('preto').addEventListener('click', () => document.getElementById('preto').classList.remove('on'));
+  montarGeral();
+}
+function alternar(id, botao) { const el = document.getElementById(id); el.classList.toggle('on'); if (botao) document.getElementById(botao).classList.toggle('ativo', el.classList.contains('on')); }
+function telaCheia() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+function alternarLaser() { document.body.classList.toggle('laser'); document.getElementById('b-laser').classList.toggle('ativo', document.body.classList.contains('laser')); }
+
+// miniaturas (visão geral e apresentador): cópia do slide, sem vídeo tocando
+function copiaDe(i, passos) {
+  const c = slides[i].cloneNode(true);
+  c.removeAttribute('id'); c.classList.add('on');
+  c.querySelectorAll('video').forEach(v => { const im = document.createElement('img'); im.src = v.poster; im.alt = ''; im.setAttribute('style', v.getAttribute('style')); v.replaceWith(im); });
+  c.querySelectorAll('.anima').forEach(el => el.classList.remove('anima'));
+  const fr = [...c.querySelectorAll('.frag')]; let g = -1;
+  fr.forEach(el => { if (!el.dataset.junto || g < 0) g++; el.classList.toggle('vis', passos === undefined || g < passos); el.style.transition = 'none'; });
+  c.querySelectorAll('[data-n]').forEach(el => el.textContent = (+el.dataset.n).toLocaleString('pt-BR') + (el.dataset.suf || ''));
+  const box = document.createElement('div'); box.className = 'miniatura'; box.style.counterReset = 'page ' + i; box.append(c); return box;
+}
+function encaixar(quadro) { const m = quadro.querySelector('.miniatura'); if (m) m.style.transform = `scale(${quadro.clientWidth / 1920})`; }
+function montarGeral() {
+  const g = document.getElementById('geral');
+  g.innerHTML = MAPA.map((m, j) => {
+    const fim = j + 1 < MAPA.length ? MAPA[j + 1].inicio : N;
+    return `<h4>${m.nome}</h4><div class="grade" data-de="${m.inicio}" data-ate="${fim}"></div>`;
+  }).join('');
+  g.querySelectorAll('.grade').forEach(gr => {
+    for (let i = +gr.dataset.de; i < +gr.dataset.ate; i++) {
+      const q = document.createElement('div'); q.className = 'mini'; q.append(copiaDe(i));
+      const b = document.createElement('b'); b.textContent = i + 1; q.append(b);
+      q.addEventListener('click', () => { ir(i); alternarGeral(false); });
+      gr.append(q);
+    }
+  });
+}
+function alternarGeral(forca) {
+  const g = document.getElementById('geral');
+  const on = typeof forca === 'boolean' ? forca : !g.classList.contains('on');
+  g.classList.toggle('on', on); document.getElementById('b-geral').classList.toggle('ativo', on);
+  if (on) { g.querySelectorAll('.mini').forEach(encaixar); const a = g.querySelectorAll('.mini')[atual]; if (a) a.scrollIntoView({ block: 'center' }); }
+}
+
+// ---------- modo apresentador ----------
+function abrirApresentador() {
+  if (janelaAp && !janelaAp.closed) { janelaAp.focus(); return; }
+  janelaAp = window.open(location.pathname + '?apresentador#' + (atual + 1), 'trailup-dsi-apresentador', 'width=1440,height=900');
+}
+function enviarEstado() {
+  if (!ehAp && janelaAp && !janelaAp.closed) janelaAp.postMessage({ tipo: 'estado', atual, passo, tema: raiz.dataset.tema, treino: estadoTreino() }, '*');
+  if (!ehAp && remoto.ativo) mandarEstadoRemoto();
+}
+
+// ---------- celular e passador (servidor.cjs) ----------
+const remoto = { ativo: false, modo: null, info: null, ponte: null, controles: 0, ultimo: 0, timer: null };
+// página do controle publicada no GitHub Pages do espelho; o canal vai depois do #
+const URL_CONTROLE = 'https://geisbelly.github.io/TrailUp/controle/';
+const CHAVE_TOPICO = 'trailup-dsi-ponte-topico';
+function topicoAtual(novo) {
+  let t = null; try { t = localStorage.getItem(CHAVE_TOPICO); } catch (e) {}
+  if (!t || novo) { t = PonteTrailUp.sortearTopico(); try { localStorage.setItem(CHAVE_TOPICO, t); } catch (e) {} }
+  return t;
+}
+function iniciarPonte(novo) {
+  if (ehAp || !window.PonteTrailUp || !window.RTCPeerConnection) return;
+  if (remoto.ponte) remoto.ponte.fechar();
+  remoto.topico = topicoAtual(novo);
+  remoto.ponte = PonteTrailUp.deck({
+    topico: remoto.topico,
+    aoComando: c => executar(c.cmd, c),
+    aoConexoes: n => { remoto.controles = n; marcarConexao(); if (n) enviarEstado(); },
+    aoLimite: () => avisoTela('O retransmissor gratuito atingiu o limite de hoje: use o passador ou o teclado.'),
+  });
+  remoto.ativo = true; remoto.modo = 'ponte';
+}
+function ouvirVideos() { palco.querySelectorAll('video').forEach(v => ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach(ev => v.addEventListener(ev, enviarEstado))); }
+// tocar leva o vídeo para a tela cheia; terminar devolve ao slide
+palco.querySelectorAll('video').forEach(v => {
+  v.addEventListener('play', () => entrarVideoCheio(v, !!(navigator.userActivation && navigator.userActivation.isActive)));
+  v.addEventListener('ended', sairVideoCheio);
+});
+function tituloDe(i) {
+  const s = slides[i], h = s.querySelector('h2, h1');
+  return (h ? h.textContent : s.querySelector('.logo span') ? 'TrailUp' : '').trim().replace(/\s+/g, ' ');
+}
+function mandarEstadoRemoto() {
+  // no máximo um envio a cada 400 ms (o vídeo avisa o tempo várias vezes por segundo)
+  const agora = Date.now(), espera = 400 - (agora - remoto.ultimo);
+  if (espera > 0) { clearTimeout(remoto.timer); remoto.timer = setTimeout(mandarEstadoRemoto, espera); return; }
+  remoto.ultimo = agora;
+  const v = videoDe(atual), pr = document.getElementById('preto');
+  const tr = estadoTreino();
+  const corpo = { atual, passo, n: N, passos: grupos[atual].length, titulo: tituloDe(atual), nota: tr ? '' : notaDe(atual), tema: raiz.dataset.tema, preto: !!(pr && pr.classList.contains('on')), treino: tr, treinoNome: 'Treino de domínio',
+    video: v ? { tocando: !v.paused && !v.ended, fim: v.ended, tempo: v.currentTime || 0, duracao: isFinite(v.duration) ? v.duration : 0, bloqueado: videoBloqueado, cheio: !!videoCheio } : null };
+  if (remoto.modo === 'ponte') { remoto.ponte.enviarEstado(corpo); return; }
+  fetch('/api/estado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => {});
+}
+async function ligarRemoto() {
+  if (ehAp) return;
+  ouvirVideos();
+  // servidor local (atalho "Apresentar TrailUp") se houver; senão, a ponte pela internet
+  let local = false;
+  if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('/api/info', { cache: 'no-store' }); if (r.ok) { remoto.info = await r.json(); local = true; } } catch (e) {} }
+  if (!local) { iniciarPonte(); return; }
+  remoto.ativo = true; remoto.modo = 'local';
+  const es = new EventSource('/api/eventos?papel=deck');
+  es.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.tipo === 'cmd') executar(d.cmd, d);
+    else if (d.tipo === 'conexoes') { remoto.controles = d.controles; marcarConexao(); }
+  };
+  es.onopen = () => enviarEstado();
+  enviarEstado();
+}
+function marcarConexao() {
+  const b = document.getElementById('b-cel'); if (b) b.classList.toggle('ligado', remoto.controles > 0);
+  const st = document.getElementById('cx-status');
+  if (st) st.textContent = remoto.controles > 0 ? `Celular conectado (${remoto.controles})` : 'Aguardando o celular ler o QR…';
+  if (st) st.classList.toggle('ok', remoto.controles > 0);
+}
+async function abrirConectar() {
+  let el = document.getElementById('conectar');
+  if (el && el.classList.contains('on')) { el.classList.remove('on'); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'conectar'; el.className = 'ui'; document.body.append(el); el.addEventListener('click', e => { if (e.target === el || e.target.closest('.fechar')) el.classList.remove('on'); }); }
+  let info = remoto.info;
+  if (!info && /^https?:$/.test(location.protocol)) { try { const r = await fetch('/api/info', { cache: 'no-store' }); if (r.ok) info = await r.json(); } catch (e) {} }
+  const passador = `<div class="cx-col"><h4>Passador</h4>
+    <p>Conecte o receptor USB (ou o Bluetooth) no notebook: não precisa configurar nada, ele funciona como teclado.</p>
+    <p><kbd>▶</kbd> avança &nbsp; <kbd>◀</kbd> volta</p>
+    <p>No slide do vídeo, avançar <b>não toca</b> o vídeo: quem toca é o play. Com ele tocando, avançar <b>pausa</b>; parado, avança o slide.</p>
+    <p>O botão de play/tela do passador (F5 ou Esc) toca e pausa o vídeo; o de tela preta (B ou .) escurece a tela.</p>
+    <p>Tocar o vídeo, pelo passador ou pelo celular, já o abre em <b>tela cheia</b>; ao terminar, ou ao avançar com ele pausado, ele volta ao slide. A tecla <kbd>V</kbd> entra e sai da tela cheia.</p></div>`;
+  let celular;
+  const usaPonte = !info && window.PonteTrailUp && window.QRTrailUp;
+  if (usaPonte) {
+    const t = ehAp ? topicoAtual() : (remoto.topico || topicoAtual());
+    const u = URL_CONTROLE + '#t=' + t;
+    celular = `<div class="cx-col"><h4>Celular</h4>
+      <div class="cx-qr cx-qr-svg">${QRTrailUp(u)}</div>
+      <p>Aponte a câmera do celular para o QR. Precisa de internet no notebook e no celular, e não precisa ser a mesma rede.</p>
+      <p>Abre o controle: próximo, anterior, play do vídeo, notas e cronômetro.</p>
+      <p id="cx-status">Aguardando o celular ler o QR…</p>
+      ${ehAp ? '' : '<p><button class="cx-novo">Gerar outro QR</button> <small>desconecta o celular atual</small></p>'}</div>`;
+  } else if (info && info.urls && info.urls.length) {
+    const u = info.urls[0];
+    celular = `<div class="cx-col"><h4>Celular</h4>
+      <img class="cx-qr" src="/api/qr.svg?u=${encodeURIComponent(u)}" alt="QR code do controle">
+      <p class="cx-url">${u.replace(/&/g, '&amp;')}</p>
+      <p>Celular e notebook na mesma rede Wi-Fi. A câmera do celular lê o QR e abre o controle: próximo, anterior, play do vídeo, notas e cronômetro.</p>
+      <p id="cx-status">Aguardando o celular ler o QR…</p></div>`;
+  } else if (info) {
+    celular = `<div class="cx-col"><h4>Celular</h4><p>O notebook não está em nenhuma rede. Ligue o Wi-Fi (ou o roteador do próprio celular), reinicie o servidor e abra este painel de novo.</p></div>`;
+  } else {
+    celular = `<div class="cx-col"><h4>Celular</h4>
+      <p>Para usar o celular, a apresentação precisa ser aberta pelo servidor local. Feche esta aba e:</p>
+      <ol><li>Na pasta da apresentação, dê clique duplo em <b>Apresentar TrailUp</b> (<code>.command</code> no Mac, <code>.bat</code> no Windows).</li>
+      <li>O navegador abre a apresentação já com o QR na tela; leia com a câmera do celular.</li></ol>
+      <p>Sem o atalho: no Terminal, na pasta, <code>npm start</code> e abra <code>http://localhost:8765/</code>.</p>
+      <p>Aberta direto do arquivo, ela só aceita teclado, mouse e passador.</p></div>`;
+  }
+  el.innerHTML = `<div class="cx-caixa"><button class="fechar" aria-label="Fechar">×</button><h3>Controle remoto</h3><div class="cx-cols">${passador}${celular}</div></div>`;
+  el.classList.add('on'); marcarConexao();
+  const novo = el.querySelector('.cx-novo');
+  if (novo) novo.addEventListener('click', e => { e.stopPropagation(); iniciarPonte(true); el.classList.remove('on'); abrirConectar(); });
+}
+function comando(cmd, extra) {
+  if (ehAp && window.opener && !window.opener.closed) window.opener.postMessage({ tipo: 'cmd', cmd, ...extra }, '*');
+  else executar(cmd, extra || {});
+}
+function executar(cmd, d) {
+  if (cmd === 'prox') proximo(); else if (cmd === 'ant') anterior(); else if (cmd === 'ir') ir(d.i, d.p || 0);
+  else if (cmd === 'preto') { alternar('preto'); enviarEstado(); } else if (cmd === 'video') {
+    const v = videoDe(atual); if (v) v.paused ? tocarVideo(v) : v.pause();
+  } else if (cmd === 'videoCheio') { alternarVideoCheio(false);
+  } else if (cmd === 'laser') { apontarRemoto(d.x, d.y);
+  } else if (cmd === 'tema') { aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro'); enviarEstado(); }
+  else if (cmd === 'treino') acaoTreino(d.acao);
+}
+addEventListener('message', e => {
+  const d = e.data || {};
+  if (!ehAp && d.tipo === 'cmd') executar(d.cmd, d);
+  if (!ehAp && d.tipo === 'pronto') { janelaAp = e.source; enviarEstado(); }
+  if (ehAp && d.tipo === 'estado') { atual = d.atual; passo = d.passo; if (d.tema) raiz.dataset.tema = d.tema; treinoAp = d.treino || null; treinoApEm = Date.now(); desenharAp(); }
+});
+let t0 = null, acumulado = 0;
+function montarAp() {
+  document.body.classList.add('modo-ap');
+  const ap = document.createElement('div'); ap.id = 'ap';
+  ap.innerHTML = `
+    <div id="ap-atual"><div class="rot">Agora</div><div class="quadro" id="q-atual"></div></div>
+    <div id="ap-lado">
+      <div><div class="rot">A seguir</div><div class="quadro" id="q-prox"></div></div>
+      <div id="ap-relogios">
+        <div><div class="rot">Tempo</div><div id="ap-tempo">00:00</div></div>
+        <div><div class="rot">Hora</div><div id="ap-hora">--:--</div></div>
+      </div>
+      <div class="rot" style="margin:0">Notas</div>
+      <div id="ap-notas"></div>
+    </div>
+    <div id="ap-base">
+      <button id="a-ant" title="Anterior">${ICO.ant}</button>
+      <span class="info" id="ap-num"></span>
+      <button id="a-prox" title="Próximo">${ICO.prox}</button>
+      <span id="ap-passos"></span>
+      <span class="cresce"></span>
+      <button class="texto" id="a-video">▶ vídeo</button>
+      <button class="texto" id="a-laser" title="Apontador (L): aponte no slide &quot;Agora&quot;">Apontador</button>
+      <button class="texto" id="a-treino" title="Treino de domínio individual (Q)">Treino</button>
+      <button class="texto" id="a-cel">Celular</button>
+      <button class="texto" id="a-cron">Iniciar tempo</button>
+      <button class="texto" id="a-zerar">Zerar</button>
+      <button class="texto" id="a-preto">Tela preta</button>
+      <button class="texto" id="a-menos">A−</button>
+      <button class="texto" id="a-mais">A+</button>
+    </div>`;
+  document.body.append(ap);
+  const on = (id, f) => document.getElementById(id).addEventListener('click', f);
+  on('a-ant', () => comando('ant')); on('a-prox', () => comando('prox'));
+  on('a-video', () => comando('video')); on('a-preto', () => comando('preto')); on('a-cel', abrirConectar); on('a-laser', alternarLaserAp); ligarLaserAp();
+  on('a-treino', () => comando('treino', { acao: 'alternar' }));
+  document.getElementById('ap-notas').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) comando('treino', { acao: b.dataset.a }); });
+  setInterval(() => { const t = document.getElementById('ap-tr-tempo'); if (t && treinoAp) { const s = treinoAp.seg + Math.floor((Date.now() - treinoApEm) / 1000); t.textContent = mmssT(s); t.style.color = s >= 90 ? '#d2603a' : s >= 60 ? '#c9961f' : ''; } }, 500);
+  on('a-cron', alternarCron); on('a-zerar', () => { acumulado = 0; t0 = t0 ? performance.now() : null; });
+  let tam = 22;
+  on('a-mais', () => { tam = Math.min(40, tam + 2); ap.style.setProperty('--tam-notas', tam + 'px'); });
+  on('a-menos', () => { tam = Math.max(14, tam - 2); ap.style.setProperty('--tam-notas', tam + 'px'); });
+  setInterval(() => {
+    const ms = acumulado + (t0 ? performance.now() - t0 : 0), s = Math.floor(ms / 1000);
+    document.getElementById('ap-tempo').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    document.getElementById('ap-hora').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }, 500);
+  addEventListener('resize', () => document.querySelectorAll('#ap .quadro').forEach(encaixar));
+  if (window.opener) window.opener.postMessage({ tipo: 'pronto' }, '*');
+  desenharAp();
+}
+// ---------- apontador do apresentador refletido na tela da apresentação ----------
+let laserAp = false, laserPend = null, laserRaf = 0;
+function alternarLaserAp() {
+  laserAp = !laserAp;
+  document.getElementById('a-laser').classList.toggle('ativo', laserAp);
+  document.getElementById('q-atual').classList.toggle('apontando', laserAp);
+  if (!laserAp) { esconderPontoAp(); comando('laser', { x: null }); }
+}
+function esconderPontoAp() { const p = document.getElementById('ap-ponto'); if (p) p.style.display = 'none'; }
+function ligarLaserAp() {
+  const q = document.getElementById('q-atual');
+  // a miniatura é redesenhada a cada passo, então o ponto é recriado quando some
+  const pontoAp = () => { let p = document.getElementById('ap-ponto'); if (!p) { p = document.createElement('div'); p.id = 'ap-ponto'; q.append(p); } return p; };
+  q.addEventListener('mousemove', e => {
+    if (!laserAp) return;
+    const m = q.querySelector('.miniatura > section') || q.querySelector('.miniatura'); if (!m) return;
+    const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) { esconderPontoAp(); laserPend = { x: null }; }
+    else { const qr = q.getBoundingClientRect(), ponto = pontoAp(); ponto.style.display = 'block'; ponto.style.left = (e.clientX - qr.left) + 'px'; ponto.style.top = (e.clientY - qr.top) + 'px'; laserPend = { x, y }; }
+    // um envio por quadro de tela, não um por evento do mouse
+    if (!laserRaf) laserRaf = requestAnimationFrame(() => { laserRaf = 0; if (laserPend) comando('laser', laserPend); laserPend = null; });
+  });
+  q.addEventListener('mouseleave', () => { if (!laserAp) return; esconderPontoAp(); comando('laser', { x: null }); });
+}
+function apontarRemoto(x, y) {
+  const l = document.getElementById('laser'); if (!l) return;
+  if (x == null) { document.body.classList.remove('laser-remoto'); return; }
+  const r = palco.getBoundingClientRect();
+  l.style.left = (r.left + x * r.width) + 'px'; l.style.top = (r.top + y * r.height) + 'px';
+  document.body.classList.add('laser-remoto');
+  clearTimeout(apontarRemoto.t); apontarRemoto.t = setTimeout(() => document.body.classList.remove('laser-remoto'), 4000);
+}
+function alternarCron() {
+  if (t0) { acumulado += performance.now() - t0; t0 = null; } else t0 = performance.now();
+  document.getElementById('a-cron').textContent = t0 ? 'Pausar tempo' : 'Retomar tempo';
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function htmlTreinoAp(t) {
+  const bt = (a, r) => `<button class="texto" data-a="${a}">${r}</button>`;
+  return `<div style="display:flex; flex-direction:column; gap:10px;">
+    <div style="font-size:.7em; opacity:.75; text-transform:uppercase; letter-spacing:1px;">Treino · ${esc(t.pTema)} · ${t.n} de ${t.total}${t.tema !== 'Todos' ? ' (filtro: ' + esc(t.tema) + ')' : ''} · ${t.marca === 'ok' ? 'acertei' : t.marca === 'rever' ? 'rever' : 'nova'}</div>
+    <div><b id="ap-tr-tempo" style="font-size:1.6em; opacity:1;">00:00</b></div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">${bt('avancar', t.mostra ? 'Próxima →' : 'Ver resposta →')}${bt('ant', '← Anterior')}${bt('slide', 'Slide de apoio')}${bt('ok', 'Acertei')}${bt('rever', 'Rever')}${bt('tema', 'Tema')}${bt('fechar', 'Sair')}</div>
+    <div style="font-weight:700; font-size:1.15em;">${esc(t.p)}</div>
+    ${t.mostra ? `<div style="font-weight:600;">${esc(t.r)}</div><ul style="margin:0 0 0 1.2em;">${t.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${t.cuidado ? `<div style="color:#d2603a;">Cuidado: ${esc(t.cuidado)}</div>` : ''}<div style="font-size:.75em; opacity:.75;">Onde: ${esc(t.onde)}${t.apoio ? ' · Slide de apoio: ' + esc(t.apoio) : ''}</div>` : '<div style="opacity:.7;">Responda em voz alta antes de ver a resposta.</div>'}
+    <div style="font-size:.7em; opacity:.6;">Placar: ${t.placar.ok} acertei · ${t.placar.rever} rever · ${t.placar.total} perguntas</div></div>`;
+}
+function desenharAp() {
+  if (!ehAp) return;
+  const qa = document.getElementById('q-atual'), qp = document.getElementById('q-prox');
+  qa.replaceChildren(copiaDe(atual, passo));
+  const temPasso = passo < grupos[atual].length;
+  if (temPasso) qp.replaceChildren(copiaDe(atual, passo + 1));
+  else if (atual + 1 < N) qp.replaceChildren(copiaDe(atual + 1, 0));
+  else qp.replaceChildren();
+  [qa, qp].forEach(encaixar);
+  document.getElementById('ap-num').textContent = `${atual + 1} / ${N}`;
+  document.getElementById('ap-passos').textContent = grupos[atual].length ? `passo ${passo} de ${grupos[atual].length}` + (temPasso ? ' · a seguir: próximo passo' : '') : '';
+  const notas = document.getElementById('ap-notas');
+  document.getElementById('a-treino').classList.toggle('ativo', !!treinoAp);
+  if (treinoAp) notas.innerHTML = htmlTreinoAp(treinoAp); else notas.textContent = notaDe(atual) || 'Sem notas.';
+  document.getElementById('a-video').style.display = videoDe(atual) ? '' : 'none';
+}
+
+// ---------- teclado, mouse e toque ----------
+let digitos = '', timerDig;
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  const k = e.key;
+  const mandar = (cmd, extra) => ehAp ? comando(cmd, extra) : executar(cmd, extra || {});
+  if ((ehAp ? !!treinoAp : treino.on) && teclaTreino(k, mandar)) { e.preventDefault(); return; }
+  if (k === 'q' || k === 'Q') { mandar('treino', { acao: 'abrir' }); return; }
+  if (/^[0-9]$/.test(k)) {
+    digitos += k; clearTimeout(timerDig); timerDig = setTimeout(() => { digitos = ''; mostrarIrPara(); }, 2500); mostrarIrPara(); return;
+  }
+  if (k === 'Enter' && digitos) { mandar('ir', { i: +digitos - 1 }); digitos = ''; mostrarIrPara(); return; }
+  // passador: o botão de play costuma mandar F5, Shift+F5 ou Esc; no slide do vídeo, vira play/pausa
+  const temVideo = !!videoDe(atual);
+  if (k === 'F5' || k === 'MediaPlayPause' || (k === 'Escape' && temVideo && !document.querySelector('#geral.on, #ajuda.on, #conectar.on, #preto.on'))) { e.preventDefault(); if (temVideo) mandar('video'); return; }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); mandar('prox'); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); mandar('ant'); }
+  else if (k === 'Home') mandar('ir', { i: 0 }); else if (k === 'End') mandar('ir', { i: N - 1 });
+  else if (k === 'b' || k === 'B' || k === '.') mandar('preto');
+  else if (ehAp) { if (k === 't' || k === 'T') mandar('tema'); else if (k === 'c' || k === 'C') abrirConectar(); else if (k === 'l' || k === 'L') alternarLaserAp(); }
+  else if (k === 'f' || k === 'F') telaCheia();
+  else if (k === 't' || k === 'T') { aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro'); enviarEstado(); }
+  else if (k === 'n' || k === 'N') alternar('notas', 'b-notas');
+  else if (k === 'p' || k === 'P') abrirApresentador();
+  else if (k === 'o' || k === 'O') alternarGeral();
+  else if (k === 'l' || k === 'L') alternarLaser();
+  else if (k === 'c' || k === 'C') abrirConectar();
+  else if (k === 'v' || k === 'V') alternarVideoCheio();
+  else if (k === '?' || k === 'h' || k === 'H') alternar('ajuda');
+  else if (k === 'Escape') { alternarGeral(false); ['ajuda', 'preto', 'conectar'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('on'); }); enviarEstado(); }
+});
+function mostrarIrPara() { const el = document.getElementById('irpara'); if (!el) return; el.textContent = digitos ? `Ir para o slide ${digitos}` : ''; el.classList.toggle('on', !!digitos); }
+let ocioso;
+function acordar() {
+  const b = document.getElementById('barra'); if (!b) return;
+  b.classList.remove('oculta'); document.body.classList.remove('cursor-oculto');
+  clearTimeout(ocioso);
+  ocioso = setTimeout(() => { if (!b.matches(':hover')) { b.classList.add('oculta'); if (!document.body.classList.contains('laser')) document.body.classList.add('cursor-oculto'); } }, 2600);
+}
+addEventListener('mousemove', e => { if (ehAp) return; acordar(); const l = document.getElementById('laser'); l.style.left = e.clientX + 'px'; l.style.top = e.clientY + 'px'; });
+let x0 = null;
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) (dx < 0 ? proximo : anterior)(); x0 = null; });
+palco.addEventListener('click', e => {
+  const esc = e.target.closest('[data-escolha]');
+  if (esc) { e.stopPropagation(); aplicarTema(esc.dataset.escolha); enviarEstado(); return; }
+  const alvo = e.target.closest('[data-ir]');
+  if (alvo) { const i = idx(alvo.dataset.ir); if (i >= 0) ir(i); }
+});
+addEventListener('resize', ajustar);
+
+// ---------- início ----------
+ajustar();
+const inicial = (parseInt(location.hash.slice(1), 10) || 1) - 1;
+if (ehAp) { atual = Math.max(0, Math.min(N - 1, inicial)); montarAp(); }
+else {
+  // aberto pelo atalho "Apresentar TrailUp": já mostra o QR do celular
+  const pedeQr = new URLSearchParams(location.search).has('conectar');
+  if (pedeQr) history.replaceState(null, '', location.pathname + location.hash);
+  montarUI(); ir(inicial, parseInt(location.hash.split('.')[1], 10) || 0); acordar();
+  ligarRemoto().then(() => { if (pedeQr) abrirConectar(); });
+}
+
+
+</script>
+<script>
+// ---------- DSI: guias de apresentação (depois do motor do TCC) ----------
+// Cada slide diz quem fala (data-quem, vale até o próximo que mudar) e quanto tempo tem (data-seg).
+// O apresentador mostra quem fala, quem vem depois, o alvo do slide e se o grupo está no ritmo.
+const GUIA = slides.map((s, i) => ({ quem: '', seg: +(s.dataset.seg || 0), i }));
+{
+  let quem = '';
+  GUIA.forEach((g, i) => { if (slides[i].dataset.quem) quem = slides[i].dataset.quem; g.quem = quem; });
+  let soma = 0; GUIA.forEach(g => { g.inicio = soma; soma += g.seg; g.fim = soma; });
+}
+const TOTAL_PREVISTO = GUIA.reduce((a, g) => a + g.seg, 0);
+const mmssG = s => `${s < 0 ? '−' : ''}${Math.floor(Math.abs(s) / 60)}:${String(Math.floor(Math.abs(s) % 60)).padStart(2, '0')}`;
+const duracaoG = s => s >= 60 ? `${Math.floor(s / 60)} min${s % 60 ? ' ' + (s % 60) + ' s' : ''}` : `${s} s`;
+function proximaFala(i) { for (let k = i + 1; k < N; k++) if (GUIA[k].quem !== GUIA[i].quem) return GUIA[k]; return null; }
+function cabecaGuia(i) {
+  const g = GUIA[i]; if (!g || (!g.quem && !g.seg)) return '';
+  const prox = proximaFala(i), passa = prox && prox.i === i + 1;
+  return `[${g.quem ? 'Fala: ' + g.quem : 'Sem fala'}${g.seg ? ' · ' + duracaoG(g.seg) : ''}${passa ? ' · ao fim, passa para ' + prox.quem : ''}]\n`;
+}
+// as notas (barra, celular e apresentador) começam pelo guia
+const notaOriginal = notaDe;
+notaDe = i => cabecaGuia(i) + notaOriginal(i);
+
+function decorrido() { return Math.floor((acumulado + (t0 ? performance.now() - t0 : 0)) / 1000); }
+function montarGuiaAp() {
+  const lado = document.getElementById('ap-lado'); if (!lado) return;
+  const el = document.createElement('div'); el.id = 'ap-guia';
+  el.innerHTML = `<div class="g-quem"><div class="rot">Fala agora</div><b id="g-quem">–</b></div>
+    <div class="g-alvo"><div class="rot">Alvo do slide</div><b id="g-alvo">–</b></div>
+    <div class="g-ritmo"><div class="rot">Ritmo</div><b id="g-ritmo">–</b></div>
+    <div class="g-prox" id="g-prox"></div>`;
+  lado.insertBefore(el, document.getElementById('ap-relogios').nextSibling);
+  setInterval(atualizarGuiaAp, 500);
+}
+function atualizarGuiaAp() {
+  const g = GUIA[atual]; if (!g || !document.getElementById('ap-guia')) return;
+  document.getElementById('g-quem').textContent = g.quem || '—';
+  document.getElementById('g-alvo').textContent = g.seg ? mmssG(g.seg) : '—';
+  const r = document.getElementById('g-ritmo'), d = decorrido();
+  if (!t0 && !acumulado) { r.textContent = `total ${mmssG(TOTAL_PREVISTO)}`; r.className = ''; }
+  else {
+    // no ritmo enquanto o tempo gasto cabe na janela prevista deste slide
+    const folga = d < g.inicio ? g.inicio - d : d > g.fim ? g.fim - d : 0;
+    r.textContent = folga === 0 ? 'no ritmo' : folga > 0 ? `adiantado ${mmssG(folga)}` : `atrasado ${mmssG(-folga)}`;
+    r.className = folga < -45 ? 'atrasado' : folga < 0 ? 'atento' : 'ok';
+  }
+  const prox = proximaFala(atual), p = document.getElementById('g-prox');
+  p.textContent = prox ? `Próxima fala: ${prox.quem}, no slide ${prox.i + 1}` + (prox.i === atual + 1 ? ' · passe a palavra ao avançar' : '') : 'Último bloco: perguntas';
+  p.classList.toggle('passa', !!prox && prox.i === atual + 1);
+}
+const desenharApOriginal = desenharAp;
+desenharAp = function () { desenharApOriginal(); atualizarGuiaAp(); };
+if (ehAp) { montarGuiaAp(); desenharAp(); } else atualizarUI();
+
+// ---------- slide de domínio individual: cada tema abre o treino já filtrado ----------
+palco.addEventListener('click', e => {
+  const b = e.target.closest('[data-treino-tema]'); if (!b) return;
+  e.stopPropagation();
+  if (!BANCA.length) return;
+  treino.tema = b.dataset.treinoTema; montarFila(); treino.on = false;
+  acaoTreino('abrir');
+}, true);
+
+// ---------- links que abrem o sistema ao vivo (demo) sem disparar o clique do palco ----------
+palco.addEventListener('click', e => { if (e.target.closest('a[href]')) e.stopPropagation(); }, true);
+
+// atalhos novos na ajuda
+{
+  const aj = document.querySelector('#ajuda div');
+  if (aj) aj.insertAdjacentHTML('beforeend', `<br><kbd>G</kbd>roteiro de falas e tempos`);
+}
+// ---------- roteiro de falas (tecla G): quem fala o quê e quanto tempo ----------
+function montarRoteiro() {
+  const el = document.createElement('div'); el.id = 'roteiro'; el.className = 'ui';
+  const linhas = []; let ultimo = null;
+  GUIA.forEach((g, i) => {
+    if (!g.seg) return;
+    if (!ultimo || ultimo.quem !== g.quem) { ultimo = { quem: g.quem, de: i, ate: i, seg: 0, inicio: g.inicio }; linhas.push(ultimo); }
+    ultimo.ate = i; ultimo.seg += g.seg;
+  });
+  el.innerHTML = `<div class="rt-caixa"><h4>Roteiro de falas · ${mmssG(TOTAL_PREVISTO)} previstos</h4>
+    <table><thead><tr><th>Começa em</th><th>Quem fala</th><th>Slides</th><th>Assunto</th><th>Tempo</th></tr></thead><tbody>${linhas.map(l =>
+      `<tr data-i="${l.de}"><td>${mmssG(l.inicio)}</td><td><b>${esc(l.quem || '—')}</b></td><td>${l.de + 1}${l.ate > l.de ? '–' + (l.ate + 1) : ''}</td><td>${esc(tituloDe(l.de))}${l.ate > l.de ? ' …' : ''}</td><td>${duracaoG(l.seg)}</td></tr>`).join('')}</tbody></table>
+    <p>Clique numa linha para ir ao slide. <kbd>G</kbd> ou <kbd>Esc</kbd> fecha.</p></div>`;
+  el.addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr) { comando('ir', { i: +tr.dataset.i }); } el.classList.remove('on'); });
+  document.body.append(el);
+}
+montarRoteiro();
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  if ((e.key === 'g' || e.key === 'G') && !(ehAp ? treinoAp : treino.on)) document.getElementById('roteiro').classList.toggle('on');
+  else if (e.key === 'Escape') document.getElementById('roteiro').classList.remove('on');
+});
+
+// o controle do celular mostra "Onde:" e o nome do treino deste deck
+const estadoTreinoOriginal = estadoTreino;
+estadoTreino = () => { const e = estadoTreinoOriginal(); return e ? { ...e, ondeRot: 'Onde:' } : e; };
+
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+/* A sala não é a banca: projetor de sala com luz acesa, gente sentada no fundo e cinco pessoas falando.
+   Por isso, em relação ao TCC: títulos em Space Grotesk (leem melhor de longe que a Cinzel, que fica na capa
+   e nas aberturas), corpo maior, menos textura no fundo, uma cor por bloco e a faixa "onde estamos" no alto. */
+:root, [data-tema="escuro"] { --b1: #7fe0c4; --b2: #8fb8ff; --b3: #c9a8f5; }
+[data-tema="claro"] { --b1: #146a5e; --b2: #2b52a8; --b3: #5b3fb8; }
+section[data-bloco="1"] { --bloco: var(--b1); } section[data-bloco="2"] { --bloco: var(--b2); } section[data-bloco="3"] { --bloco: var(--b3); }
+
+#palco > section:not(.marca), .miniatura > section:not(.marca) { padding: 118px 110px 120px; gap: 36px; font-size: 32px; }
+/* fundo facetado mais apagado: o texto é que tem de aparecer no projetor */
+#palco > section:not(.marca)::after, .miniatura > section:not(.marca)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--fundo-cor); opacity: .55; }
+[data-tema="escuro"] #palco > section:not(.marca)::after, [data-tema="escuro"] .miniatura > section:not(.marca)::after { opacity: .45; }
+section:not(.marca) h2 { font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.1; letter-spacing: -.8px; }
+section:not(.marca) h2 em { color: var(--bloco, var(--ia)); }
+section:not(.marca) .kicker { font-size: 22px; color: var(--bloco, var(--ouro-t)); }
+.kicker::before, section:not(.marca) .kicker::before { background: var(--bloco, var(--ouro)) !important; }
+p { font-size: 32px; }
+.small { font-size: 27px; } .xs { font-size: 24px; }
+.fonte { top: 975px; font-size: 22px; left: 110px; }
+.pg { top: 975px; left: 1650px; }
+h3 { font-size: 34px; }
+.card p, .lado p, .tile p, .bloco p { font-size: 29px; line-height: 1.3; }
+.tile h3 { font-size: 32px; }
+
+/* faixa dos três blocos, no alto de todo slide de conteúdo */
+.blocos { position: absolute; left: 110px; top: 40px; display: flex; gap: 10px; font: 700 19px "Inter", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.blocos span { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 8px; color: var(--muted); background: color-mix(in srgb, var(--surface) 80%, transparent);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); opacity: .7; }
+.blocos span i { font-style: normal; display: grid; place-items: center; width: 30px; height: 30px; color: #fff; background: var(--muted);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+.blocos span[data-b="1"] { --c: var(--b1); } .blocos span[data-b="2"] { --c: var(--b2); } .blocos span[data-b="3"] { --c: var(--b3); }
+.blocos span.feito { opacity: .85; } .blocos span.feito i { background: var(--c); }
+.blocos span.aqui { opacity: 1; color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.blocos span.aqui i { background: var(--c); }
+[data-tema="claro"] .blocos span.aqui i, [data-tema="claro"] .blocos span.feito i { color: #fff; }
+[data-tema="escuro"] .blocos span.aqui i, [data-tema="escuro"] .blocos span.feito i { color: #180f26; }
+
+/* tabela legível de longe */
+.tabela { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 27px; }
+.tabela th { text-align: left; font: 700 19px "Inter", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--bloco, var(--ia)); padding: 0 22px 2px; }
+.tabela td { background: var(--surface); padding: 16px 22px; line-height: 1.25; vertical-align: top; border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+.tabela td:first-child { border-left: 6px solid var(--bloco, var(--ia)); font-weight: 700; color: var(--text); }
+.tabela td:last-child { border-right: 1.5px solid var(--line); }
+.tabela td.mono, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; }
+.tabela td .muted { font-size: .9em; }
+.tabela tr.desvio td:first-child { border-left-color: var(--lim); }
+
+/* painel de código (CLAUDE.md, diff) */
+.codigo { --k: 14px; background: #150d22; color: #efe6fb; font: 500 25px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 28px 34px; white-space: pre-wrap;
+  clip-path: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k));
+  border-left: 8px solid var(--bloco, var(--ia)); }
+.codigo .h { color: #f2cd78; font-weight: 700; } .codigo .c { color: #a497bb; } .codigo .novo { color: #97e4d2; } .codigo .velho { color: #ffae97; text-decoration: line-through; }
+.codigo .mais { color: #97e4d2; } .codigo .menos { color: #ffae97; }
+
+/* passos de fluxo grandes (demo, loop) */
+.fluxo { display: flex; align-items: stretch; gap: 0; }
+.passo { --c: var(--bloco, var(--ia)); flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 0 8px; }
+.passo .num { width: 74px; height: 74px; font-size: 36px; }
+.passo h3 { font-size: 34px; color: var(--c); } .passo p { font-size: 26px; color: var(--muted); line-height: 1.28; }
+.fluxo .seta-g { margin-top: 14px; align-self: flex-start; }
+
+/* checklist da DoD */
+.check { display: flex; align-items: flex-start; gap: 18px; font-size: 29px; line-height: 1.3; }
+.check .v { flex: none; width: 46px; height: 46px; display: grid; place-items: center; color: #fff; background: var(--prof);
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); font-weight: 700; font-size: 26px; }
+.check .v.parcial { background: var(--banco); } .check .v.nao { background: var(--lim); }
+.check small { display: block; font-size: 22px; color: var(--muted); margin-top: 2px; }
+
+/* botões de ação no slide (abrir o sistema, treino) */
+.acao { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; font: 700 26px "Inter", sans-serif; text-decoration: none; cursor: pointer; border: 0;
+  color: #fff; background: var(--bloco, var(--ia)); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+[data-tema="escuro"] .acao { color: #180f26; }
+.acao.sec { color: var(--text); background: color-mix(in srgb, var(--bloco, var(--ia)) 18%, var(--surface)); }
+.acao svg { width: 28px; height: 28px; }
+.acao:hover { filter: brightness(1.08); }
+
+/* temas do domínio individual */
+.tema-d { font: inherit; color: inherit; --c: var(--b3); flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 34px 20px; cursor: pointer; text-align: center; }
+.tema-d .ic { width: 120px; height: 120px; } .tema-d .ic svg { width: 60px; height: 60px; }
+.tema-d h3 { font-size: 36px; } .tema-d p { font-size: 24px; color: var(--muted); }
+
+/* pessoas */
+.pessoa { display: flex; align-items: center; gap: 20px; }
+.pessoa .ini { flex: none; width: 64px; height: 64px; display: grid; place-items: center; font: 700 26px "Space Grotesk", sans-serif; color: #fff; background: var(--c, var(--ia));
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); }
+[data-tema="escuro"] .pessoa .ini { color: #180f26; }
+.pessoa b { font-size: 28px; } .pessoa p { font-size: 23px; color: var(--muted); line-height: 1.25; }
+
+/* aberturas de bloco */
+.marca .bloco-n { font: 700 260px/0.9 "Cinzel", serif; background: linear-gradient(180deg, rgba(255,255,255,.95), color-mix(in srgb, var(--bloco) 40%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-tema="claro"] .marca .bloco-n { background-image: linear-gradient(180deg, #241a3d, color-mix(in srgb, var(--bloco) 70%, transparent)); }
+.marca .bloco-t { font: 700 92px/1.05 "Cinzel", serif; color: #fff4ff; }
+[data-tema="claro"] .marca .bloco-t { color: #1c1230; }
+.marca .bloco-s { font: 500 36px/1.35 "Inter", sans-serif; color: #e7def2; max-width: 1100px; }
+[data-tema="claro"] .marca .bloco-s { color: #2e2445; }
+.marca .bloco-itens { display: flex; gap: 14px; flex-wrap: wrap; max-width: 1150px; }
+.marca .bloco-itens span { font: 600 24px "Inter", sans-serif; padding: 8px 22px; color: #fff4ff; background: rgba(255,255,255,.1);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+[data-tema="claro"] .marca .bloco-itens span { color: #241a3d; background: rgba(91,63,184,.12); }
+
+/* guias do modo apresentador */
+#ap-guia { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+#ap-guia > div { background: #1d1430; border: 1px solid #3a2c5c; border-radius: 12px; padding: 10px 14px; }
+#ap-guia b { font: 700 24px "Space Grotesk", sans-serif; color: #f4effc; white-space: nowrap; }
+#ap-guia .g-quem b { color: #f2cd78; }
+#g-ritmo.ok { color: #97e4d2; } #g-ritmo.atento { color: #f2cd78; } #g-ritmo.atrasado { color: #ffae97; }
+#ap-guia .g-prox { grid-column: 1 / 4; font: 600 16px Inter, sans-serif; color: #c9c0d6; padding: 8px 14px; }
+#ap-guia .g-prox.passa { color: #180f26; background: #f2cd78; border-color: #f2cd78; }
+/* roteiro de falas (tecla G) */
+#roteiro { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0,0,0,.5); z-index: 42; }
+#roteiro.on { display: grid; }
+#roteiro .rt-caixa { background: var(--ui-bg); color: var(--ui-fg); border: 1px solid var(--ui-line); border-radius: 18px; padding: 24px 30px; width: min(1100px, 94vw); max-height: 90vh; overflow: auto; font: 16px/1.5 Inter, sans-serif; }
+#roteiro h4 { font: 700 22px "Space Grotesk", sans-serif; margin-bottom: 12px; }
+#roteiro table { width: 100%; border-collapse: collapse; }
+#roteiro th { text-align: left; font: 700 12px Inter, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; opacity: .7; padding: 6px 8px; }
+#roteiro td { padding: 8px; border-top: 1px solid var(--ui-line); }
+#roteiro tr[data-i] { cursor: pointer; } #roteiro tr[data-i]:hover td { background: color-mix(in srgb, #8a6be0 14%, transparent); }
+#roteiro p { margin-top: 12px; opacity: .75; }
+#ap-notas { white-space: pre-wrap; }
+#notas { white-space: pre-wrap; }
+
+/* corpo centrado na altura: sobra menos vazio embaixo no projetor */
+#palco > section[data-bloco]:not(.marca), .miniatura > section[data-bloco]:not(.marca) { justify-content: center; }
+#palco > section.topo[data-bloco]:not(.marca), .miniatura > section.topo[data-bloco]:not(.marca) { justify-content: flex-start; }
+.passo .num { --c: var(--bloco, var(--ia)); }
+.passo[style*="--c"] .num { --c: inherit; }
+.no-d h3 { font-size: 30px; } .no-d p { font-size: 23px; }
