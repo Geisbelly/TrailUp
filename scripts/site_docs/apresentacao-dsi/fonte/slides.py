@@ -155,9 +155,9 @@ slide("tour-aluno", f'''{head("1 · Produto · Tour gravado", "App do aluno, <em
 def tela(arq, leg, w, h):
     return f'<figure class="tela"><img src="{B}/{arq}" alt="{leg}" style="width:{w}px; height:{h}px;"><figcaption>{leg}</figcaption></figure>'
 slide("telas", f'''{head("1 · Produto · Telas", "O que cada um <em>vê na tela</em>")}
-<div class="row telas" style="gap:34px; align-items:flex-start; justify-content:center;">
+<div class="row telas" style="gap:34px; align-items:center; justify-content:center;">
   <div class="col" style="gap:18px;">{tela("print-console-perfis.jpg", "Console: o material de cada perfil e o estado de cada formato", 540, 304)}{tela("print-console-aprovacao.jpg", "Console: aprovar, recusar ou tirar do ar", 540, 304)}</div>
-  <div class="row" style="gap:18px; align-items:flex-start;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Apresentação do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
+  <div class="row" style="gap:18px; align-items:center;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Apresentação do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
 </div>''',
       "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, apresentação do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
       bloco="1", quem=FALA["demo"], seg=30, classe="topo")
