@@ -8,12 +8,13 @@ F = {
         ("Luís Fernando Borges Lima", "LF", "Frentes C e D · modelos e RAG · 26 commits", "var(--lim)"),
     ],
     # sugestão de quem fala cada parte (pela área de cada um no git); o grupo ajusta
-    "falas": {"abertura": "Geisbelly", "produto": "Geisbelly e Rafael", "demo": "JP e Rafael", "produto2": "Geisbelly e Rafael",
-              "processo": "JP", "processo2": "Rafael", "ia": "Luís"},
+    "falas": {"abertura": "Geisbelly", "produto": "Geisbelly", "demo": "Rafael", "arquitetura": "Luís",
+              "limites": "Rafael", "processo": "JP", "spec": "Luís", "processo2": "Rafael", "ia": "Luís",
+              "bloco1": "Geisbelly, Rafael e Luís", "bloco2": "JP, Luís e Rafael", "bloco3": "Luís"},
 
     "demo_onde": "Ambiente publicado: console em trailup.vercel.app e app 1.0.11. Turma e aluno de teste preparados antes; plano B em vídeo",
     "demo_erro": "API fora do ar: o console lê direto do Supabase e mostra o último resumo. Sem cota de áudio: a parte falha com motivo e a nova tentativa refaz só ela",
-    "demo_roteiro": "JP no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Rafael no app: o aluno abre o tópico e vê o material no formato do perfil dele.",
+    "demo_roteiro": "Rafael no console: salvar um conteúdo no editor de trilha (o banco já enfileira), mostrar a fila e a aba Aprovação, aprovar. Depois, no app: o aluno abre o tópico e vê o material no formato do perfil dele.",
     "demo_erro_nota": "se der, mostrar a aba Turma carregando mesmo com a API parada (ela lê classe_perfil_summary direto). Sem rede no celular, a telemetria grava direto no Supabase com via='direta' e o motivo do desvio.",
 
     "rastreabilidade": [

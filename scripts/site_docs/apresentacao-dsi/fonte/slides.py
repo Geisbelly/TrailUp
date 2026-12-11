@@ -75,9 +75,9 @@ slide("capa", f'''<img class="fundo" src="{A}/cenas/journey-dawn.webp" alt=""><d
 
 slide("roteiro", f'''{head("Roteiro", "Produto, processo e uso de IA")}
 <div class="row" style="gap:30px; align-items:stretch;">
-  <div class="lado" style="--c:var(--b1); flex:1;"><p class="tit">{ic("prof", "", "s")}1 · Produto</p><p><b>O que foi construído</b></p><p class="muted">Problema e valor · demo ao vivo · spec → funcionalidade · arquitetura · qualidade e limites</p><p class="cor" style="--c:var(--b1); font-weight:700;">{FALA["produto"]}</p></div>
-  <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit">{ic("git", "", "s")}2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">{FALA["processo"]}</p></div>
-  <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit">{ic("ia", "", "s")}3 · Uso de IA</p><p><b>O que a IA fez e o que não fez</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">{FALA["ia"]}</p></div>
+  <div class="lado" style="--c:var(--b1); flex:1;"><p class="tit">{ic("prof", "", "s")}1 · Produto</p><p><b>O que foi construído</b></p><p class="muted">Problema e valor · demo ao vivo · spec → funcionalidade · arquitetura · qualidade e limites</p><p class="cor" style="--c:var(--b1); font-weight:700;">{FALA["bloco1"]}</p></div>
+  <div class="lado" style="--c:var(--b2); flex:1;"><p class="tit">{ic("git", "", "s")}2 · Processo</p><p><b>Como foi construído</b></p><p class="muted">Sprints · spec antes do código · CLAUDE.md e loop com IA · Definição de Pronto · evidências</p><p class="cor" style="--c:var(--b2); font-weight:700;">{FALA["bloco2"]}</p></div>
+  <div class="lado" style="--c:var(--b3); flex:1;"><p class="tit">{ic("ia", "", "s")}3 · Uso de IA</p><p><b>O que a IA fez e o que não fez</b></p><p class="muted">Onde usamos e onde não · como verificamos · riscos · domínio individual</p><p class="cor" style="--c:var(--b3); font-weight:700;">{FALA["bloco3"]}</p></div>
 </div>''',
       "Os três blocos que o professor pediu, na ordem. Dizer quem conduz cada um. A faixa no alto de cada slide mostra em que bloco estamos.",
       quem=FALA["abertura"], seg=30)
@@ -160,14 +160,14 @@ slide("telas", f'''{head("1 · Produto · Telas", "O que cada um <em>vê na tela
   <div class="row" style="gap:18px; align-items:center;">{tela("print-aluno-trilha.jpg", "Trilha", 196, 425)}{tela("print-aluno-texto.jpg", "Apresentação do perfil", 196, 425)}{tela("print-aluno-audio.jpg", "Áudio do Guardião", 196, 425)}{tela("print-aluno-atividade.jpg", "Atividade", 196, 425)}</div>
 </div>''',
       "Para quem perdeu algum detalhe no vídeo, as telas paradas. À esquerda, o console: o comparativo dos perfis e a aprovação. À direita, o app da aluna: trilha, apresentação do perfil, áudio narrado e atividade. Todas do ambiente de testes, com conta de demonstração.",
-      bloco="1", quem=FALA["demo"], seg=30, classe="topo")
+      bloco="1", quem=FALA["arquitetura"], seg=30, classe="topo")
 
 linhas = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="mono">{c}</td></tr>' for a, b, c in F["rastreabilidade"])
 slide("rastreabilidade", f'''{head("1 · Produto", "Cada funcionalidade <em>volta a uma spec</em>")}
 <table class="tabela"><thead><tr><th>Funcionalidade demonstrada</th><th>Spec de origem</th><th>Evidência</th></tr></thead><tbody>{linhas}</tbody></table>
 <div class="bloco c-lim">{ic("proibido", "c-lim", "s")}<div><p class="rot">Fora do escopo, e por quê (registrado, não só falado)</p><p>{F["fora_escopo"]}</p></div></div>''',
       f"Para cada coisa mostrada na demo, de onde ela veio. As specs ficam em docs/superpowers/specs/ e cada uma tem PR e teste. {F['rastreabilidade_nota']}",
-      bloco="1", quem=FALA["produto2"], seg=60)
+      bloco="1", quem=FALA["arquitetura"], seg=60)
 
 slide("arquitetura", f'''{head("1 · Produto", "A API cuida só da IA; o resto é <em>banco</em>")}
 <div class="diag">
@@ -184,7 +184,7 @@ slide("arquitetura", f'''{head("1 · Produto", "A API cuida só da IA; o resto �
   <div class="row" style="position:absolute; left:110px; top:905px; gap:16px;"><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg>CI: GitHub Actions a cada PR</span><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>MCP e skills: {F["mcp_curto"]}</span></div>
 </div>''',
       f"A regra que organiza tudo: a API é só para IA (LangGraph, RAG, geração, decisão). Todo o resto, inclusive fila, agendamento e entrega, é banco: o app e o console falam direto com o Supabase, autorizados por RLS. Dois motivos: a API pode cair, o banco não; e é um salto a menos. A API pega a fila, decide, e o microservice gera a mídia; o arquivo vai ao R2. O LLM é o Gemini (free tier) e o RAG para a busca nos documentos. {F['mcp_nota']} Hospedagem: console no Vercel, API e microservice no Dokploy, banco no Supabase; CI no GitHub Actions.",
-      bloco="1", quem=FALA["produto2"], seg=90, classe="topo")
+      bloco="1", quem=FALA["arquitetura"], seg=90, classe="topo")
 
 slide("qualidade", f'''{head("1 · Produto", "Testes, CI e proteção de dados")}
 <div class="row" style="gap:24px; align-items:stretch;">
@@ -194,13 +194,13 @@ slide("qualidade", f'''{head("1 · Produto", "Testes, CI e proteção de dados")
   <div class="tile c-banco" style="flex:1;">{ic("cadeado", "c-banco", "s")}<h3>Dados pessoais</h3><p>Telemetria só com termo aceito · IA só para maiores · prazos de retenção · exclusão a pedido, com cópia anônima só para quem consentiu pesquisa</p></div>
 </div>''',
       f"Testes: {F['testes_nota']} CI: {F['ci_nota']} Segurança: anon e authenticated têm GRANT nas tabelas, então a RLS é a única barreira, e conferimos com o papel de verdade, não lendo a policy. Segredos nunca no repositório. Dados pessoais: LGPD com base no consentimento; o termo do aluno tem versão; menor precisa do responsável; o Guia não guarda o texto do aluno, só a classificação mascarada.",
-      bloco="1", quem=FALA["produto2"], seg=60)
+      bloco="1", quem=FALA["arquitetura"], seg=60)
 
 lim = "".join(f'<tr class="{"desvio" if i < 2 else ""}"><td>{a}</td><td>{b}</td></tr>' for i, (a, b) in enumerate(F["limitacoes"]))
 slide("limitacoes", f'''{head("1 · Produto", "O que <em>ainda não está bom</em>")}
 <table class="tabela"><thead><tr><th>Limitação</th><th>O que faremos</th></tr></thead><tbody>{lim}</tbody></table>''',
       f"{F['limitacoes_nota']}",
-      bloco="1", quem=FALA["produto2"], seg=60)
+      bloco="1", quem=FALA["limites"], seg=60)
 
 # ================= 2 · PROCESSO =================
 abertura("b2", 2, "Processo", "Como foi construído", ["Sprints", "Spec antes do código", "CLAUDE.md", "Loop com IA", "Definição de Pronto", "Evidências"], FALA["processo"], "journey-lanterns.webp")
@@ -226,7 +226,7 @@ slide("spec", f'''{head("2 · Processo", "A spec vem <em>antes</em> do código, 
   </div>
 </div>''',
       f"{F['spec_nota']}",
-      bloco="2", quem=FALA["processo"], seg=60)
+      bloco="2", quem=FALA["spec"], seg=60)
 
 slide("agents", f'''{head("2 · Processo", "O CLAUDE.md é o <em>AGENTS.md</em> do projeto")}
 <div class="row" style="gap:34px; align-items:stretch;">
@@ -244,7 +244,7 @@ slide("agents", f'''{head("2 · Processo", "O CLAUDE.md é o <em>AGENTS.md</em> 
   </div>
 </div>''',
       f"O arquivo de contexto que todo agente lê antes de mexer no código (Claude Code lê o CLAUDE.md; é o equivalente do AGENTS.md). {F['agents_nota']}",
-      bloco="2", quem=FALA["processo2"], seg=60)
+      bloco="2", quem=FALA["spec"], seg=60)
 
 lp = F["loop"]
 slide("loop", f'''{head("2 · Processo", f"Quando a IA errou: <em>{lp['titulo']}</em>")}
