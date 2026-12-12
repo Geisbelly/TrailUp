@@ -153,14 +153,24 @@ export function resultadoParaMim(d: DesafioDaArena): "vitoria" | "derrota" | "em
   return null;
 }
 
+/**
+ * Visto por quem está olhando, como o placar da partida: o meu lado primeiro e eu à frente dele.
+ * `guilda_nome` é a guilda da equipe 1 e `guilda_rival_nome` a da equipe 2.
+ */
 export function tituloDoDesafio(d: DesafioDaArena, meuId: string | null): string {
-  if (d.formato === "guilda") return `${d.guildaNome ?? "Guilda"} x ${d.rivalNome ?? "Guilda"}`;
+  const minha = d.minhaEquipe === 2 ? 2 : 1;
+  const outra = minha === 1 ? 2 : 1;
+  if (d.formato === "guilda") {
+    const guilda = (equipe: number) => (equipe === 1 ? d.guildaNome : d.rivalNome) ?? "Guilda";
+    return `${guilda(minha)} x ${guilda(outra)}`;
+  }
   const nomes = (equipe: number) =>
     d.participantes
       .filter((p) => p.equipe === equipe)
+      .sort((a, b) => Number(b.alunoId === meuId) - Number(a.alunoId === meuId))
       .map((p) => (p.alunoId === meuId ? "Você" : p.nome))
       .join(" e ") || "?";
-  return `${nomes(1)} x ${nomes(2)}`;
+  return `${nomes(minha)} x ${nomes(outra)}`;
 }
 
 /** Quem ainda não respondeu ao convite — é o que segura a partida aberta. */

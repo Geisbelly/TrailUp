@@ -19,6 +19,8 @@ import {
   type FormatoDaArena,
   type ModoDaArena,
 } from "@/services/social/arenaModel";
+import { ordemDaEspera } from "@/services/social/partidaModel";
+import { corDoRival } from "@/components/arena/cores";
 import { carregarArena, responderConviteDaArena } from "@/services/social/guildService";
 import { avisarFalha } from "@/services/saude/medicao";
 
@@ -178,15 +180,20 @@ export function ArenaSection({ classeId, meuId, people, accent, profile, dueloCo
           const corDoResultado = resultado === "vitoria" ? "#62db9b" : resultado === "derrota" ? "#ff9c9c" : palette.border;
           const destaque = situacao === "convite" || situacao === "jogar";
           return (
-            <Pressable key={d.id} disabled={situacao === "fora" || situacao === "convite"} onPress={() => abrirPartida(d.id)} accessibilityRole="button"
-              accessibilityLabel={`${tituloDoDesafio(d, meuId)}. ${situacao === "encerrado" ? "Ver o resultado" : situacao === "jogar" ? "Jogar" : situacao === "aguardando" ? "Ver a partida" : ""}`}
+            // O cartão é uma View, e só a parte de cima abre a partida: os botões de aceitar, recusar e
+            // jogar não podem ficar dentro de outro botão. Na web isso vira <button> dentro de <button>,
+            // e com o de fora desligado (convite) o clique de Aceitar não chegava a lugar nenhum.
+            <View key={d.id}
               style={[s.caixa, s.partida, { backgroundColor: palette.surface, borderColor: destaque ? accent : palette.border, borderLeftColor: situacao === "encerrado" ? corDoResultado : destaque ? accent : palette.border }]}>
+              <Pressable disabled={situacao === "fora" || situacao === "convite"} onPress={() => abrirPartida(d.id)} accessibilityRole="button"
+                accessibilityLabel={`${tituloDoDesafio(d, meuId)}. ${situacao === "encerrado" ? "Ver o resultado" : situacao === "jogar" ? "Jogar" : situacao === "aguardando" ? "Ver a partida" : ""}`}
+                style={s.partidaCabeca}>
               <View style={s.partidaTopo}>
                 <View style={s.rostos}>
-                  {d.participantes.slice(0, 4).map((p, i) => {
+                  {ordemDaEspera(d, meuId).slice(0, 4).map((p, i) => {
                     const pessoa = rosto(p.alunoId);
                     return (
-                      <View key={p.alunoId} style={[s.rosto, { marginLeft: i ? -8 : 0, borderColor: p.equipe === (d.minhaEquipe ?? 1) ? accent : "#ff7a6b" }]}>
+                      <View key={p.alunoId} style={[s.rosto, { marginLeft: i ? -8 : 0, borderColor: p.equipe === (d.minhaEquipe ?? 1) ? accent : corDoRival(accent) }]}>
                         <FramedProfileImage profile={normalizeBrainHexProfile(p.alunoId === meuId ? profile : pessoa?.perfilAtivo)} source={pessoa?.fotoUrl ? { uri: pessoa.fotoUrl } : undefined} size={26} />
                       </View>
                     );
@@ -198,6 +205,7 @@ export function ArenaSection({ classeId, meuId, people, accent, profile, dueloCo
               <Text style={[s.rotulo, { color: palette.textMuted }]}>
                 {FORMATOS.find((f) => f.key === d.formato)?.label ?? d.formato} · {MODOS.find((m) => m.key === d.modo)?.label ?? d.modo} · {d.minhasRespostas}/{d.questoes}
               </Text>
+              </Pressable>
               {situacao === "convite" ? (
                 <View style={s.linha}>
                   {chip(false, ocupado === d.id ? "..." : "Aceitar", () => void convite(d, true), "aceitar")}
@@ -219,7 +227,7 @@ export function ArenaSection({ classeId, meuId, people, accent, profile, dueloCo
               ) : (
                 <Text style={[s.dica, { color: palette.textMuted }]}>Você recusou este desafio.</Text>
               )}
-            </Pressable>
+            </View>
           );
         })
       )}
@@ -245,6 +253,7 @@ const s = StyleSheet.create({
   aviso: { fontSize: 13, textAlign: "center" },
   resultado: { fontFamily: FontFamily.inikaBold, fontSize: 14 },
   partida: { borderLeftWidth: 4 },
+  partidaCabeca: { gap: 8 },
   partidaTopo: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   rostos: { flexDirection: "row" },
   rosto: { borderWidth: 1.5, borderRadius: 999, padding: 1 },

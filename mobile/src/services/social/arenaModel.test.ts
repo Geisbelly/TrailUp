@@ -84,6 +84,20 @@ describe("arenaModel", () => {
     assert.equal(tituloDoDesafio({ ...d, formato: "guilda", guildaNome: "Lobos", rivalNome: "Corujas" }, ANA), "Lobos x Corujas");
   });
 
+  it("título: o meu lado vem primeiro, comigo à frente, mesmo na equipe 2", () => {
+    const [d] = normalizeArena([linha({
+      formato: "dupla",
+      minha_equipe: 2,
+      participantes: [
+        { aluno_id: ANA, nome: "Ana", equipe: 1, estado: "aceito", acertos: 0, respondidas: 0 },
+        { aluno_id: CAIO, nome: "Caio", equipe: 2, estado: "aceito", acertos: 0, respondidas: 0 },
+        { aluno_id: BIA, nome: "Bia", equipe: 2, estado: "convidado", acertos: 0, respondidas: 0 },
+      ],
+    })]);
+    assert.equal(tituloDoDesafio(d, BIA), "Você e Caio x Ana");
+    assert.equal(tituloDoDesafio({ ...d, formato: "guilda", guildaNome: "Lobos", rivalNome: "Corujas" }, BIA), "Corujas x Lobos");
+  });
+
   it("pendentes são os convidados que ainda não responderam", () => {
     const [d] = normalizeArena([linha()]);
     assert.deepEqual(pendentes(d).map((p) => p.alunoId), [BIA]);
