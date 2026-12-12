@@ -492,6 +492,7 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
 }) {
   const resultado = resultadoParaMim(resumo) ?? "empate";
   const faixa = FAIXA_DO_RESULTADO[resultado];
+  const pedeRevanche = resultado === "derrota" || resultado === "empate";
   const cor = resultado === "vitoria" ? palette.accent : resultado === "derrota" ? corDoRival(palette.accent) : palette.textMuted;
   const banner = useRef(new Animated.Value(reduzido ? 1 : 0)).current;
   const heroi = useEntrada(reduzido, 250);
@@ -549,13 +550,18 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
           </View>
         )) : null}
 
+        {/* Revanche é de quem perdeu ou empatou. Quem venceu, e quem ficou sem adversário, só volta
+            à Arena: lá pode começar outra partida se quiser. */}
         <View style={s.acoes}>
-          <Pressable onPress={revanche} accessibilityRole="button" style={[s.principal, { backgroundColor: palette.accent }]}>
-            <MaterialCommunityIcons name="sword-cross" size={20} color={palette.background} />
-            <Text style={[s.principalTexto, { color: palette.background }]}>Revanche</Text>
-          </Pressable>
-          <Pressable onPress={() => router.back()} accessibilityRole="button" style={[s.secundario, { borderColor: palette.accent, flex: 1 }]}>
-            <Text style={[s.secundarioTexto, { color: palette.accent }]}>Voltar à Arena</Text>
+          {pedeRevanche ? (
+            <Pressable onPress={revanche} accessibilityRole="button" style={[s.principal, { backgroundColor: palette.accent }]}>
+              <MaterialCommunityIcons name="sword-cross" size={20} color={palette.background} />
+              <Text style={[s.principalTexto, { color: palette.background }]}>Revanche</Text>
+            </Pressable>
+          ) : null}
+          <Pressable onPress={() => router.back()} accessibilityRole="button"
+            style={pedeRevanche ? [s.secundario, { borderColor: palette.accent, flex: 1 }] : [s.principal, { backgroundColor: palette.accent }]}>
+            <Text style={pedeRevanche ? [s.secundarioTexto, { color: palette.accent }] : [s.principalTexto, { color: palette.background }]}>Voltar à Arena</Text>
           </Pressable>
         </View>
       </Animated.View>
