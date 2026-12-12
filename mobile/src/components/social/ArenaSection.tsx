@@ -1,12 +1,12 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { EsqueletoBloco, EsqueletoGrupo, EsqueletoRepetir } from "@/components/carregamento/Esqueleto";
-import { ArenaLobby, type InicioDoLobby } from "@/components/social/ArenaLobby";
-import { DesafioModal } from "@/components/social/DesafioModal";
+import { FramedProfileImage } from "@/components/FramedProfileImage";
+import { normalizeBrainHexProfile } from "@/constants/brainHexProfiles";
 import { FontFamily } from "@/styles/GlobalStyle";
 import { getProfileShellPalette } from "@/utils/profileShellTheme";
-import type { Guild } from "@/services/social/guildModel";
 import type { SocialPerson } from "@/services/social/socialModel";
 import {
   mensagemDaArena,
@@ -26,7 +26,6 @@ type Props = {
   classeId: number;
   meuId: string | null;
   people: SocialPerson[];
-  guilds: Guild[];
   accent: string;
   profile?: string | null;
   /**
@@ -58,24 +57,23 @@ const RESULTADO: Record<string, string> = {
 };
 
 /**
- * A arena (20261021_19): desafio ranqueado com adversário, que vale Elo. "Entrar na arena" abre o
- * lobby (`ArenaLobby`: modo, adversário escolhido ou sorteado, começar); aqui ficam as partidas,
- * o aceite ou recusa do convite e a partida no `DesafioModal`, que responde por `arena_responder`
- * quando o desafio tem equipe 2.
+ * A arena (20261021_19): desafio ranqueado com adversário, que vale Elo. "Entrar na arena" leva
+ * ao lobby, em tela própria (`/arena`: confronto, modo, adversário escolhido ou sorteado,
+ * começar); aqui ficam as partidas e o aceite ou recusa do convite. Jogar, esperar e ver o
+ * resultado é na tela da partida (`/arena/<id>`). Ao voltar de lá, a lista é lida de novo.
  */
-export function ArenaSection({ classeId, meuId, people, guilds, accent, profile, dueloCom, abrirLobby, semEntrada = false }: Props) {
+export function ArenaSection({ classeId, meuId, people, accent, profile, dueloCom, abrirLobby, semEntrada = false }: Props) {
   const palette = getProfileShellPalette(profile);
   const [lista, setLista] = useState<DesafioDaArena[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [ocupado, setOcupado] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
-  const [lobby, setLobby] = useState<{ inicio: InicioDoLobby } | null>(null);
-  const [jogando, setJogando] = useState<string | null>(null);
-
-  const colegas = useMemo(
-    () => people.filter((p) => p.status !== "blocked" && p.alunoId !== meuId),
-    [people, meuId],
+  const rosto = (alunoId: string) => people.find((p) => p.alunoId === alunoId) ?? null;
+  const irAoLobby = useCallback(
+    (params: Record<string, string> = {}) => router.push({ pathname: "/arena", params: { classe: String(classeId), ...params } }),
+    [classeId],
   );
+  const abrirPartida = (id: string) => router.push({ pathname: "/arena/[id]", params: { id, classe: String(classeId) } });
   const recarregar = useCallback(async () => {
     if (classeId <= 0) return;
     setCarregando(true);
@@ -89,21 +87,30 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
     }
   }, [classeId]);
 
-  useEffect(() => {
-    void recarregar();
-  }, [recarregar]);
+  // Ao montar e a cada volta da tela da partida ou do lobby: lá a partida andou.
+  useFocusEffect(
+    useCallback(() => {
+      void recarregar();
+    }, [recarregar]),
+  );
 
+  // Os dois pedidos de fora abrem o lobby uma vez por pedido. O valor do primeiro render não conta:
+  // ao remontar a seção (trocar de aba no celular), o pedido antigo não pode abrir o lobby de novo.
+  const dueloVisto = useRef(dueloCom?.chave ?? null);
   useEffect(() => {
-    if (!dueloCom) return;
+    if (!dueloCom || dueloCom.chave === dueloVisto.current) return;
+    dueloVisto.current = dueloCom.chave;
     setAviso(null);
-    setLobby({ inicio: { formato: "solo", adversarios: [dueloCom.alunoId] } });
-  }, [dueloCom]);
+    irAoLobby({ formato: "solo", adversario: dueloCom.alunoId });
+  }, [dueloCom, irAoLobby]);
 
+  const lobbyVisto = useRef(abrirLobby ?? 0);
   useEffect(() => {
-    if (!abrirLobby) return;
+    if (!abrirLobby || abrirLobby === lobbyVisto.current) return;
+    lobbyVisto.current = abrirLobby;
     setAviso(null);
-    setLobby({ inicio: null });
-  }, [abrirLobby]);
+    irAoLobby();
+  }, [abrirLobby, irAoLobby]);
 
   async function convite(d: DesafioDaArena, aceitar: boolean) {
     setOcupado(d.id);
@@ -113,7 +120,7 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
       // Recusa fecha na hora quando não sobra adversário (sem Elo para ninguém).
       if (!aceitar) setAviso(r.encerrou ? "Desafio recusado e encerrado." : "Desafio recusado.");
       await recarregar();
-      if (aceitar) setJogando(d.id);
+      if (aceitar) abrirPartida(d.id);
     } catch (error) {
       avisarFalha("arena/convite", "[Arena] Falha ao responder o convite:", error);
       setAviso(mensagemDaArena(error));
@@ -136,7 +143,7 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
 
   return (
     <View style={s.raiz}>
-      {semEntrada ? null : <Pressable onPress={() => { setAviso(null); setLobby({ inicio: null }); }} accessibilityRole="button" accessibilityLabel="Entrar na arena. Vale Elo."
+      {semEntrada ? null : <Pressable onPress={() => { setAviso(null); irAoLobby(); }} accessibilityRole="button" accessibilityLabel="Entrar na arena. Vale Elo."
         style={[s.caixa, s.entrar, { backgroundColor: palette.surface, borderColor: accent }]}>
         <View style={[s.entrarIcone, { backgroundColor: accent }]}>
           <MaterialCommunityIcons name="sword-cross" size={24} color={palette.background} />
@@ -168,8 +175,25 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
           const situacao = situacaoNaArena(d);
           const resultado = resultadoParaMim(d);
           const esperando = pendentes(d);
+          const corDoResultado = resultado === "vitoria" ? "#62db9b" : resultado === "derrota" ? "#ff9c9c" : palette.border;
+          const destaque = situacao === "convite" || situacao === "jogar";
           return (
-            <View key={d.id} style={[s.caixa, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+            <Pressable key={d.id} disabled={situacao === "fora" || situacao === "convite"} onPress={() => abrirPartida(d.id)} accessibilityRole="button"
+              accessibilityLabel={`${tituloDoDesafio(d, meuId)}. ${situacao === "encerrado" ? "Ver o resultado" : situacao === "jogar" ? "Jogar" : situacao === "aguardando" ? "Ver a partida" : ""}`}
+              style={[s.caixa, s.partida, { backgroundColor: palette.surface, borderColor: destaque ? accent : palette.border, borderLeftColor: situacao === "encerrado" ? corDoResultado : destaque ? accent : palette.border }]}>
+              <View style={s.partidaTopo}>
+                <View style={s.rostos}>
+                  {d.participantes.slice(0, 4).map((p, i) => {
+                    const pessoa = rosto(p.alunoId);
+                    return (
+                      <View key={p.alunoId} style={[s.rosto, { marginLeft: i ? -8 : 0, borderColor: p.equipe === (d.minhaEquipe ?? 1) ? accent : "#ff7a6b" }]}>
+                        <FramedProfileImage profile={normalizeBrainHexProfile(p.alunoId === meuId ? profile : pessoa?.perfilAtivo)} source={pessoa?.fotoUrl ? { uri: pessoa.fotoUrl } : undefined} size={26} />
+                      </View>
+                    );
+                  })}
+                </View>
+                <MaterialCommunityIcons name="chevron-right" size={20} color={situacao === "fora" || situacao === "convite" ? "transparent" : palette.textMuted} />
+              </View>
               <Text style={[s.titulo, { color: palette.text }]}>{tituloDoDesafio(d, meuId)}</Text>
               <Text style={[s.rotulo, { color: palette.textMuted }]}>
                 {FORMATOS.find((f) => f.key === d.formato)?.label ?? d.formato} · {MODOS.find((m) => m.key === d.modo)?.label ?? d.modo} · {d.minhasRespostas}/{d.questoes}
@@ -180,7 +204,7 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
                   {chip(false, "Recusar", () => void convite(d, false), "recusar")}
                 </View>
               ) : situacao === "jogar" ? (
-                <View style={s.linha}>{chip(true, "Jogar", () => setJogando(d.id), "jogar")}</View>
+                <View style={s.linha}>{chip(true, "Jogar", () => abrirPartida(d.id), "jogar")}</View>
               ) : situacao === "aguardando" ? (
                 <Text style={[s.dica, { color: palette.textMuted }]}>
                   {esperando.length
@@ -195,37 +219,11 @@ export function ArenaSection({ classeId, meuId, people, guilds, accent, profile,
               ) : (
                 <Text style={[s.dica, { color: palette.textMuted }]}>Você recusou este desafio.</Text>
               )}
-            </View>
+            </Pressable>
           );
         })
       )}
 
-      <ArenaLobby
-        visible={lobby !== null}
-        inicio={lobby?.inicio ?? null}
-        classeId={classeId}
-        meuId={meuId}
-        colegas={colegas}
-        guilds={guilds}
-        palette={palette}
-        onClose={() => setLobby(null)}
-        onCriado={(texto) => {
-          setAviso(texto);
-          void recarregar();
-        }}
-      />
-
-      <DesafioModal
-        visible={jogando !== null}
-        desafioId={jogando}
-        accent={accent}
-        profile={profile}
-        onClose={() => {
-          setJogando(null);
-          void recarregar();
-        }}
-        onEncerrou={() => void recarregar()}
-      />
     </View>
   );
 }
@@ -246,4 +244,8 @@ const s = StyleSheet.create({
   dica: { fontSize: 12 },
   aviso: { fontSize: 13, textAlign: "center" },
   resultado: { fontFamily: FontFamily.inikaBold, fontSize: 14 },
+  partida: { borderLeftWidth: 4 },
+  partidaTopo: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  rostos: { flexDirection: "row" },
+  rosto: { borderWidth: 1.5, borderRadius: 999, padding: 1 },
 });

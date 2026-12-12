@@ -7,6 +7,7 @@ describe("estaNaAreaLogada", () => {
   it("as abas e a tela da missão-desafio (pilha raiz) são da área logada", () => {
     assert.equal(estaNaAreaLogada("(tabs)"), true);
     assert.equal(estaNaAreaLogada("desafio"), true);
+    assert.equal(estaNaAreaLogada("arena"), true);
   });
 
   it("login e rota desconhecida não são", () => {

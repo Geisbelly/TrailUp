@@ -6,6 +6,9 @@
  * `fn_desafio_encerrar` → `fn_elo_aplicar`). A tela só mostra o estado e oferece a próxima ação.
  */
 
+/** Questões de cada partida da Arena (o lobby e o duelo do evento mandam este número). */
+export const QUANTIDADE_DA_ARENA = 5;
+
 export type FormatoDaArena = "solo" | "dupla" | "guilda";
 export type ModoDaArena = "precisao" | "velocidade" | "todos";
 

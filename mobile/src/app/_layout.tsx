@@ -185,6 +185,10 @@ export default function RootLayout() {
                     Social abrem a mesma tela, e dentro da Social o push passava por cima do
                     cadeado da aba. A âncora "(tabs)" deixa as abas embaixo num link direto. */}
                 <Stack.Screen name="desafio/[id]" options={{ headerShown: true, title: "Missão", headerBackTitle: "Voltar" }} />
+                {/* A Arena também mora aqui, em tela cheia e sem cabeçalho: o lobby e a partida são
+                    telas de jogo, com o cenário do perfil e o próprio botão de voltar. */}
+                <Stack.Screen name="arena/index" options={{ animation: "fade_from_bottom" }} />
+                <Stack.Screen name="arena/[id]" options={{ animation: "fade" }} />
               </Stack>
               <TelemetryConsentGate />
               {/* Por ultimo: a versao minima (#195) fica por cima de tudo, ate do consentimento. */}

@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { QUANTIDADE_DA_ARENA } from "@/components/social/ArenaLobby";
 import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellPalette";
 import { duelarNoEvento, sugerirAdversariosNoEvento } from "@/services/eventos/eventosDaTurma";
 import type { EventoDaTurma, SugeridoNoEvento } from "@/services/eventos/eventoModel";
-import { mensagemDaArena, type ModoDaArena } from "@/services/social/arenaModel";
+import { mensagemDaArena, QUANTIDADE_DA_ARENA, type ModoDaArena } from "@/services/social/arenaModel";
 
 const MODOS: { key: ModoDaArena; label: string }[] = [
   { key: "precisao", label: "Precisão" },
