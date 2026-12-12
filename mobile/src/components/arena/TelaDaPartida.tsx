@@ -9,7 +9,7 @@ import { FontFamily } from "@/styles/GlobalStyle";
 import { mensagemDaArena, resultadoParaMim, type DesafioDaArena, type MeuElo } from "@/services/social/arenaModel";
 import { proximaQuestao, respostaFoiCompetitiva, type DesafioEmJogo, type QuestaoDoDesafio } from "@/services/social/desafioModel";
 import { carregarArena, carregarDesafio, responderDesafio } from "@/services/social/guildService";
-import { faseDaPartida, ladosDoPlacar, rotuloDoModo, ROTULO_DO_FORMATO, situacaoDoParticipante, type LadoDoPlacar } from "@/services/social/partidaModel";
+import { faseDaPartida, ladosDoPlacar, ordemDaEspera, rotuloDoModo, ROTULO_DO_FORMATO, situacaoDoParticipante, type LadoDoPlacar } from "@/services/social/partidaModel";
 import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { estalar, NATIVO, tremer, useEntrada, usePulso } from "./animacoes";
@@ -187,7 +187,7 @@ export function TelaDaPartida({ id, classeDaRota, recemCriada = false }: Props) 
           ) : null}
 
           {fase === "aguardando" && desafio && resumo ? (
-            <Espera desafio={desafio} resumo={resumo} lutadorDe={ajudante} palette={palette} reduzido={reduzido} />
+            <Espera desafio={desafio} resumo={resumo} meuId={meuId} lutadorDe={ajudante} palette={palette} reduzido={reduzido} />
           ) : null}
 
           {fase === "encerrada" && desafio && resumo ? (
@@ -219,7 +219,9 @@ function Placar({ meu, rival, lutadorDe, palette, reduzido }: { meu: LadoDoPlaca
     <View style={s.placarRostos}>
       {lado.integrantes.slice(0, 4).map((p, i) => (
         <View key={p.alunoId} style={{ marginLeft: i ? -10 : 0 }}>
-          <RostoNaArena lutador={lutadorDe(p)} tamanho={30} cor={cor} palette={palette} reduzido />
+          {/* Em equipe os rostos se sobrepõem, e o nome embaixo de cada um se atropelaria: quem
+              nomeia o lado é a linha da equipe, logo abaixo. */}
+          <RostoNaArena lutador={lutadorDe(p)} tamanho={30} cor={cor} palette={palette} reduzido semNome={lado.integrantes.length > 1} />
         </View>
       ))}
     </View>
@@ -392,7 +394,7 @@ function Opcao({ letra, texto, largo, estado, onPress, palette, reduzido }: {
 
 // ── Espera ───────────────────────────────────────────────────────────────────────────────
 
-function Espera({ desafio, resumo, lutadorDe, palette, reduzido }: { desafio: DesafioEmJogo; resumo: DesafioDaArena; lutadorDe: (p: { alunoId: string; nome: string }) => Lutador | null; palette: ProfileShellPalette; reduzido: boolean }) {
+function Espera({ desafio, resumo, meuId, lutadorDe, palette, reduzido }: { desafio: DesafioEmJogo; resumo: DesafioDaArena; meuId: string | null; lutadorDe: (p: { alunoId: string; nome: string }) => Lutador | null; palette: ProfileShellPalette; reduzido: boolean }) {
   const entrada = useEntrada(reduzido);
   const acertos = desafio.questoes.filter((q) => q.correta === true).length;
   const pulso = usePulso(reduzido, true, 1.15, 1400);
@@ -408,7 +410,7 @@ function Espera({ desafio, resumo, lutadorDe, palette, reduzido }: { desafio: De
         </Text>
       </View>
       <View style={s.esperaLista}>
-        {resumo.participantes.map((p) => (
+        {ordemDaEspera(resumo, meuId).map((p) => (
           <View key={p.alunoId} style={[s.esperaLinha, { borderColor: palette.border }]}>
             <RostoNaArena lutador={lutadorDe(p)} tamanho={38} cor={p.equipe === (resumo.minhaEquipe ?? 1) ? palette.accent : COR_RIVAL} palette={palette} reduzido={reduzido} semNome />
             <View style={s.esperaTexto}>

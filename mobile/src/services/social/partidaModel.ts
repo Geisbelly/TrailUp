@@ -24,7 +24,10 @@ const somar = (lista: ParticipanteDaArena[], campo: "acertos" | "respondidas") =
   lista.reduce((t, p) => t + p[campo], 0);
 
 function lado(d: DesafioDaArena, equipe: number, meuId: string | null, nomeDaGuilda: string | null): LadoDoPlacar {
-  const integrantes = d.participantes.filter((p) => p.equipe === equipe && p.estado !== "recusado");
+  // Quem está olhando vem primeiro: "Você e Dois", e o primeiro rosto do placar é o seu.
+  const integrantes = d.participantes
+    .filter((p) => p.equipe === equipe && p.estado !== "recusado")
+    .sort((a, b) => Number(b.alunoId === meuId) - Number(a.alunoId === meuId));
   const acertos = somar(integrantes, "acertos");
   const total = Math.max(1, d.questoes * Math.max(1, integrantes.length));
   const nome =
@@ -43,6 +46,16 @@ export function ladosDoPlacar(d: DesafioDaArena, meuId: string | null): { meu: L
   const outra = minha === 1 ? 2 : 1;
   const nomeDa = (equipe: number) => (equipe === 1 ? d.guildaNome : d.rivalNome);
   return { meu: lado(d, minha, meuId, nomeDa(minha)), rival: lado(d, outra, meuId, nomeDa(outra)) };
+}
+
+/**
+ * A lista da espera na mesma ordem do placar: a minha equipe primeiro, eu à frente dela, e quem
+ * recusou continua na lista (com a situação "Recusou"), ao contrário do placar.
+ */
+export function ordemDaEspera(d: DesafioDaArena, meuId: string | null): ParticipanteDaArena[] {
+  const minha = d.minhaEquipe === 2 ? 2 : 1;
+  const peso = (p: ParticipanteDaArena) => (p.equipe === minha ? 0 : 2) + (p.alunoId === meuId ? 0 : 1);
+  return [...d.participantes].sort((a, b) => peso(a) - peso(b));
 }
 
 export type FaseDaPartida = "jogar" | "aguardando" | "encerrada";

@@ -6,6 +6,7 @@ import {
   faseDaPartida,
   ladosDoPlacar,
   ocuparVaga,
+  ordemDaEspera,
   papelDoColega,
   proximaVagaVazia,
   situacaoDoParticipante,
@@ -35,12 +36,27 @@ const partida = (extra: Record<string, unknown> = {}): DesafioDaArena =>
     ...extra,
   }) as DesafioDaArena;
 
+describe("ordemDaEspera", () => {
+  it("põe a minha equipe primeiro, comigo à frente, e mantém quem recusou", () => {
+    const d = partida();
+    d.participantes[0] = { ...d.participantes[0], estado: "recusado" };
+    const ordem = ordemDaEspera(d, DUDA).map((p) => p.alunoId);
+    assert.deepEqual(ordem, [DUDA, CAIO, ANA, BIA]);
+  });
+});
+
 describe("ladosDoPlacar", () => {
   it("põe a minha equipe à esquerda, mesmo quando sou da equipe 2", () => {
     const { meu, rival } = ladosDoPlacar(partida(), CAIO);
     assert.equal(meu.equipe, 2);
     assert.equal(meu.nome, "Você e Duda");
     assert.equal(rival.nome, "Ana e Bia");
+  });
+
+  it("põe quem está olhando primeiro, no nome e nos rostos", () => {
+    const { meu } = ladosDoPlacar(partida(), DUDA);
+    assert.equal(meu.nome, "Você e Caio");
+    assert.equal(meu.integrantes[0].alunoId, DUDA);
   });
 
   it("soma os acertos da equipe e mede a energia contra questões × integrantes", () => {
