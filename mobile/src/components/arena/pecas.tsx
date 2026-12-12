@@ -9,18 +9,9 @@ import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { NATIVO, usePulso } from "./animacoes";
 
-/** Cores de estado fixas, como no resto do app (AAA): não derivam do accent do perfil. */
-export const COR_ACERTO = "#62db9b";
-export const COR_ERRO = "#ff9c9c";
-/**
- * Fundo dos cartões sobre o cenário. Quase sólido de propósito: com o cenário vazando por trás
- * (os 35% a 72% da primeira versão), o texto perdia contraste conforme a arte de cada perfil.
- * O estado ativo é marcado pela borda e pela cor do texto, nunca por um fundo translúcido.
- */
-export const FUNDO_DO_CARTAO = "rgba(9,10,18,0.95)";
-/** Para peças menores dentro do palco (botão de voltar, vaga vazia, ícone do escudo). */
-export const FUNDO_DA_PECA = "rgba(9,10,18,0.9)";
-export const COR_RIVAL = "#ff7a6b";
+import { FUNDO_DA_PECA } from "./cores";
+
+export { COR_ACERTO, COR_ERRO, COR_RIVAL, COR_RIVAL_FRIA, corDoRival, FUNDO_DA_PECA, FUNDO_DO_CARTAO } from "./cores";
 
 /** Brasas subindo pelo cenário. Poucas e lentas: é ambiente, não efeito. */
 function Brasa({ indice, cor, reduzido }: { indice: number; cor: string; reduzido: boolean }) {

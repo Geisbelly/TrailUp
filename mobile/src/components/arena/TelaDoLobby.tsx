@@ -29,7 +29,7 @@ import {
 import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { esperar, estalar, NATIVO, useEntrada, usePulso } from "./animacoes";
-import { COR_RIVAL, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { corDoRival, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
 import { useDadosDaArena } from "./useDadosDaArena";
 
 type Icone = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -316,7 +316,7 @@ function Confronto({
       key={`${v.lado}-${v.indice}`}
       lutador={lutadorDe(ocupanteDaVaga(novo, v))}
       tamanho={novo.formato === "dupla" ? 64 : 92}
-      cor={v.lado === "aliado" ? palette.accent : COR_RIVAL}
+      cor={v.lado === "aliado" ? palette.accent : corDoRival(palette.accent)}
       palette={palette}
       reduzido={reduzido}
       ativa={ehAlvo(v) || girando}
@@ -337,8 +337,8 @@ function Confronto({
       </View>
       <EmblemaVs palette={palette} reduzido={reduzido} tamanho={68} />
       <View style={s.ladoConfronto}>
-        {guilda ? <Escudo nome={guildaRival} cor={COR_RIVAL} palette={palette} vazio={!guildaRival} /> : passo === "modo" ? (
-          <RostoNaArena lutador={null} tamanho={92} cor={COR_RIVAL} palette={palette} reduzido={reduzido} rotuloVazio="Adversário" />
+        {guilda ? <Escudo nome={guildaRival} cor={corDoRival(palette.accent)} palette={palette} vazio={!guildaRival} /> : passo === "modo" ? (
+          <RostoNaArena lutador={null} tamanho={92} cor={corDoRival(palette.accent)} palette={palette} reduzido={reduzido} rotuloVazio="Adversário" />
         ) : vagas.filter((v) => v.lado === "adversario").map(vaga)}
       </View>
     </Animated.View>
@@ -372,7 +372,7 @@ function CartaoDeFormato({ indice, formato, bloqueado, onPress, palette, reduzid
           <View style={s.formacao} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <View style={s.formacaoLado}>{pontos(formato.lados[0], palette.accent)}</View>
             <Text style={[s.formacaoVs, { color: palette.textMuted }]}>x</Text>
-            <View style={s.formacaoLado}>{pontos(formato.lados[1], COR_RIVAL)}</View>
+            <View style={s.formacaoLado}>{pontos(formato.lados[1], corDoRival(palette.accent))}</View>
           </View>
         ) : <MaterialCommunityIcons name="chevron-right" size={26} color={palette.textMuted} />}
       </Pressable>
@@ -384,7 +384,7 @@ function CartaoDeColega({ indice, lutador, papel, onPress, palette, reduzido }: 
   indice: number; lutador: Lutador; papel: "aliado" | "adversario" | null; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
 }) {
   const entrada = useEntrada(reduzido, Math.min(indice, 10) * 45);
-  const cor = papel === "aliado" ? palette.accent : papel === "adversario" ? COR_RIVAL : palette.border;
+  const cor = papel === "aliado" ? palette.accent : papel === "adversario" ? corDoRival(palette.accent) : palette.border;
   return (
     <Animated.View style={[s.colegaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: Boolean(papel) }}
@@ -409,8 +409,8 @@ function CartaoDeGuilda({ indice, nome, membros, ativo, onPress, palette, reduzi
   return (
     <Animated.View style={[s.guildaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={`${nome}, ${membros} ${membros === 1 ? "membro" : "membros"}`}
-        style={[s.guilda, { borderColor: ativo ? COR_RIVAL : palette.border, backgroundColor: FUNDO_DO_CARTAO, borderWidth: ativo ? 2 : 1 }]}>
-        <MaterialCommunityIcons name="shield-half-full" size={30} color={ativo ? COR_RIVAL : palette.textMuted} />
+        style={[s.guilda, { borderColor: ativo ? corDoRival(palette.accent) : palette.border, backgroundColor: FUNDO_DO_CARTAO, borderWidth: ativo ? 2 : 1 }]}>
+        <MaterialCommunityIcons name="shield-half-full" size={30} color={ativo ? corDoRival(palette.accent) : palette.textMuted} />
         <Text numberOfLines={2} style={[s.guildaNome, { color: palette.text }]}>{nome}</Text>
         <Text style={[s.dica, { color: palette.textMuted }]}>{membros} {membros === 1 ? "membro" : "membros"}</Text>
       </Pressable>
@@ -503,7 +503,7 @@ function IntroDoConfronto({ esquerda, direita, nomeEsquerda, nomeDireita, palett
         <Text style={[s.introVs, { color: palette.accent, textShadowColor: palette.accent }]}>VS</Text>
       </Animated.View>
       <Animated.View style={[s.introFaixa, { backgroundColor: "rgba(255,122,107,0.16)", transform: [{ translateX: v.interpolate({ inputRange: [0, 1], outputRange: [500, 0] }) }] }]}>
-        {lado(direita, nomeDireita, COR_RIVAL)}
+        {lado(direita, nomeDireita, corDoRival(palette.accent))}
       </Animated.View>
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: "#ffffff", opacity: flash.interpolate({ inputRange: [0, 1], outputRange: [0, 0.55] }) }]} />
     </View>

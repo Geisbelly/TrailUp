@@ -13,7 +13,7 @@ import { faseDaPartida, ladosDoPlacar, ordemDaEspera, rotuloDoModo, ROTULO_DO_FO
 import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { estalar, NATIVO, tremer, useEntrada, usePulso } from "./animacoes";
-import { BarraDeEnergia, COR_ACERTO, COR_ERRO, COR_RIVAL, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { BarraDeEnergia, COR_ACERTO, COR_ERRO, corDoRival, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
 import { useDadosDaArena } from "./useDadosDaArena";
 
 const ATENCAO = "#F5B544";
@@ -240,11 +240,11 @@ function Placar({ meu, rival, lutadorDe, palette, reduzido }: { meu: LadoDoPlaca
       <EmblemaVs palette={palette} reduzido={reduzido} tamanho={40} />
       <View style={[s.placarLado, s.placarLadoDireito]}>
         <View style={[s.placarCabeca, { flexDirection: "row-reverse" }]}>
-          {rostos(rival, COR_RIVAL)}
-          <Text style={[s.placarPontos, { color: COR_RIVAL }]}>{rival.acertos}</Text>
+          {rostos(rival, corDoRival(palette.accent))}
+          <Text style={[s.placarPontos, { color: corDoRival(palette.accent) }]}>{rival.acertos}</Text>
         </View>
         {rival.integrantes.length > 1 ? <Text numberOfLines={1} style={[s.placarNome, { color: palette.text, textAlign: "right" }]}>{rival.nome}</Text> : null}
-        <BarraDeEnergia fracao={rival.energia} cor={COR_RIVAL} palette={palette} reduzido={reduzido} invertida />
+        <BarraDeEnergia fracao={rival.energia} cor={corDoRival(palette.accent)} palette={palette} reduzido={reduzido} invertida />
       </View>
     </Animated.View>
   );
@@ -412,7 +412,7 @@ function Espera({ desafio, resumo, meuId, lutadorDe, palette, reduzido }: { desa
       <View style={s.esperaLista}>
         {ordemDaEspera(resumo, meuId).map((p) => (
           <View key={p.alunoId} style={[s.esperaLinha, { borderColor: palette.border }]}>
-            <RostoNaArena lutador={lutadorDe(p)} tamanho={38} cor={p.equipe === (resumo.minhaEquipe ?? 1) ? palette.accent : COR_RIVAL} palette={palette} reduzido={reduzido} semNome />
+            <RostoNaArena lutador={lutadorDe(p)} tamanho={38} cor={p.equipe === (resumo.minhaEquipe ?? 1) ? palette.accent : corDoRival(palette.accent)} palette={palette} reduzido={reduzido} semNome />
             <View style={s.esperaTexto}>
               <Text style={[s.esperaNome, { color: palette.text }]}>{lutadorDe(p)?.nome ?? p.nome}</Text>
               <Text style={[s.subtitulo, { color: palette.textMuted }]}>{situacaoDoParticipante(p, resumo.questoes)}</Text>
@@ -492,7 +492,7 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
 }) {
   const resultado = resultadoParaMim(resumo) ?? "empate";
   const faixa = FAIXA_DO_RESULTADO[resultado];
-  const cor = resultado === "vitoria" ? palette.accent : resultado === "derrota" ? COR_RIVAL : palette.textMuted;
+  const cor = resultado === "vitoria" ? palette.accent : resultado === "derrota" ? corDoRival(palette.accent) : palette.textMuted;
   const banner = useRef(new Animated.Value(reduzido ? 1 : 0)).current;
   const heroi = useEntrada(reduzido, 250);
   const lista = useEntrada(reduzido, 700);
@@ -531,7 +531,7 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
           <Text style={[s.subtitulo, { color: palette.textMuted }]}>acertos</Text>
           <View style={s.finalLado}>
             <Text numberOfLines={1} style={[s.esperaNome, { color: palette.text }]}>{lados.rival.nome}</Text>
-            <Text style={[s.finalPontos, { color: COR_RIVAL }]}>{lados.rival.acertos}</Text>
+            <Text style={[s.finalPontos, { color: corDoRival(palette.accent) }]}>{lados.rival.acertos}</Text>
           </View>
         </View>
 
