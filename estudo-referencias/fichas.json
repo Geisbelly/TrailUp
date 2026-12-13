@@ -1,0 +1,2126 @@
+[
+ {
+  "id": 1,
+  "referencia": "AGARWAL, Pooja K.; NUNES, Ludmila D.; BLUNT, Janell R. Retrieval practice consistently benefits student learning: a systematic review of applied research in schools and classrooms. Educational Psychology Review, [s. l.], v. 33, n. 4, p. 1409-1453, 2021. DOI: https://doi.org/10.1007/s10648-021-09595-9.",
+  "citacao_curta": "Agarwal, Nunes e Blunt (2021)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Revisão sistemática de pesquisas aplicadas sobre prática de recuperação (lembrar ativamente o conteúdo) em escolas e salas de aula. A autora leu só o resumo, porque o artigo é fechado.",
+  "pontos": [
+   "A revisão codificou 50 experimentos feitos em escolas e salas de aula.",
+   "Dos 49 tamanhos de efeito (n = 5.374), 57% indicaram benefício médio ou grande da prática de recuperação.",
+   "Só 6% dos experimentos foram feitos fora de países ocidentais ricos, grupo em que o Brasil não está.",
+   "O resumo relata benefício em vários níveis de ensino, áreas de conteúdo e formatos de teste."
+  ],
+  "aplicacao": "Sustenta usar cards e questões do TrailUp como mecanismo de recuperação e reforço, sem afirmar que toda repetição é eficaz. No Quadro 20, apoia a regra que leva os cards ao topo quando o acerto médio fica abaixo de 60% em duas atividades concluídas do tópico (relação: orientou, 01/11).",
+  "limite": "Quase todos os experimentos vêm de países ocidentais ricos, o que limita a transposição para o Brasil.",
+  "secoes": [
+   "2.3",
+   "Quadro 20 (7.1)"
+  ],
+  "observacao": "A nota de leitura registra que só o resumo foi lido. A classificação de evidência 'forte' do Quadro 20 vem de Pashler et al. (2007), não deste artigo, e o limiar de 60% é escolha de projeto."
+ },
+ {
+  "id": 2,
+  "referencia": "ALEXANDRE, Neusa Maria Costa; COLUCI, Marina Zambon Orpinelli. Validade de conteúdo nos processos de construção e adaptação de instrumentos de medidas. Ciência & Saúde Coletiva, Rio de Janeiro, v. 16, n. 7, p. 3061-3068, 2011. DOI: https://doi.org/10.1590/S1413-81232011000800006.",
+  "citacao_curta": "Alexandre e Coluci (2011)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo metodológico sobre validade de conteúdo na construção e adaptação de instrumentos de medida, com o índice de validade de conteúdo (IVC) calculado a partir da avaliação de juízes.",
+  "pontos": [
+   "Cada juiz avalia o item numa escala de 1 a 4, e o índice do item é a proporção de juízes que dão nota 3 ou 4.",
+   "Itens com nota 1 ou 2 devem ser revisados ou eliminados.",
+   "Com cinco juízes ou menos, todos devem concordar para o item passar; com seis ou mais, recomenda-se taxa de pelo menos 0,78.",
+   "Para o instrumento como um todo, Polit e Beck (2006, apud Alexandre; Coluci, 2011) recomendam média de 0,90 ou mais.",
+   "Lynn recomenda de cinco a dez juízes, e o artigo reconhece que o processo é subjetivo."
+  ],
+  "aplicacao": "Define o piloto de validade de conteúdo da fase 1 da proposta de mestrado: 3 a 5 juízes fora da amostra avaliam clareza e pertinência das traduções e dos itens próprios; o item que não passa é reescrito ou sai.",
+  "limite": "A própria fonte diz que a validade de conteúdo é um processo subjetivo.",
+  "secoes": [
+   "8.2.2"
+  ],
+  "observacao": "A auditoria de 13/12 aponta que 3 a 5 juízes fica abaixo do mínimo de cinco recomendado por Lynn, citado no mesmo artigo; sugere declarar isso ou subir para 5."
+ },
+ {
+  "id": 3,
+  "referencia": "AMERICAN EDUCATIONAL RESEARCH ASSOCIATION. Standards for reporting on empirical social science research in AERA publications. Educational Researcher, [s. l.], v. 35, n. 6, p. 33-40, 2006. DOI: https://doi.org/10.3102/0013189X035006033.",
+  "citacao_curta": "American Educational Research Association (2006)",
+  "tipo": "guia ou norma",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Padrões da AERA para relatar pesquisa empírica em ciências sociais nas suas publicações.",
+  "pontos": [
+   "Pede descrever como os grupos foram formados (item 3.1.c) e descrever a intervenção e a condição de comparação (3.1.d).",
+   "Pede relatar atrição e dados ausentes (5.8).",
+   "Pede relatar o tamanho de efeito com uma indicação de incerteza, como erro-padrão ou intervalo de confiança (5.10)."
+  ],
+  "aplicacao": "O relato do estudo em sala proposto segue esses padrões, junto com o CONSORT e a sua extensão para estudos piloto; a discussão separa a estimativa e o seu intervalo, a relevância pedagógica e a percepção dos estudantes.",
+  "limite": "",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 4,
+  "referencia": "AVERY, Kerry N. L.; WILLIAMSON, Paula R.; GAMBLE, Carrol; O’CONNELL FRANCISCHETTO, Elaine; METCALFE, Chris; DAVIDSON, Peter; WILLIAMS, Hywel; BLAZEBY, Jane M. Informing efficient randomised controlled trials: exploration of challenges in developing progression criteria for internal pilot studies. BMJ Open, [s. l.], v. 7, n. 2, art. e013537, 2017. DOI: https://doi.org/10.1136/bmjopen-2016-013537.",
+  "citacao_curta": "Avery et al. (2017)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Estudo sobre os desafios de definir critérios de progressão (critérios prévios para decidir se o ensaio segue) em pilotos internos de ensaios randomizados.",
+  "pontos": [
+   "Propõe um sistema de semáforo: verde para seguir, âmbar para seguir com ajuste e vermelho para parar, preferível a um simples seguir ou parar.",
+   "Os critérios devem ser combinados antes entre a equipe do ensaio e o financiador.",
+   "Recrutamento, adesão ao protocolo e dados de desfecho são as três questões mais comuns nos critérios (descrição do que é frequente, não recomendação)."
+  ],
+  "aplicacao": "O protocolo do estudo em sala fixa antes da coleta metas de viabilidade no modelo de semáforo, calculadas por turma e no total com intervalo de Wilson a 95%. O TrailUp acrescenta critérios próprios: cobertura do material, falha de geração, revisão do material, uso do Guardião e contaminação.",
+  "limite": "Os valores das metas (Quadro 42) são proposta do trabalho e não vêm da literatura.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": "A nota de leitura registra que a fonte trata de pilotos internos de ensaios randomizados, não de piloto externo; usar com essa ressalva."
+ },
+ {
+  "id": 5,
+  "referencia": "BARAB, Sasha; SQUIRE, Kurt. Design-based research: putting a stake in the ground. Journal of the Learning Sciences, [s. l.], v. 13, n. 1, p. 1-14, 2004. DOI: https://doi.org/10.1207/s15327809jls1301_1.",
+  "citacao_curta": "Barab e Squire (2004)",
+  "tipo": "teoria ou modelo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo que apresenta a pesquisa baseada em design (design-based research) como família de abordagens iterativas, em contexto natural.",
+  "pontos": [
+   "A pesquisa baseada em design é descrita como uma série de abordagens, e não uma só.",
+   "Evidência de ganho local é necessária, mas não suficiente.",
+   "O papel do pesquisador que também desenha a intervenção é uma ameaça à validade que precisa ser tratada (p. 10)."
+  ],
+  "aplicacao": "Justifica a análise mascarada do estudo proposto: a primeira passada usa rótulos de A a C no lugar dos nomes dos grupos, porque a mesma pessoa desenhou o sistema e analisa o resultado.",
+  "limite": "",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 6,
+  "referencia": "BARATA, Gabriel; GAMA, Sandra; JORGE, Joaquim; GONÇALVES, Daniel. Identifying student types in a gamified learning experience. International Journal of Game-Based Learning, [s. l.], v. 4, n. 4, p. 19-36, 2014a. DOI: https://doi.org/10.4018/ijgbl.2014100102.",
+  "citacao_curta": "Barata et al. (2014a)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Análise de uma disciplina gamificada de mestrado em engenharia no Instituto Superior Técnico, em Lisboa, com 35 estudantes, para identificar tipos de estudante a partir do comportamento.",
+  "pontos": [
+   "Os tipos de estudante saíram só do comportamento (desempenho ao longo do semestre), sem perfil de jogador.",
+   "Segundo a nota de leitura, o agrupamento encontrou três tipos: Achievers, Disheartened e Underachievers.",
+   "Frente à edição sem gamificação, a participação cresceu sem mudança significativa nas notas.",
+   "Não há grupo de controle sorteado, e a comparação de notas é entre turmas de anos diferentes."
+  ],
+  "aplicacao": "Junto com O'Donovan, Gain e Marais (2013) e Barata et al. (2014b), transfere para a graduação o repertório de elementos de jogo e a cautela com o desenho do estudo.",
+  "limite": "Sem grupo de controle sorteado, e as notas são comparadas entre turmas de anos diferentes.",
+  "secoes": [
+   "3.2",
+   "Quadro 33 (Apêndice H)"
+  ],
+  "observacao": "A auditoria de 13/12 (PDF DAT-17) indica que a comparação com a edição sem gamificação é a recapitulação de um estudo anterior dos mesmos autores (Barata et al., 2013), e não resultado desta análise. No Quadro 33: DAT-17, aprovado, parecer concorda em parte, só citação."
+ },
+ {
+  "id": 7,
+  "referencia": "BARATA, Gabriel; GAMA, Sandra; JORGE, Joaquim; GONÇALVES, Daniel. Relating gaming habits with student performance in a gamified learning experience. In: ACM SIGCHI ANNUAL SYMPOSIUM ON COMPUTER-HUMAN INTERACTION IN PLAY, 1., 2014, Toronto. Proceedings [...]. New York: ACM, 2014b. p. 17-25. DOI: https://doi.org/10.1145/2658537.2658692.",
+  "citacao_curta": "Barata et al. (2014b)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo de uma disciplina gamificada de mestrado em engenharia no Instituto Superior Técnico, em Lisboa, com 54 estudantes, que relacionou hábitos de jogo ao desempenho.",
+  "pontos": [
+   "Uma análise de agrupamento dos pontos acumulados por dia separou quatro tipos de estudante (grupos de 7, 23, 13 e 11, segundo a nota de leitura).",
+   "O BrainHex, respondido pelos próprios estudantes, foi cruzado com os grupos de forma descritiva, pela moda e percentual, sem teste de associação.",
+   "Os autores declaram que a amostra pequena, com um grupo de sete estudantes, dificulta conclusões.",
+   "No Quadro 2, o estudo aparece com o BrainHex cruzado depois, sem adaptação (igual para todos) e sem medir aprendizagem como efeito da gamificação."
+  ],
+  "aplicacao": "Situa o TrailUp entre os trabalhos relacionados: o BrainHex foi usado só para descrever grupos, não para adaptar. Junto com O'Donovan, Gain e Marais (2013), transfere o repertório de elementos de jogo e a cautela com o desenho.",
+  "limite": "Amostra pequena, sem teste de associação e sem grupo de controle sorteado.",
+  "secoes": [
+   "3.2",
+   "Quadro 2 (3.4)",
+   "Quadro 33 (Apêndice H)"
+  ],
+  "observacao": "No Quadro 33: DAT-25, aprovado, parecer concorda em parte, só citação."
+ },
+ {
+  "id": 8,
+  "referencia": "BARON, Helen. Strengths and limitations of ipsative measurement. Journal of Occupational and Organizational Psychology, [s. l.], v. 69, n. 1, p. 49-56, 1996. DOI: https://doi.org/10.1111/j.2044-8325.1996.tb00599.x.",
+  "citacao_curta": "Baron (1996)",
+  "tipo": "teoria ou modelo",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Artigo sobre as forças e os limites da medida ipsativa, em que os escores de uma pessoa são relativos entre si.",
+  "pontos": [
+   "Em escores ipsativos, um item ou perfil só sobe se outro desce.",
+   "Esse tipo de escore compara as preferências de uma mesma pessoa, e não pessoas entre si."
+  ],
+  "aplicacao": "Explica a natureza do vetor de afinidades do cadastro: a centragem pela média do respondente, a ordenação forçada e a soma fixa em 100 tornam os escores ipsativos. Por isso o vetor compara perfis do mesmo aluno, e não alunos entre si.",
+  "limite": "A monografia registra que esse formato tende a aproximar as afinidades entre os perfis (seção 8.1, item h).",
+  "secoes": [
+   "5.3"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 9,
+  "referencia": "BARRETT, Lisa Feldman; ADOLPHS, Ralph; MARSELLA, Stacy; MARTINEZ, Aleix M.; POLLAK, Seth D. Emotional expressions reconsidered: challenges to inferring emotion from human facial movements. Psychological Science in the Public Interest, [s. l.], v. 20, n. 1, p. 1-68, 2019. DOI: https://doi.org/10.1177/1529100619832930.",
+  "citacao_curta": "Barrett et al. (2019)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Revisão ampla sobre a inferência de emoção a partir de movimentos faciais.",
+  "pontos": [
+   "As mesmas configurações faciais não correspondem de forma confiável às mesmas emoções entre pessoas e contextos.",
+   "O que um classificador reconhece é o movimento do rosto, e não o estado emocional."
+  ],
+  "aplicacao": "Por isso o TrailUp chama a saída do classificador de expressão, e não de emoção. A emoção estimada não reordena o material (fixado em teste) e só apoia, com tempo, acerto e toques, a análise do estado do aluno.",
+  "limite": "No Quadro 20 a relação é 'consistente com' (01/11): a decisão teve outro motivo.",
+  "secoes": [
+   "2.8",
+   "Quadro 20 (7.1)",
+   "7.5"
+  ],
+  "observacao": "A auditoria de 13/12 registra que Barrett et al. foi conferido só pelo resumo."
+ },
+ {
+  "id": 10,
+  "referencia": "BARSOUM, Emad; ZHANG, Cha; CANTON FERRER, Cristian; ZHANG, Zhengyou. Training deep networks for facial expression recognition with crowd-sourced label distribution. In: ACM INTERNATIONAL CONFERENCE ON MULTIMODAL INTERACTION, 18., 2016, Tokyo. Proceedings [...]. New York: ACM, 2016. p. 279-283. DOI: https://doi.org/10.1145/2993148.2993165.",
+  "citacao_curta": "Barsoum et al. (2016)",
+  "tipo": "documentação técnica",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Trabalho sobre o treino de redes neurais para reconhecimento de expressão facial com rótulos dados por várias pessoas, origem do classificador FER+.",
+  "pontos": [
+   "O classificador FER+ é treinado na base de rostos de mesmo nome.",
+   "Ele classifica oito expressões faciais."
+  ],
+  "aplicacao": "O estágio de emoção da análise usa o detector de rosto YuNet com o classificador FER+, no servidor e só quando há imagem da câmera; é o único estágio com modelo treinado real (Quadro 9). Na discussão, a monografia nota que as oito expressões ficam fora das emoções de realização estudadas na literatura, como tédio e vergonha.",
+  "limite": "O modelo vem de conjunto externo e não há métrica de validação própria no TrailUp.",
+  "secoes": [
+   "5.5 (Quadro 9)",
+   "7.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 11,
+  "referencia": "BASTANI, Hamsa; BASTANI, Osbert; SUNGU, Alp; GE, Haosen; KABAKCI, Özge; MARIMAN, Rei. Generative AI without guardrails can harm learning: evidence from high school mathematics. Proceedings of the National Academy of Sciences of the United States of America, [s. l.], v. 122, n. 26, art. e2422633122, 2025. DOI: https://doi.org/10.1073/pnas.2422633122.",
+  "citacao_curta": "Bastani et al. (2025)",
+  "tipo": "estudo empírico",
+  "tema": "IA generativa e RAG",
+  "sobre": "Experimento de campo com cerca de mil estudantes de matemática do ensino médio, que comparou o acesso a um tutor de IA generativa com e sem salvaguardas (instruções para dar dicas, e não a resposta).",
+  "pontos": [
+   "Enquanto esteve disponível, o acesso ao tutor elevou as notas (no resumo, 48% com a versão sem salvaguardas e 127% com a versão tutor).",
+   "Depois de retirado o acesso, a versão sem salvaguardas reduziu as notas em 17%.",
+   "As salvaguardas praticamente eliminaram a queda, sem produzir ganho.",
+   "Os autores atribuem a queda ao uso do tutor como muleta, para copiar a solução."
+  ],
+  "aplicacao": "O Guardião, guia de IA do aluno, não entrega a resposta, e a correção não revela a resposta esperada, em linha com o achado. Na fase 2 proposta, a checagem sem apoio (sem Guardião e sem dicas) é a principal medida de aprendizagem, porque separa o desempenho com ajuda do desempenho sem ajuda, como neste experimento.",
+  "limite": "Obtido no ensino médio, o número não se transfere para a graduação.",
+  "secoes": [
+   "3.3",
+   "Quadro 2 (3.4)",
+   "Quadro 20 (7.1)",
+   "7.5",
+   "8.2.4"
+  ],
+  "observacao": "O artigo foi lido em 10/11, depois da decisão do Guardião (07/11, PRs nº 1059 e 1060, que não o citam): a relação correta é 'consistente com', e não 'orientou' como está no Quadro 20 (erro 8 da auditoria de 13/12). A nota de leitura registra acesso só ao resumo em 10/11; a auditoria conferiu depois o texto integral."
+ },
+ {
+  "id": 12,
+  "referencia": "BERGDAHL, Nina; BOND, Melissa; SJÖBERG, Jeanette; DOUGHERTY, Mark; OXLEY, Emily. Unpacking student engagement in higher education learning analytics: a systematic review. International Journal of Educational Technology in Higher Education, [s. l.], v. 21, n. 1, art. 63, 2024. DOI: https://doi.org/10.1186/s41239-024-00493-y.",
+  "citacao_curta": "Bergdahl et al. (2024)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Revisão sistemática de 159 estudos sobre engajamento estudantil em learning analytics no ensino superior.",
+  "pontos": [
+   "Há grande variedade e inconsistência na definição e na medida de engajamento.",
+   "Dos 159 estudos, 95,0% mediram a dimensão comportamental do engajamento, 25,8% a cognitiva e 16,4% a emocional; 56,0% mediram só a comportamental.",
+   "Muitos estudos igualam engajamento a comportamento observável, como cliques ou tempo conectado, o que estreita o conceito.",
+   "O mesmo dado de registro é interpretado de formas diferentes entre os estudos, e os autores recomendam combinar registros com autorrelato ou outras medidas."
+  ],
+  "aplicacao": "Sustenta ler a telemetria do TrailUp como comportamento observado, sem rotular emoção, atenção ou motivação por sinal isolado (RD-12 e regra engajamento_comportamental do motor). Também apoia a decisão de que a emoção estimada não reordena o material (Quadro 20, consistente com) e o protocolo que cruza aprendizagem, comportamento e percepção (Apêndice J). Nos trabalhos futuros, apoia combinar o perfil declarado com a telemetria num perfil probabilístico.",
+  "limite": "Os registros de uso têm capacidade limitada de informar o engajamento emocional e cognitivo, que pedem medidas próprias.",
+  "secoes": [
+   "2.9",
+   "Quadro 20 (7.1)",
+   "8.3",
+   "Quadro 33 (Apêndice H)",
+   "Quadro 34 (Apêndice H)",
+   "Quadro 35 (Apêndice H)",
+   "Apêndice J"
+  ],
+  "observacao": "A ficha de leitura registra que a limitação dos registros para o engajamento emocional é atribuída pelo artigo a Halverson e Graham (2019). A auditoria de 13/12 aponta que a versão indexada da RD-12 traz 243 estudos, e não os 159 do artigo e do Quadro 34."
+ },
+ {
+  "id": 13,
+  "referencia": "BERNACKI, Matthew L.; GREENE, Meghan J.; LOBCZOWSKI, Nikki G. A systematic review of research on personalized learning: personalized by whom, to what, how, and for what purpose(s)? Educational Psychology Review, [s. l.], v. 33, n. 4, p. 1675-1715, 2021. DOI: https://doi.org/10.1007/s10648-021-09615-8.",
+  "citacao_curta": "Bernacki, Greene e Lobczowski (2021)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Revisão sistemática da pesquisa sobre aprendizagem personalizada, organizada por quem personaliza, em função de quê, como e com que finalidade.",
+  "pontos": [
+   "Numa revisão de 376 estudos, as definições de aprendizagem personalizada variam.",
+   "Os desenhos costumam combinar vários componentes, e a pesquisa tende a avançar sem uma teoria definida antes.",
+   "Os autores organizam a área por quatro perguntas: personalizada por quem, em função de quê, como e com que finalidade.",
+   "Recomendam explicitar a teoria de mudança que liga a adaptação ao resultado esperado."
+  ],
+  "aplicacao": "O TrailUp responde às quatro perguntas de forma declarada: o professor decide sobre a publicação do material-base; o que se adapta é a ordem sugerida e o tom do material, não os formatos disponíveis; e a finalidade, continuidade do estudo e engajamento, é hipótese a avaliar na seção 8.2.",
+  "limite": "",
+  "secoes": [
+   "2.1"
+  ],
+  "observacao": "A auditoria de 13/12 não conseguiu acessar o artigo (a Springer recusou): as quatro perguntas conferem pelo título, mas o número de 376 estudos não foi conferido."
+ },
+ {
+  "id": 14,
+  "referencia": "BRASIL. Conselho Nacional de Saúde. Resolução nº 510, de 7 de abril de 2016. Diário Oficial da União: seção 1, Brasília, DF, n. 98, p. 44-46, 24 maio 2016. Disponível em: https://bvsms.saude.gov.br/bvs/saudelegis/cns/2016/res0510_07_04_2016.html. Acesso em: 23 nov. 2026.",
+  "citacao_curta": "Brasil (2016)",
+  "tipo": "legislação",
+  "tema": "Ética, dados e acessibilidade",
+  "sobre": "Resolução nº 510/2016 do Conselho Nacional de Saúde, que trata da ética em pesquisa em Ciências Humanas e Sociais.",
+  "pontos": [
+   "Prevê o direito do participante de decidir se a sua identidade será divulgada.",
+   "Orienta o enquadramento ético da pesquisa com seres humanos nessas áreas, incluindo consentimento e registro."
+  ],
+  "aplicacao": "Na fase 1, cada especialista escolhe como a sua avaliação aparece no relato (com nome, com código e perfil, ou só no conjunto) e pode trocar a escolha até a versão final. A submissão ao Comitê de Ética e a tipificação das duas fases são definidas no programa de mestrado à luz desta resolução.",
+  "limite": "",
+  "secoes": [
+   "8.2.2",
+   "8.2.6"
+  ],
+  "observacao": "O lote trazia um trecho da seção 3.2 que cita Fortim et al. (2016), e não esta resolução; ele foi excluído."
+ },
+ {
+  "id": 15,
+  "referencia": "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Diário Oficial da União: seção 1, Brasília, DF, 15 ago. 2018. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm. Acesso em: 8 nov. 2026.",
+  "citacao_curta": "Brasil (2018)",
+  "tipo": "legislação",
+  "tema": "Ética, dados e acessibilidade",
+  "sobre": "Lei nº 13.709/2018, a Lei Geral de Proteção de Dados Pessoais (LGPD).",
+  "pontos": [
+   "É a referência legal das medidas de proteção de dados pessoais do sistema."
+  ],
+  "aplicacao": "Fundamenta as medidas de privacidade do Quadro 17: consentimento por finalidade, IA só para maiores, pseudonimização, câmera desligada por padrão e sem gravar imagem, prazos de retenção e direitos do titular no aplicativo. Também é a fonte dos requisitos RNF01 (cada um lê só o dado que lhe cabe, pela RLS) e RNF04 (a imagem da câmera não é gravada) no Quadro 37.",
+  "limite": "Ficam limitações pendentes: os termos do Gemini no plano usado permitem ao provedor usar os dados, a transferência para os Estados Unidos não tem cláusulas-padrão da ANPD e as pastas do Storage continuam públicas.",
+  "secoes": [
+   "5.8.2",
+   "Quadro 37 (Apêndice I)"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 16,
+  "referencia": "BROOKE, John. SUS: a “quick and dirty” usability scale. In: JORDAN, Patrick W.; THOMAS, B.; McCLELLAND, Ian Lyall; WEERDMEESTER, Bernard (ed.). Usability evaluation in industry. [S. l.]: CRC Press, 1996. p. 207-212. DOI: https://doi.org/10.1201/9781498710411-35.",
+  "citacao_curta": "Brooke (1996)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Capítulo que apresenta a System Usability Scale (SUS), escala curta de usabilidade.",
+  "pontos": [
+   "A SUS tem regra própria de pontuação, de 0 a 100."
+  ],
+  "aplicacao": "Na fase 1, o especialista responde à SUS na versão brasileira de Lourenço, Valentim e Lopes (2022), a única escala do formulário validada em português; a análise usa mediana e amplitude por grupo. A SUS também entra no questionário dos alunos da fase 2 e no Apêndice J como medida de usabilidade percebida.",
+  "limite": "",
+  "secoes": [
+   "8.2.2"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 17,
+  "referencia": "BROWN, Stephen B. R. E. The persistence of matching teaching and learning styles: a review of the ubiquity of this neuromyth, predictors of its endorsement, and recommendations to end it. Frontiers in Education, [s. l.], v. 8, art. 1147498, 2023. DOI: https://doi.org/10.3389/feduc.2023.1147498.",
+  "citacao_curta": "Brown (2023)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Multimídia e formatos",
+  "sobre": "Revisão narrativa, declaradamente não sistemática, sobre a persistência do neuromito de casar o ensino com o estilo de aprendizagem.",
+  "pontos": [
+   "Não encontrou apoio empírico confiável para a hipótese de que casar o modo de ensino com o estilo preferido melhora o resultado.",
+   "A crença nessa hipótese é muito difundida entre educadores.",
+   "Não afirma que apresentar o mesmo conteúdo em várias modalidades é inútil: a repetição pode ajudar."
+  ],
+  "aplicacao": "É a base do resultado negativo da Evidence Base: o TrailUp não adapta o formato ao perfil, oferece todos os formatos a todos e mostra ao professor a ordem por perfil como 'hipótese sem evidência' (Quadro 20, orientou). Origina a RD-02 e é fonte das regras perfil_formato, modo_operacao e demanda_do_conteudo do motor de sugestão.",
+  "limite": "É revisão narrativa, não sistemática.",
+  "secoes": [
+   "1.2",
+   "1.6",
+   "2.5",
+   "7.1",
+   "Quadro 20 (7.1)",
+   "Quadro 33 (Apêndice H)",
+   "Quadro 34 (Apêndice H)",
+   "Quadro 35 (Apêndice H)"
+  ],
+  "observacao": "No Quadro 33: DAT-40, aprovado, parecer sugeriu aprovar com ressalvas, texto derivado (RD-02). A nota de leitura traz números de crença citados por Brown (93% e 96% dos professores, Dekker et al., 2012; 58% no ensino superior, Newton e Miah, 2017) que a monografia não usa."
+ },
+ {
+  "id": 18,
+  "referencia": "BROWN, Tim. Design thinking. Harvard Business Review, Boston, v. 86, n. 6, p. 84-92, jun. 2008. Disponível em: https://hbr.org/2008/06/design-thinking. Acesso em: 8 nov. 2026.",
+  "citacao_curta": "Brown (2008)",
+  "tipo": "teoria ou modelo",
+  "tema": "Contexto e problema",
+  "sobre": "Artigo da Harvard Business Review sobre Design Thinking, abordagem de projeto que parte do usuário e testa ideias cedo.",
+  "pontos": [
+   "Design Thinking aparece como uma das referências registradas no Projeto de UX da equipe, ao lado de Lean UX e Design Centrado no Usuário."
+  ],
+  "aplicacao": "Situa a pesquisa inicial com usuários feita na disciplina de Fundamentos de UX (questionário com 50 estudantes, observação, perfis BrainHex, diário de campo e teste de usabilidade com cinco participantes) como antecedente do levantamento de requisitos.",
+  "limite": "Os dados individuais dessa pesquisa não são reanalisados no TCC nem usados como evidência de eficácia do sistema.",
+  "secoes": [
+   "4.3"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 19,
+  "referencia": "BULL, Susan. There are open learner models about! IEEE Transactions on Learning Technologies, [s. l.], v. 13, n. 2, p. 425-448, 2020. DOI: https://doi.org/10.1109/TLT.2020.2978473.",
+  "citacao_curta": "Bull (2020)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Artigo sobre modelos abertos do estudante, que mostram o que o sistema estima sobre ele.",
+  "pontos": [
+   "Os modelos abertos mostram a estimativa do sistema ao estudante e também a professores e pais.",
+   "Eles permitem discutir ou editar essa estimativa."
+  ],
+  "aplicacao": "Sustenta mostrar ao professor o que o sistema estima: a preferência associada ao perfil BrainHex aparece no console como hipótese sem evidência, e o perfil só desempata a ordem sugerida.",
+  "limite": "",
+  "secoes": [
+   "2.2",
+   "7.5"
+  ],
+  "observacao": "A auditoria de 13/12 conferiu Bull (2020) só pelo resumo, que não fala de medidores de habilidade nem de barras de progresso; essa frase da 2.2 vem logo antes de Pelánek (2017), e não se sabe de qual dos dois ela vem."
+ },
+ {
+  "id": 20,
+  "referencia": "BUSCH, Marc; MATTHEISS, Elke; HOCHLEITNER, Wolfgang; HOCHLEITNER, Christina; LANKES, Michael; FRÖHLICH, Peter; ORJI, Rita; TSCHELIGI, Manfred. Using player type models for personalized game design: an empirical investigation. Interaction Design and Architecture(s), [s. l.], n. 28, p. 145-163, 2016. DOI: https://doi.org/10.55612/s-5002-028-008.",
+  "citacao_curta": "Busch et al. (2016)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo de campo com 51 adultos de 24 a 78 anos (média de 39), que testou se os escores de tipo de jogador preveem a experiência com mecânicas desenhadas para cada tipo.",
+  "pontos": [
+   "Os escores dos tipos Mastermind e Seeker não previram a experiência com as missões desenhadas para eles.",
+   "Num caso, o escore de um tipo não correspondente (Seeker) previu a experiência na missão do Mastermind.",
+   "Os autores declaram que só estudaram dois tipos e que o resultado não se generaliza a todos os gêneros de jogo."
+  ],
+  "aplicacao": "Junto com Tondello et al. (2018), sustenta tratar o perfil BrainHex como referência inicial declarada como hipótese, nunca como diagnóstico (Quadro 20, orientou, com limites registrados no TCC I).",
+  "limite": "Estudou só dois tipos de jogador, com adultos fora do ensino.",
+  "secoes": [
+   "2.7",
+   "Quadro 20 (7.1)"
+  ],
+  "observacao": "A ficha de leitura registra que a 'validação psicométrica fraca' só é relatada por este artigo citando outro trabalho. Tondello et al. dizem que Busch et al. (2016) não testaram a previsão da experiência, mas se referem a outro texto de Busch de 2016; o artigo da IxD&A citado testou exatamente isso."
+ },
+ {
+  "id": 21,
+  "referencia": "CARVALHO, Denise Rísia A.; SILVA, Paulo Guilherme de Almeida; SILVA, Paulo Ricardo M. da; PINHEIRO, Tânia S. de Melo; ANDRADE, Rossana M. de Castro. Large Language Models (LLMs) e aprendizagem adaptativa no ensino superior de Computação: uma revisão sistemática da literatura. In: SIMPÓSIO BRASILEIRO DE INFORMÁTICA NA EDUCAÇÃO, 37., 2026, Goiânia. Anais [...]. Porto Alegre: SBC, 2026. p. 160-175. DOI: https://doi.org/10.5753/sbie.2026.26807.",
+  "citacao_curta": "Carvalho et al. (2026)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "IA generativa e RAG",
+  "sobre": "Revisão sistemática de 35 estudos sobre modelos de linguagem e aprendizagem adaptativa no ensino superior de Computação, apresentada no SBIE 2026.",
+  "pontos": [
+   "Entre as estratégias predominantes estão a recuperação de contexto (RAG) e a personalização pelo perfil ou pelo histórico do estudante.",
+   "Vinte e cinco estudos (71%) relatam evidência positiva.",
+   "A avaliação se apoia sobretudo em percepção: 20 estudos usam questionários ou entrevistas, e 11 usam pré-teste, pós-teste ou desempenho final.",
+   "A revisão não selecionou estudos do contexto brasileiro e aponta a escassez de dados longitudinais."
+  ],
+  "aplicacao": "Situa o TrailUp no panorama de IA generativa adaptativa e marca a lacuna que a fase 2 proposta pode responder: turmas de graduação, oito semanas de uso e medida de retenção depois do fim.",
+  "limite": "Os estudos revisados se apoiam mais em percepção do que em medida de aprendizagem.",
+  "secoes": [
+   "3.3",
+   "7.5"
+  ],
+  "observacao": "A nota de leitura registra que a revisão não diz nada sobre tipo de jogador."
+ },
+ {
+  "id": 22,
+  "referencia": "CAST. Diretrizes do Design Universal para Aprendizagem: versão 3.0 [organizador gráfico]. Lynnfield: CAST, 2024. Disponível em: https://udlguidelines.cast.org. Acesso em: 14 nov. 2026.",
+  "citacao_curta": "CAST (2024)",
+  "tipo": "guia ou norma",
+  "tema": "Ética, dados e acessibilidade",
+  "sobre": "Organizador gráfico em português da versão 3.0 das Diretrizes do Design Universal para Aprendizagem (UDL).",
+  "pontos": [
+   "Recomenda promover múltiplas formas de perceber a informação (consideração 1.2).",
+   "Recomenda otimizar a escolha e a autonomia (consideração 7.1).",
+   "Orienta o desenho inclusivo e, como diretriz, não traz resultado empírico."
+  ],
+  "aplicacao": "Apoia a decisão de oferecer todos os formatos a todos, sem prescrever formato pelo perfil. Originou a RD-01, oferecer escolha de formato sem inferir estilo de aprendizagem.",
+  "limite": "É diretriz sem amostra experimental, não ensaio causal.",
+  "secoes": [
+   "2.5",
+   "Quadro 33 (Apêndice H)",
+   "Quadro 34 (Apêndice H)"
+  ],
+  "observacao": "A nota de leitura registra que o CAST diz que o UDL é 'supported by evidence'; a frase 'não trazem resultado empírico' vale para as diretrizes em si, que não relatam estudo. No Quadro 33: DAT-09, aprovado, texto derivado (RD-01)."
+ },
+ {
+  "id": 23,
+  "referencia": "CHENG, Daniel; HEATH, Oscar; FAROOQI, Daniyaal; CHOU, Evelyn; GAO, Alice; CALVER, Jonathan. Systematic review of academic procrastination interventions in computing higher education. [S. l.]: arXiv, 2026. Preprint arXiv:2604.03248v1. DOI: https://doi.org/10.48550/arXiv.2604.03248.",
+  "citacao_curta": "Cheng et al. (2026)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Revisão sistemática, em preprint, de 19 artigos sobre intervenções contra a procrastinação acadêmica no ensino superior de computação.",
+  "pontos": [
+   "Lembretes funcionam melhor como apoio ao processo, ligados à estrutura da tarefa.",
+   "Em exercícios curtos e rotineiros, lembretes aumentam a participação, não o desempenho (em dois estudos).",
+   "Seis estudos trataram de lembretes, e os eficazes acompanhavam trabalhos de programação de um a três meses."
+  ],
+  "aplicacao": "Orientou o texto da revisão diária, que traz o tópico em andamento e o percentual (Quadro 20, 01/11 e 02/11). Originou a RD-06: o lembrete pode destacar progresso, prazo e próximo passo, em tom acolhedor, com controle do usuário sobre as notificações.",
+  "limite": "É preprint, sem revisão por pares, restrito a cursos de computação; não generalizar nem aumentar a frequência dos lembretes por conta própria.",
+  "secoes": [
+   "Quadro 20 (7.1)",
+   "Quadro 33 (Apêndice H)",
+   "Quadro 34 (Apêndice H)"
+  ],
+  "observacao": "A ficha de leitura nota que a revisão diária é tarefa curta e rotineira, caso em que a fonte só encontra efeito na participação; e que só um dos dois estudos de exercícios curtos mediu desempenho. No Quadro 33: DAT-33, aprovado, texto derivado (RD-06)."
+ },
+ {
+  "id": 24,
+  "referencia": "CHO, Sohyun; MACLEAY, Emma; SATO, Masatoshi; ROBINSON, Kristy A.; LUK, Gigi. A systematic review of research approaches on academic emotions in university students. Research Methods in Applied Linguistics, [s. l.], v. 5, art. 100344, 2026. DOI: https://doi.org/10.1016/j.rmal.2026.100344.",
+  "citacao_curta": "Cho et al. (2026)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Revisão sistemática pré-registrada de 248 estudos sobre como se medem as emoções acadêmicas de universitários na aprendizagem de segunda língua.",
+  "pontos": [
+   "Em 97,6% dos 248 estudos (242), as emoções foram medidas por autorrelato.",
+   "Nenhum estudo usou registro de uso ou expressão facial; dois (0,8%) usaram medida fisiológica.",
+   "Os autores não fizeram avaliação formal de risco de viés."
+  ],
+  "aplicacao": "Mostra que a prática do campo é perguntar ao estudante, o que apoia tratar a expressão estimada pela câmera como expressão, e não como medida de emoção. É uma das fontes da regra engajamento_comportamental do motor de sugestão.",
+  "limite": "A revisão trata de aprendizagem de segunda língua e descreve o que se usa, sem testar se a estimativa automática é inválida.",
+  "secoes": [
+   "2.8",
+   "7.5",
+   "Quadro 33 (Apêndice H)",
+   "Quadro 35 (Apêndice H)"
+  ],
+  "observacao": "A ficha de leitura alerta para não generalizar os 97,6% para toda a pesquisa em emoção acadêmica (o recorte é segunda língua), e a 7.5 fala em 'literatura da seção 2.8'. Os trechos do lote nas seções 4.7, 6.5 e em outras linhas do Apêndice H não citam esta obra. No Quadro 33: DAT-04, aprovado, só citação."
+ },
+ {
+  "id": 25,
+  "referencia": "CHOI, Youngduck; LEE, Youngnam; SHIN, Dongmin; CHO, Junghyun; PARK, Seoyon; LEE, Seewoo; BAEK, Jineon; BAE, Chan; KIM, Byungsoo; HEO, Jaewe. EdNet: a large-scale hierarchical dataset in education. In: INTERNATIONAL CONFERENCE ON ARTIFICIAL INTELLIGENCE IN EDUCATION, 21., 2020, Ifrane. Proceedings [...]. Cham: Springer, 2020. p. 69-73. (Lecture Notes in Computer Science, v. 12164). DOI: https://doi.org/10.1007/978-3-030-52240-7_13.",
+  "citacao_curta": "Choi et al. (2020)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Apresentação do EdNet, base pública e hierárquica de respostas de alunos a um aplicativo coreano de preparação para o exame TOEIC.",
+  "pontos": [
+   "O EdNet KT3 registra respostas de alunos que permitem treinar modelos de previsão de acerto."
+  ],
+  "aplicacao": "O M2 do TrailUp, com dois classificadores de gradient boosting, foi treinado no EdNet KT3 para estimar se o aluno acerta a próxima questão e se vai travar no tópico. Ele fica desligado: só poderia dispensar uma geração de reforço e só pode ser ligado depois de um período em sombra e de AUC de pelo menos 0,70 em dado próprio.",
+  "limite": "As métricas obtidas no conjunto externo não valem como resultado no TrailUp, e há defeitos conhecidos na montagem das entradas do M2.",
+  "secoes": [
+   "5.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 26,
+  "referencia": "CHRYSAFIADI, Konstantina; VIRVOU, Maria. Student modeling approaches: a literature review for the last decade. Expert Systems with Applications, [s. l.], v. 40, n. 11, p. 4715-4729, 2013. DOI: https://doi.org/10.1016/j.eswa.2013.02.007.",
+  "citacao_curta": "Chrysafiadi e Virvou (2013)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Revisão da literatura da década anterior sobre abordagens de modelagem do estudante em sistemas adaptativos.",
+  "pontos": [
+   "A modelagem depende de decidir quais características representar, como modelá-las e como usar o modelo.",
+   "Exemplos de características: conhecimento, habilidades, erros e concepções equivocadas, preferências, motivação, emoções, atenção, resolução de problemas e processos metacognitivos.",
+   "Registra a distinção entre características estáticas, informadas antes do estudo, e dinâmicas, obtidas pela interação com o sistema."
+  ],
+  "aplicacao": "Impede reduzir o estudante a um rótulo: o perfil BrainHex é lido como característica estática, que a telemetria e o desempenho (dinâmicas) complementam (RF08). Nos trabalhos futuros, apoia um perfil probabilístico que combine o perfil declarado com o vetor observado.",
+  "limite": "",
+  "secoes": [
+   "1.1",
+   "2.1",
+   "2.2",
+   "7.5",
+   "8.3"
+  ],
+  "observacao": "A ficha de leitura registra que a distinção estática e dinâmica é atribuída pelos autores a Jeremić, Jovanović e Gašević (2012), e que as estáticas são dados cadastrais (e-mail, idade, língua). Tratar o perfil de jogador como estático é leitura da autora; a auditoria de 13/12 marca a 7.5 como imprecisa. A lista da fonte inclui também estilos de aprendizagem, que a monografia omite."
+ },
+ {
+  "id": 27,
+  "referencia": "COLLIN, Joe; QUIGLEY, Alex. Teacher feedback to improve pupil learning: guidance report. London: Education Endowment Foundation, 2021. Disponível em: https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/feedback. Acesso em: 14 nov. 2026.",
+  "citacao_curta": "Collin e Quigley (2021)",
+  "tipo": "guia ou norma",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Guia da Education Endowment Foundation sobre feedback do professor, apoiado numa revisão sistemática de intervenções de feedback docente. Vale para estudantes de 5 a 18 anos.",
+  "pontos": [
+   "Recomenda que o feedback se concentre na tarefa, na disciplina e nas estratégias de autorregulação.",
+   "Feedback sobre características pessoais do estudante tem menor probabilidade de ser eficaz.",
+   "É decisivo que o estudante tenha tempo e oportunidade de usar o feedback recebido.",
+   "A evidência sobre o momento e a frequência do feedback é inconclusiva."
+  ],
+  "aplicacao": "Sustenta a regra derivada RD-07 do corpus do RAG: ligar o feedback à tarefa, ao conteúdo ou à estratégia e indicar uma ação possível, com oportunidade de usá-lo. Fundamenta o feedback como parte do ciclo de personalização, ligado a pontos de verificação e atividades; que retornos breves ajudem a concluir tópicos continua hipótese de projeto.",
+  "limite": "A evidência é escolar (5 a 18 anos), sem transferência direta estabelecida para adultos.",
+  "secoes": [
+   "2.4",
+   "Quadro 33",
+   "Quadro 34"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 28,
+  "referencia": "CORBETT, Albert T.; ANDERSON, John R. Knowledge tracing: modeling the acquisition of procedural knowledge. User Modeling and User-Adapted Interaction, [s. l.], v. 4, n. 4, p. 253-278, 1995. DOI: https://doi.org/10.1007/BF01099821.",
+  "citacao_curta": "Corbett e Anderson (1995)",
+  "tipo": "teoria ou modelo",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Artigo que apresenta o rastreamento do conhecimento (knowledge tracing), modelo que estima o domínio de cada habilidade pelo estudante.",
+  "pontos": [
+   "A probabilidade de o estudante dominar cada habilidade é atualizada a cada resposta.",
+   "O modelo usa quatro parâmetros estimados a partir dos dados: a chance de já saber antes de praticar, a de aprender a cada oportunidade, a de acertar por chute e a de errar por descuido."
+  ],
+  "aplicacao": "O estágio de desempenho do TrailUp aproveita só a ideia de atualizar o domínio a cada resposta, com incrementos fixos escolhidos no projeto (seção 5.5, Quadro 9).",
+  "limite": "No TrailUp os incrementos não são estimados a partir de dados, o cálculo não considera chute nem descuido, e o domínio é estimado por tópico, e não por habilidade.",
+  "secoes": [
+   "2.9"
+  ],
+  "observacao": "A auditoria de 13/12 marcou os quatro parâmetros como não conferidos no texto do artigo (sem fonte acessível); a referência confere. No código, o domínio usa +0,08 por acerto e -0,07 por erro."
+ },
+ {
+  "id": 29,
+  "referencia": "CRASWELL, Nick. Mean reciprocal rank. In: LIU, Ling; ÖZSU, M. Tamer (ed.). Encyclopedia of database systems. Boston: Springer, 2009. p. 1703. DOI: https://doi.org/10.1007/978-0-387-39940-9_488.",
+  "citacao_curta": "Craswell (2009)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Verbete de enciclopédia de bancos de dados que define o mean reciprocal rank (MRR), medida de qualidade de uma lista ordenada de resultados.",
+  "pontos": [
+   "O MRR é a média do inverso da posição do primeiro resultado relevante."
+  ],
+  "aplicacao": "Dá a definição do MRR usado na avaliação técnica da recuperação do RAG, limitado aos três primeiros resultados e calculado como média por pergunta. Na medição de 10/11/2026, o MRR foi de 0,89 nas 30 perguntas de referência.",
+  "limite": "Com 12 regras curtas e três resultados por busca, a busca ao acaso já teria MRR de 0,22, e cada medição é uma execução única de uma busca não determinística.",
+  "secoes": [
+   "4.7"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 30,
+  "referencia": "DAVIES, Kath; HENDERSON, Peter. Special educational needs in mainstream schools: guidance report. London: Education Endowment Foundation, 2020. Disponível em: https://dera.ioe.ac.uk/id/eprint/37846/. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "Davies e Henderson (2020)",
+  "tipo": "guia ou norma",
+  "tema": "Multimídia e formatos",
+  "sobre": "Guia da Education Endowment Foundation sobre alunos com necessidades educacionais especiais em escolas regulares, no contexto da escola básica inglesa.",
+  "pontos": [
+   "Vê a tecnologia como apoio útil ao ensino de alunos com necessidades educacionais especiais (p. 25).",
+   "Não mede o efeito da tecnologia."
+  ],
+  "aplicacao": "Compõe, com Brown (2023), Newton e Salvi (2020), a EEF (2018) e o CAST (2024), o conjunto com que é consistente a decisão de oferecer todos os formatos a todos, sem prescrever formato pelo perfil.",
+  "limite": "Não mede efeito e trata da escola básica inglesa; no Quadro 33 ficou como só citação, por tema sensível.",
+  "secoes": [
+   "2.5",
+   "Quadro 33"
+  ],
+  "observacao": "A auditoria de 13/12 conferiu o conteúdo no PDF (DAT-30), mas não o número da página 25, porque a extração não traz paginação confiável."
+ },
+ {
+  "id": 31,
+  "referencia": "DETERDING, Sebastian; DIXON, Dan; KHALED, Rilla; NACKE, Lennart. From game design elements to gamefulness: defining gamification. In: INTERNATIONAL ACADEMIC MINDTREK CONFERENCE, 15., 2011, Tampere. Proceedings [...]. New York: ACM, 2011. p. 9-15. DOI: https://doi.org/10.1145/2181037.2181040.",
+  "citacao_curta": "Deterding et al. (2011)",
+  "tipo": "teoria ou modelo",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Artigo de conferência que propõe uma definição de gamificação.",
+  "pontos": [
+   "Gamificação é o uso de elementos de design de jogos em contextos que não são jogos."
+  ],
+  "aplicacao": "Fornece a definição de gamificação usada no trabalho, que abre a seção sobre gamificação.",
+  "limite": "",
+  "secoes": [
+   "2.6"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 32,
+  "referencia": "EDISHERASHVILI, Natalia; SAKS, Katrin; PEDASTE, Margus; LEIJEN, Äli. Supporting self-regulated learning in distance learning contexts at higher education level: systematic literature review. Frontiers in Psychology, [s. l.], v. 12, art. 792422, 2022. DOI: https://doi.org/10.3389/fpsyg.2021.792422.",
+  "citacao_curta": "Edisherashvili et al. (2022)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Revisão sistemática de intervenções de apoio à aprendizagem autorregulada no ensino superior a distância, com 38 estudos (em 33 artigos).",
+  "pontos": [
+   "O apoio à metacognição e à motivação apareceu nas três fases do estudo (preparação, execução e avaliação).",
+   "O apoio à cognição e à emoção apareceu só na fase de execução, e a regulação emocional foi a área menos investigada.",
+   "Certas formas de comparação social podem pressionar quem está atrás e contribuir para a desistência (p. 16)."
+  ],
+  "aplicacao": "Sustenta a regra derivada RD-05: apoiar o planejamento, o monitoramento e a avaliação do próprio estudo, com prompts integrados à disciplina. Pede cuidado com os elementos de comparação social da gamificação e apoia o trabalho futuro de o modo de cuidado oferecer escolhas ao aluno e apoio para planejar, em vez de decidir por ele.",
+  "limite": "A cobertura das fases é desigual, e a revisão trata de ensino a distância em países ricos; a regra não autoriza inferir estado emocional nem necessidade clínica.",
+  "secoes": [
+   "2.3",
+   "2.6",
+   "8.3",
+   "Quadro 33",
+   "Quadro 34"
+  ],
+  "observacao": "Pela nota de leitura (ficha 2), os autores avisam que os achados não se aplicam automaticamente a outros contextos, como o presencial; a turma do TrailUp usa aplicativo em curso presencial."
+ },
+ {
+  "id": 33,
+  "referencia": "EDUCATION ENDOWMENT FOUNDATION. Teaching and Learning Toolkit. London: EEF, 2018. Disponível em: https://dera.ioe.ac.uk/33734/. Acesso em: 12 nov. 2026.",
+  "citacao_curta": "Education Endowment Foundation (2018)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Multimídia e formatos",
+  "sobre": "Teaching and Learning Toolkit da Education Endowment Foundation, versão de 2018, síntese de evidências para o ensino de estudantes de 5 a 16 anos.",
+  "pontos": [
+   "Classifica o feedback como abordagem de alto impacto, com evidência moderada, mas com variação muito grande dos efeitos e alguns estudos com efeito negativo.",
+   "Sobre estilos de aprendizagem, afirma que restringir o estudante às atividades do estilo que ele declara pode prejudicar o seu progresso."
+  ],
+  "aplicacao": "Junto com Brown (2023), sustenta o resultado negativo da análise: não adaptar o formato instrucional ao perfil ou ao estilo. No Quadro 20, orientou a decisão de mostrar ao professor a ordem por perfil como hipótese sem evidência e confirmou depois a decisão de deixar todos os formatos para todos. Também sustenta a RD-11 (feedback que oriente a próxima ação) e a regra perfil_formato do catálogo, em que o perfil só desempata formatos.",
+  "limite": "As abordagens de feedback são heterogêneas e a evidência é escolar; não se deve prescrever frequência fixa nem supor o mesmo efeito para tudo o que se chama feedback.",
+  "secoes": [
+   "1.2",
+   "2.4",
+   "2.5",
+   "7.1",
+   "Quadro 20",
+   "Quadro 33",
+   "Quadro 34",
+   "Quadro 35"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 34,
+  "referencia": "EDUCATION ENDOWMENT FOUNDATION. Evidence to decision framework: metacognition and self-regulated learning. London: EEF, 2025a. Disponível em: https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/metacognition/metacognition-and-self-regulationevidence-to-decision-frameworkv.2.2.0.pdf. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "Education Endowment Foundation (2025a)",
+  "tipo": "guia ou norma",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Quadro de decisão (Evidence to Decision Framework) da Education Endowment Foundation que justifica as recomendações do guia de metacognição e aprendizagem autorregulada, com base em 355 estudos.",
+  "pontos": [
+   "Só 34 dos 355 estudos tinham estudantes acima de 16 anos.",
+   "Pela nota de leitura, é este documento que classifica como forte a evidência para ensinar explicitamente a planejar, monitorar e avaliar o próprio estudo (Recomendação 2, efeito de 0,65 no subgrupo)."
+  ],
+  "aplicacao": "É usado para limitar a transferência das evidências de metacognição para a graduação.",
+  "limite": "A evidência vem quase toda de alunos de escola, o que limita a transferência para universitários; no Quadro 33 ficou como só citação.",
+  "secoes": [
+   "2.3",
+   "Quadro 33"
+  ],
+  "observacao": "A auditoria de 13/12 achou a classificação forte atribuída ao documento errado na 2.3: ela está no 2025a (Recomendação 2), não no 2025b. Correção sugerida: atribuir o forte ao 2025a e deixar o 2025b só para a população de 7 a 16 anos."
+ },
+ {
+  "id": 35,
+  "referencia": "EDUCATION ENDOWMENT FOUNDATION. Metacognition and self-regulated learning: a summary of new evidence from the Teaching and Learning Toolkit. London: EEF, 2025b. Disponível em: https://d2tic4wvo1iusb.cloudfront.net/production/documents/tenders/metacognition-and-self-regulation_evidence-review_v.2.2.0.pdf. Acesso em: 16 nov. 2026.",
+  "citacao_curta": "Education Endowment Foundation (2025b)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Sumário de novas evidências do Teaching and Learning Toolkit sobre metacognição e aprendizagem autorregulada; pela nota de leitura, é uma revisão interna de 297 estudos, com alunos sobretudo de 7 a 16 anos.",
+  "pontos": [
+   "Na monografia, o ensino explícito de planejar, monitorar e avaliar o próprio estudo tem evidência classificada como forte, obtida com estudantes de 7 a 16 anos.",
+   "Pela nota de leitura, a vertente inteira tem 8 meses de progresso adicional, com alta segurança da evidência (p. 5).",
+   "O peso da evidência está nos programas ensinados dentro de um tópico, e não como habilidades gerais de pensamento (p. 21)."
+  ],
+  "aplicacao": "Sustenta a regra derivada RD-08: ensinar a planejar, acompanhar e revisar a tarefa, com modelagem e apoios retirados aos poucos, dentro do conteúdo da disciplina. Apoia o trabalho futuro de o modo de cuidado oferecer escolhas e apoio para planejar o estudo, em vez de decidir pelo aluno.",
+  "limite": "O resultado médio do toolkit não é previsão individual nem estimativa para universitários brasileiros.",
+  "secoes": [
+   "2.3",
+   "8.3",
+   "Quadro 33",
+   "Quadro 34"
+  ],
+  "observacao": "A auditoria de 13/12 registra que este documento não classifica como forte o ensino explícito de planejar, monitorar e avaliar; isso é do 2025a. Além disso, o Quadro 34 (RD-08) atribui a ele 355 estudos, mas a nota de leitura dá 297 estudos para o 2025b; os 355 são do 2025a."
+ },
+ {
+  "id": 36,
+  "referencia": "ELDRIDGE, Sandra M.; CHAN, Claire L.; CAMPBELL, Michael J.; BOND, Christine M.; HOPEWELL, Sally; THABANE, Lehana; LANCASTER, Gillian A. CONSORT 2010 statement: extension to randomised pilot and feasibility trials. BMJ, [s. l.], v. 355, art. i5239, 2016. DOI: https://doi.org/10.1136/bmj.i5239.",
+  "citacao_curta": "Eldridge et al. (2016)",
+  "tipo": "guia ou norma",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Extensão do CONSORT 2010, diretriz de relato de ensaios com sorteio, para ensaios piloto e de viabilidade.",
+  "pontos": [
+   "Num piloto, os objetivos primários são de viabilidade.",
+   "O teste formal de hipótese sobre efetividade não é recomendado, porque o piloto em geral não tem tamanho para isso.",
+   "Os critérios para decidir se e como seguir para o estudo definitivo devem ser fixados antes (item 6c).",
+   "O tamanho do piloto deve se justificar pelos objetivos de viabilidade (item 7a), e cada estimativa deve vir com expressão de incerteza, como o intervalo de confiança de 95% (item 17a)."
+  ],
+  "aplicacao": "Define o estudo em sala proposto como piloto: a pergunta primária é de viabilidade, julgada por metas fixadas antes da coleta (Apêndice J). Justifica o tamanho de 108 a 144 alunos pela viabilidade, o relato das estimativas com intervalo de confiança de 95% sem teste de significância e o relato pelo CONSORT na extensão para pilotos.",
+  "limite": "Com os efeitos mínimos detectáveis entre 0,35 e 0,66 desvio-padrão, as estimativas servem para decidir sobre um estudo maior, e não para afirmar eficácia.",
+  "secoes": [
+   "8.2.1",
+   "Apêndice J"
+  ],
+  "observacao": "A nota de leitura registra que o texto foi lido literalmente só até o item 8b, mais os itens 17a e o Box 1; os itens 12a, 20 e 22 vieram só por resumo automático e não devem ser citados."
+ },
+ {
+  "id": 37,
+  "referencia": "FEITOSA MORAES, Geisbelly Victória dos Santos; CASTRO, Larissa Rocha Cavalcante de; TAVARES, Rafael Nunes; GONÇALVES, Rodrigo Rodrigues. Projeto de UX — TrailUp. Palmas: CEULP/ULBRA, 2025. Documento de projeto.",
+  "citacao_curta": "Feitosa Moraes et al. (2025)",
+  "tipo": "documento do projeto",
+  "tema": "Projeto TrailUp",
+  "sobre": "Projeto de UX do TrailUp, feito a partir de outubro de 2025 na disciplina de Fundamentos de UX por uma equipe de quatro estudantes, da qual a autora fazia parte.",
+  "pontos": [
+   "Reuniu um questionário respondido por 50 estudantes de graduação, observação em aulas, análise de perfis BrainHex, diário de campo e um teste moderado de usabilidade do protótipo com cinco participantes.",
+   "Registra Design Thinking, Lean UX e Design Centrado no Usuário como referências.",
+   "O teste de usabilidade registra boa aceitação do fluxo, percepção de adaptação ao ritmo e sugestões de melhoria quanto ao progresso e à comunicação da atuação da IA."
+  ],
+  "aplicacao": "Serviu ao levantamento de requisitos, e não à escolha do tema: delimitou a população (estudantes de graduação, em sua maioria de 20 a 24 anos) e levantou necessidades e hipóteses iniciais de design.",
+  "limite": "Os dados individuais não são reanalisados no TCC nem usados como evidência de eficácia do sistema.",
+  "secoes": [
+   "1.1",
+   "4.3",
+   "Apêndice A"
+  ],
+  "observacao": "As 50 respostas do questionário, sem nome, e-mail e data e com idade em faixas, estão em arquivo público; os demais artefatos têm dados dos participantes e só são acessíveis mediante pedido à autora."
+ },
+ {
+  "id": 38,
+  "referencia": "FORTIM, Ivelise; MONTEIRO, Louise de França; SANCASSANI, Victor; BENGEL, Maria Julia. A tipologia das jogadoras: um estudo do público feminino gamer brasileiro. In: SBGAMES, 15., 2016, São Paulo. Proceedings [...]. [S. l.]: SBC, 2016. p. 1312-1319. ISSN 2179-2259. Disponível em: https://www.sbgames.org/sbgames2016/downloads/anais/157458.pdf. Acesso em: 16 nov. 2026.",
+  "citacao_curta": "Fortim et al. (2016)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo brasileiro que aplicou uma versão adaptada do questionário BrainHex a 668 jogadoras adultas (questionários válidos de 1.026), recrutadas em redes sociais.",
+  "pontos": [
+   "Os tipos mais frequentes foram Achiever (28,7%), Mastermind (21,3%) e Seeker (21,1%), chamados no artigo de Colecionadora, Comandante e Exploradora.",
+   "Descreve um público de jogos e não trata de educação.",
+   "Não relata validação psicométrica da versão em português."
+  ],
+  "aplicacao": "Situa o uso do BrainHex no Brasil, no capítulo de trabalhos relacionados, como contexto brasileiro.",
+  "limite": "A amostra é não probabilística, de jogadoras, sem relação com educação e sem validação psicométrica relatada.",
+  "secoes": [
+   "3.2",
+   "Quadro 33"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 39,
+  "referencia": "FRIEDMAN, Jerome H. Greedy function approximation: a gradient boosting machine. The Annals of Statistics, [s. l.], v. 29, n. 5, p. 1189-1232, 2001. DOI: https://doi.org/10.1214/aos/1013203451.",
+  "citacao_curta": "Friedman (2001)",
+  "tipo": "método ou protocolo",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Artigo que apresenta o gradient boosting, método que soma muitas árvores de decisão pequenas.",
+  "pontos": [
+   "O gradient boosting combina muitas árvores de decisão pequenas num único modelo."
+  ],
+  "aplicacao": "Descreve o algoritmo dos dois classificadores do M2, treinados no EdNet KT3, para estimar se o aluno acerta a próxima questão e se vai travar no tópico. O M2 é um portão opcional do estágio de decisão e está desligado.",
+  "limite": "O M2 tem defeitos conhecidos na montagem das entradas e falta calibração com dados do TrailUp; as métricas no conjunto externo não valem como resultado no sistema.",
+  "secoes": [
+   "5.5"
+  ],
+  "observacao": "A auditoria de 13/12 não achou no repositório do Lab a confirmação de que o M2 usa gradient boosting (o treino está no repositório de pesquisa); sugere conferir lá antes de manter a citação."
+ },
+ {
+  "id": 40,
+  "referencia": "GODDARD, Kate; ROUDSARI, Abdul; WYATT, Jeremy C. Automation bias: a systematic review of frequency, effect mediators, and mitigators. Journal of the American Medical Informatics Association, [s. l.], v. 19, n. 1, p. 121-127, 2012. DOI: https://doi.org/10.1136/amiajnl-2011-000089.",
+  "citacao_curta": "Goddard, Roudsari e Wyatt (2012)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Professor no circuito",
+  "sobre": "Revisão sistemática sobre o viés de automação: frequência, mediadores do efeito e formas de mitigá-lo.",
+  "pontos": [
+   "Viés de automação é a tendência de confiar demais na automação, usando a saída do sistema no lugar da busca e do exame atentos da informação.",
+   "Aparece em dois erros: o de comissão (seguir uma recomendação errada) e o de omissão (deixar de agir porque o sistema não alertou).",
+   "O efeito é robusto e geral entre as áreas de pesquisa; carga de trabalho, complexidade da tarefa e pressão de tempo o aumentam.",
+   "Responsabilizar o usuário pela decisão e exibir a confiança do sistema favorecem uma confiança adequada."
+  ],
+  "aplicacao": "Fundamenta o risco da aprovação por inércia: se a revisão do professor virar um clique sem leitura, a aprovação deixa de ser validação, o que é o erro de comissão. Apoia o trabalho futuro de mostrar ao professor onde o material diverge das fontes e com que confiança, medindo o efeito sobre a aprovação por inércia.",
+  "limite": "O efeito da aprovação sobre o trabalho do professor e a aprovação por inércia não foram medidos no TrailUp.",
+  "secoes": [
+   "2.11",
+   "7.5",
+   "8.3"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 41,
+  "referencia": "GOOGLE. Gemini API Additional Terms of Service. Mountain View: Google, 2026a. Disponível em: https://ai.google.dev/gemini-api/terms. Acesso em: 8 nov. 2026.",
+  "citacao_curta": "Google (2026a)",
+  "tipo": "guia ou norma",
+  "tema": "Ética, dados e acessibilidade",
+  "sobre": "Termos adicionais de serviço da API do Gemini, do Google.",
+  "pontos": [
+   "Os termos exigem idade mínima de 18 anos para o uso da API."
+  ],
+  "aplicacao": "Sustenta a delimitação etária: as chamadas a modelos de provedores externos (Guardião, análise com modelo, voz e imagem) só são feitas para alunos com 18 anos ou mais pela data declarada; quem é menor ou não informou a data usa trilhas, atividades e material-base por perfil, sem modelo de linguagem. Aparece no requisito RNF03 do Quadro 37.",
+  "limite": "A idade é a declarada no cadastro, sem verificação documental, e o cadastro não impede o acesso de menores; a escolha é registrada como limite declarado.",
+  "secoes": [
+   "1.7",
+   "Apêndice I"
+  ],
+  "observacao": "A auditoria de 13/12 marca a 1.7 como imprecisa: a Lumi, assistente do professor, envia ao provedor indicadores pseudonimizados de todos os alunos da turma, inclusive dos menores. Sugere acrescentar essa exceção."
+ },
+ {
+  "id": 42,
+  "referencia": "GOOGLE. Gemini Decision 1. Mountain View: Google, 2026b. Disponível em: https://aistudio.google.com/docs/models/gemini-decision-1. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "Google (2026b)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Documentação do modelo gemini-decision-1, do Google.",
+  "pontos": [
+   "O gemini-decision-1 só devolve uma probabilidade, sem gerar texto."
+  ],
+  "aplicacao": "Desde 24/11/2026, o TrailUp usa o gemini-decision-1 como barreira contra o vazamento do gabarito no Guardião, estimando a probabilidade de a fala entregar a resposta por outras palavras, e na guarda do texto das notificações. Se o modelo não responder, a fala segue para o juiz.",
+  "limite": "As barreiras contra o vazamento têm alcance limitado e não garantem a integridade acadêmica.",
+  "secoes": [
+   "5.5",
+   "Quadro 10",
+   "5.7.3"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 43,
+  "referencia": "GOTHELF, Jeff; SEIDEN, Josh. Lean UX: applying lean principles to improve user experience. Sebastopol: O’Reilly Media, 2013.",
+  "citacao_curta": "Gothelf e Seiden (2013)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Livro sobre Lean UX, abordagem que aplica princípios enxutos à experiência do usuário.",
+  "pontos": [
+   "É uma das abordagens de projeto que partem do usuário e testam ideias cedo."
+  ],
+  "aplicacao": "É citado como referência registrada no Projeto de UX da equipe, que guiou a pesquisa inicial com usuários e o levantamento de requisitos.",
+  "limite": "",
+  "secoes": [
+   "4.3"
+  ],
+  "observacao": "A monografia não usa a obra diretamente; ela aparece só como referência do documento da equipe de UX."
+ },
+ {
+  "id": 44,
+  "referencia": "HAMILTON, Laura; HALVERSON, Richard; JACKSON, Sharnell S.; MANDINACH, Ellen; SUPOVITZ, Jonathan A.; WAYMAN, Jeffrey C. Using student achievement data to support instructional decision making: IES practice guide. Washington, DC: National Center for Education Evaluation and Regional Assistance, Institute of Education Sciences, U.S. Department of Education, 2009. (NCEE 2009-4067). Disponível em: http://ies.ed.gov/ncee/wwc/publications/practiceguides/. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "Hamilton et al. (2009)",
+  "tipo": "guia ou norma",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Guia de prática do Institute of Education Sciences (IES) sobre o uso de dados de desempenho dos alunos para decidir o ensino, voltado a professores e gestores da educação básica (K-12).",
+  "pontos": [
+   "Usar dados de desempenho para decidir o ensino é prática recomendada por especialistas, com evidência classificada como baixa (Tabela 2, p. 8).",
+   "Pela nota de leitura, todas as recomendações do guia têm evidência baixa."
+  ],
+  "aplicacao": "Apoia a leitura de que tempo de uso, interações, revisitas e conclusão são indicadores úteis no TrailUp, mas nenhum é tratado isoladamente como prova de aprendizagem.",
+  "limite": "É orientação de painel de especialistas para a educação básica, sem prova de eficácia, e trata de avaliações, não de telemetria.",
+  "secoes": [
+   "2.9",
+   "Quadro 33"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 45,
+  "referencia": "HOLSTEIN, Kenneth; McLAREN, Bruce M.; ALEVEN, Vincent. Co-designing a real-time classroom orchestration tool to support teacher–AI complementarity. Journal of Learning Analytics, [s. l.], v. 6, n. 2, p. 27-52, 2019. DOI: https://doi.org/10.18608/jla.2019.62.3.",
+  "citacao_curta": "Holstein, McLaren e Aleven (2019)",
+  "tipo": "estudo empírico",
+  "tema": "Professor no circuito",
+  "sobre": "Estudo de codesenho, com professores, de uma ferramenta de acompanhamento em tempo real para turmas que usam tutores inteligentes, usada em 30 turmas dos anos finais do ensino fundamental.",
+  "pontos": [
+   "Parte da ideia de combinar as forças complementares da instrução humana e da artificial.",
+   "Professores pediram mais transparência e controle: queriam entender por que o tutor tomava certas decisões.",
+   "Um professor sugeriu poder revisar e aprovar, caso a caso, as correções que os alunos propusessem ao modelo que o sistema fazia deles.",
+   "Os autores recomendam decidir com cuidado o que aumentar, o que automatizar e o que deixar como está."
+  ],
+  "aplicacao": "Sustenta que a aprovação do material personalizado caiba ao professor (Quadro 8): a geração é automática, mas a entrega depende da aprovação docente.",
+  "limite": "A população é de professores do ensino fundamental, e não da graduação.",
+  "secoes": [
+   "2.11",
+   "7.5"
+  ],
+  "observacao": "A auditoria de 13/12 marca a 7.5 como imprecisa: o pedido de revisar e aprovar era sobre as contestações dos alunos ao modelo do estudante, e não sobre material gerado. Correção sugerida: \"É o tipo de controle que os professores pediram\", com a ressalva da população."
+ },
+ {
+  "id": 46,
+  "referencia": "HORNER, Aidan J.; DOELLER, Christian F. Plasticity of hippocampal memories in humans. Current Opinion in Neurobiology, [s. l.], v. 43, p. 102-109, 2017. DOI: https://doi.org/10.1016/j.conb.2017.02.004.",
+  "citacao_curta": "Horner e Doeller (2017)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo sobre a plasticidade das memórias do hipocampo em humanos, publicado na Current Opinion in Neurobiology.",
+  "pontos": [
+   "A monografia não relata achados desta obra."
+  ],
+  "aplicacao": "Faz parte dos 47 documentos da análise crítica da literatura (DAT-22): aprovado pela autora, com parecer da IA concordante e destino só citação.",
+  "limite": "",
+  "secoes": [
+   "Quadro 33"
+  ],
+  "observacao": "Não há nota de leitura nem citação no corpo do texto; o tipo (revisão) foi inferido do veículo e o tema foi posto em Metodologia e avaliação porque o único uso é na Evidence Base. Ficha curta de propósito."
+ },
+ {
+  "id": 47,
+  "referencia": "INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA. Censo da Educação Superior 2024: divulgação dos resultados. Brasília, DF: Inep, 2025. Disponível em: https://download.inep.gov.br/educacaosuperior/censosuperior/documentos/2024/apresentacaocensodaeducacaosuperior_2024.pdf. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "Inep (2025)",
+  "tipo": "estudo empírico",
+  "tema": "Contexto e problema",
+  "sobre": "Divulgação dos resultados do Censo da Educação Superior 2024, do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira.",
+  "pontos": [
+   "Dos que ingressaram num curso de graduação em 2015, 60% o tinham deixado dez anos depois, e 39% o concluíram (p. 77).",
+   "Os indicadores são calculados por curso, de modo que quem troca de curso conta como desistente daquele curso."
+  ],
+  "aplicacao": "Situa o problema da continuidade do estudo na graduação brasileira, que motiva o trabalho.",
+  "limite": "A taxa agregada não identifica as causas da desistência nem mostra que a personalização possa reduzi-la.",
+  "secoes": [
+   "1.1"
+  ],
+  "observacao": "A auditoria de 13/12 achou o endereço da referência quebrado (404); o certo tem sublinhados: https://download.inep.gov.br/educacao_superior/censo_superior/documentos/2024/apresentacao_censo_da_educacao_superior_2024.pdf. A regra de contagem por curso está na p. 76, então citar p. 76-77."
+ },
+ {
+  "id": 48,
+  "referencia": "JI, Ziwei; LEE, Nayeon; FRIESKE, Rita; YU, Tiezheng; SU, Dan; XU, Yan; ISHII, Etsuko; BANG, Ye Jin; MADOTTO, Andrea; FUNG, Pascale. Survey of hallucination in natural language generation. ACM Computing Surveys, New York, v. 55, n. 12, p. 1-38, 2023. DOI: https://doi.org/10.1145/3571730.",
+  "citacao_curta": "Ji et al. (2023)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "IA generativa e RAG",
+  "sobre": "Revisão (survey) sobre alucinação na geração de linguagem natural.",
+  "pontos": [
+   "Alucinação é o texto sem sentido ou infiel ao conteúdo de origem.",
+   "É intrínseca quando contradiz a fonte e extrínseca quando não pode ser verificada nela.",
+   "A recuperação de informação externa está entre os métodos de mitigação, mas não elimina a alucinação: ter a fonte no pedido não garante resposta fiel a ela."
+  ],
+  "aplicacao": "Justifica recuperar cada regra da Evidence Base com a sua fonte e manter controles depois da geração, e torna necessária a aprovação do professor, porque o modelo pode afirmar o que a fonte não diz. Também sustenta que aprovar sozinho material semelhante ao já aprovado exigiria amostra revisada, pois semelhança não prova correção.",
+  "limite": "",
+  "secoes": [
+   "2.10",
+   "7.5",
+   "8.3"
+  ],
+  "observacao": "A nota de leitura registra que o texto lido foi o arXiv v7 (revisão de 2024, com seções novas sobre LLM); só o núcleo das seções 1 e 2, igual ao artigo publicado, deve ser citado."
+ },
+ {
+  "id": 49,
+  "referencia": "KESTIN, Greg; MILLER, Kelly; KLALES, Anna; MILBOURNE, Timothy; PONTI, Gregorio. AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. Scientific Reports, [s. l.], v. 15, art. 17458, 2025. DOI: https://doi.org/10.1038/s41598-025-97652-6.",
+  "citacao_curta": "Kestin et al. (2025)",
+  "tipo": "estudo empírico",
+  "tema": "IA generativa e RAG",
+  "sobre": "Ensaio randomizado cruzado com 194 estudantes de física introdutória (Harvard), em que cada estudante passou por tutor de IA e por aula de aprendizagem ativa, em ordem sorteada, com pré e pós-teste.",
+  "pontos": [
+   "O desempenho foi maior com o tutor de IA, com efeito de 0,63 desvio-padrão, que os autores tratam como estimativa conservadora.",
+   "Pela nota de leitura, a mediana do pós-teste foi 4,5 com o tutor e 3,5 na aula.",
+   "O material era o mesmo para todos, e as respostas do tutor seguiam roteiros escritos por especialistas; o que se adaptava era o ritmo e as respostas."
+  ],
+  "aplicacao": "Entra entre os trabalhos que mediram aprendizagem com IA sem adaptar ao tipo de jogador (Quadro 2). Mostra que a diferença do TrailUp em relação a eles está no desenho (protocolo fixado antes e aprovação do professor), e que o TrailUp ainda não tem a medida de aprendizagem que eles têm.",
+  "limite": "O conteúdo não foi personalizado por aluno, e o estudo tem um curso e uma instituição, com tutor dependente de respostas pré-escritas.",
+  "secoes": [
+   "3.3",
+   "3.4",
+   "Quadro 2",
+   "7.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 50,
+  "referencia": "KULIK, James A.; FLETCHER, J. D. Effectiveness of intelligent tutoring systems: a meta-analytic review. Review of Educational Research, [s. l.], v. 86, n. 1, p. 42-78, 2016. DOI: https://doi.org/10.3102/0034654315581420.",
+  "citacao_curta": "Kulik e Fletcher (2016)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Meta-análise de 50 avaliações controladas de sistemas tutores inteligentes.",
+  "pontos": [
+   "O efeito mediano foi de 0,66 desvio-padrão.",
+   "O efeito dependia muito de a medida ser um teste elaborado localmente ou padronizado."
+  ],
+  "aplicacao": "Dá contexto sobre o efeito de tutores que adaptam o ensino ao que o estudante sabe. A dependência da medida é o motivo de a avaliação proposta fixar a medida antes da coleta.",
+  "limite": "O efeito vem de tutores que adaptam ao conhecimento do estudante, e não de adaptação a um perfil de jogador, e não prevê o efeito do TrailUp.",
+  "secoes": [
+   "2.1"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 51,
+  "referencia": "KUZILEK, Jakub; HLOSTA, Martin; ZDRAHAL, Zdenek. Open University Learning Analytics dataset. Scientific Data, [s. l.], v. 4, art. 170171, 2017. DOI: https://doi.org/10.1038/sdata.2017.171.",
+  "citacao_curta": "Kuzilek, Hlosta e Zdrahal (2017)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Artigo que descreve o OULAD, conjunto público de dados de cursos da Open University; pelo resumo, 22 cursos e 32.593 estudantes.",
+  "pontos": [
+   "O OULAD reúne dados de cursos oferecidos pela Open University."
+  ],
+  "aplicacao": "É o conjunto em que o modelo de evasão do TrailUp, uma regressão logística que estima o risco de abandono nas quatro semanas seguintes, foi validado entre coortes, com AUC de 0,767. O modelo fornece desde 31/10/2026 o risco de abandono e o rótulo crítico do console.",
+  "limite": "Os coeficientes não foram recalibrados com dados do TrailUp, o risco é probabilidade do modelo e não taxa observada, e a AUC externa não mostra calibração nem utilidade da decisão no sistema.",
+  "secoes": [
+   "5.5"
+  ],
+  "observacao": "Pela nota de leitura, o resumo não diz que os estudantes são a distância nem do Reino Unido; essa qualificação vem do comentário da migração do projeto, e o texto completo não foi lido. A AUC de 0,767 vem da migração 20261031_08, não do artigo."
+ },
+ {
+  "id": 52,
+  "referencia": "LANGCHAIN. LangGraph overview. [S. l.]: LangChain, 2026. Disponível em: https://docs.langchain.com/oss/python/langgraph/overview. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "LangChain (2026)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Documentação oficial do LangGraph, biblioteca em Python da LangChain.",
+  "pontos": [
+   "O LangGraph monta, sobre o LangChain, fluxos em grafo em que cada nó é uma etapa e um estado compartilhado guarda o que cada etapa produziu."
+  ],
+  "aplicacao": "O núcleo adaptativo do TrailUp é um grafo LangGraph com um supervisor e especialistas, em que cada nó é uma regra fixa ou uma chamada a modelo.",
+  "limite": "",
+  "secoes": [
+   "5.2"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 53,
+  "referencia": "LEWIS, Patrick; PEREZ, Ethan; PIKTUS, Aleksandra; PETRONI, Fabio; KARPUKHIN, Vladimir; GOYAL, Naman; KÜTTLER, Heinrich; LEWIS, Mike; YIH, Wen-tau; ROCKTÄSCHEL, Tim; RIEDEL, Sebastian; KIELA, Douwe. Retrieval-augmented generation for knowledge-intensive NLP tasks. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 34., 2020, on-line. Advances in Neural Information Processing Systems 33. Red Hook: Curran Associates, 2020. p. 9459-9474. Disponível em: https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html. Acesso em: 5 dez. 2026.",
+  "citacao_curta": "Lewis et al. (2020)",
+  "tipo": "teoria ou modelo",
+  "tema": "IA generativa e RAG",
+  "sobre": "Artigo da NeurIPS 2020 que propõe a geração aumentada por recuperação (RAG) e a testa em tarefas de linguagem que exigem conhecimento.",
+  "pontos": [
+   "Modelos de linguagem guardam conhecimento nos próprios parâmetros, mas acessam esse conhecimento de forma limitada e pouco precisa, não indicam de onde vem o que afirmam e não são atualizados com facilidade.",
+   "O RAG junta duas memórias: a paramétrica, que é o próprio modelo gerador, e uma não paramétrica, um índice vetorial de documentos consultado por um recuperador neural antes da geração.",
+   "Nos experimentos, o texto gerado com recuperação foi mais específico, variado e factual do que o de um modelo só paramétrico.",
+   "Trocar o índice bastou para atualizar o conhecimento do sistema sem retreinar o modelo."
+  ],
+  "aplicacao": "Sustenta a definição de RAG na seção 2.10 e a decisão de recuperar cada regra da Evidence Base com a sua fonte e o seu limite antes de gerar. Na seção 6.5 serve de contraste: no TrailUp a recuperação é um serviço fechado da OpenAI (file_search), e não um recuperador ajustado junto com o modelo.",
+  "limite": "A recuperação não elimina a alucinação: ter a fonte no pedido não garante resposta fiel a ela (Ji et al., 2023), por isso o TrailUp confere a resposta depois da geração.",
+  "secoes": [
+   "2.10",
+   "6.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 54,
+  "referencia": "LIM, Joy Jia Yin; ZHANG-LI, Daniel; YU, Jifan; CONG, Xin; HE, Ye; LIU, Zhiyuan; LIU, Huiqin; HOU, Lei; LI, Juanzi; XU, Bin. Learning in context: personalizing educational content with large language models to enhance student learning. [S. l.]: arXiv, 2025. Preprint arXiv:2509.15068v1. DOI: https://doi.org/10.48550/arXiv.2509.15068.",
+  "citacao_curta": "Lim et al. (2025)",
+  "tipo": "estudo empírico",
+  "tema": "IA generativa e RAG",
+  "sobre": "Preprint (sem revisão por pares) em que 40 universitários foram sorteados entre material padronizado e material adaptado por um modelo de linguagem ao curso e aos interesses do estudante.",
+  "pontos": [
+   "Grupo com material adaptado ao curso e aos interesses foi melhor num teste aplicado só depois de uma sessão única.",
+   "Pela nota de leitura, foram 20 contra 20 estudantes, em sessão de cerca de uma hora, com teste de conhecimento de 15 minutos e sem pré-teste.",
+   "O texto diz que o grupo personalizado foi significativamente melhor, mas não nomeia o teste estatístico nem dá os valores, que aparecem só em figuras.",
+   "A personalização é por interesse e curso, não por tipo de jogador."
+  ],
+  "aplicacao": "No Quadro 2 é um dos trabalhos que mediram aprendizagem com IA, sem adaptar ao tipo de jogador. Na discussão (7.5), ajuda a mostrar que a diferença do TrailUp está no desenho (protocolo antes da coleta e aprovação do professor), e que falta ao TrailUp justamente a medida de aprendizagem que esse estudo tem.",
+  "limite": "É preprint, com amostra pequena, sessão única e sem pré-teste, e os próprios autores apontam possível efeito novidade.",
+  "secoes": [
+   "3.3",
+   "3.4",
+   "Quadro 2",
+   "7.5"
+  ],
+  "observacao": "O lote trouxe trechos das seções 1.1, 2.3 e 4.3 que não citam Lim et al.; as citações reais estão em 3.3, Quadro 2 e 7.5."
+ },
+ {
+  "id": 55,
+  "referencia": "LOURENÇO, Douglas Fabiano; VALENTIM, Elenice Carmona; LOPES, Maria Helena Baena de Moraes. Translation and cross-cultural adaptation of the System Usability Scale to Brazilian Portuguese. Aquichan, Chía, v. 22, n. 2, art. e2228, 2022. DOI: https://doi.org/10.5294/aqui.2022.22.2.8.",
+  "citacao_curta": "Lourenço, Valentim e Lopes (2022)",
+  "tipo": "estudo empírico",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Tradução e adaptação transcultural da System Usability Scale (SUS) para o português do Brasil, publicada na revista Aquichan.",
+  "pontos": [
+   "Traz os 10 itens da versão brasileira da SUS (Tabela 1 do artigo).",
+   "Pela nota de leitura, a amostra foi de 100 estudantes de graduação, com alfa de Cronbach de 0,76."
+  ],
+  "aplicacao": "É a versão da SUS usada no formulário da fase 1 do protocolo proposto, em que especialistas avaliam a usabilidade do TrailUp depois de cumprir as tarefas.",
+  "limite": "A monografia a apresenta como a única escala do formulário validada em português; os outros blocos são relatados como traduções livres ou itens da autora.",
+  "secoes": [
+   "8.2.2"
+  ],
+  "observacao": "A auditoria de 13/12 considerou imprecisa a frase sobre os outros blocos: o Raw TLX parte em parte da versão brasileira de Ciofi-Silva et al. (2023) e o UEQ-S, da versão de Portugal, ambos com adaptação não validada."
+ },
+ {
+  "id": 56,
+  "referencia": "MAWSON, Rhys D.; KANG, Sean H. K. The distributed practice effect on classroom learning: a meta-analytic review of applied research. Behavioral Sciences, Basel, v. 15, n. 6, art. 771, 2025. DOI: https://doi.org/10.3390/bs15060771.",
+  "citacao_curta": "Mawson e Kang (2025)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Revisão sistemática com meta-análise de efeitos aleatórios sobre prática espaçada em sala de aula real, com material do currículo, em níveis escolar e universitário.",
+  "pontos": [
+   "Com 22 relatos e mais de 3.000 participantes, a vantagem da prática espaçada sobre a concentrada foi d = 0,54 (pouco mais de meio desvio-padrão).",
+   "A heterogeneidade foi alta: os efeitos variaram muito entre os estudos (I² de 92,13% na nota de leitura).",
+   "Poucos estudos eram de nível universitário.",
+   "Pela nota de leitura, intervalos de 7 dias entre sessões tiveram efeitos significativos com frequência, e nenhum estudo deixou o aluno escolher espaçar."
+  ],
+  "aplicacao": "Sustenta a regra RD-03 (distribuir revisões do mesmo conteúdo no tempo, confiança alta) e, junto com Pashler et al. (2007), a regra reexposicao_quiz do motor de sugestão. Permite usar questões e cards como reforço, sem afirmar que toda repetição é eficaz.",
+  "limite": "Não há estimativa por nível de ensino nem intervalo ideal universal, e a nota registra teste de Egger significativo (possível viés de estudos pequenos).",
+  "secoes": [
+   "2.3",
+   "Quadro 33",
+   "Quadro 34",
+   "Quadro 35",
+   "Quadro 36"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 57,
+  "referencia": "MAYRHOFER, Jonas; BALDINGER, Selina; WEINHANDL, Robert. How game elements are connected to motivational design in gamified GeoGebra learning environments: identifying design principles using ARCS theory. Education and Information Technologies, [s. l.], v. 31, n. 10, p. 3431-3474, 2026. DOI: https://doi.org/10.1007/s10639-026-13930-4.",
+  "citacao_curta": "Mayrhofer, Baldinger e Weinhandl (2026)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo qualitativo com entrevistas a 13 especialistas sobre cinco variações gamificadas de um material de frações do GeoGebra, analisadas pela teoria ARCS de desenho motivacional.",
+  "pontos": [
+   "Segundo os autores, a maioria dos estudos de gamificação não considera o desenho dos elementos (p. 3431).",
+   "Os especialistas derivaram princípios de desenho; a nota registra 24 subprincípios.",
+   "Pela nota de leitura, 4 dos 13 especialistas disseram que a competição não favorece a confiança de todos os estudantes."
+  ],
+  "aplicacao": "Reforça, na seção 2.6, que a gamificação no TrailUp é tratada como um conjunto de elementos cuja utilidade depende do contexto e do desenho, e não como intervenção universal.",
+  "limite": "Não mediu o efeito em alunos: é opinião de especialistas, em sua maioria europeus, sobre matemática escolar.",
+  "secoes": [
+   "2.6",
+   "Quadro 33"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 58,
+  "referencia": "MONTERRAT, Baptiste; DESMARAIS, Michel; LAVOUÉ, Élise; GEORGE, Sébastien. A player model for adaptive gamification in learning environments. In: INTERNATIONAL CONFERENCE ON ARTIFICIAL INTELLIGENCE IN EDUCATION, 17., 2015, Madrid. Proceedings [...]. Cham: Springer, 2015. p. 297-306. (Lecture Notes in Computer Science, v. 9112). DOI: https://doi.org/10.1007/978-3-319-19773-9_30.",
+  "citacao_curta": "Monterrat et al. (2015)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Proposta de um modelo de jogador que estima, a partir do perfil BrainHex completo, a preferência por cinco recursos de jogo de uma plataforma on-line de gramática francesa, testado em dois experimentos de campo.",
+  "pontos": [
+   "No primeiro experimento, com 140 usuários, a versão do modelo feita por especialistas se correlacionou com a motivação declarada um pouco mais (r = 0,22) que a versão aprendida dos dados (r = 0,18); as duas correlações são fracas.",
+   "No segundo, com 280 usuários, quem recebeu os dois recursos mais ajustados ao perfil usou a plataforma por mais tempo (2 h 38 min contra 1 h 54 min; p = 0,043).",
+   "Não houve diferença na nota que os grupos deram aos recursos (4,58 contra 4,55, pela nota de leitura).",
+   "O artigo não mede aprendizagem."
+  ],
+  "aplicacao": "Origem da regra RD-09: métricas de gamificação valem como preferência ou engajamento, não como aprendizagem, e preferência por elementos de jogo só orienta opções reversíveis de interface. Entra também na regra perfil_formato do motor (perfil só desempata, como hipótese) e no Quadro 20, ligada à decisão de ler tempo ativo sem ganho de acerto como engajamento.",
+  "limite": "Os resultados não validam a tipologia BrainHex e não dizem nada sobre aprendizagem.",
+  "secoes": [
+   "1.2",
+   "3.1",
+   "3.4",
+   "Quadro 2",
+   "7.1",
+   "Quadro 20",
+   "Apêndice F",
+   "Quadro 33",
+   "Quadro 34",
+   "Quadro 35",
+   "Quadro 36"
+  ],
+  "observacao": "A auditoria de 13/12 considerou imprecisa a relação 'orientou' no Quadro 20: o achado conferido (previsão de preferências) não fala de tempo ativo nem de aprendizagem, e a ligação vinha de uma leitura antiga da RD-09 retirada no PR nº 1120; sugere 'consistente com'. O Apêndice F diz que o texto completo não foi aberto no PR nº 1120, mas a conferência de 14/11 leu o preprint (DAT-03)."
+ },
+ {
+  "id": 59,
+  "referencia": "MONTERRAT, Baptiste; LAVOUÉ, Élise; GEORGE, Sébastien. Adaptation of gaming features for motivating learners. Simulation & Gaming, [s. l.], v. 48, n. 5, p. 625-656, 2017. DOI: https://doi.org/10.1177/1046878117712632.",
+  "citacao_curta": "Monterrat, Lavoué e George (2017)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo exploratório com 59 estudantes de 14 e 15 anos, numa escola na França, que aplicou a adaptação de recursos de jogo ao perfil num ambiente de aprendizagem.",
+  "pontos": [
+   "O resultado foi o contrário do esperado: o grupo com os recursos menos ajustados ao perfil os avaliou como mais úteis e mais divertidos.",
+   "Os grupos tinham de 8 a 17 participantes, e os autores não fizeram teste estatístico.",
+   "Pela nota de leitura, a diferença foi de 0,98 desvio-padrão em utilidade e 0,87 em diversão, e os autores sugerem que a novidade dos recursos pode explicar a avaliação melhor."
+  ],
+  "aplicacao": "Entra no limite da regra RD-09 (a adaptação por perfil não aumentou o engajamento) e, no Quadro 20, como 'consistente com' a decisão de ler tempo ativo sem ganho de acerto como engajamento. Reforça que o perfil BrainHex é hipótese, não critério.",
+  "limite": "Amostra pequena, sem teste estatístico; os próprios autores dizem que os achados não podem ser generalizados.",
+  "secoes": [
+   "3.1",
+   "7.1",
+   "Quadro 20",
+   "Quadro 34"
+  ],
+  "observacao": "A auditoria de 13/12 marcou o trecho como sem fonte acessível (o HAL bloqueia acesso automático), e as notas se contradizem: a ficha 7 registra leitura integral da versão aceita, e a conferência de 14/11 diz que não foi conferido. Vale abrir o PDF e conferir as três frases. O resumo do HAL diz 'exploratory study'; o publicado, 'quasi-experimental study'."
+ },
+ {
+  "id": 60,
+  "referencia": "MORRIS, R. G. M.; MOSER, E. I.; RIEDEL, G.; MARTIN, S. J.; SANDIN, J.; DAY, M.; O’CARROLL, C. Elements of a neurobiological theory of the hippocampus: the role of activity-dependent synaptic plasticity in memory. Philosophical Transactions of the Royal Society of London. Series B: Biological Sciences, London, v. 358, n. 1432, p. 773-786, 2003. DOI: https://doi.org/10.1098/rstb.2002.1264.",
+  "citacao_curta": "Morris et al. (2003)",
+  "tipo": "teoria ou modelo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo da Philosophical Transactions of the Royal Society B que apresenta elementos de uma teoria neurobiológica do hipocampo e do papel da plasticidade sináptica dependente de atividade na memória (pelo título).",
+  "pontos": [
+   "Na monografia, aparece só no registro da triagem da Evidence Base (DAT-11): aprovado, com parecer da IA que concorda em parte, e destino só citação.",
+   "Nenhuma regra derivada vem dele."
+  ],
+  "aplicacao": "Compõe o corpus aprovado da Evidence Base. A seção 7.1 registra, de modo geral, que da lente neural nenhuma regra pôde ser derivada, porque a neurociência básica do corpus não faz ponte com a sala de aula.",
+  "limite": "",
+  "secoes": [
+   "Quadro 33"
+  ],
+  "observacao": "Não há nota de leitura desta obra; a ficha se limita ao que a monografia registra."
+ },
+ {
+  "id": 61,
+  "referencia": "NACKE, Lennart E.; BATEMAN, Chris; MANDRYK, Regan L. BrainHex: preliminary results from a neurobiological gamer typology survey. In: ANACLETO, Junia Coutinho et al. (ed.). Entertainment Computing – ICEC 2011. Berlin: Springer, 2011. p. 288-293. (Lecture Notes in Computer Science, v. 6972). DOI: https://doi.org/10.1007/978-3-642-24500-8_31.",
+  "citacao_curta": "Nacke, Bateman e Mandryk (2011)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Versão curta, nos anais do ICEC 2011, do levantamento on-line que originou a tipologia BrainHex.",
+  "pontos": [
+   "O levantamento reuniu 50.423 respondentes, 88,6% deles homens.",
+   "Os autores descrevem o modelo como provisório e de natureza hipotética.",
+   "Pela nota de leitura, só uma frase não está no artigo de 2014: o BrainHex se baseia em literatura neurobiológica, mas é avaliado por questionário, e não por técnicas neurobiológicas."
+  ],
+  "aplicacao": "Junto com a versão de 2014, sustenta na seção 2.7 que o perfil BrainHex deve ser lido como arquétipo e não como tipo psicométrico, e que a amostra de origem é pouco representativa de uma turma.",
+  "limite": "Amostra de jogadores, majoritariamente homens, não de estudantes.",
+  "secoes": [
+   "2.7",
+   "Quadro 33"
+  ],
+  "observacao": "A auditoria de 13/12 aponta que 'p. 2' é a paginação do PDF avulso; nos anais (p. 288-293) o trecho fica na p. 289. Sugere (Nacke; Bateman; Mandryk, 2011, p. 289; 2014, p. 58, 60) ou citar só 2014."
+ },
+ {
+  "id": 62,
+  "referencia": "NACKE, Lennart E.; BATEMAN, Chris; MANDRYK, Regan L. BrainHex: a neurobiological gamer typology survey. Entertainment Computing, [s. l.], v. 5, n. 1, p. 55-62, 2014. DOI: https://doi.org/10.1016/j.entcom.2013.06.002.",
+  "citacao_curta": "Nacke, Bateman e Mandryk (2014)",
+  "tipo": "teoria ou modelo",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Artigo da Entertainment Computing que apresenta a tipologia de jogadores BrainHex, baseada em achados neurobiológicos e em modelos anteriores de design de jogos, com os resultados de um levantamento on-line.",
+  "pontos": [
+   "O modelo descreve sete arquétipos: Seeker, Survivor, Daredevil, Mastermind, Conqueror, Socializer e Achiever; cada um nomeia o que dá prazer ao jogador.",
+   "Os autores chamam o BrainHex de modelo provisório, de natureza hipotética, e pedem que cada perfil seja lido como arquétipo, e não como tipo psicométrico (p. 58).",
+   "O levantamento teve 50.423 respondentes, 88,6% homens (p. 60-61)."
+  ],
+  "aplicacao": "Define os sete perfis que o TrailUp usa como ponto de partida da personalização, com os nomes originais. A própria natureza hipotética do modelo sustenta a decisão de tratar o perfil como hipótese, nunca como diagnóstico.",
+  "limite": "O artigo não mede aprendizagem nem validade psicométrica, e os autores o pensaram para design de jogos, não para ensino.",
+  "secoes": [
+   "2.7",
+   "Quadro 33"
+  ],
+  "observacao": "A ficha 1 aponta que a definição do Survivor no Quadro 1 ('desafios progressivos e feedback de superação') não corresponde à fonte, que o define pelo gosto pelo medo e pela intensidade."
+ },
+ {
+  "id": 63,
+  "referencia": "NEWTON, Philip M.; SALVI, Atharva. How common is belief in the learning styles neuromyth, and does it matter? A pragmatic systematic review. Frontiers in Education, [s. l.], v. 5, art. 602451, 2020. DOI: https://doi.org/10.3389/feduc.2020.602451.",
+  "citacao_curta": "Newton e Salvi (2020)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Revisão sistemática pragmática sobre quão comum é, entre educadores, a crença no neuromito dos estilos de aprendizagem.",
+  "pontos": [
+   "Em 37 estudos, com 15.405 educadores, 89,1% endossaram a ideia de casar o ensino com o estilo de aprendizagem.",
+   "A revisão mede a crença de educadores, não o efeito de adaptar o ensino ao estilo.",
+   "A falta de evidência para casar ensino e estilo aparece no artigo como premissa atribuída a revisões anteriores (Coffield et al., 2004; Pashler et al., 2008).",
+   "A literatura que ela reúne aponta como custo o trabalho de produzir várias versões do mesmo material."
+  ],
+  "aplicacao": "Na seção 2.5, mostra como a crença é difundida, ao lado de Brown (2023), e apoia a decisão de oferecer todos os formatos a todos, sem prescrever formato pelo perfil. Aparece nas regras perfil_formato, modo_operacao e demanda_do_conteudo do motor de sugestão (DAT-14), em que o perfil só desempata como hipótese.",
+  "limite": "É levantamento de crença, com amostras em geral de conveniência; não prova que adaptar ao estilo é ineficaz.",
+  "secoes": [
+   "1.6",
+   "2.5",
+   "7.1",
+   "7.5",
+   "Quadro 33",
+   "Quadro 35"
+  ],
+  "observacao": "A auditoria de 13/12 considera imprecisas as seções 1.6 e 7.1, que usam a obra como apoio do 'resultado negativo' sobre adaptar o formato; a nota de leitura diz que ela mede crença. Sugere deixar o resultado negativo com Brown (2023) e a EEF (2018) ou dizer que Newton e Salvi retomam revisões anteriores."
+ },
+ {
+  "id": 64,
+  "referencia": "O’DONOVAN, Siobhan; GAIN, James; MARAIS, Patrick. A case study in the gamification of a university-level games development course. In: SOUTH AFRICAN INSTITUTE FOR COMPUTER SCIENTISTS AND INFORMATION TECHNOLOGISTS CONFERENCE, 2013, East London. Proceedings [...]. New York: ACM, 2013. p. 242-251. DOI: https://doi.org/10.1145/2513456.2513469.",
+  "citacao_curta": "O’Donovan, Gain e Marais (2013)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo de caso da gamificação de uma disciplina de desenvolvimento de jogos do segundo ano, com 44 estudantes, na Universidade da Cidade do Cabo.",
+  "pontos": [
+   "Usaram pontos, moeda, níveis, barras de progresso, placar e enredo.",
+   "O BrainHex entrou só no projeto: um levantamento prévio com 90 estudantes da cidade indicou Mastermind, Conqueror e Seeker como os tipos mais frequentes, e os elementos foram escolhidos para eles.",
+   "A nota média subiu de 70,8% em 2011, sem gamificação, para 74,9% em 2012 (p = 0,031).",
+   "No mesmo período, o curso usado como controle também subiu, de 64,2% para 67,4% (p = 0,099)."
+  ],
+  "aplicacao": "Junto com Barata et al. (2014a, 2014b), transfere para a graduação o repertório de elementos de jogo e a cautela com o desenho dos estudos. No Quadro 2, mostra que o BrainHex foi usado só no projeto, com os mesmos elementos para todos.",
+  "limite": "Os professores mudaram de um ano para o outro, a gamificação contava na nota, os pontos compravam prorrogação de prazo e não há grupo de controle sorteado.",
+  "secoes": [
+   "3.2",
+   "3.4",
+   "Quadro 2",
+   "Quadro 33"
+  ],
+  "observacao": "O dado do curso-controle (64,2% para 67,4%, p = 0,099) foi conferido no artigo, seção 6.5, em 13/12, e não aparece no texto da monografia. O curso-controle também teve mudança de currículo. A monografia diz que os autores afirmam efeito sobre as notas."
+ },
+ {
+  "id": 65,
+  "referencia": "OLIVEIRA, Achilles Alves de; SILVA, Yara Fonseca de Oliveira e. Mediação pedagógica e tecnológica: conceitos e reflexões sobre o ensino na cultura digital. Revista Educação em Questão, Natal, v. 60, n. 64, art. e-28275, 2022. DOI: https://doi.org/10.21680/1981-1802.2022v60n63ID28275.",
+  "citacao_curta": "Oliveira e Silva (2022)",
+  "tipo": "teoria ou modelo",
+  "tema": "Professor no circuito",
+  "sobre": "Artigo da Revista Educação em Questão com conceitos e reflexões sobre mediação pedagógica e tecnológica no ensino na cultura digital.",
+  "pontos": [
+   "Define a mediação docente como a atuação do professor entre o estudante e a aprendizagem (p. 6-7).",
+   "Trata da mediação pedagógica e tecnológica no ensino na cultura digital (pelo título)."
+  ],
+  "aplicacao": "Sustenta, no problema de pesquisa, a hipótese de que a IA produz e o professor decide qual material personalizado chega ao aluno, sem substituir a mediação docente.",
+  "limite": "",
+  "secoes": [
+   "1.2"
+  ],
+  "observacao": "O lote misturou citações de Oliveira et al. (2022), sobre gamificação; esta obra só aparece no primeiro parágrafo da seção 1.2. A auditoria registra que o 'n63' dentro do DOI é da editora, e não erro da referência (que traz n. 64)."
+ },
+ {
+  "id": 66,
+  "referencia": "OLIVEIRA, Wilk; HAMARI, Juho; JOAQUIM, Sivaldo; TODA, Armando M.; PALOMINO, Paula T.; VASSILEVA, Julita; ISOTANI, Seiji. The effects of personalized gamification on students’ flow experience, motivation, and enjoyment. Smart Learning Environments, [s. l.], v. 9, n. 1, art. 16, 2022. DOI: https://doi.org/10.1186/s40561-022-00194-x.",
+  "citacao_curta": "Oliveira et al. (2022)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Experimento com 121 estudantes brasileiros de 11 a 13 anos que compara duas versões de um tutor de matemática: uma com os elementos de gamificação escolhidos pelo tipo BrainHex dominante e outra com todos os elementos.",
+  "pontos": [
+   "Não houve efeito principal da personalização sobre flow, motivação, percepção da gamificação e prazer.",
+   "O flow foi medido pela Dispositional Flow Scale-2 (DFS-2), escala validada; prazer, percepção e motivação foram medidos por itens elaborados pelos autores, não validados.",
+   "Pela nota de leitura, o desenho foi intrassujeitos: todos usaram as duas versões, em ordem sorteada.",
+   "Os autores apontam como limites usar só o tipo dominante e as propriedades psicométricas frágeis do BrainHex."
+  ],
+  "aplicacao": "É um dos estudos do corpus aprovado sobre gamificação adaptada ao tipo de jogador que não encontrou efeito, base para a conclusão de que o corpus não sustenta personalizar por tipo de jogador. Por isso o perfil no TrailUp é hipótese de desenho, e o sistema guarda o vetor de afinidades, não só o tipo dominante.",
+  "limite": "Não mede aprendizagem, e os desfechos são de autorrelato em sessões curtas, com crianças.",
+  "secoes": [
+   "1.2",
+   "3.1",
+   "3.4",
+   "Quadro 2",
+   "Quadro 33"
+  ],
+  "observacao": "A seção 3.1 diz que flow, motivação, percepção e prazer foram todos medidos num questionário próprio não validado; o PDF mostra que o flow foi medido pela DFS-2, validada (erro apontado na auditoria de 13/12). A auditoria também acha imprecisa a frase do fecho da 3.4 ('avaliada pela preferência e pelo uso'), porque este estudo mediu experiência relatada. O lote misturou um trecho de Oliveira e Silva (2022)."
+ },
+ {
+  "id": 67,
+  "referencia": "OPENAI. File search. [S. l.]: OpenAI, 2026a. Disponível em: https://developers.openai.com/api/docs/guides/tools-file-search. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "OpenAI (2026a)",
+  "tipo": "documentação técnica",
+  "tema": "IA generativa e RAG",
+  "sobre": "Documentação da ferramenta de busca em arquivos (file search) da API da OpenAI.",
+  "pontos": [
+   "A busca da ferramenta combina semelhança semântica e palavras-chave.",
+   "No serviço, a OpenAI faz a extração, a segmentação, os embeddings e a busca dos arquivos."
+  ],
+  "aplicacao": "Descreve como funciona a recuperação do RAG do TrailUp, feita pelo Vector Store da OpenAI com o file_search: a OpenAI faz extração, segmentação, embeddings e busca, e o TrailUp filtra só documentos de escopo público.",
+  "limite": "O modelo de embedding não é informado, e o recuperador é um serviço fechado, diferente do RAG de Lewis et al. (2020).",
+  "secoes": [
+   "6.5"
+  ],
+  "observacao": "O lote trouxe trechos de 4.7 e do Apêndice G, que falam do Codex da OpenAI, e não deste documento. A auditoria de 13/12 registra que o padrão citado não foi conferido na fonte."
+ },
+ {
+  "id": 68,
+  "referencia": "OPENAI. Retrieval. [S. l.]: OpenAI, 2026b. Disponível em: https://developers.openai.com/api/docs/guides/retrieval. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "OpenAI (2026b)",
+  "tipo": "documentação técnica",
+  "tema": "IA generativa e RAG",
+  "sobre": "Documentação da recuperação (retrieval) da API da OpenAI.",
+  "pontos": [
+   "O padrão de segmentação é de trechos de 800 tokens com sobreposição de 400.",
+   "No serviço, a OpenAI faz a extração, a segmentação, os embeddings e a busca dos arquivos."
+  ],
+  "aplicacao": "Como o TrailUp não define a segmentação, vale esse padrão no Vector Store usado pelo RAG (seção 6.5).",
+  "limite": "A segmentação não é escolha do projeto, e o modelo de embedding não é informado.",
+  "secoes": [
+   "6.5"
+  ],
+  "observacao": "O lote trouxe trechos de 4.7 e do Apêndice G, que falam do Codex da OpenAI, e não deste documento. A auditoria de 13/12 registra que o padrão citado não foi conferido na fonte."
+ },
+ {
+  "id": 69,
+  "referencia": "PANE, John F.; STEINER, Elizabeth D.; BAIRD, Matthew D.; HAMILTON, Laura S.; PANE, Joseph D. Informing progress: insights on personalized learning implementation and effects. Santa Monica: RAND Corporation, 2017. DOI: https://doi.org/10.7249/RR2042.",
+  "citacao_curta": "Pane et al. (2017)",
+  "tipo": "estudo empírico",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Relatório da RAND Corporation sobre a implementação e os efeitos da aprendizagem personalizada em escolas que a adotaram como modelo de ensino.",
+  "pontos": [
+   "Os efeitos estimados foram de cerca de 0,09 desvio-padrão em matemática e 0,07 em leitura, e só o de matemática foi estatisticamente significativo (p. 34).",
+   "Segundo os autores, o desenho não permite conclusões causais fortes (p. 4)."
+  ],
+  "aplicacao": "Mostra, na seção 2.1, que o efeito da personalização depende de qual adaptação e de como se mede: em escolas inteiras, o efeito foi bem menor que o dos sistemas tutores inteligentes.",
+  "limite": "O desenho não permite conclusões causais fortes.",
+  "secoes": [
+   "2.1"
+  ],
+  "observacao": "A auditoria de 13/12 não conseguiu conferir as páginas 34 e 4 (o PDF da RAND devolveu erro 403), e não há nota de leitura da obra."
+ },
+ {
+  "id": 70,
+  "referencia": "PANKIEWICZ, Maciej; BAKER, Ryan S. Navigating compiler errors with AI assistance: a study of GPT hints in an introductory programming course. In: ACM CONFERENCE ON INNOVATION AND TECHNOLOGY IN COMPUTER SCIENCE EDUCATION, 2024, Milan. Proceedings [...]. New York: ACM, 2024. v. 1, p. 94-100. DOI: https://doi.org/10.1145/3649217.3653608.",
+  "citacao_curta": "Pankiewicz e Baker (2024)",
+  "tipo": "estudo empírico",
+  "tema": "IA generativa e RAG",
+  "sobre": "Estudo numa disciplina introdutória de programação em C#, numa universidade da Polônia, com dicas do GPT-4 para erros de compilação, comparando grupo experimental e grupo controle.",
+  "pontos": [
+   "Pela nota de leitura, a análise foi feita com 97 novatos (48 no controle e 49 no experimental).",
+   "No grupo experimental, a dica aparecia na primeira metade dos problemas de cada módulo e era retirada na segunda, para medir o desempenho depois do apoio.",
+   "O desfecho saiu do registro de 14.830 submissões, com a fração com erro de compilação."
+  ],
+  "aplicacao": "Junto com Bastani et al. (2025), justifica a checagem sem apoio do protocolo proposto: uma atividade igual para todos, sem o Guardião e sem dicas, que separa o desempenho com ajuda do desempenho sem ajuda.",
+  "limite": "Pela nota de leitura, o estudo foi curto (3 de 4 meses), com poucos participantes, numa só disciplina, e não descreve como os grupos foram formados.",
+  "secoes": [
+   "8.2.4"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 71,
+  "referencia": "PARASURAMAN, Raja; MANZEY, Dietrich H. Complacency and bias in human use of automation: an attentional integration. Human Factors, [s. l.], v. 52, n. 3, p. 381-410, 2010. DOI: https://doi.org/10.1177/0018720810376055.",
+  "citacao_curta": "Parasuraman e Manzey (2010)",
+  "tipo": "teoria ou modelo",
+  "tema": "Professor no circuito",
+  "sobre": "Artigo da Human Factors que integra complacência e viés no uso humano da automação, a partir de processos de atenção; consultado só pelo resumo.",
+  "pontos": [
+   "O viés de automação aparece em leigos e especialistas, em decisões individuais e de equipe.",
+   "Ele depende de processos de atenção semelhantes aos da complacência com a automação, que é deixar de vigiá-la por confiar nela.",
+   "Com auxílios de decisão imperfeitos, leva a erros de omissão e de comissão."
+  ],
+  "aplicacao": "Sustenta, na seção 2.11, que pôr o professor no circuito não elimina o erro humano, só muda a forma dele. Isso fundamenta o cuidado com a aprovação do material pelo professor, que pode virar confiança excessiva na IA.",
+  "limite": "Foi consultado só pelo resumo, e a monografia cita apenas o que está nele.",
+  "secoes": [
+   "2.11"
+  ],
+  "observacao": "A nota de leitura avisa: o resumo diz que o viés não é evitado por treinamento ou instruções, ao passo que Goddard, Roudsari e Wyatt (2012) listam o treinamento entre os mitigadores; não afirmar nada sobre treinamento."
+ },
+ {
+  "id": 72,
+  "referencia": "PASHLER, Harold; BAIN, Patrice M.; BOTTGE, Brian A.; GRAESSER, Arthur; KOEDINGER, Kenneth; McDANIEL, Mark; METCALFE, Janet. Organizing instruction and study to improve student learning: IES practice guide. Washington, DC: National Center for Education Research, Institute of Education Sciences, U.S. Department of Education, 2007. (NCER 2007-2004). Disponível em: https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf. Acesso em: 16 nov. 2026.",
+  "citacao_curta": "Pashler et al. (2007)",
+  "tipo": "guia ou norma",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Guia de prática do Institute of Education Sciences (IES) dos Estados Unidos com recomendações para organizar o ensino e o estudo, cada uma com um nível de evidência.",
+  "pontos": [
+   "Usar quizzes para reexpor o conteúdo-chave tem evidência classificada como forte (recomendação 5b).",
+   "Usar testes e quizzes para identificar o que precisa ser estudado tem evidência classificada como baixa (recomendação 6b).",
+   "Pré-perguntas para introduzir um tema novo também têm evidência baixa.",
+   "Pela nota de leitura, a 5b vale para quizzes sem consulta, de preferência de resposta curta, com feedback da resposta certa."
+  ],
+  "aplicacao": "Origem da regra RD-04 (usar recuperação ativa para reexpor conteúdo-chave) e da regra reexposicao_quiz do motor: com acerto médio abaixo de 60% em atividades concluídas do tópico, os cards vão para o topo (o limiar é escolha do projeto). No Quadro 20, a relação é 'orientou (01/11)'.",
+  "limite": "O guia foca do 3º ao 12º ano escolar, e 'forte' é a escala do IES, não tamanho de efeito; a regra dos 60% corresponde à recomendação de evidência baixa.",
+  "secoes": [
+   "7.1",
+   "Quadro 20",
+   "Quadro 33",
+   "Quadro 34",
+   "Quadro 35",
+   "Quadro 36"
+  ],
+  "observacao": "O lote registra o ano como 2004, mas a referência é de 2007. A auditoria de 13/12 sugere escrever 'em pelo menos duas atividades concluídas' no Quadro 20, como está no código."
+ },
+ {
+  "id": 73,
+  "referencia": "PEFFERS, Ken; TUUNANEN, Tuure; ROTHENBERGER, Marcus A.; CHATTERJEE, Samir. A design science research methodology for information systems research. Journal of Management Information Systems, [s. l.], v. 24, n. 3, p. 45-77, 2007. DOI: https://doi.org/10.2753/MIS0742-1222240302.",
+  "citacao_curta": "Peffers et al. (2007)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo do Journal of Management Information Systems que propõe uma metodologia de Design Science Research para pesquisa em sistemas de informação.",
+  "pontos": [
+   "Na Design Science Research, o conhecimento é produzido pela construção e pela avaliação de um artefato que responde a um problema real.",
+   "A metodologia tem seis atividades: problema e motivação, objetivos da solução, projeto e desenvolvimento, demonstração, avaliação e comunicação.",
+   "Pela nota de leitura, demonstração e avaliação são atividades distintas, e a avaliação mede quão bem o artefato apoia a solução do problema (p. 56)."
+  ],
+  "aplicacao": "Define a estratégia de pesquisa do TCC e organiza as etapas do desenvolvimento (seção 4.2), ligando cada atividade a uma parte da monografia: problema nas seções 1.1, 1.2 e 4.3; projeto nos capítulos 5 e 6; demonstração na implantação e na turma de demonstração; comunicação na monografia e na documentação pública.",
+  "limite": "",
+  "secoes": [
+   "4.1",
+   "4.2"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 74,
+  "referencia": "PEKRUN, Reinhard; GOETZ, Thomas; FRENZEL, Anne C.; BARCHFELD, Petra; PERRY, Raymond P. Measuring emotions in students’ learning and performance: the Achievement Emotions Questionnaire (AEQ). Contemporary Educational Psychology, [s. l.], v. 36, n. 1, p. 36-48, 2011. DOI: https://doi.org/10.1016/j.cedpsych.2010.10.002.",
+  "citacao_curta": "Pekrun et al. (2011)",
+  "tipo": "estudo empírico",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Artigo que apresenta e estuda o Achievement Emotions Questionnaire (AEQ), questionário de emoções de realização acadêmica, aplicado a universitários.",
+  "pontos": [
+   "O instrumento contempla prazer, esperança, orgulho, alívio, raiva, ansiedade, vergonha, desesperança e tédio em contextos acadêmicos.",
+   "Pela nota de leitura, são 24 escalas, para emoções em aula, ao estudar e em provas, com 389 estudantes de graduação em psicologia de uma universidade canadense.",
+   "O trabalho mostra a necessidade de diferenciar emoções específicas e seus contextos."
+  ],
+  "aplicacao": "Na discussão (7.5), mostra que a literatura mede emoções acadêmicas por autorrelato e trata de emoções como tédio e vergonha, que ficam fora das oito expressões que a câmera do TrailUp classifica. Por isso o sistema trata a estimativa facial como expressão, e não como estado emocional, e a emoção estimada não reordena o material.",
+  "limite": "Pela nota de leitura, a amostra foi só de universitários norte-americanos, e os autores questionam se os achados valem para outras culturas.",
+  "secoes": [
+   "2.8",
+   "7.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 75,
+  "referencia": "PELÁNEK, Radek. Applications of the Elo rating system in adaptive educational systems. Computers & Education, [s. l.], v. 98, p. 169-179, 2016. DOI: https://doi.org/10.1016/j.compedu.2016.03.017.",
+  "citacao_curta": "Pelánek (2016)",
+  "tipo": "teoria ou modelo",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Artigo da Computers & Education sobre aplicações do sistema de pontuação Elo em sistemas educacionais adaptativos (pelo título).",
+  "pontos": [
+   "O Elo estima a força de cada jogador a partir dos resultados dos duelos.",
+   "A estimativa de força de um jogador novo é incerta, o que justifica um fator K maior nas primeiras partidas."
+  ],
+  "aplicacao": "Sustenta a pontuação Elo da Arena do TrailUp (duelo 1x1, dupla 2x2 e guilda x guilda), com fator K maior nas primeiras partidas.",
+  "limite": "",
+  "secoes": [
+   "5.7.5"
+  ],
+  "observacao": "Não há nota de leitura desta obra; a ficha se limita ao uso na monografia."
+ },
+ {
+  "id": 76,
+  "referencia": "PELÁNEK, Radek. Bayesian knowledge tracing, logistic models, and beyond: an overview of learner modeling techniques. User Modeling and User-Adapted Interaction, [s. l.], v. 27, n. 3-5, p. 313-350, 2017. DOI: https://doi.org/10.1007/s11257-017-9193-2.",
+  "citacao_curta": "Pelánek (2017)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Visão geral de técnicas de modelagem do estudante, como o rastreamento bayesiano de conhecimento e modelos logísticos, publicada na User Modeling and User-Adapted Interaction.",
+  "pontos": [
+   "O modelo do estudante estima o estado atual do estudante, e essa estimativa guia o comportamento personalizado do sistema.",
+   "Medidores de habilidade e barras de progresso são a forma mais comum de mostrar o modelo e facilitam a conversa entre estudante e professor.",
+   "Uma regra simples, como um número de acertos seguidos, já basta para decidir quando o estudante domina um item, mesmo sem modelo probabilístico."
+  ],
+  "aplicacao": "Fundamenta, na seção 2.2, o papel do modelo do estudante no TrailUp e a escolha de regras simples e visíveis, ao lado dos modelos abertos do estudante (Bull, 2020).",
+  "limite": "",
+  "secoes": [
+   "2.2"
+  ],
+  "observacao": "A auditoria de 13/12 não conseguiu conferir o artigo (fechado) e aponta que a frase sobre medidores e barras de progresso fica entre Bull (2020) e Pelánek (2017) sem que se saiba de qual dos dois vem."
+ },
+ {
+  "id": 77,
+  "referencia": "PIMENTEL, Mariano; FILIPPO, Denise; SANTORO, Flávia Maria. Design Science Research: fazendo pesquisas científicas rigorosas atreladas ao desenvolvimento de artefatos computacionais projetados para a educação. In: JAQUES, Patrícia Augustin; PIMENTEL, Mariano; SIQUEIRA, Sean; BITTENCOURT, Ig Ibert (org.). Metodologia de pesquisa científica em informática na educação: concepção de pesquisa. Porto Alegre: SBC, 2020. (Série Metodologia de Pesquisa em Informática na Educação, v. 1). Disponível em: https://ceie.sbc.org.br/metodologia/livro-1/. Acesso em: 12 nov. 2026.",
+  "citacao_curta": "Pimentel, Filippo e Santoro (2020)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Capítulo de livro da série de metodologia de pesquisa em informática na educação da SBC sobre Design Science Research aplicada a artefatos computacionais para a educação.",
+  "pontos": [
+   "Na Design Science Research, o conhecimento é produzido pela construção e avaliação de um artefato que responde a um problema real.",
+   "A abordagem distingue três avaliações: se o artefato funciona como especificado, se resolve o problema no contexto de uso e se as ideias teóricas que o fundamentam se sustentam."
+  ],
+  "aplicacao": "Delimita o que o TCC avalia: a primeira avaliação, com testes automatizados, e uma avaliação teórica limitada, pela análise crítica da literatura. A segunda, no contexto de uso, fica para o protocolo em sala proposto como trabalho futuro.",
+  "limite": "A avaliação teórica feita é limitada: verifica se cada decisão tem fundamento declarado, sem testar as ideias no artefato.",
+  "secoes": [
+   "4.1"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 78,
+  "referencia": "POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL documentation: 5.10 Row security policies. [S. l.]: PostgreSQL Global Development Group, 2026. Disponível em: https://www.postgresql.org/docs/current/ddl-rowsecurity.html. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "PostgreSQL Global Development Group (2026)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Documentação oficial do PostgreSQL sobre políticas de segurança por linha (row security policies, RLS).",
+  "pontos": [
+   "A RLS aplica a autorização de acesso no nível de cada linha da tabela, por meio de políticas.",
+   "As políticas decidem o que cada papel vê, mesmo quando ele tem permissão de leitura e escrita na tabela."
+  ],
+  "aplicacao": "Sustenta a decisão de usar RLS como a autorização do TrailUp: o aluno vê o próprio dado, os colegas de turma e o conteúdo das turmas em que está matriculado, o professor vê o que é das turmas que criou, e o visitante anônimo lê só parâmetros públicos. Toda tabela nova nasce com RLS ligada, e toda view respeita as permissões de quem consulta.",
+  "limite": "A varredura de 8/10/2026 que confirmou o acesso vale para aquela versão e não cobre funções privilegiadas; a RLS não substitui as demais verificações de segurança.",
+  "secoes": [
+   "5.8"
+  ],
+  "observacao": "O lote trouxe trechos de 4.4, 7.2 e outro de 5.8 que falam do PostgreSQL sem citar esta documentação."
+ },
+ {
+  "id": 79,
+  "referencia": "PRIESTLEY, Michael J.; NAELA, Hina; UPSHER, Rebecca; SLACK, Hannah R.; FOSTER, Juliet; CHEN, Jiani; WANG, Xinyu; BYROM, Nicola C. How to measure belonging in higher education: a systematic review. Studies in Higher Education, [s. l.], p. 1-21, 2026. DOI: https://doi.org/10.1080/03075079.2026.2643785.",
+  "citacao_curta": "Priestley et al. (2026)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Revisão sistemática sobre como se mede o pertencimento no ensino superior, com auditoria psicométrica das medidas. Segundo a nota de leitura, incluiu 485 manuscritos, só de graduação, de 26 países (77% dos estudos publicados nos EUA), com busca até junho de 2023.",
+  "pontos": [
+   "Foram identificadas 198 medidas diferentes de pertencimento.",
+   "Nenhuma medida atendeu por inteiro aos padrões psicométricos (p. 1).",
+   "Segundo a nota, 151 medidas (76%) foram usadas uma vez só, e pelo menos 176 estudos adaptaram a medida.",
+   "Os autores recomendam revisão por especialistas e pelo público-alvo e entrevistas cognitivas como boa prática."
+  ],
+  "aplicacao": "Na seção 2.9, mostra que o autorrelato, sugerido como complemento dos registros de uso, também tem limite de medida. Reforça que a telemetria do TrailUp não deve ser lida sozinha, mas que o autorrelato não resolve o problema por si.",
+  "limite": "A busca vai só até junho de 2023, só em inglês, e o Brasil não aparece entre os países; a nota proíbe aplicar o achado ao Brasil.",
+  "secoes": [
+   "2.9",
+   "Apêndice H",
+   "Quadro 33"
+  ],
+  "observacao": "No Quadro 33 é o DAT-16: aprovado, parecer da IA concordante, destino só citação."
+ },
+ {
+  "id": 80,
+  "referencia": "RAUDENBUSH, Stephen W.; LIU, Xiaofeng. Statistical power and optimal design for multisite randomized trials. Psychological Methods, [s. l.], v. 5, n. 2, p. 199-213, 2000. DOI: https://doi.org/10.1037/1082-989X.5.2.199.",
+  "citacao_curta": "Raudenbush e Liu (2000)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo metodológico sobre poder estatístico e desenho ótimo de ensaios randomizados multissítio, em que as pessoas de cada local são sorteadas entre os tratamentos e o processo se repete em muitos locais.",
+  "pontos": [
+   "Define o desenho multissítio: sorteio dentro de cada local, repetido em vários locais (p. 199).",
+   "Esse desenho permite estimar o efeito médio e como o efeito varia entre os locais (p. 199).",
+   "Detectar o efeito de uma característica do local exige mais dados que detectar o efeito médio (p. 210).",
+   "Os desenhos ótimos para detectar o efeito de uma característica do local usam de 8 a 50 locais (p. 210)."
+  ],
+  "aplicacao": "Sustenta o sorteio dentro de cada turma no protocolo da fase 2, em que cada turma é uma pequena réplica do estudo. Com 6 a 8 turmas, a variação entre turmas pode ser descrita, mas não explicada por característica da turma.",
+  "limite": "A nota registra que só as páginas 199 e 210 foram lidas; a regra sobre número de sítios e pessoas por sítio não foi lida e não deve ser citada.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 81,
+  "referencia": "REICH, Justin; GEHLBACH, Hunter; ALBERS, Casper J. “Like upgrading from a typewriter to a computer”: registered reports in education research. AERA Open, [s. l.], v. 6, n. 2, p. 1-6, 2020. DOI: https://doi.org/10.1177/2332858420917640.",
+  "citacao_curta": "Reich, Gehlbach e Albers (2020)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Artigo sobre registered reports na pesquisa em educação: o manuscrito com introdução, métodos e análises pré-especificadas é revisado antes dos resultados e aceito em princípio.",
+  "pontos": [
+   "No registered report, a publicação é garantida qualquer que seja a direção ou o tamanho do resultado (p. 1).",
+   "Os autores tratam o pré-registro como um contínuo.",
+   "Pré-registrar antes da análise, mesmo que não antes da coleta, é preferível a não pré-registrar (p. 4)."
+  ],
+  "aplicacao": "Fundamenta o pré-registro público e datado do protocolo da fase 2. A trava do banco prova que a janela não foi escolhida depois de ver o dado, mas não que perguntas e análises foram fixadas antes; isso é o que o registro prévio faz.",
+  "limite": "A trava no banco complementa o pré-registro e não o substitui.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 82,
+  "referencia": "RODRIGUES, Elias Eduardo Damasceno; SOUSA, Geida Maria Cavalcanti de; NASCIMENTO JUNIOR, José Roberto Andrade do. Autorregulação da aprendizagem no ensino superior: uma revisão narrativa. Revista de Educação do Vale do São Francisco, Petrolina, v. 15, n. 37, p. A6 1-27, 2025. Disponível em: https://www.periodicos.univasf.edu.br/revasf/article/view/3061. Acesso em: 14 nov. 2026.",
+  "citacao_curta": "Rodrigues, Sousa e Nascimento Junior (2025)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Autorregulação, prática e feedback",
+  "sobre": "Revisão narrativa de 30 estudos, publicados entre 2017 e 2021, sobre intervenções que promovem a autorregulação da aprendizagem de universitários no ensino superior presencial e a distância.",
+  "pontos": [
+   "Reúne intervenções que promoveram a autorregulação em universitários.",
+   "Parte das intervenções não usou grupo de controle.",
+   "Parte dos resultados dependeu de autorrelato."
+  ],
+  "aplicacao": "Usada na seção 2.3 como contexto brasileiro sobre autorregulação no ensino superior, ao lado de revisões internacionais.",
+  "limite": "Por ser narrativa e incluir estudos sem grupo de controle e com autorrelato, não sustenta afirmação de efeito; segundo a nota, a associação com desempenho não vem quantificada.",
+  "secoes": [
+   "2.3",
+   "Apêndice H",
+   "Quadro 33"
+  ],
+  "observacao": "No Quadro 33 é o DAT-29: aprovado, parecer da IA concordante em parte, destino só citação (contexto brasileiro). A nota registra que a obra não trata de gamificação."
+ },
+ {
+  "id": 83,
+  "referencia": "RODRIGUES, Luiz; PEREIRA, Filipe D.; TODA, Armando M.; PALOMINO, Paula T.; PESSOA, Marcela; CARVALHO, Leandro Silva Galvão; FERNANDES, David; OLIVEIRA, Elaine H. T.; CRISTEA, Alexandra I.; ISOTANI, Seiji. Gamification suffers from the novelty effect but benefits from the familiarization effect: findings from a longitudinal study. International Journal of Educational Technology in Higher Education, [s. l.], v. 19, art. 13, 2022. DOI: https://doi.org/10.1186/s41239-021-00314-6.",
+  "citacao_curta": "Rodrigues et al. (2022)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo longitudinal quase-experimental de 14 semanas com 756 estudantes de programação introdutória (CS1) da UFAM, comparando por coorte anual um juiz on-line com e sem gamificação, com desfechos tirados de log.",
+  "pontos": [
+   "O efeito da gamificação caiu por volta da quarta semana (efeito novidade).",
+   "A alocação foi por ano de matrícula: 2016 como controle e 2017 e 2018 com gamificação.",
+   "Os desfechos foram todos de log: tentativas, tempo de uso do ambiente e acessos.",
+   "A gamificação não era personalizada."
+  ],
+  "aplicacao": "Justifica as seis semanas de intervenção do protocolo da fase 2, que cobrem a queda de efeito observada por volta da quarta semana.",
+  "limite": "Segundo a nota, não houve sorteio, os professores mudaram entre os anos e os grupos eram muito desbalanceados.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": "O item trouxe um trecho da seção 2.3 que cita Rodrigues, Sousa e Nascimento Junior (2025), outra obra; esta é citada só no Apêndice J."
+ },
+ {
+  "id": 84,
+  "referencia": "ROSCHELLE, Jeremy; FENG, Mingyu; MURPHY, Robert F.; MASON, Craig A. Online mathematics homework increases student achievement. AERA Open, [s. l.], v. 2, n. 4, p. 1-12, 2016. DOI: https://doi.org/10.1177/2332858416673968.",
+  "citacao_curta": "Roschelle et al. (2016)",
+  "tipo": "estudo empírico",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Experimento randomizado por escolas com a plataforma ASSISTments de lição de casa de matemática. Segundo a nota, foram 43 escolas do Maine e 2.850 alunos do 7º ano, com tratamento adiado: as escolas de comparação receberam a plataforma depois.",
+  "pontos": [
+   "O controle recebeu a plataforma depois do estudo (desenho de tratamento adiado).",
+   "Segundo a nota, o impacto foi medido no segundo ano de implementação, com teste padronizado.",
+   "Segundo a nota, o atrito foi relatado de forma global e diferencial e comparado aos limites do What Works Clearinghouse."
+  ],
+  "aplicacao": "Serve de modelo para o controle em lista de espera do protocolo da fase 2: o grupo controle recebe a personalização depois do estudo e da medida de retenção.",
+  "limite": "A nota registra que é educação básica e em escala muito maior: serve como modelo de lógica e relato, não de tamanho.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 85,
+  "referencia": "ROTH, Jonathan; SANT’ANNA, Pedro H. C.; BILINSKI, Alyssa; POE, John. What’s trending in difference-in-differences? A synthesis of the recent econometrics literature. Journal of Econometrics, [s. l.], v. 235, n. 2, p. 2218-2244, 2023. DOI: https://doi.org/10.1016/j.jeconom.2023.03.008.",
+  "citacao_curta": "Roth et al. (2023)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Síntese da literatura econométrica recente sobre diferença-em-diferenças.",
+  "pontos": [
+   "Uma tendência anterior ao corte sem diferença entre os grupos não prova que as tendências seriam paralelas.",
+   "Segundo a nota, o teste de pré-tendência tem baixo poder, e os autores pedem justificar com antecedência por que as tendências seriam parecidas.",
+   "Segundo a nota, com poucos conglomerados a aproximação pelo teorema central do limite pode falhar."
+  ],
+  "aplicacao": "Sustenta que a diferença-em-diferenças entre só como leitura descritiva no protocolo, e não como análise principal, que é a ANCOVA.",
+  "limite": "",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": "A nota leu a versão do arXiv (p. 35 e 37), não a paginação do periódico."
+ },
+ {
+  "id": 86,
+  "referencia": "SAILER, Michael; HOMNER, Lisa. The gamification of learning: a meta-analysis. Educational Psychology Review, [s. l.], v. 32, n. 1, p. 77-112, 2020. DOI: https://doi.org/10.1007/s10648-019-09498-w.",
+  "citacao_curta": "Sailer e Homner (2020)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Meta-análise sobre os efeitos da gamificação na aprendizagem.",
+  "pontos": [
+   "Os efeitos variam segundo elementos, contexto, duração e público.",
+   "Encontrou efeitos estatisticamente significativos, porém pequenos, em resultados cognitivos, motivacionais e comportamentais.",
+   "Nos estudos de maior rigor metodológico, só o efeito cognitivo se manteve."
+  ],
+  "aplicacao": "Leva o TrailUp a tratar a gamificação como um conjunto de elementos cuja utilidade depende do contexto, e não como intervenção universal. Na discussão (7.5), o resultado retomado da seção 2.6 justifica medir a aprendizagem pela checagem sem apoio, e não pelo uso das mecânicas de jogo.",
+  "limite": "Os efeitos são pequenos, e só o cognitivo resiste aos estudos mais rigorosos.",
+  "secoes": [
+   "2.6"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 87,
+  "referencia": "SANTOS, Ana Cláudia Guimarães; OLIVEIRA, Wilk; HAMARI, Juho; RODRIGUES, Luiz; TODA, Armando M.; PALOMINO, Paula T.; ISOTANI, Seiji. The relationship between user types and gamification designs. User Modeling and User-Adapted Interaction, [s. l.], v. 31, n. 5, p. 907-940, 2021. DOI: https://doi.org/10.1007/s11257-021-09300-z.",
+  "citacao_curta": "Santos et al. (2021)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo com questionário on-line em que 331 respondentes avaliaram cinco designs de gamificação apresentados em storyboards, relacionando o tipo de usuário Hexad com a preferência e a realização percebida.",
+  "pontos": [
+   "A relação entre tipo de usuário e preferência ou realização percebida mostrou associações pontuais, sem padrão abrangente e consistente.",
+   "Segundo a nota, foram 331 respostas válidas de 366, e os cinco designs eram ficcional, pessoal, de desempenho, social e ecológico.",
+   "O estudo não mediu aprendizagem."
+  ],
+  "aplicacao": "Sustenta a regra derivada RD-10: não converter tipologia de jogador em promessa de ganho pedagógico; se houver personalização por tipo, ela fica opcional e avaliada à parte. É também uma das fontes da regra perfil_formato do motor, em que o perfil só desempata formatos e é tratado como hipótese.",
+  "limite": "Mediu preferência e realização percebida em storyboards, e a associação varia por tipo e por elemento.",
+  "secoes": [
+   "1.2",
+   "3.1",
+   "3.4",
+   "Quadro 2",
+   "Apêndice H",
+   "Quadro 33",
+   "Quadro 34",
+   "Quadro 35"
+  ],
+  "observacao": "No Quadro 33 é o DAT-41: aprovado, a IA sugeriu aprovar com ressalvas, destino texto derivado (RD-10)."
+ },
+ {
+  "id": 88,
+  "referencia": "SCHULZ, Kenneth F.; ALTMAN, Douglas G.; MOHER, David. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. BMJ, [s. l.], v. 340, art. c332, 2010. DOI: https://doi.org/10.1136/bmj.c332.",
+  "citacao_curta": "Schulz, Altman e Moher (2010)",
+  "tipo": "guia ou norma",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Declaração CONSORT 2010, diretriz para relatar ensaios randomizados com grupos paralelos.",
+  "pontos": [
+   "O relato deve informar o tipo de sorteio e as restrições, como o uso de blocos e o tamanho do bloco (item 8b, segundo a nota).",
+   "Segundo a nota, o foco é o estudo com sorteio individual, de dois grupos, paralelo."
+  ],
+  "aplicacao": "Orienta o sorteio do protocolo da fase 2, estratificado e em blocos de seis, com semente guardada antes da alocação, e o relato do estudo, junto da extensão para pilotos (Eldridge et al., 2016).",
+  "limite": "",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": "A nota registra que o CONSORT 2010 trata de estudos de dois grupos com sorteio individual; o protocolo tem três grupos e sorteio dentro de turmas. A nota também registra que o Box 2 chama \"intention to treat\" de termo muito mal usado."
+ },
+ {
+  "id": 89,
+  "referencia": "SCOTT, James; KAZMAN, Rick. Realizing and refining architectural tactics: availability. Pittsburgh: Software Engineering Institute, Carnegie Mellon University, 2009. (Technical Report CMU/SEI-2009-TR-006). DOI: https://doi.org/10.1184/R1/6582884.v1.",
+  "citacao_curta": "Scott e Kazman (2009)",
+  "tipo": "documentação técnica",
+  "tema": "Arquitetura e tecnologia",
+  "sobre": "Relatório técnico do Software Engineering Institute sobre táticas de arquitetura para disponibilidade.",
+  "pontos": [
+   "Descreve a tática de degradação graciosa, em que o sistema reduz os serviços que oferece e mantém os essenciais (p. 16)."
+  ],
+  "aplicacao": "Fundamenta a regra de fronteira entre o Supabase e a API: sem a API, a geração para, enquanto filas, agendamentos e autorização continuam sob responsabilidade do banco.",
+  "limite": "A continuidade operacional desse conjunto sem a API ainda não foi medida.",
+  "secoes": [
+   "5.2"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 90,
+  "referencia": "SHUTE, Valerie J.; ZAPATA-RIVERA, Diego. Adaptive educational systems. In: DURLACH, Paula J.; LESGOLD, Alan M. (ed.). Adaptive technologies for training and education. [S. l.]: Cambridge University Press, 2012. p. 7-27. DOI: https://doi.org/10.1017/CBO9781139049580.004.",
+  "citacao_curta": "Shute e Zapata-Rivera (2012)",
+  "tipo": "teoria ou modelo",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Capítulo de livro que define sistemas educacionais adaptativos e descreve como eles modelam o estudante.",
+  "pontos": [
+   "Sistemas adaptativos monitoram características importantes do estudante e ajustam o ambiente de ensino para apoiar a aprendizagem (p. 7).",
+   "O que se ajusta pode ser o feedback, a sequência do conteúdo, o scaffolding ou a forma de apresentar o material; as características usadas podem ser cognitivas, metacognitivas, afetivas, traços ou estilos (p. 17).",
+   "A adaptação é um ciclo de quatro processos: captar, analisar, selecionar e apresentar (p. 8-9).",
+   "A análise mantém um modelo do estudante e o atualiza a cada nova informação, como um problema difícil resolvido corretamente (p. 9)."
+  ],
+  "aplicacao": "Dá a definição de sistema adaptativo e de modelo do estudante usada nas seções 2.1 e 2.2 para descrever o que o TrailUp ajusta e a partir de quais informações.",
+  "limite": "",
+  "secoes": [
+   "2.1",
+   "2.2"
+  ],
+  "observacao": "A auditoria de 13/12 registra que as páginas citadas (7, 8-9, 9 e 17) não foram conferidas no texto: o capítulo é pago, e o Crossref confere só a referência (p. 7-27)."
+ },
+ {
+  "id": 91,
+  "referencia": "SIENEL, Nadine; MÜNSTER, Patrick; ZIMMERMANN, Gottfried. Player-type-based personalization of gamification in fitness apps. In: INTERNATIONAL JOINT CONFERENCE ON BIOMEDICAL ENGINEERING SYSTEMS AND TECHNOLOGIES, 14., 2021, on-line. Proceedings [...]. Setúbal: SciTePress, 2021. v. 5: HEALTHINF, p. 361-368. DOI: https://doi.org/10.5220/0010230603610368.",
+  "citacao_curta": "Sienel, Münster e Zimmermann (2021)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Dois estudos com adultos sobre aplicativos de exercício físico, fora do ensino: um questionário com 122 pessoas comparando quatro tipologias, entre elas o BrainHex, e um segundo estudo com 19 pessoas que usou o BrainHex para prever a preferência por elementos de gamificação.",
+  "pontos": [
+   "Antes do uso, a previsão pelo BrainHex acertou 50% dos casos, contra 33% do acaso.",
+   "Depois do uso real dos aplicativos, acertou 29%, contra 27% do acaso, praticamente o acaso.",
+   "O estudo não adapta nada: só prevê a preferência, e não mede aprendizagem.",
+   "Segundo a nota, só 32% das notas coincidiram entre antes e depois do uso."
+  ],
+  "aplicacao": "Entra entre os trabalhos que limitam o uso do BrainHex no TrailUp: a capacidade de prever preferência quase desaparece no uso real, o que reforça tratar o perfil como hipótese.",
+  "limite": "Segundo a nota, são 19 pessoas no segundo estudo, sem teste de significância no uso real, e fora do ensino.",
+  "secoes": [
+   "3.1",
+   "3.4",
+   "Quadro 2",
+   "Apêndice H",
+   "Quadro 33"
+  ],
+  "observacao": "No Quadro 33 é o DAT-23: aprovado, parecer da IA discordante, destino não definido. A nota registra que os autores reconstruíram a pontuação do BrainHex por engenharia reversa."
+ },
+ {
+  "id": 92,
+  "referencia": "TONDELLO, Gustavo F.; VALTCHANOV, Deltcho; REETZ, Adrian; WEHBE, Rina R.; ORJI, Rita; NACKE, Lennart E. Towards a trait model of video game preferences. International Journal of Human–Computer Interaction, [s. l.], v. 34, n. 8, p. 732-748, 2018. DOI: https://doi.org/10.1080/10447318.2018.1461765.",
+  "citacao_curta": "Tondello et al. (2018)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Estudo que analisou mais de 50 mil respostas à escala BrainHex para propor um modelo de traços de preferência em jogos.",
+  "pontos": [
+   "O BrainHex carece de validação empírica das suas propriedades psicométricas.",
+   "A análise encontrou três traços, e não sete tipos: orientação à ação, à estética e a objetivos.",
+   "Segundo a nota, os autores concluem que a escala original não representa bem as preferências de jogo, com baixa consistência interna em todos os arquétipos."
+  ],
+  "aplicacao": "Com Busch et al. (2016), orientou a decisão de usar o perfil como referência inicial declarada como hipótese, nunca como diagnóstico (Quadro 20). Na discussão, a validação fraca é mais um motivo para que telemetria e desempenho complementem o perfil, que só desempata a ordem sugerida.",
+  "limite": "A validação psicométrica fraca impede ler o perfil BrainHex como tipo psicométrico ou critério de adaptação do formato.",
+  "secoes": [
+   "2.7",
+   "7.1",
+   "Quadro 20",
+   "7.5"
+  ],
+  "observacao": "A nota registra que Tondello et al. dizem que Busch et al. (2016) não testaram se os escores preveem a experiência; isso se refere a outro texto de Busch de 2016, e o artigo citado na monografia testou exatamente isso. Resposta útil se a banca cruzar as duas fontes."
+ },
+ {
+  "id": 93,
+  "referencia": "TRAILUP. Repositório do sistema TrailUp: código-fonte, migrações e documentação técnica. [S. l.]: GitHub, 2026a. Versão de 25 nov. 2026 (commit 6350d3c6). Disponível em: https://github.com/Geisbelly/TrailUp. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "TrailUp (2026a)",
+  "tipo": "documento do projeto",
+  "tema": "Projeto TrailUp",
+  "sobre": "Repositório público do sistema no GitHub (Geisbelly/TrailUp), com código-fonte, migrações e documentação técnica, na versão de 25 nov. 2026 (commit 6350d3c6). É o espelho do repositório de trabalho e é dele que saem o site, a API e o microsserviço publicados.",
+  "pontos": [
+   "É a fonte da maior parte das figuras e quadros do capítulo 5, elaborados a partir do código, das migrações e da documentação de modelagem.",
+   "Guarda as regras derivadas, o catálogo do motor de sugestão e as perguntas de referência transcritos nos Quadros 33 a 36, e os resultados da medição da recuperação por pergunta.",
+   "Registra os pull requests, que descrevem o que foi verificado e o que ficou sem verificação; o número do pull request funciona como localizador nessa fonte (Apêndice F).",
+   "Registra a conferência das métricas de 28/10/2026, em que o tempo de uso exibido chegou a 81 vezes a soma direta das sessões.",
+   "Contém os testes que verificam os requisitos (Quadro 37), as versões das tecnologias (Quadro 38) e a base do protocolo implementada no banco (seção 7.4)."
+  ],
+  "aplicacao": "Sustenta a verificação documental do sistema (seção 4.1) e a afirmação de que o MVP está implantado em produção. Também mostra o que ainda falta para a fase 2, como o grupo e a retenção da personalização por aluno (Quadro 46).",
+  "limite": "A integração contínua ficou suspensa de 19 a 31 de outubro e de 4 de novembro a 1º de dezembro de 2026, e nesses períodos a verificação foi feita na máquina e registrada no pull request.",
+  "secoes": [
+   "1.1",
+   "4.4",
+   "4.7",
+   "4.9",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6",
+   "5.7",
+   "5.7.1",
+   "5.7.4",
+   "5.7.5",
+   "5.8",
+   "5.8.1",
+   "5.8.2",
+   "6.2",
+   "6.4",
+   "6.5",
+   "6.7",
+   "7.1",
+   "Quadro 20",
+   "7.3",
+   "7.4",
+   "Apêndice A",
+   "Apêndice D",
+   "Apêndice E",
+   "Apêndice F",
+   "Apêndice H",
+   "Apêndice I",
+   "Apêndice J"
+  ],
+  "observacao": "Os pull requests entram primeiro no repositório da organização BitStudioLabs (seção 4.4); a referência aponta o espelho público, que recebe a branch principal."
+ },
+ {
+  "id": 94,
+  "referencia": "TRAILUP. Documentação do sistema TrailUp. [S. l.], 2026b. Disponível em: https://geisbelly.github.io/TrailUp/. Acesso em: 8 nov. 2026.",
+  "citacao_curta": "TrailUp (2026b)",
+  "tipo": "documento do projeto",
+  "tema": "Projeto TrailUp",
+  "sobre": "Documentação pública do sistema TrailUp, publicada no GitHub Pages (geisbelly.github.io/TrailUp), com acesso em 8 nov. 2026.",
+  "pontos": [
+   "Registra, junto com o repositório, que o MVP está implantado em produção.",
+   "É o canal de comunicação pública da pesquisa, a última atividade da Design Science Research.",
+   "É uma das fontes da matriz de evidências dos pull requests (Quadro 30)."
+  ],
+  "aplicacao": "Na seção 4.2, cumpre a etapa de comunicação da DSR ao lado da monografia; na seção 1.1, apoia a afirmação de que o produto está no ar.",
+  "limite": "",
+  "secoes": [
+   "1.1",
+   "4.2",
+   "Apêndice F",
+   "Quadro 30"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 95,
+  "referencia": "TRAILUP. Repositório de pesquisa do TrailUp: módulos de pesquisa, scripts de treino e relatórios dos modelos. [S. l.]: GitHub, 2026c. Versão de 30 set. 2026 (commit bcd542a7). Disponível em: https://github.com/Geisbelly/core-trailup. Acesso em: 6 dez. 2026.",
+  "citacao_curta": "TrailUp (2026c)",
+  "tipo": "documento do projeto",
+  "tema": "Projeto TrailUp",
+  "sobre": "Repositório de pesquisa do projeto no GitHub (Geisbelly/core-trailup), com módulos de pesquisa, scripts de treino e relatórios dos modelos, na versão de 30 set. 2026 (commit bcd542a7).",
+  "pontos": [
+   "Foi onde se desenvolveu o modelo de evasão, uma regressão logística que estima o risco de abandono nas quatro semanas seguintes.",
+   "Em validação entre coortes no OULAD, o modelo teve AUC de 0,767.",
+   "Desde 31 de outubro de 2026, o modelo fornece a estimativa de risco de abandono e o rótulo \"crítico\" do console."
+  ],
+  "aplicacao": "Sustenta o modelo de risco de evasão em uso no console do professor, um dos dois modelos treinados em uso no sistema.",
+  "limite": "Os coeficientes não foram recalibrados com dados do TrailUp, e a AUC externa não mostra calibração nem utilidade da decisão no sistema.",
+  "secoes": [
+   "5.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 96,
+  "referencia": "VANLEHN, Kurt. The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. Educational Psychologist, [s. l.], v. 46, n. 4, p. 197-221, 2011. DOI: https://doi.org/10.1080/00461520.2011.611369.",
+  "citacao_curta": "VanLehn (2011)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Revisão que compara a efetividade da tutoria humana, dos sistemas tutores inteligentes e de outros sistemas de tutoria.",
+  "pontos": [
+   "Os sistemas tutores inteligentes tiveram efeito de 0,76 desvio-padrão.",
+   "A tutoria humana teve efeito de 0,79 desvio-padrão, próximo ao dos tutores, embora a área a supusesse muito maior."
+  ],
+  "aplicacao": "Abre a discussão de que o efeito da personalização depende de qual adaptação e de como se mede, ao lado de Kulik e Fletcher (2016) e Pane et al. (2017).",
+  "limite": "",
+  "secoes": [
+   "2.1"
+  ],
+  "observacao": "A auditoria de 13/12 conferiu os números só pelo resumo, não no texto integral."
+ },
+ {
+  "id": 97,
+  "referencia": "WAZLAWICK, Raul Sidnei. Metodologia de pesquisa para ciência da computação. 2. ed. Rio de Janeiro: Elsevier, 2014.",
+  "citacao_curta": "Wazlawick (2014)",
+  "tipo": "método ou protocolo",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Livro de metodologia de pesquisa para ciência da computação, que classifica estilos de trabalho de pesquisa.",
+  "pontos": [
+   "Define o estilo de apresentação de algo diferente: um artefato que reúne características que os trabalhos anteriores apresentam isoladamente, comparado a eles de forma qualitativa."
+  ],
+  "aplicacao": "Classifica o TCC na seção 4.1: o TrailUp reúne características que os trabalhos relacionados apresentam isoladamente e é comparado a eles qualitativamente na seção 3.4.",
+  "limite": "",
+  "secoes": [
+   "4.1"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 98,
+  "referencia": "WEBER, Mareike; RIAR, Marc; MORSCHHEUSER, Benedikt. Is adaptive gamification just a theoretical fairytale? An experiment in a text-based adventure game for data crowdsourcing. In: HAWAII INTERNATIONAL CONFERENCE ON SYSTEM SCIENCES, 56., 2023, Maui. Proceedings [...]. Honolulu: University of Hawaii, 2023. p. 1126-1136. DOI: https://doi.org/10.24251/HICSS.2023.138.",
+  "citacao_curta": "Weber, Riar e Morschheuser (2023)",
+  "tipo": "estudo empírico",
+  "tema": "Gamificação e tipos de jogador",
+  "sobre": "Experimento entre sujeitos com 135 participantes num jogo de aventura em texto para crowdsourcing de dados, fora do ensino, comparando uma narrativa ajustada ao tipo de usuário Hexad com uma versão igual para todos. Segundo a nota, 69 ficaram na versão adaptada e 66 na igual para todos.",
+  "pontos": [
+   "A versão adaptada não produziu mais participação nem mais motivação que a versão igual para todos.",
+   "Segundo a nota, a satisfação de necessidades se associou à motivação independentemente do tipo de jogador.",
+   "Não mediu aprendizagem."
+  ],
+  "aplicacao": "Entra como evidência fora do corpus, contrária a adaptar por tipo de jogador, e ajuda a sustentar que o TrailUp não promete efeito da personalização por perfil.",
+  "limite": "Não integra o corpus e o contexto não é educacional; os autores pedem amostra maior e outros contextos.",
+  "secoes": [
+   "3.1",
+   "3.4",
+   "Quadro 2"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 99,
+  "referencia": "WHAT WORKS CLEARINGHOUSE. What Works Clearinghouse procedures and standards handbook, version 5.0. Washington, DC: U.S. Department of Education, Institute of Education Sciences, National Center for Education Evaluation and Regional Assistance, 2022. Disponível em: https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf. Acesso em: 2 dez. 2026.",
+  "citacao_curta": "What Works Clearinghouse (2022)",
+  "tipo": "guia ou norma",
+  "tema": "Metodologia e avaliação",
+  "sobre": "Manual de procedimentos e padrões, versão 5.0, do What Works Clearinghouse, que revisa estudos de educação para o governo dos Estados Unidos.",
+  "pontos": [
+   "Uma única turma, escola ou professor em só uma das condições é fator de confusão, e o estudo não atende ao padrão (p. 14, 29); um professor que atende alunos das duas condições deixa de ser fator de confusão (p. 30).",
+   "O tempo é fator de confusão quando coincide com uma só condição (p. 15-16), e a coleta deve ser igual para todos os grupos (p. 27).",
+   "Instrumento que favorece um dos grupos é superalinhado (p. 27).",
+   "A atrição deve ser relatada por grupo, total e diferencial (p. 40); com diferença na linha de base acima de 0,25 desvio-padrão, a equivalência não é atendida (p. 53).",
+   "Diferença-em-diferenças só vale como ajuste com a mesma medida antes e depois e correlação de pelo menos 0,60 com o desfecho (p. 58)."
+  ],
+  "aplicacao": "Orienta o protocolo da fase 2: sorteio dentro de cada turma, mesmas semanas para todas as turmas, questões personalizadas fora da medida, atrição relatada por grupo e ANCOVA como análise principal.",
+  "limite": "Nenhuma análise depois da coleta corrige o fator de confusão de uma turma por condição.",
+  "secoes": [
+   "Apêndice J"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 100,
+  "referencia": "WORLD WIDE WEB CONSORTIUM. Web Content Accessibility Guidelines (WCAG) 2.2. [S. l.]: W3C, 2024. Disponível em: https://www.w3.org/TR/WCAG22/. Acesso em: 13 nov. 2026.",
+  "citacao_curta": "World Wide Web Consortium (2024)",
+  "tipo": "guia ou norma",
+  "tema": "Ética, dados e acessibilidade",
+  "sobre": "Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2, recomendação do W3C de 12 de dezembro de 2024.",
+  "pontos": [
+   "Contraste de pelo menos 4,5:1 é o nível AA para texto normal e o AAA para texto grande.",
+   "Segundo a nota, o nível AAA para texto normal exige 7:1, e o AA para texto grande exige 3:1."
+  ],
+  "aplicacao": "Define a meta de contraste das cores dos perfis: a cor de destaque é clareada até 4,5:1 sobre a superfície mais clara, e o texto da tela de carregamento chegou a pelo menos 7:1 nos oito casos. É a fonte do requisito RNF06.",
+  "limite": "O cuidado avaliado se limita à razão de contraste e não demonstra conformidade com as WCAG; teclado, leitor de tela, foco, texto alternativo e ampliação não foram verificados.",
+  "secoes": [
+   "5.7.2",
+   "Apêndice I",
+   "Quadro 37"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 101,
+  "referencia": "WU, Rong; YU, Zhonggen. Exploring the effects of achievement emotions on online learning outcomes: a systematic review. Frontiers in Psychology, [s. l.], v. 13, art. 977931, 2022. DOI: https://doi.org/10.3389/fpsyg.2022.977931.",
+  "citacao_curta": "Wu e Yu (2022)",
+  "tipo": "revisão ou meta-análise",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Revisão sistemática de 23 publicações sobre os efeitos das emoções de realização nos resultados da aprendizagem on-line.",
+  "pontos": [
+   "Encontrou relações gerais entre emoções positivas e motivação, desempenho e satisfação.",
+   "Para o engajamento, os achados foram mistos.",
+   "Os autores advertem que emoção positiva em excesso pode prejudicar o resultado."
+  ],
+  "aplicacao": "Apoia a decisão de que a emoção estimada não reordena o material: mesmo a emoção relatada teve relação mista com o engajamento.",
+  "limite": "Essas emoções são medidas quase sempre por autorrelato, e não pela expressão facial que o TrailUp estima.",
+  "secoes": [
+   "2.8",
+   "7.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 102,
+  "referencia": "WU, Wei; PENG, Hanyang; YU, Shiqi. YuNet: a tiny millisecond-level face detector. Machine Intelligence Research, [s. l.], v. 20, n. 5, p. 656-665, 2023. DOI: https://doi.org/10.1007/s11633-023-1423-y.",
+  "citacao_curta": "Wu, Peng e Yu (2023)",
+  "tipo": "documentação técnica",
+  "tema": "Emoção, estados e telemetria",
+  "sobre": "Artigo que apresenta o YuNet, um detector de rosto pequeno e rápido, conforme o título.",
+  "pontos": [
+   "É o detector de rosto usado no estágio de emoção da análise do TrailUp, junto do classificador de expressão FER+."
+  ],
+  "aplicacao": "Sustenta a linha Emoção do Quadro 9: no servidor, quando há imagem da câmera, o YuNet detecta o rosto e o FER+ classifica a expressão; sem imagem, a emoção fica indisponível.",
+  "limite": "O resultado é uma expressão facial, e não o estado emocional do aluno.",
+  "secoes": [
+   "5.5",
+   "Quadro 9"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 103,
+  "referencia": "YU, Renzhe; LEE, Hansol; KIZILCEC, René F. Should college dropout prediction models include protected attributes? In: ACM CONFERENCE ON LEARNING @ SCALE, 8., 2021, on-line. Proceedings [...]. New York: ACM, 2021. p. 91-100. DOI: https://doi.org/10.1145/3430895.3460139.",
+  "citacao_curta": "Yu, Lee e Kizilcec (2021)",
+  "tipo": "estudo empírico",
+  "tema": "Personalização e modelagem do estudante",
+  "sobre": "Artigo que discute se modelos de previsão de evasão universitária devem incluir atributos protegidos, conforme o título.",
+  "pontos": [
+   "É citado para registrar que a regressão logística é algoritmo comum na predição de evasão no ensino superior."
+  ],
+  "aplicacao": "Justifica o uso de regressão logística no modelo de risco de evasão do TrailUp, que estima o abandono nas quatro semanas seguintes.",
+  "limite": "",
+  "secoes": [
+   "5.5"
+  ],
+  "observacao": ""
+ },
+ {
+  "id": 104,
+  "referencia": "ZHENG, Lianmin; CHIANG, Wei-Lin; SHENG, Ying; ZHUANG, Siyuan; WU, Zhanghao; ZHUANG, Yonghao; LIN, Zi; LI, Zhuohan; LI, Dacheng; XING, Eric P.; ZHANG, Hao; GONZALEZ, Joseph E.; STOICA, Ion. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 37., 2023, New Orleans. Advances in Neural Information Processing Systems 36. San Diego: Neural Information Processing Systems Foundation, 2023. p. 46595-46623. DOI: https://doi.org/10.52202/075280-2020.",
+  "citacao_curta": "Zheng et al. (2023)",
+  "tipo": "estudo empírico",
+  "tema": "IA generativa e RAG",
+  "sobre": "Trabalho que avalia o uso de um modelo de linguagem como juiz de outro, com o MT-Bench e o Chatbot Arena.",
+  "pontos": [
+   "O modelo juiz tende a preferir respostas mais longas.",
+   "Ele é influenciado pela ordem em que recebe as respostas.",
+   "Ele tende a favorecer textos produzidos por ele mesmo."
+  ],
+  "aplicacao": "Explica por que o juiz do Guardião não é a única barreira: sem RAG, juiz e Guardião são o mesmo modelo, e por isso uma verificação determinística, sem modelo, vem antes.",
+  "limite": "As barreiras têm alcance limitado e não garantem a integridade acadêmica.",
+  "secoes": [
+   "5.7.3"
+  ],
+  "observacao": ""
+ }
+]

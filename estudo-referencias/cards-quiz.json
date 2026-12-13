@@ -1,0 +1,1158 @@
+{
+ "cards": [
+  {
+   "tema": "Problema e contribuição",
+   "frente": "Qual é a hipótese do trabalho?",
+   "verso": "Combinar a produção da IA, a supervisão do professor e recursos de personalização pode favorecer a continuidade do estudo e o engajamento sem substituir a mediação docente. As quatro perguntas de pesquisa não testam essa hipótese; ela fica para a avaliação futura.",
+   "secao": "1.2 e 1.3"
+  },
+  {
+   "tema": "Problema e contribuição",
+   "frente": "Quais são as quatro perguntas de pesquisa (QP1 a QP4)?",
+   "verso": "QP1: o que a literatura sustenta para a personalização. QP2: se o sistema implementa a personalização de ponta a ponta. QP3: se está preparado para a validação com especialistas. QP4: como medir o efeito sem escolher o período depois de ver os dados.",
+   "secao": "1.3"
+  },
+  {
+   "tema": "Problema e contribuição",
+   "frente": "Em que está a novidade do trabalho, segundo a justificativa?",
+   "verso": "Na combinação de três decisões verificáveis: supervisão docente com aprovação exigida pelo banco, regras com fonte e limite de evidência, e infraestrutura de avaliação definida antes da coleta. A eficácia pedagógica não é avaliada.",
+   "secao": "1.6"
+  },
+  {
+   "tema": "Problema e contribuição",
+   "frente": "Qual lacuna o capítulo 3 aponta?",
+   "verso": "Não foi identificado um sistema em que o material gerado por modelo de linguagem siga um perfil de jogador tratado como hipótese declarada, ao lado da evidência que o limita, e com efeito mensurável. O trabalho constrói esse sistema e deixa a medição para depois.",
+   "secao": "3.4"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "DSR (Design Science Research)",
+   "verso": "Abordagem em que o conhecimento é produzido pela construção e avaliação de um artefato que responde a um problema real (Peffers et al., 2007; Pimentel, Filippo e Santoro, 2020).",
+   "secao": "4.1"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "Quais das três avaliações da DSR o trabalho faz?",
+   "verso": "Faz a primeira, se o artefato funciona como especificado, por testes automatizados, e uma avaliação teórica limitada pela análise crítica. A segunda, se resolve o problema no contexto de uso, exige a sala de aula e fica como trabalho futuro.",
+   "secao": "4.1"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "As três lentes da análise crítica",
+   "verso": "Neural (base neurobiológica e risco de neuromito), psicológica (motivação, emoção, autorregulação e validade dos instrumentos) e pedagógica (efeito no ensino e transferência para a graduação). Nenhuma regra saiu da lente neural.",
+   "secao": "4.6 e 7.1"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "Por que não é revisão sistemática?",
+   "verso": "Foi uma triagem simples com quatro condições de aceite. A estratégia de busca não foi registrada, então a seleção não é reprodutível nem exaustiva.",
+   "secao": "4.5, 4.6 e 8.1 m"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "Quem atribuiu o grau de confiança das regras?",
+   "verso": "A autora, sem critério operacional escrito. É a classificação do projeto, não a da fonte. Nas regras derivadas a escala é alta, média ou baixa; no catálogo do motor é forte, moderada, hipótese ou dado do aluno.",
+   "secao": "4.6"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "Como a IA participou da triagem dos 47 documentos?",
+   "verso": "Em 30/10/2026, modelos produziram um parecer em paralelo ao veredito da autora, que teve a decisão final. Nos 19 sem decisão prévia, a autora decidiu depois de ler o parecer, então a coincidência não mede concordância entre avaliadores.",
+   "secao": "4.6 e 7.1"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "frente": "Quem redigiu as 12 regras derivadas e as 30 perguntas de referência?",
+   "verso": "O Codex, agente da OpenAI, em 2/11/2026, a partir da avaliação dos documentos. Como regras e perguntas saíram do mesmo agente e dos mesmos documentos, compartilham vocabulário, o que favorece a recuperação.",
+   "secao": "4.7 e Apêndice G"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "BrainHex",
+   "verso": "Tipologia de jogadores de Nacke, Bateman e Mandryk (2014), com sete arquétipos: Seeker, Survivor, Daredevil, Mastermind, Conqueror, Socializer e Achiever. Cada arquétipo nomeia o que dá prazer ao jogador, e não um modo de aprender.",
+   "secao": "2.7"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Três motivos de cautela com o BrainHex",
+   "verso": "Busch et al. (2016) viram que escores de Mastermind e Seeker não previam a experiência com as mecânicas; Tondello et al. (2018) acharam três traços, e não sete tipos; e os próprios autores o descrevem como modelo provisório, com amostra 88,6% masculina.",
+   "secao": "2.7"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "O questionário do cadastro é o BrainHex original?",
+   "verso": "Não. É um instrumento autoral de duas partes, inspirado no BrainHex: 32 itens em escala de 0 a 5 e ordenação forçada de sete afirmações. A autora não teve acesso ao original, e o instrumento não tem validação local.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Vetor de afinidades",
+   "verso": "Resultado do cadastro: afinidades inteiras dos sete perfis que somam 100, combinando os escores centrados do questionário e a ordenação forçada, com o mesmo peso.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "O que são escores ipsativos e qual a consequência?",
+   "verso": "Escores relativos entre os perfis do próprio aluno: um perfil só sobe se outro desce. O vetor compara preferências de um mesmo aluno, e não alunos entre si, e tende a aproximar as afinidades (Baron, 1996).",
+   "secao": "5.3 e 8.1 h"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Perfis representativos",
+   "verso": "Os perfis com afinidade de pelo menos 20 e, quando a afinidade é positiva, os dois primeiros do aluno. A base de material é gerada para os perfis representativos dos alunos matriculados.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Material-base",
+   "verso": "Material compartilhado por todos os alunos de um mesmo perfil numa turma e tópico. Concentra a geração pesada: texto, áudio, apresentação e cards.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Adequação por aluno",
+   "verso": "Camada leve sobre a base, feita com preferências, estado de estudo e necessidades do grupo e do indivíduo. Ajusta ênfase, tema visual e cronômetro, sem gerar mídia de novo e sem mudar a ordem dos formatos.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "O que o perfil muda para o aluno?",
+   "verso": "Forma, ênfase e ponto de partida: identidade visual, tom do texto, voz do áudio, forma da trilha, cronômetro, batalha, aba Social e destaque do rank. Conteúdo, regras de pontuação e formatos disponíveis são os mesmos para todos.",
+   "secao": "5.3, Quadro 6"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "frente": "Vetor observado em sombra",
+   "verso": "Vetor calculado diariamente pelo uso, com dois indicadores: persistência depois do erro (Survivor) e proporção de tempo em teoria (Mastermind). Nenhuma parte do produto o lê, e o perfil declarado não muda.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Arquitetura",
+   "frente": "Regra de fronteira",
+   "verso": "A API só cuida do que envolve IA: grafo LangGraph, RAG, geração e decisão adaptativa. Filas, agendamentos, contadores, progresso, notificações e autorização ficam no PostgreSQL do Supabase.",
+   "secao": "5.2"
+  },
+  {
+   "tema": "Arquitetura",
+   "frente": "Os dois motivos da regra de fronteira",
+   "verso": "Aproveitamento e tempo, porque o Supabase já oferece autenticação, armazenamento e rotinas, e disponibilidade, porque a API auto-hospedada pode cair e tudo com relógio pararia com ela.",
+   "secao": "5.2"
+  },
+  {
+   "tema": "Arquitetura",
+   "frente": "Degradação graciosa",
+   "verso": "Tática de disponibilidade em que o sistema reduz os serviços e mantém os essenciais (Scott; Kazman, 2009). Sem a API, a geração para, mas filas, agendamentos e autorização seguem no banco. A continuidade não foi medida.",
+   "secao": "5.2"
+  },
+  {
+   "tema": "Arquitetura",
+   "frente": "RLS (Row Level Security)",
+   "verso": "Segurança por linha do PostgreSQL: políticas limitam as linhas que cada usuário lê ou grava. No TrailUp é a própria autorização, e não uma defesa extra.",
+   "secao": "5.2 e 5.8"
+  },
+  {
+   "tema": "Arquitetura",
+   "frente": "Incidentes de 1º e 2 de novembro de 2026",
+   "verso": "A API caiu por uma migração aplicada antes do código que a conhecia e por um parâmetro de sessão que deixou o banco só de leitura. Geraram três regras: testar migrações na estrutura real, não alterar sessão pelo pooler e conferir uma única cabeça de migração.",
+   "secao": "5.8.1"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "frente": "Os seis passos do ciclo de geração",
+   "verso": "Professor salva o tópico; gatilho do banco enfileira; worker da API chama o microsserviço; microsserviço gera texto e áudio e pede a apresentação ao BrainHexPDF; arquivos vão ao R2; resultado gravado aguarda aprovação.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "frente": "source_hash",
+   "verso": "Impressão digital da entrada da geração. A mesma entrada não é gerada duas vezes, e subir a versão do processo força a regeração.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "frente": "O que a barreira de aprovação garante e o que não garante?",
+   "verso": "Garante a autorização de publicação. Não garante a qualidade da revisão, que não foi medida: o professor pode aprovar sem ler.",
+   "secao": "5.4 e 7.5"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "frente": "Aprovação por inércia",
+   "verso": "Quando a revisão vira um clique sem leitura. A exigência continua no banco, mas deixa de ser validação. Corresponde ao erro de comissão do viés de automação (Goddard; Roudsari; Wyatt, 2012).",
+   "secao": "7.5 e 2.11"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "frente": "Saídas em tempo real",
+   "verso": "Chegam ao aluno sem decisão do professor: perguntas do diagnóstico, respostas do Guardião, retorno de dissertativa e código, falas do boss e texto das notificações. O controle delas é automático.",
+   "secao": "5.4"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "frente": "Motor de sugestão",
+   "verso": "Programa determinístico que ordena por regras fixas o material sugerido a cada aluno: os mesmos dados dão sempre a mesma ordem. Grava a versão do catálogo e a evidência de cada decisão.",
+   "secao": "1.5 e 5.3"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "frente": "As camadas do motor, da mais forte à mais fraca",
+   "verso": "Dificuldade do aluno; formato que o conteúdo exige; desempenho e uso do aluno por formato; e, por último, perfil e modo declarado, que só desempatam.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "frente": "Regra da dificuldade",
+   "verso": "Com acerto médio abaixo de 60% em pelo menos duas atividades concluídas do tópico, os cards vão ao topo. Limiar e mínimo são parâmetros de projeto.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "frente": "Por que o RAG não entra no motor?",
+   "verso": "Para que a decisão seja reproduzível no estudo. Desde 6/11, o professor vê regras e fontes por uma busca de exibição que não altera a ordem.",
+   "secao": "6.6"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "frente": "Catálogo de seis regras do motor",
+   "verso": "perfil_formato, modo_operacao, engajamento_comportamental, desempenho_do_aluno, demanda_do_conteudo e reexposicao_quiz. As duas primeiras são hipótese, e a reexposição é a única forte.",
+   "secao": "6.1, Quadro 35"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Telemetria",
+   "verso": "Registro automático do uso: tempo ativo e ocioso, toques, rolagem, conclusões e acertos, enviados ao servidor em lotes de cerca de um minuto.",
+   "secao": "2.9 e 5.6"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Os três cuidados do registro da telemetria",
+   "verso": "Contra a perda, fila local de até sete dias e gravação direta no banco se a API falha; contra a contagem dupla, chave única por lote, escopo e item; contra tempo que não houve, descarte de intervalos maiores que 10 s.",
+   "secao": "5.6"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Os seis estágios da análise",
+   "verso": "Emoção, leitura, interação, desempenho, atenção e decisão. Têm nomes de algoritmos de ML, mas, exceto a expressão facial, rodam heurísticas por regra.",
+   "secao": "5.5, Quadro 9"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Estágio de desempenho",
+   "verso": "Parte do domínio anterior do tópico (0 a 1), soma 0,08 por acerto e tira 0,07 por erro. Abaixo de 0,45 a tendência é de risco; a partir de 0,72, ascendente.",
+   "secao": "5.5, Quadro 9"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Grafo LangGraph",
+   "verso": "Um supervisor e 13 especialistas: 10 no fluxo de análise e 3 no de personalização. O supervisor decide por regras; o modelo só desempata, filtrado pela regra.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "Modelos treinados em uso",
+   "verso": "O classificador de expressão facial (YuNet com FER+), quando a câmera está ligada, e o modelo de risco de evasão, uma regressão logística com coeficientes do OULAD, sem recalibração.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "frente": "M2",
+   "verso": "Dois classificadores treinados no EdNet KT3 para estimar acerto da próxima questão e travamento no tópico. Está desligado: tem defeitos nas entradas, falta calibração e só pode ligar após período em sombra e AUC de pelo menos 0,70 em dado próprio.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "RAG (Retrieval-Augmented Generation)",
+   "verso": "Geração aumentada por recuperação: o modelo consulta um índice de documentos antes de responder (Lewis et al., 2020). Reduz, mas não elimina, a alucinação.",
+   "secao": "2.10"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Recall (na medição do RAG)",
+   "verso": "Proporção das regras relevantes que aparecem entre os três primeiros resultados da busca, média por pergunta.",
+   "secao": "4.7"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Acerto@3",
+   "verso": "Proporção de perguntas com ao menos uma regra relevante entre os três primeiros resultados.",
+   "secao": "4.7"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "MRR (mean reciprocal rank)",
+   "verso": "Média do inverso da posição da primeira regra relevante, limitada aos três primeiros resultados (Craswell, 2009).",
+   "secao": "4.7"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Onde o RAG é chamado?",
+   "verso": "Em três pontos de geração, o chat do Guardião, a intervenção sugerida ao professor e a notificação personalizada, além da busca de exibição ao professor.",
+   "secao": "6.5"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Guardrails",
+   "verso": "Verificações automáticas das saídas dos modelos: formato (schema), ordem da trilha, existência dos tópicos citados, evidência de domínio e, na Lumi, existência dos alunos citados.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "As três barreiras contra a entrega do gabarito pelo Guardião",
+   "verso": "Comparação de texto sem modelo; o gemini-decision-1, que estima a probabilidade de a fala entregar a resposta; e o modelo juiz, que recebe material e gabarito e aprova ou reprova.",
+   "secao": "5.7.3"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Por que o juiz não é a única barreira?",
+   "verso": "Modelo juiz tem vieses: prefere respostas longas, sofre efeito de ordem e favorece o próprio texto (Zheng et al., 2023). Sem RAG, juiz e Guardião são o mesmo modelo, por isso a verificação determinística vem antes.",
+   "secao": "5.7.3"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "frente": "Abstenção: a busca do RAG recusa?",
+   "verso": "Não. A busca sempre devolve resultados, inclusive nas três perguntas não respondíveis. A recusa depende da geração e dos seus controles, que não foram avaliados.",
+   "secao": "6.8 e 7.1"
+  },
+  {
+   "tema": "Gamificação",
+   "frente": "O que Sailer e Homner (2020) encontraram?",
+   "verso": "Efeitos significativos, porém pequenos, em resultados cognitivos, motivacionais e comportamentais; nos estudos de maior rigor, só o cognitivo se manteve.",
+   "secao": "2.6"
+  },
+  {
+   "tema": "Gamificação",
+   "frente": "Por que o aluno vê só o topo do ranking e a própria linha?",
+   "verso": "Para não expor quem está atrás: certas formas de comparação podem pressionar e contribuir para a desistência (Edisherashvili et al., 2022). O professor vê a turma inteira.",
+   "secao": "2.6 e 5.7.5"
+  },
+  {
+   "tema": "Gamificação",
+   "frente": "Gastar moedas muda XP ou ranking?",
+   "verso": "Nunca. O livro-caixa de moedas é separado dos pontos de experiência, que nunca diminuem.",
+   "secao": "2.6 e 5.7.5"
+  },
+  {
+   "tema": "Gamificação",
+   "frente": "Como os indicadores de gamificação são lidos?",
+   "verso": "Como sinais de participação e engajamento comportamental, e não como medida de aprendizagem (RD-09).",
+   "secao": "2.6"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Resultado mais relevante da análise crítica",
+   "verso": "Negativo: a literatura analisada não sustenta adaptar o formato ao perfil ou a estilo de aprendizagem, e o corpus aprovado não oferece evidência consistente de benefício da personalização por tipo de jogador.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Relações do Quadro 20: orientou, consistente com, confirmou depois",
+   "verso": "Orientou: a leitura veio antes e motivou a decisão. Consistente com: concordam, mas a decisão teve outro motivo. Confirmou depois: a decisão já existia.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Bastani et al. (2025) orientou o Guardião?",
+   "verso": "Não. É consistente com a decisão: o artigo foi lido em 10/11, e a decisão de o Guardião não entregar a resposta é de 7/11.",
+   "secao": "7.1, Quadro 20"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Por que um recall de 0,87 \"mede pouco\"?",
+   "verso": "Com 12 arquivos curtos e três resultados por busca, o acaso já daria recall de 0,25. Além disso, regras e perguntas foram redigidas pelo mesmo agente e a relevância vem das fontes, o que pode superestimar os números.",
+   "secao": "4.7 e 7.1"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "As cinco partes da estrutura da fase 1 (QP3)",
+   "verso": "Inscrição e acesso, turma de demonstração com valores de exemplo, roteiro e anotações, instrumentos e apoio, e guarda dos dados. Estão implementadas e testadas, mas nenhuma avaliação foi feita.",
+   "secao": "7.3"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Base do protocolo no banco (QP4)",
+   "verso": "Janela de análise travada antes da coleta, suporte parcial à intenção de tratar, supressão de grupos pequenos e marcos de produto. Faltam o grupo e a retenção por aluno.",
+   "secao": "7.4"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Checagem sem apoio",
+   "verso": "Atividade igual para todos os grupos, feita sem o Guardião e sem dicas, na semana 6. É a principal medida de aprendizagem porque separa o desempenho com ajuda do desempenho sem ajuda.",
+   "secao": "8.2.4"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Os três grupos do estudo em sala",
+   "verso": "C (controle, material do professor, em lista de espera), P (personalização, Guardião com Gemini) e P+R (personalização com RAG, Guardião com gpt-4o-mini).",
+   "secao": "Apêndice J, Quadro 39"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Por que sortear alunos dentro da turma, e não turmas inteiras?",
+   "verso": "Com uma turma em cada condição, turma e professor se confundem com a intervenção, e nenhuma análise corrige isso depois (What Works Clearinghouse, 2022).",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "frente": "Superalinhamento",
+   "verso": "Instrumento que favorece um dos grupos. Por isso as questões personalizadas não servem de medida; usa-se a checagem sem apoio e as atividades comuns.",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "frente": "Por que o estudo em sala é um piloto?",
+   "verso": "Com 108 a 144 alunos, os efeitos mínimos detectáveis vão de 0,35 a 0,66 desvio-padrão e os moderadores ficam fora de alcance. Os objetivos primários são de viabilidade, sem teste de significância.",
+   "secao": "8.2.1 e Quadro 43"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "frente": "Personalização avaliada como pacote",
+   "verso": "O controle recebe material do professor, e o grupo personalizado recebe material gerado e adaptado. O estudo não separa ter material gerado de esse material ser adaptado.",
+   "secao": "8.2.1"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "frente": "Por que a diferença P+R e P é um \"pacote\"?",
+   "verso": "Com RAG o Guardião troca o Gemini pelo gpt-4o-mini, porque o índice está no provedor desse modelo. A diferença mistura busca e troca de modelo; a avaliação técnica separa as partes só em entradas sintéticas.",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "frente": "Vazamento entre grupos",
+   "verso": "Colegas podem trocar material, e ranking, missões e guildas misturam os grupos. É aceito e medido por pergunta no questionário e meta de contaminação; a direção do viés é incerta.",
+   "secao": "Apêndice J, Quadro 47"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "frente": "Pré-requisitos do sistema para a fase 2 (exemplos)",
+   "verso": "Grupo e retenção da personalização por aluno, sorteio em blocos registrado, medida de telas e abas, histórico das aprovações e fechamento das pastas públicas do Storage.",
+   "secao": "Quadro 46"
+  },
+  {
+   "tema": "Ética e dados",
+   "frente": "IA só para maiores de 18 anos",
+   "verso": "Pela data de nascimento declarada, sem verificação documental, por exigência dos termos da API do Gemini. Menor ou sem data não gera chamada de modelo; o Guardião responde 403 e o aluno usa o material-base.",
+   "secao": "1.7 e 5.8.2"
+  },
+  {
+   "tema": "Ética e dados",
+   "frente": "Consentimento por finalidade",
+   "verso": "Telemetria, câmera, emoção, conversa com o Guardião e pesquisa são consentidas separadamente; o modo de cuidado tem termo próprio, e o menor precisa da autorização do responsável item por item.",
+   "secao": "5.6 e 5.8.2"
+  },
+  {
+   "tema": "Ética e dados",
+   "frente": "Três limitações de privacidade declaradas",
+   "verso": "Os termos do Gemini no plano usado permitem ao provedor usar os dados; não há cláusulas-padrão da ANPD para a transferência aos Estados Unidos; e as pastas do Storage continuam públicas.",
+   "secao": "5.8.2"
+  },
+  {
+   "tema": "Ética e dados",
+   "frente": "Barreira do CVV",
+   "verso": "Se a mensagem ao Guardião indica risco, a resposta é um texto fixo com o número do CVV (188), dado antes de qualquer chamada ao modelo e independentemente do consentimento.",
+   "secao": "5.7.1"
+  },
+  {
+   "tema": "Ética e dados",
+   "frente": "Modo de cuidado",
+   "verso": "Reduz a pressão do estudo quando o uso sugere sobrecarga ou o aluno diz ao Guardião que não está bem: tira o cronômetro e sugere descanso. É hipótese de projeto, sem efeito medido, e não entra em nota nem ranking.",
+   "secao": "5.7.1"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "47 / 35 / 12",
+   "verso": "47 documentos analisados, 35 aprovados e 12 reprovados. Coincidência: também são 12 as regras derivadas, uma para cada documento com destino texto derivado.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "0,87 / 0,97 / 0,89",
+   "verso": "Recall, acerto@3 e MRR da medição de 10/11/2026 nas 30 perguntas de referência. Em 13/11, mesmo recall e acerto@3, com MRR de 0,88.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "0,25 / 0,35 / 0,22",
+   "verso": "Valores esperados ao acaso para recall, acerto@3 e MRR, se a busca devolvesse três regras sorteadas entre as 12.",
+   "secao": "4.7"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "30 perguntas: 27 e 3",
+   "verso": "27 perguntas de referência têm resposta sustentada pelo corpus e 3 pedem conclusão que a evidência não permite (GS-18, GS-19 e GS-28).",
+   "secao": "4.7"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "9.861 testes",
+   "verso": "Soma das suítes em 5/12/2026 no commit 6350d3c6: 4.749 na API, 2.629 no console, 1.930 no aplicativo e 553 no microsserviço, sem falha.",
+   "secao": "7.2"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "14 × 80 conjuntos",
+   "verso": "Numa turma de 40 alunos com dois tópicos por mês, a geração por perfil exige no máximo 14 conjuntos de material, contra 80 na geração por aluno.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "0,50 → 0,36 e limiar 0,45",
+   "verso": "No exemplo da aluna que erra duas vezes, o domínio cai de 0,50 para 0,36 (menos 0,07 por erro), abaixo de 0,45, o que marca tendência de risco.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "60% em duas atividades",
+   "verso": "Limiar da regra de dificuldade do motor: acerto médio abaixo de 60% em pelo menos duas atividades concluídas leva os cards ao topo. Não confundir com os 50% do supervisor do grafo.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "13 especialistas",
+   "verso": "Número de especialistas do grafo LangGraph, sob um supervisor: 10 no fluxo de análise e 3 no de personalização.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "6 a 8 turmas, 108 a 144 alunos",
+   "verso": "Proposta da fase 2: turmas de cerca de 30 alunos com 60% de consentimento, 36 a 48 alunos por grupo.",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "12 a 16 especialistas, 8 tarefas",
+   "verso": "Amostra de conveniência da fase 1, em três grupos, com oito tarefas: seis no console e duas como aluno de teste.",
+   "secao": "8.2.2"
+  },
+  {
+   "tema": "Números para lembrar",
+   "frente": "60% e 39% (Inep)",
+   "verso": "Dos que ingressaram na graduação em 2015, 60% tinham deixado o curso dez anos depois e 39% o concluíram. Situa o problema, mas não mostra causa nem que a personalização o reduza.",
+   "secao": "1.1"
+  }
+ ],
+ "quiz": [
+  {
+   "tema": "Problema e contribuição",
+   "pergunta": "Qual afirmação o trabalho pode fazer sobre o efeito do TrailUp?",
+   "opcoes": [
+    "A personalização por perfil aumentou o engajamento medido pela telemetria.",
+    "O TrailUp melhorou a aprendizagem nas turmas em que foi implantado.",
+    "O TrailUp reduziu a evasão em relação aos 60% do Inep.",
+    "O sistema funciona de ponta a ponta segundo os testes, e o efeito pedagógico não foi medido."
+   ],
+   "correta": 3,
+   "explicacao": "O sistema não foi usado por uma turma, então só a viabilidade técnica foi verificada. As demais alternativas afirmam efeitos que não foram medidos.",
+   "secao": "1.3 e 7.2"
+  },
+  {
+   "tema": "Problema e contribuição",
+   "pergunta": "Por que a monografia cita a taxa de 60% de desistência do Inep?",
+   "opcoes": [
+    "Porque o TrailUp foi testado com ingressantes de 2015.",
+    "Para situar o problema da continuidade do estudo, sem identificar causas.",
+    "Para mostrar que a personalização reduz a evasão.",
+    "Para calibrar o modelo de risco de evasão do console."
+   ],
+   "correta": 1,
+   "explicacao": "O dado situa o problema, mas não identifica as causas da desistência nem mostra que a personalização possa reduzi-la.",
+   "secao": "1.1"
+  },
+  {
+   "tema": "Problema e contribuição",
+   "pergunta": "As quatro perguntas de pesquisa testam a hipótese do trabalho?",
+   "opcoes": [
+    "Sim, a QP2 testa a hipótese com os testes automatizados.",
+    "Sim, a QP4 testa a hipótese com dados de sala.",
+    "Não. Verificam fundamento, funcionamento, preparo para validação e proposta de medida.",
+    "Só a QP1, pela análise da literatura."
+   ],
+   "correta": 2,
+   "explicacao": "A própria seção 1.3 diz que as perguntas não testam a hipótese; o efeito educacional fica para a avaliação futura.",
+   "secao": "1.3"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "pergunta": "Qual das avaliações da DSR o trabalho realizou de forma plena?",
+   "opcoes": [
+    "Se as ideias teóricas se sustentam no artefato em sala.",
+    "Se o artefato resolve o problema no contexto de uso.",
+    "As três, com a pesquisa de UX de 2025.",
+    "Se o artefato funciona como especificado, por testes automatizados."
+   ],
+   "correta": 3,
+   "explicacao": "A primeira foi feita por testes; a teórica foi só limitada, e a de contexto de uso exige a sala de aula, proposta para o mestrado.",
+   "secao": "4.1"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "pergunta": "Por que a seleção da literatura não pode ser chamada de revisão sistemática?",
+   "opcoes": [
+    "Porque teve menos de 50 documentos.",
+    "Porque incluiu documentos em português.",
+    "Porque a estratégia de busca não foi registrada e a seleção não é reprodutível.",
+    "Porque a IA tomou as decisões finais."
+   ],
+   "correta": 2,
+   "explicacao": "O registro de base, data, consulta e número de registros não existe. A decisão final foi da autora, não da IA.",
+   "secao": "4.5 e 8.1 m"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "pergunta": "Nos 19 documentos sem decisão prévia, a decisão final coincidiu com o parecer da IA em todos. O que isso mostra?",
+   "opcoes": [
+    "Alta concordância entre dois avaliadores independentes.",
+    "Que os 19 documentos eram fáceis de classificar.",
+    "Nada sobre concordância, porque a autora decidiu depois de ler o parecer.",
+    "Que a IA é mais confiável que a autora."
+   ],
+   "correta": 2,
+   "explicacao": "Como a autora leu o parecer antes de decidir, as decisões não são independentes, e a coincidência não mede concordância entre avaliadores.",
+   "secao": "7.1 e 8.1 m"
+  },
+  {
+   "tema": "Metodologia e literatura",
+   "pergunta": "De qual lente da análise crítica nenhuma regra derivada pôde sair?",
+   "opcoes": [
+    "Psicológica",
+    "Pedagógica",
+    "Todas as lentes geraram regras",
+    "Neural"
+   ],
+   "correta": 3,
+   "explicacao": "O componente neurobiológico do BrainHex é especulativo, e a neurociência do corpus não faz ponte com a sala de aula. As regras vieram da lente pedagógica.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Qual estudo mediu a crença em estilos de aprendizagem, e não o efeito de adaptar o ensino a eles?",
+   "opcoes": [
+    "Newton e Salvi (2020)",
+    "Brown (2023)",
+    "Tondello et al. (2018)",
+    "Education Endowment Foundation (2018)"
+   ],
+   "correta": 0,
+   "explicacao": "Newton e Salvi mostram que 89,1% de 15.405 educadores endossam a hipótese. A falta de apoio empírico vem de Brown (2023) e da EEF (2018).",
+   "secao": "2.5"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Por que os escores do cadastro são ipsativos?",
+   "opcoes": [
+    "Porque cada aluno é comparado com a média da turma.",
+    "Porque o perfil é recalculado pela telemetria.",
+    "Porque usam a escala original do BrainHex.",
+    "Porque o vetor soma 100 e combina escores centrados com ordenação forçada, então um perfil só sobe se outro desce."
+   ],
+   "correta": 3,
+   "explicacao": "Centragem pela média do respondente, ordenação forçada e soma fixa tornam o vetor relativo ao próprio aluno.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Um aluno tem afinidades Conqueror 34, Seeker 22, Achiever 18, os demais menores. Quais perfis são representativos?",
+   "opcoes": [
+    "Conqueror e Seeker.",
+    "Conqueror, Seeker e Achiever.",
+    "Só o Conqueror.",
+    "Os sete, porque todos têm afinidade."
+   ],
+   "correta": 0,
+   "explicacao": "São representativos os perfis com afinidade de pelo menos 20 e os dois primeiros quando positivos. Achiever, com 18 e em terceiro, fica de fora.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Com que perfil em uso o tópico vira batalha com o boss?",
+   "opcoes": [
+    "Survivor, Daredevil ou Conqueror",
+    "Socializer e Achiever",
+    "Qualquer perfil, se o professor ligar",
+    "Mastermind, Seeker ou Achiever"
+   ],
+   "correta": 0,
+   "explicacao": "A batalha depende do perfil em uso. Os perfis representativos só escolhem a voz do boss.",
+   "secao": "5.7.1"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "O que o perfil NÃO muda para o aluno?",
+   "opcoes": [
+    "A cor e o Guardião do aplicativo.",
+    "A forma da trilha.",
+    "Os formatos de material disponíveis.",
+    "O tom do texto gerado."
+   ],
+   "correta": 2,
+   "explicacao": "Todos os formatos ficam disponíveis para todos. O perfil muda forma, ênfase e ponto de partida.",
+   "secao": "5.3, Quadro 6"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Monterrat et al. (2015) é citado com qual cuidado?",
+   "opcoes": [
+    "Não mede aprendizagem; o modelo previu preferência, e o grupo ajustado usou a plataforma por mais tempo.",
+    "Mostrou ganho de aprendizagem com o BrainHex.",
+    "Foi feito com universitários brasileiros.",
+    "Validou a tipologia BrainHex em sala de aula."
+   ],
+   "correta": 0,
+   "explicacao": "O artigo avaliou preferência e tempo de uso (2 h 38 min contra 1 h 54 min). Não mede aprendizagem nem valida a tipologia.",
+   "secao": "3.1"
+  },
+  {
+   "tema": "BrainHex e personalização",
+   "pergunta": "Sobre Oliveira et al. (2022), qual afirmação é correta?",
+   "opcoes": [
+    "Não houve efeito principal da personalização sobre flow, medido pela DFS-2 validada, nem sobre motivação e prazer.",
+    "Foi feito com universitários de 18 a 24 anos.",
+    "Mostrou que a gamificação pelo tipo dominante aumentou o flow.",
+    "Mediu flow com questionário não validado."
+   ],
+   "correta": 0,
+   "explicacao": "O flow foi medido pela escala validada DFS-2; os itens de prazer, percepção e motivação eram próprios. Os participantes tinham de 11 a 13 anos.",
+   "secao": "3.1"
+  },
+  {
+   "tema": "Arquitetura",
+   "pergunta": "Pela regra de fronteira, onde deve ficar uma rotina diária que expira notificações?",
+   "opcoes": [
+    "No PostgreSQL, como rotina agendada.",
+    "No microsserviço de mídia.",
+    "No aplicativo do aluno.",
+    "Na API, num worker dedicado."
+   ],
+   "correta": 0,
+   "explicacao": "Tudo o que não envolve modelo de linguagem fica no banco, inclusive o que depende de relógio, que pararia se a API caísse.",
+   "secao": "5.2"
+  },
+  {
+   "tema": "Arquitetura",
+   "pergunta": "Qual foi o motivo da migração da mídia para o Cloudflare R2?",
+   "opcoes": [
+    "Exigência da LGPD.",
+    "Latência menor para o aplicativo.",
+    "Espaço: 1 GB no Supabase contra 10 GB no R2, no plano usado.",
+    "Tráfego de saída que passava pelo Supabase."
+   ],
+   "correta": 2,
+   "explicacao": "O motivo registrado é o espaço. O arquivo é baixado direto do R2, com o Supabase autorizando o acesso.",
+   "secao": "5.2"
+  },
+  {
+   "tema": "Arquitetura",
+   "pergunta": "Quantos processos de fundo (workers) a API inicia?",
+   "opcoes": [
+    "Treze",
+    "Sete",
+    "Seis",
+    "Oito"
+   ],
+   "correta": 3,
+   "explicacao": "São oito laços. Treze é o número de especialistas do grafo, outra coisa.",
+   "secao": "5.2, Quadro 5"
+  },
+  {
+   "tema": "Arquitetura",
+   "pergunta": "Qual efeito da regra de fronteira sobre a disponibilidade foi medido?",
+   "opcoes": [
+    "Nenhum: não se levantou o que seguiu funcionando nas quedas da API.",
+    "Zero minutos de fila parada em novembro.",
+    "99,9% de disponibilidade do console.",
+    "Redução de 81 vezes no tempo de resposta."
+   ],
+   "correta": 0,
+   "explicacao": "O RNF02 tem testes das filas, mas o efeito sobre a disponibilidade não foi medido.",
+   "secao": "7.2"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "pergunta": "Um professor aprovou o material e depois ele foi regerado. O que acontece?",
+   "opcoes": [
+    "É aprovado automaticamente se for parecido.",
+    "Volta a pendente, porque a aprovação vale para a versão que o professor viu.",
+    "Continua aprovado, porque a aprovação vale para o tópico.",
+    "É apagado e gerado de novo."
+   ],
+   "correta": 1,
+   "explicacao": "O material volta a pendente quando muda. Aprovar sozinho o que for semelhante é só ideia de trabalho futuro.",
+   "secao": "5.4"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "pergunta": "Qual destas saídas da IA chega ao aluno sem decisão do professor?",
+   "opcoes": [
+    "A resposta do Guardião no chat.",
+    "O material-base de texto do perfil.",
+    "A missão sugerida pela IA.",
+    "A proposta de trilha."
+   ],
+   "correta": 0,
+   "explicacao": "As saídas em tempo real, como a resposta do Guardião, passam por controles automáticos, e não pela aprovação.",
+   "secao": "5.4"
+  },
+  {
+   "tema": "Geração e aprovação",
+   "pergunta": "O que a exigência de aprovação no banco NÃO garante?",
+   "opcoes": [
+    "Que o material não aprovado fique invisível ao aluno.",
+    "Que o professor tenha lido o material antes de aprovar.",
+    "Que nenhum caminho de geração aprove o próprio material.",
+    "Que só o professor dono decida."
+   ],
+   "correta": 1,
+   "explicacao": "A barreira garante a autorização de publicação, não a qualidade da revisão. A aprovação por inércia é limite declarado.",
+   "secao": "7.5"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "pergunta": "Um aluno tem acerto médio de 55% em três atividades concluídas do tópico. O que o motor faz?",
+   "opcoes": [
+    "Coloca o áudio no topo, por ser Socializer.",
+    "Esconde os formatos menos usados.",
+    "Pede ao RAG a melhor ordem.",
+    "Leva os cards ao topo, pela regra de dificuldade."
+   ],
+   "correta": 3,
+   "explicacao": "Acerto abaixo de 60% em pelo menos duas atividades concluídas aciona a camada mais forte. O RAG não entra no motor.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Motor de sugestão",
+   "pergunta": "Qual é o papel do perfil BrainHex no motor de sugestão?",
+   "opcoes": [
+    "Define a ordem dos formatos antes de tudo.",
+    "Só desempata formatos que nada acima separou, e aparece ao professor como hipótese sem evidência.",
+    "Esconde os formatos que não combinam com o perfil.",
+    "Decide o limiar de dificuldade."
+   ],
+   "correta": 1,
+   "explicacao": "Perfil e modo declarado são a camada mais fraca. O perfil não impõe sozinho a ordem.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "pergunta": "Os estágios da análise se chamam IsolationForest, RandomForest e XGBoost. O que rodam de fato?",
+   "opcoes": [
+    "O M2 em todos os estágios.",
+    "Redes neurais treinadas com dados do TrailUp.",
+    "Heurísticas por regra, exceto o estágio de expressão facial, que usa modelos treinados.",
+    "Os modelos de ML com esses nomes."
+   ],
+   "correta": 2,
+   "explicacao": "Os nomes marcam o algoritmo pretendido. Só a expressão facial usa modelo treinado.",
+   "secao": "5.5, Quadro 9"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "pergunta": "Uma aluna com domínio 0,50 erra duas vezes no mesmo lote. Qual é o novo domínio e a leitura?",
+   "opcoes": [
+    "0,64, tendência ascendente",
+    "0,50, sem mudança",
+    "0,36, tendência de risco",
+    "0,43, tendência estável"
+   ],
+   "correta": 2,
+   "explicacao": "O estágio tira 0,07 por erro: 0,50 menos 0,14 dá 0,36, abaixo do limite de 0,45.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "pergunta": "Sobre o modelo de risco de evasão do console, qual afirmação é correta?",
+   "opcoes": [
+    "É o M2, desligado por padrão.",
+    "É uma regressão logística com coeficientes do OULAD, AUC 0,767 externa e sem recalibração.",
+    "Foi treinado e calibrado com alunos do TrailUp.",
+    "Mostra a taxa observada de abandono da turma."
+   ],
+   "correta": 1,
+   "explicacao": "O risco é uma probabilidade do modelo, e a AUC externa não mostra calibração nem utilidade no sistema.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "pergunta": "Quando a falha do contador da telemetria, que fazia sumir tempo de estudo, foi corrigida?",
+   "opcoes": [
+    "Ainda não foi corrigida",
+    "Em 1º/11/2026",
+    "Em outubro de 2026",
+    "Em 27/08/2026"
+   ],
+   "correta": 3,
+   "explicacao": "A correção é de 27/08/2026. Lotes seguintes a um envio falho reenviavam o total.",
+   "secao": "5.6"
+  },
+  {
+   "tema": "Telemetria e análise",
+   "pergunta": "O que significa a câmera estimar \"expressão\" e não \"emoção\"?",
+   "opcoes": [
+    "Que a câmera só funciona na web.",
+    "Que o classificador reconhece o movimento do rosto, que não corresponde de forma confiável ao estado emocional.",
+    "Que a emoção é medida por autorrelato no app.",
+    "Que a imagem é gravada para revisão."
+   ],
+   "correta": 1,
+   "explicacao": "Barrett et al. (2019) mostram que a configuração facial não indica emoção com segurança. A imagem não é gravada.",
+   "secao": "2.8 e 5.5"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "pergunta": "Nas 30 perguntas de referência, o que o acerto@3 de 0,97 significa?",
+   "opcoes": [
+    "97% das respostas geradas estavam corretas.",
+    "97% das regras foram recuperadas.",
+    "29 de 30 perguntas tiveram ao menos uma regra relevante entre os três primeiros resultados.",
+    "O RAG recusou 97% das perguntas não respondíveis."
+   ],
+   "correta": 2,
+   "explicacao": "A medição avalia só a recuperação. A fidelidade das respostas geradas não foi avaliada.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "pergunta": "O que a medição do RAG permite afirmar?",
+   "opcoes": [
+    "Que o RAG garante respostas corretas ao aluno.",
+    "Que o RAG melhorou a aprendizagem no grupo P+R.",
+    "Que o RAG recusa perguntas sem evidência.",
+    "Que a recuperação das regras ficou bem acima do acaso num corpus pequeno."
+   ],
+   "correta": 3,
+   "explicacao": "Recall 0,87 contra 0,25 ao acaso, num corpus de 12 regras. A recusa não acontece na recuperação.",
+   "secao": "7.1"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "pergunta": "Nas três perguntas não respondíveis, o que a busca devolveu?",
+   "opcoes": [
+    "Três regras, como em qualquer pergunta.",
+    "Só a regra que registra o limite.",
+    "Um aviso de evidência insuficiente.",
+    "Nenhum resultado, recusando a pergunta."
+   ],
+   "correta": 0,
+   "explicacao": "A busca sempre devolve resultados. A recusa depende da geração e dos controles, ainda não avaliados.",
+   "secao": "6.8 e 7.1"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "pergunta": "Por que o gabarito não vai ao modelo que escreve a resposta do Guardião?",
+   "opcoes": [
+    "Porque o Guardião não acessa as questões.",
+    "Para economizar tokens.",
+    "Porque o modelo que vê a resposta tende a dizê-la; o gabarito vai só às verificações.",
+    "Porque o gabarito fica só no aparelho."
+   ],
+   "correta": 2,
+   "explicacao": "O Guardião recebe conteúdo, enunciados e alternativas, mas não a resposta certa. As barreiras conferem a fala antes de ela chegar ao aluno.",
+   "secao": "5.7.3"
+  },
+  {
+   "tema": "IA, RAG e guardrails",
+   "pergunta": "Qual é o limite conhecido do modelo juiz que confere o Guardião?",
+   "opcoes": [
+    "Ele só funciona em inglês.",
+    "Ele não recebe o material do tópico.",
+    "Ele aprova tudo quando falha.",
+    "Sem RAG, é o mesmo modelo que o Guardião, e juízes tendem a favorecer o próprio texto."
+   ],
+   "correta": 3,
+   "explicacao": "Zheng et al. (2023) apontam vieses do modelo juiz. Quando o juiz falha, a orientação não chega ao aluno.",
+   "secao": "5.7.3"
+  },
+  {
+   "tema": "Gamificação",
+   "pergunta": "Qual afirmação sobre a gamificação o trabalho sustenta?",
+   "opcoes": [
+    "Gastar moedas na loja melhora a posição no ranking.",
+    "Os indicadores de gamificação são lidos como participação, e não como aprendizagem.",
+    "A gamificação adaptada pelo BrainHex aumenta a aprendizagem.",
+    "O ranking completo motiva quem está atrás."
+   ],
+   "correta": 1,
+   "explicacao": "É a RD-09. O ranking mostra só o topo e a própria linha, e moedas nunca mudam XP nem posição.",
+   "secao": "2.6"
+  },
+  {
+   "tema": "Gamificação",
+   "pergunta": "No estudo de O'Donovan, Gain e Marais (2013), na Cidade do Cabo, por que a alta da nota de 70,8% para 74,9% não prova efeito da gamificação?",
+   "opcoes": [
+    "Porque o estudo usou o BrainHex para adaptar cada aluno.",
+    "Porque o p-valor foi maior que 0,05.",
+    "Porque o curso-controle também subiu (64,2% para 67,4%), os professores mudaram e a gamificação contava na nota.",
+    "Porque a amostra era de jogadoras adultas."
+   ],
+   "correta": 2,
+   "explicacao": "A comparação é entre anos, sem sorteio e com confundidores declarados. O BrainHex entrou só no projeto.",
+   "secao": "3.2"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "pergunta": "Qual é a principal medida de aprendizagem proposta para a fase 2?",
+   "opcoes": [
+    "O XP acumulado.",
+    "O acerto na checagem sem apoio da semana 6.",
+    "O acerto nas questões personalizadas.",
+    "O tempo ativo por tópico."
+   ],
+   "correta": 1,
+   "explicacao": "As questões personalizadas dariam vantagem a quem as recebe (superalinhamento), e tempo é engajamento, não aprendizagem.",
+   "secao": "8.2.4"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "pergunta": "Qual é a pergunta primária do estudo em sala?",
+   "opcoes": [
+    "Se as turmas conseguem usar o sistema como planejado (viabilidade).",
+    "Se a personalização aumenta o acerto.",
+    "Se o BrainHex prevê o formato ideal.",
+    "Se o RAG supera o Gemini."
+   ],
+   "correta": 0,
+   "explicacao": "Num piloto, os objetivos primários são de viabilidade; as diferenças entre grupos são estimativas com intervalo, sem teste (Eldridge et al., 2016).",
+   "secao": "8.2.1"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "pergunta": "Por que o controle está em lista de espera, e quando recebe a personalização?",
+   "opcoes": [
+    "Para medir novidade; recebe no corte.",
+    "Para reduzir custo de geração; recebe na semana 3.",
+    "Por exigência do Gemini; nunca recebe.",
+    "Para não ser privado dela; recebe só depois da medida de retenção."
+   ],
+   "correta": 3,
+   "explicacao": "Liberar antes da retenção contaminaria a medida. O modelo segue Roschelle et al. (2016).",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "pergunta": "Quando a diferença-em-diferenças pode ser usada na fase 2?",
+   "opcoes": [
+    "Nunca, porque não há linha de base.",
+    "Só como leitura descritiva, com a mesma medida antes e depois e correlação de pelo menos 0,60.",
+    "Só se os grupos saírem desiguais no sorteio.",
+    "Como análise principal, sempre."
+   ],
+   "correta": 1,
+   "explicacao": "A análise principal é a ANCOVA com turma como bloco. Tendência anterior paralela não prova tendências paralelas (Roth et al., 2023).",
+   "secao": "Apêndice J"
+  },
+  {
+   "tema": "Avaliação e resultados",
+   "pergunta": "O que a fase 1 (validação com especialistas) mede?",
+   "opcoes": [
+    "O efeito da personalização na aprendizagem.",
+    "A validade do questionário BrainHex com alunos.",
+    "A recuperação do RAG.",
+    "Usabilidade, utilidade das métricas e trabalho exigido do professor, numa turma de demonstração."
+   ],
+   "correta": 3,
+   "explicacao": "A fase 1 não mede aprendizagem e ainda não foi aplicada. Verifica se o sistema está em condições de chegar à sala.",
+   "secao": "8.2.2"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "pergunta": "Por que o estudo em sala não isola o efeito da ordem sugerida por perfil?",
+   "opcoes": [
+    "Porque o RAG decide a ordem.",
+    "Porque o motor fica desligado no estudo.",
+    "Porque a personalização é avaliada como pacote, e a ordem é só uma parte dela.",
+    "Porque a ordem é sorteada por aluno."
+   ],
+   "correta": 2,
+   "explicacao": "A estimativa E1 mede a personalização como um todo. O que a ordem faz sozinha continua sem resposta.",
+   "secao": "7.5"
+  },
+  {
+   "tema": "Limitações e trabalhos futuros",
+   "pergunta": "Qual destas é uma limitação declarada da análise adaptativa?",
+   "opcoes": [
+    "O M2 é o único modelo em uso.",
+    "O modelo de evasão foi treinado só com alunos menores.",
+    "Os estágios executam regras heurísticas, e os modelos em uso não foram recalibrados com dados do TrailUp.",
+    "A expressão facial decide a ordem do material."
+   ],
+   "correta": 2,
+   "explicacao": "O M2 está desligado. Expressão facial e modelo de evasão estão em uso sem recalibração.",
+   "secao": "8.1 a"
+  },
+  {
+   "tema": "Ética e dados",
+   "pergunta": "Um aluno de 17 anos abre o aplicativo. O que ele pode usar?",
+   "opcoes": [
+    "Trilhas, atividades e o material-base, sem chamadas de modelo de linguagem.",
+    "Tudo, inclusive o Guardião, com autorização do responsável.",
+    "Nada, porque o cadastro barra menores.",
+    "Só o Guardião, sem câmera."
+   ],
+   "correta": 0,
+   "explicacao": "O cadastro aceita menores, mas nenhuma chamada de modelo sai para eles; o Guardião responde 403. Câmera e modo de cuidado seguem com autorização do responsável.",
+   "secao": "1.7"
+  },
+  {
+   "tema": "Ética e dados",
+   "pergunta": "Qual afirmação sobre os dados enviados ao Gemini é correta?",
+   "opcoes": [
+    "Os dados nunca são usados pelo provedor.",
+    "A transferência tem cláusulas-padrão da ANPD.",
+    "Os dados são anonimizados por HMAC antes do envio.",
+    "Os termos do Gemini no plano usado permitem ao provedor usar os dados enviados."
+   ],
+   "correta": 3,
+   "explicacao": "É uma das três limitações declaradas, ao lado da falta de cláusulas-padrão e das pastas públicas do Storage.",
+   "secao": "5.8.2"
+  },
+  {
+   "tema": "Números para lembrar",
+   "pergunta": "Qual conjunto de números descreve o recall, o acerto@3 e o MRR ao acaso?",
+   "opcoes": [
+    "0,50 / 0,36 / 0,45",
+    "0,25 / 0,35 / 0,22",
+    "0,57 / 0,49 / 0,40",
+    "0,87 / 0,97 / 0,89"
+   ],
+   "correta": 1,
+   "explicacao": "0,87/0,97/0,89 são os medidos; 0,50/0,36/0,45 vêm do estágio de desempenho; 0,57/0,49/0,40 são efeitos mínimos detectáveis.",
+   "secao": "4.7"
+  },
+  {
+   "tema": "Números para lembrar",
+   "pergunta": "Quantos testes passaram na reexecução de 5/12/2026 somando as quatro suítes?",
+   "opcoes": [
+    "4.749",
+    "9.861",
+    "1.632",
+    "6.378"
+   ],
+   "correta": 1,
+   "explicacao": "9.861 é a soma de API, console, aplicativo e microsserviço. 6.378 é só a API em PostgreSQL descartável, e 1.632 foram os pulados.",
+   "secao": "7.2"
+  },
+  {
+   "tema": "Números para lembrar",
+   "pergunta": "Numa turma de 40 alunos com dois tópicos por mês, quantos conjuntos de material a geração por perfil exige no máximo?",
+   "opcoes": [
+    "28",
+    "14",
+    "80",
+    "7"
+   ],
+   "correta": 1,
+   "explicacao": "Um por perfil e tópico, supondo os sete perfis presentes: 14, contra 80 na geração por aluno. 28 é o máximo de itens para revisar num tópico.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Números para lembrar",
+   "pergunta": "O que são os 13 do grafo LangGraph?",
+   "opcoes": [
+    "Os especialistas sob o supervisor: 10 de análise e 3 de personalização.",
+    "Os workers da API.",
+    "Os especialistas da validação da fase 1.",
+    "As regras derivadas do RAG mais uma."
+   ],
+   "correta": 0,
+   "explicacao": "A fase 1 prevê de 12 a 16 especialistas humanos; a API tem oito workers; as regras derivadas são 12.",
+   "secao": "5.5"
+  }
+ ]
+}
