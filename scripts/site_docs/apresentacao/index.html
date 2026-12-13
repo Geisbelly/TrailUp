@@ -1600,6 +1600,18 @@ const palco = document.getElementById('palco');
 const slides = [...palco.querySelectorAll(':scope > section')];
 const N = slides.length;
 MAPA.forEach(m => { m.inicio = slides.findIndex(x => x.id === m.id); });
+// duas linhas: a principal (o que se apresenta) e a de apoio (referências e slides para as perguntas), que abre pela tecla A
+const ehDeApoio = i => slides[i].classList.contains('apoio') || /^refs/.test(slides[i].id);
+const LINHA = { principal: slides.map((_, i) => i).filter(i => !ehDeApoio(i)), apoio: slides.map((_, i) => i).filter(ehDeApoio) };
+const linhaDe = i => ehDeApoio(i) ? LINHA.apoio : LINHA.principal;
+const MAPA_P = MAPA.filter(m => m.inicio >= 0 && !ehDeApoio(m.inicio));
+const ultimoEm = { principal: LINHA.principal[0], apoio: LINHA.apoio[0] };
+const posEm = i => { const L = linhaDe(i); return { L, k: L.indexOf(i), apoio: L === LINHA.apoio }; };
+const rotuloDe = i => { const { L, k, apoio } = posEm(i); return (apoio ? 'Apoio ' : '') + (k + 1) + ' / ' + L.length; };
+function alternarLinha() {
+  if (ehDeApoio(atual)) { ultimoEm.apoio = atual; ir(ultimoEm.principal, grupos[ultimoEm.principal].length); }
+  else { ultimoEm.principal = atual; ir(ultimoEm.apoio, 0); }
+}
 const ehAp = new URLSearchParams(location.search).has('apresentador');
 let atual = 0, passo = 0, janelaAp = null;
 
@@ -1840,6 +1852,7 @@ function ir(i, p = 0, anima = true) {
   if (i !== atual) videoBloqueado = false;
   if (videoCheio && i !== videoCheio.slide) sairVideoCheio();
   atual = i; passo = Math.max(0, Math.min(grupos[i].length, p));
+  ultimoEm[ehDeApoio(i) ? 'apoio' : 'principal'] = i;
   slides.forEach((s, k) => s.classList.toggle('on', k === atual));
   mostrarPassos(atual, passo);
   if (mudou) {
@@ -1880,7 +1893,7 @@ function proximo() {
   // slide do vídeo: "próximo" nunca dá play (só o botão de play toca); com o vídeo tocando, pausa, para um clique sem querer não pular; parado, avança
   const v = videoDe(atual);
   if (v && passo >= grupos[atual].length && !v.paused) { v.pause(); return; }
-  if (passo < grupos[atual].length) ir(atual, passo + 1); else if (atual < N - 1) ir(atual + 1, 0);
+  if (passo < grupos[atual].length) ir(atual, passo + 1); else { const { L, k } = posEm(atual); if (k < L.length - 1) ir(L[k + 1], 0); }
 }
 let videoBloqueado = false;
 function tocarVideo(v) {
@@ -1893,7 +1906,7 @@ function avisoTela(txt) {
   if (!el) { el = document.createElement('div'); el.id = 'aviso-tela'; el.className = 'ui'; document.body.append(el); }
   el.textContent = txt; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 5000);
 }
-function anterior() { if (passo > 0) ir(atual, passo - 1); else if (atual > 0) ir(atual - 1, grupos[atual - 1].length); }
+function anterior() { if (passo > 0) ir(atual, passo - 1); else { const { L, k } = posEm(atual); if (k > 0) ir(L[k - 1], grupos[L[k - 1]].length); } }
 function notaDe(i) { const a = slides[i].querySelector('aside'); return a ? a.textContent.trim() : ''; }
 function secaoDe(i) { let k = 0; MAPA.forEach((m, j) => { if (i >= m.inicio) k = j; }); return k; }
 function idx(id) { return slides.findIndex(s => s.id === id); }
@@ -1902,19 +1915,23 @@ function idx(id) { return slides.findIndex(s => s.id === id); }
 const ICO = {"cel": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M11 18h2\"/></svg>", "ant": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"15 18 9 12 15 6\"/></svg>", "prox": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg>", "grade": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "notas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"/><line x1=\"8\" y1=\"17\" x2=\"13\" y2=\"17\"/></svg>", "ap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><line x1=\"6\" y1=\"8\" x2=\"12\" y2=\"8\"/><line x1=\"6\" y1=\"12\" x2=\"10\" y2=\"12\"/></svg>", "laser": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/></svg>", "tela": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3\"/></svg>", "ajuda": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/></svg>", "sol": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg>", "lua": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>"};
 function atualizarUI() {
   const c = document.getElementById('contador'); if (!c) return;
-  c.textContent = `${atual + 1} / ${N}`;
-  const pct = N > 1 ? atual / (N - 1) * 100 : 0;
+  const { L, k, apoio } = posEm(atual);
+  c.textContent = rotuloDe(atual);
+  const pct = L.length > 1 ? k / (L.length - 1) * 100 : 0;
+  const kp = apoio ? LINHA.principal.length - 1 : k, pp = LINHA.principal.length > 1 ? kp / (LINHA.principal.length - 1) * 100 : 0;
   document.getElementById('progresso').style.width = pct + '%';
-  document.querySelector('#trilha .feito').style.width = pct + '%';
-  document.querySelector('#trilha .estrela').style.left = pct + '%';
-  document.querySelectorAll('#trilha .marco').forEach((m, j) => m.classList.toggle('passou', atual >= MAPA[j].inicio));
+  document.querySelector('#trilha .feito').style.width = pp + '%';
+  document.querySelector('#trilha .estrela').style.left = pp + '%';
+  document.querySelectorAll('#trilha .marco').forEach((m, j) => m.classList.toggle('passou', apoio || k >= LINHA.principal.indexOf(MAPA_P[j].inicio)));
+  const ba = document.getElementById('b-apoio'); if (ba) ba.classList.toggle('ativo', apoio);
   const nt = document.getElementById('notas');
   nt.innerHTML = `<small>Notas · slide ${atual + 1}${grupos[atual].length ? ` · passo ${passo}/${grupos[atual].length}` : ''}</small>` + (notaDe(atual) || 'Sem notas.').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   document.querySelectorAll('.mini').forEach((m, j) => m.classList.toggle('atual', j === atual));
 }
 function montarUI() {
   const barra = document.createElement('div'); barra.id = 'barra'; barra.className = 'ui';
-  const marcos = MAPA.map((m, j) => `<button class="marco" style="left:${N > 1 ? m.inicio / (N - 1) * 100 : 0}%" data-ir="${m.inicio}" aria-label="Ir para ${m.nome}"><span>${m.nome}</span></button>`).join('');
+  const np = LINHA.principal.length;
+  const marcos = MAPA_P.map(m => `<button class="marco" style="left:${np > 1 ? LINHA.principal.indexOf(m.inicio) / (np - 1) * 100 : 0}%" data-ir="${m.inicio}" aria-label="Ir para ${m.nome}"><span>${m.nome}</span></button>`).join('');
   barra.innerHTML = `
     <button id="b-ant" title="Anterior (←)" aria-label="Anterior">${ICO.ant}</button>
     <span id="contador"></span>
@@ -1922,6 +1939,7 @@ function montarUI() {
     <div id="trilha"><div class="caminho"></div><div class="feito"></div>${marcos}<img class="estrela" src="assets/marca/estrela.png" alt=""></div>
     <span class="sep"></span>
     <button id="b-geral" title="Visão geral (O)" aria-label="Visão geral">${ICO.grade}</button>
+    <button id="b-apoio" title="Slides de apoio e referências (A)" aria-label="Slides de apoio" style="width:auto; padding:0 12px; font:700 13px Inter, sans-serif;">Apoio</button>
     <button id="b-notas" title="Notas (N)" aria-label="Notas">${ICO.notas}</button>
     <button id="b-ap" title="Modo apresentador (P)" aria-label="Modo apresentador">${ICO.ap}</button>
     <button id="b-laser" title="Apontador (L)" aria-label="Apontador">${ICO.laser}</button>
@@ -1940,13 +1958,13 @@ function montarUI() {
     <kbd>←</kbd>voltar<br><kbd>Home</kbd><kbd>End</kbd>primeiro e último<br>
     <kbd>3</kbd><kbd>Enter</kbd>ir para o slide 3<br>
     <kbd>F</kbd>tela cheia · <kbd>T</kbd>tema · <kbd>N</kbd>notas<br>
-    <kbd>P</kbd>modo apresentador · <kbd>O</kbd>visão geral<br>
+    <kbd>P</kbd>modo apresentador · <kbd>O</kbd>visão geral<br><kbd>A</kbd>slides de apoio e referências (de novo: volta à apresentação)<br>
     <kbd>L</kbd>apontador · <kbd>B</kbd>tela preta · <kbd>?</kbd>esta ajuda<br><kbd>C</kbd>celular e passador · <kbd>F5</kbd>play/pausa do vídeo<br><kbd>V</kbd>vídeo em tela cheia (tocar já abre em tela cheia)<br><kbd>Q</kbd>treino da banca: <kbd>→</kbd>resposta e próxima · <kbd>A</kbd>slide de apoio · <kbd>K</kbd>acertei · <kbd>R</kbd>rever · <kbd>E</kbd>tema</div>`;
   document.body.append(aj);
   aplicarTema(raiz.dataset.tema);
   const on = (id, f) => document.getElementById(id).addEventListener('click', e => { e.stopPropagation(); f(); });
   on('b-ant', anterior); on('b-prox', proximo);
-  on('b-geral', alternarGeral); on('b-notas', () => alternar('notas', 'b-notas'));
+  on('b-geral', alternarGeral); on('b-apoio', () => { alternarLinha(); enviarEstado(); }); on('b-notas', () => alternar('notas', 'b-notas'));
   on('b-ap', abrirApresentador); on('b-laser', alternarLaser);
   on('b-tema', () => { aplicarTema(raiz.dataset.tema === 'claro' ? 'escuro' : 'claro'); enviarEstado(); });
   on('b-tela', telaCheia); on('b-ajuda', () => alternar('ajuda')); on('b-cel', abrirConectar);
@@ -2043,7 +2061,7 @@ function mandarEstadoRemoto() {
   remoto.ultimo = agora;
   const v = videoDe(atual), pr = document.getElementById('preto');
   const tr = estadoTreino();
-  const corpo = { atual, passo, n: N, passos: grupos[atual].length, titulo: tituloDe(atual), nota: tr ? '' : notaDe(atual), tema: raiz.dataset.tema, preto: !!(pr && pr.classList.contains('on')), treino: tr,
+  const corpo = { atual, passo, n: N, rotulo: rotuloDe(atual), passos: grupos[atual].length, titulo: tituloDe(atual), nota: tr ? '' : notaDe(atual), tema: raiz.dataset.tema, preto: !!(pr && pr.classList.contains('on')), treino: tr,
     video: v ? { tocando: !v.paused && !v.ended, fim: v.ended, tempo: v.currentTime || 0, duracao: isFinite(v.duration) ? v.duration : 0, bloqueado: videoBloqueado, cheio: !!videoCheio } : null };
   if (remoto.modo === 'ponte') { remoto.ponte.enviarEstado(corpo); return; }
   fetch('/api/estado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => {});
@@ -2122,6 +2140,7 @@ function comando(cmd, extra) {
 }
 function executar(cmd, d) {
   if (cmd === 'prox') proximo(); else if (cmd === 'ant') anterior(); else if (cmd === 'ir') ir(d.i, d.p || 0);
+  else if (cmd === 'linha') { alternarLinha(); enviarEstado(); }
   else if (cmd === 'preto') { alternar('preto'); enviarEstado(); } else if (cmd === 'video') {
     const v = videoDe(atual); if (v) v.paused ? tocarVideo(v) : v.pause();
   } else if (cmd === 'videoCheio') { alternarVideoCheio(false);
@@ -2239,10 +2258,9 @@ function desenharAp() {
   qa.replaceChildren(copiaDe(atual, passo));
   const temPasso = passo < grupos[atual].length;
   if (temPasso) qp.replaceChildren(copiaDe(atual, passo + 1));
-  else if (atual + 1 < N) qp.replaceChildren(copiaDe(atual + 1, 0));
-  else qp.replaceChildren();
+  else { const { L, k } = posEm(atual); if (k + 1 < L.length) qp.replaceChildren(copiaDe(L[k + 1], 0)); else qp.replaceChildren(); }
   [qa, qp].forEach(encaixar);
-  document.getElementById('ap-num').textContent = `${atual + 1} / ${N}`;
+  document.getElementById('ap-num').textContent = rotuloDe(atual);
   document.getElementById('ap-passos').textContent = grupos[atual].length ? `passo ${passo} de ${grupos[atual].length}` + (temPasso ? ' · a seguir: próximo passo' : '') : '';
   const notas = document.getElementById('ap-notas');
   document.getElementById('a-treino').classList.toggle('ativo', !!treinoAp);
@@ -2267,7 +2285,8 @@ addEventListener('keydown', e => {
   if (k === 'F5' || k === 'MediaPlayPause' || (k === 'Escape' && temVideo && !document.querySelector('#geral.on, #ajuda.on, #conectar.on, #preto.on'))) { e.preventDefault(); if (temVideo) mandar('video'); return; }
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); mandar('prox'); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); mandar('ant'); }
-  else if (k === 'Home') mandar('ir', { i: 0 }); else if (k === 'End') mandar('ir', { i: N - 1 });
+  else if (k === 'Home') mandar('ir', { i: linhaDe(atual)[0] }); else if (k === 'End') mandar('ir', { i: linhaDe(atual).at(-1) });
+  else if (k === 'a' || k === 'A') mandar('linha');
   else if (k === 'b' || k === 'B' || k === '.') mandar('preto');
   else if (ehAp) { if (k === 't' || k === 'T') mandar('tema'); else if (k === 'c' || k === 'C') abrirConectar(); else if (k === 'l' || k === 'L') alternarLaserAp(); }
   else if (k === 'f' || k === 'F') telaCheia();
