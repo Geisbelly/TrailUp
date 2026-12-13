@@ -56,9 +56,11 @@ def ficha(f: dict) -> str:
     pontos = "".join(f"<li>{e(p)}</li>" for p in f.get("pontos", []))
     secoes = "".join(f'<span class="sec">{e(s)}</span>' for s in f.get("secoes", []))
     limite = f'<div class="caixa lim"><b>Limite</b><p>{e(f["limite"])}</p></div>' if f.get("limite") else ""
+    explica = ("<div class=\"caixa exp\"><b>Explicando os números</b><ul>"
+               + "".join(f"<li>{e(p)}</li>" for p in f["explica"]) + "</ul></div>") if f.get("explica") else ""
     obs = f'<div class="caixa obs"><b>Nota de estudo</b><p>{e(f["observacao"])}</p></div>' if f.get("observacao") else ""
     busca = " ".join([f["citacao_curta"], f["referencia"], f["tema"], f["tipo"], f.get("sobre", ""),
-                      " ".join(f.get("pontos", [])), f.get("aplicacao", "")]).lower()
+                      " ".join(f.get("pontos", [])), f.get("aplicacao", "")] + f.get("explica", [])).lower()
     return f"""
 <article class="ficha" id="ref-{f['id']}" data-tema="{e(f['tema'])}" data-tipo="{e(f['tipo'])}" data-busca="{e(busca)}" style="--c:{cor}">
   <header>
@@ -69,7 +71,7 @@ def ficha(f: dict) -> str:
   <div class="corpo">
     <div class="col"><b class="rot">Pontos principais</b><ul>{pontos}</ul></div>
     <div class="caixa app"><b>No TrailUp</b><p>{e(f.get('aplicacao', ''))}</p></div>
-    {limite}{obs}
+    {explica}{limite}{obs}
     <div class="rodape"><div class="secs"><span class="rot">Na monografia</span>{secoes}</div>
     <p class="ref">{doi(f['referencia'])}</p></div>
   </div>

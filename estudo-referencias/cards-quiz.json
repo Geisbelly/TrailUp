@@ -677,6 +677,42 @@
    "frente": "Como o worker garante uma base por vez?",
    "verso": "Pega o alvo sob pg_advisory_xact_lock na chave da base (turma × tópico × conteúdo × perfil × aluno × mídia). Se outro alvo da mesma base está em processamento recente, este volta a pendente sem gastar tentativa.",
    "secao": "5.3"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "O que é r, o coeficiente de correlação?",
+   "verso": "Mede o quanto duas coisas variam juntas, de −1 a 1: 1 é relação perfeita, 0 é nenhuma relação e −1 é relação perfeita, mas inversa.",
+   "secao": "2"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "Por que r = 0,22 (Monterrat et al., 2015) é fraco?",
+   "verso": "Fica perto de 0. Elevando ao quadrado (≈ 0,05), o perfil BrainHex explica cerca de 5% da variação da preferência declarada. E o estudo não mediu aprendizagem.",
+   "secao": "2"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "Cidade do Cabo: o que os números mostram e por que não provam efeito?",
+   "verso": "Nota de 70,8% para 74,9% (p = 0,031) e presença de 79,1%, contra 30% a 60% em outros cursos (não contra o ano anterior). Mas sem grupo sorteado, com professores diferentes, curso-controle também subindo (64,2% → 67,4%) e pontos valendo nota e prazo.",
+   "secao": "2"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "O que significa 0,63 desvio-padrão (Kestin et al., 2025)?",
+   "verso": "Tamanho do efeito: o aluno médio com o tutor ficou à frente de cerca de 74% dos alunos da aula (curva normal). O tutor seguia roteiros de especialistas.",
+   "secao": "3.4"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "O que é a queda de 17% (Bastani et al., 2025)?",
+   "verso": "Sem salvaguardas, o tutor de IA elevou as notas enquanto estava disponível, e elas caíram 17% depois de retirado (uso como muleta). Com salvaguardas, sem queda e sem ganho. Ensino médio.",
+   "secao": "3.4"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "frente": "O que Kestin e Bastani dizem juntos?",
+   "verso": "IA ajuda quando é guiada por especialistas e atrapalha quando entrega a resposta. Daí o professor no circuito e o Guardião que dá dica, não a resposta.",
+   "secao": "3.4"
   }
  ],
  "quiz": [
@@ -1499,6 +1535,45 @@
    "correta": 1,
    "explicacao": "No pooler em modo transação, cada transação pode cair num backend diferente; o unlock rodaria noutro e a trava ficaria presa. A trava de transação morre com a transação.",
    "secao": "5.3"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "pergunta": "Num estudo, r = 0,22 entre o previsto pelo perfil e a preferência declarada. O que isso indica?",
+   "opcoes": [
+    "Relação forte: o perfil prevê bem a preferência",
+    "Relação fraca: o perfil explica cerca de 5% da variação",
+    "22% dos usuários preferem o recurso previsto",
+    "Relação inversa entre perfil e preferência"
+   ],
+   "correta": 1,
+   "explicacao": "r vai de −1 a 1; 0,22 fica perto de 0, e r² ≈ 0,05.",
+   "secao": "2"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "pergunta": "Por que a subida de 70,8% para 74,9% na Cidade do Cabo não prova efeito da gamificação?",
+   "opcoes": [
+    "Porque o p foi maior que 0,05",
+    "Porque a amostra tinha só 10 alunos",
+    "Porque não havia grupo sorteado, os professores mudaram e os pontos valiam nota",
+    "Porque a nota caiu depois"
+   ],
+   "correta": 2,
+   "explicacao": "O p = 0,031 afasta o acaso, mas não as outras explicações: comparação com o ano anterior, professores diferentes e pontos na nota.",
+   "secao": "2"
+  },
+  {
+   "tema": "Trabalhos relacionados",
+   "pergunta": "Em Bastani et al. (2025), o que aconteceu com quem usou o tutor sem salvaguardas?",
+   "opcoes": [
+    "Notas subiram durante e depois",
+    "Notas subiram durante o uso e caíram 17% depois de retirado",
+    "Notas caíram 17% durante o uso",
+    "Nada mudou"
+   ],
+   "correta": 1,
+   "explicacao": "O tutor virou muleta: ajudou enquanto estava disponível e deixou os alunos piores depois.",
+   "secao": "3.4"
   }
  ]
 }
