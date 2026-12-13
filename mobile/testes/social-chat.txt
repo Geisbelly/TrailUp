@@ -3,3 +3,4 @@ src/services/social/desafioModel.test.ts
 src/services/social/arenaModel.test.ts
 src/services/social/partidaModel.test.ts
 src/components/arena/cores.test.ts
+src/services/social/etapasModel.test.ts

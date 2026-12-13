@@ -189,6 +189,10 @@ export default function RootLayout() {
                     telas de jogo, com o cenário do perfil e o próprio botão de voltar. */}
                 <Stack.Screen name="arena/index" options={{ animation: "fade_from_bottom" }} />
                 <Stack.Screen name="arena/[id]" options={{ animation: "fade" }} />
+                {/* Os jogos da guilda montados em etapas (criar, convidar, desafio), no mesmo cenário. */}
+                <Stack.Screen name="guilda/desafio" options={{ animation: "fade_from_bottom" }} />
+                <Stack.Screen name="guilda/editar" options={{ animation: "fade_from_bottom" }} />
+                <Stack.Screen name="guilda/convidar" options={{ animation: "fade_from_bottom" }} />
               </Stack>
               <TelemetryConsentGate />
               {/* Por ultimo: a versao minima (#195) fica por cima de tudo, ate do consentimento. */}

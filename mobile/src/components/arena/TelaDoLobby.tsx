@@ -2,26 +2,32 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { BotaoContinuar, CampoDeBusca, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
 import { FontFamily } from "@/styles/GlobalStyle";
 import {
   argumentosDeCriacao,
   mensagemDaArena,
   QUANTIDADE_DA_ARENA,
-  sortearParaArena,
   validarNovoDesafio,
   type FormatoDaArena,
   type ModoDaArena,
   type NovoDesafio,
 } from "@/services/social/arenaModel";
+import {
+  etapaDaVaga,
+  etapasDaArena,
+  faltaNaEtapaDaArena,
+  filtrarPorBusca,
+  ordenarPessoas,
+  sortearVagasVazias,
+  type EtapaDaArena,
+} from "@/services/social/etapasModel";
 import { criarDesafioNaArena } from "@/services/social/guildService";
 import {
-  esvaziarVaga,
   ocupanteDaVaga,
   ocuparVaga,
   papelDoColega,
-  proximaVagaVazia,
   ROTULO_DO_FORMATO,
   vagasDoFormato,
   type Vaga,
@@ -48,6 +54,14 @@ const MODOS: { key: ModoDaArena; rotulo: string; texto: string; icone: Icone }[]
   { key: "todos", rotulo: "Todos", texto: "Vence quem acertar mais. Empate fica empate.", icone: "all-inclusive" },
 ];
 
+const TITULO: Record<EtapaDaArena, string> = {
+  formato: "Quem joga?",
+  modo: "Como se vence?",
+  dupla: "Escolha sua dupla",
+  adversarios: "Escolha os adversários",
+  confirmar: "Tudo pronto?",
+};
+
 type Props = {
   classeDaRota: string | string[] | undefined;
   /** O "Desafiar" do cartão do amigo chega com o duelo e o colega já escolhidos. */
@@ -56,9 +70,9 @@ type Props = {
 };
 
 /**
- * O lobby da Arena (`/arena`), em tela própria: o confronto montado no palco (eu à esquerda, o
- * outro lado à direita, o VS no meio), o modo da partida, a busca aleatória com roleta e os
- * colegas para tocar e pôr na vaga. "Começar" manda o mesmo convite de sempre
+ * O lobby da Arena (`/arena`), em etapas (spec `2026-12-12-social-em-etapas-design.md`): formato,
+ * modo, a dupla (só no 2x2), os adversários e a confirmação, uma decisão por página. O confronto
+ * fica no topo e vai se montando a cada etapa. "Começar" manda o mesmo convite de sempre
  * (`arena_desafio_criar`), mostra o confronto entrando e leva direto à partida, porque quem cria já
  * está aceito e pode jogar enquanto o outro lado não aceita.
  */
@@ -67,17 +81,14 @@ export function TelaDoLobby({ classeDaRota, formatoInicial, adversarioInicial }:
   const { classeId, meuId, eu, profile, palette, reduzido, pessoas, guildas, pronto, lutadorDe } = dados;
   const minhaGuilda = guildas.find((g) => g.souMembro) ?? null;
   const rivais = useMemo(() => guildas.filter((g) => !g.souMembro && g.membrosAtivos > 0), [guildas]);
-  const colegas = useMemo(
-    () => [...pessoas.filter((p) => p.status !== "blocked" && p.alunoId !== meuId)].sort((a, b) => Number(b.online) - Number(a.online)),
-    [pessoas, meuId],
-  );
+  const colegas = useMemo(() => ordenarPessoas(pessoas.filter((p) => p.status !== "blocked" && p.alunoId !== meuId)), [pessoas, meuId]);
 
   const inicial = (formato: FormatoDaArena): NovoDesafio => ({ formato, aliado: null, adversarios: [], guildaId: minhaGuilda?.id ?? null, guildaRival: null });
   const formatoDaRota = FORMATOS.some((f) => f.key === formatoInicial) ? (formatoInicial as FormatoDaArena) : null;
-  const [passo, setPasso] = useState<"modo" | "montar">(formatoDaRota ? "montar" : "modo");
+  const [etapa, setEtapa] = useState<EtapaDaArena>(formatoDaRota ? "modo" : "formato");
   const [novo, setNovo] = useState<NovoDesafio>(() => ({ ...inicial(formatoDaRota ?? "solo"), adversarios: adversarioInicial ? [adversarioInicial] : [] }));
-  const [vagaAtiva, setVagaAtiva] = useState<Vaga | null>(null);
   const [modo, setModo] = useState<ModoDaArena>("precisao");
+  const [busca, setBusca] = useState("");
   const [previa, setPrevia] = useState<NovoDesafio | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -90,61 +101,59 @@ export function TelaDoLobby({ classeDaRota, formatoInicial, adversarioInicial }:
     setNovo((n) => (n.guildaId === (minhaGuilda?.id ?? null) ? n : { ...n, guildaId: minhaGuilda?.id ?? null }));
   }, [minhaGuilda?.id]);
 
+  const etapas = etapasDaArena(novo.formato);
+  const indice = Math.max(0, etapas.indexOf(etapa));
   const visto = previa ?? novo;
   const problema = validarNovoDesafio(novo, meuId);
-  const alvo = vagaAtiva ?? proximaVagaVazia(novo);
   const pronta = !problema && !enviando && !previa;
+
+  function irPara(e: EtapaDaArena) {
+    if (Platform.OS !== "web") void Haptics.selectionAsync();
+    setBusca("");
+    setErro(null);
+    setEtapa(e);
+  }
+  const avancar = () => irPara(etapas[Math.min(indice + 1, etapas.length - 1)]);
+  const voltar = () => (indice === 0 || (formatoDaRota && etapa === "modo") ? router.back() : irPara(etapas[indice - 1]));
 
   function escolherFormato(f: FormatoDaArena) {
     if (Platform.OS !== "web") void Haptics.selectionAsync();
-    setNovo(inicial(f));
-    setVagaAtiva(null);
-    setErro(null);
-    setPasso("montar");
+    if (f !== novo.formato) setNovo(inicial(f));
   }
 
+  /** Na etapa da dupla, tocar escolhe (ou tira) a dupla. Na dos adversários, entra na próxima vaga. */
   function tocarColega(alunoId: string) {
     if (previa) return;
     if (Platform.OS !== "web") void Haptics.selectionAsync();
-    const papel = papelDoColega(novo, alunoId);
-    // Tocar de novo quem já está numa vaga tira ele de lá.
-    if (papel && !vagaAtiva) {
-      setNovo({ ...novo, aliado: papel === "aliado" ? null : novo.aliado, adversarios: novo.adversarios.filter((x) => x !== alunoId) });
+    setErro(null);
+    if (etapa === "dupla") {
+      setNovo(novo.aliado === alunoId ? { ...novo, aliado: null } : ocuparVaga(novo, { lado: "aliado", indice: 0 }, alunoId));
       return;
     }
-    // Duelo com a vaga cheia: o colega tocado vira o adversário. Na dupla cheia, toca-se a vaga antes.
-    const destino = alvo ?? (novo.formato === "solo" ? { lado: "adversario" as const, indice: 0 } : null);
-    if (!destino) return;
-    setNovo(ocuparVaga(novo, destino, alunoId));
-    setVagaAtiva(null);
-    setErro(null);
-  }
-
-  function tocarVaga(v: Vaga) {
-    if (previa) return;
-    if (ocupanteDaVaga(novo, v)) {
-      setNovo(esvaziarVaga(novo, v));
-      setVagaAtiva(v.lado === "adversario" ? { lado: "adversario", indice: Math.min(v.indice, novo.adversarios.length - 1) } : v);
-    } else {
-      setVagaAtiva(v);
+    if (novo.adversarios.includes(alunoId)) {
+      setNovo({ ...novo, adversarios: novo.adversarios.filter((x) => x !== alunoId) });
+      return;
     }
+    const max = novo.formato === "dupla" ? 2 : 1;
+    // Com as vagas cheias, o tocado entra no lugar do primeiro escolhido.
+    const adversarios = novo.adversarios.length < max ? [...novo.adversarios, alunoId] : [...novo.adversarios.slice(1), alunoId];
+    setNovo({ ...novo, adversarios });
   }
 
-  /** Partida rápida: os rostos giram nas vagas e param no sorteio, como o matchmaking dos jogos. */
+  /** Partida rápida: os rostos giram nas vagas vazias e param no sorteio, como o matchmaking. */
   function buscaAleatoria() {
     if (previa) return;
     setErro(null);
-    setVagaAtiva(null);
-    const base: NovoDesafio = { ...novo, adversarios: [], guildaRival: null, aliado: novo.formato === "dupla" ? novo.aliado : null };
-    const final = sortearParaArena(base, colegas, rivais);
-    if (reduzido || (novo.formato !== "guilda" && colegas.length < 2) || (novo.formato === "guilda" && rivais.length < 2)) {
+    const candidatos = colegas.filter((c) => c.alunoId !== novo.aliado);
+    const final = sortearVagasVazias(novo, candidatos, rivais);
+    if (reduzido || (novo.formato !== "guilda" && candidatos.length < 2) || (novo.formato === "guilda" && rivais.length < 2)) {
       setNovo(final);
       return;
     }
     let giros = 0;
     roleta.current = setInterval(() => {
       giros += 1;
-      setPrevia(sortearParaArena(base, colegas, rivais));
+      setPrevia(sortearVagasVazias(novo, candidatos, rivais));
       if (Platform.OS !== "web") void Haptics.selectionAsync();
       if (giros >= 10) {
         if (roleta.current) clearInterval(roleta.current);
@@ -178,93 +187,107 @@ export function TelaDoLobby({ classeDaRota, formatoInicial, adversarioInicial }:
     }
   }
 
-  const voltar = () => (passo === "montar" && !formatoDaRota ? setPasso("modo") : router.back());
   const formato = FORMATOS.find((f) => f.key === novo.formato) ?? FORMATOS[0];
   const guildaRival = rivais.find((g) => g.id === visto.guildaRival) ?? null;
+  const modoEscolhido = MODOS.find((m) => m.key === modo) ?? MODOS[0];
+  // A dupla não aparece entre os adversários, e os adversários não aparecem na escolha da dupla.
+  const naLista = colegas.filter((p) => (etapa === "dupla" ? !novo.adversarios.includes(p.alunoId) : p.alunoId !== novo.aliado));
+  const achados = filtrarPorBusca(naLista, busca, (p) => [p.nome, p.apelido]);
+  const guildasAchadas = filtrarPorBusca(rivais, busca, (g) => [g.nome]);
+  const nomes = (ids: (string | null)[]) => ids.map((id) => lutadorDe(id)?.nome).filter(Boolean).join(" e ") || "—";
+  const falta = faltaNaEtapaDaArena(etapa, novo) ?? (etapa === "formato" && novo.formato === "guilda" && !minhaGuilda ? "Entre numa guilda para jogar guilda x guilda." : null);
+
+  const rodape = etapa === "confirmar" ? (
+    <>
+      {erro ?? problema ? <Text style={[s.aviso, { color: erro ? palette.text : palette.textMuted }]}>{erro ?? problema}</Text> : null}
+      <BotaoComecar pronta={pronta} enviando={enviando} onPress={() => void comecar()} palette={palette} reduzido={reduzido} icone={formato.icone} />
+    </>
+  ) : <BotaoContinuar falta={falta} onPress={avancar} palette={palette} />;
 
   return (
     <PalcoDaArena profile={profile} palette={palette} reduzido={reduzido}>
-      <SafeAreaView style={s.tela} edges={["top", "bottom"]}>
-        <View style={s.topo}>
-          <Pressable onPress={voltar} accessibilityRole="button" accessibilityLabel={passo === "montar" && !formatoDaRota ? "Voltar para os modos" : "Sair da arena"} hitSlop={10} style={[s.botaoTopo, { borderColor: palette.border }]}>
-            <MaterialCommunityIcons name="arrow-left" size={22} color={palette.text} />
-          </Pressable>
-          <View style={s.topoTexto}>
-            <Text accessibilityRole="header" style={[s.titulo, { color: palette.text }]}>{passo === "modo" ? "Arena" : ROTULO_DO_FORMATO[novo.formato]}</Text>
-            <Text style={[s.subtitulo, { color: palette.textMuted }]}>{QUANTIDADE_DA_ARENA} questões · uma tentativa cada · vale Elo</Text>
-          </View>
-        </View>
+      <TelaEmEtapas
+        etapa={indice}
+        total={etapas.length}
+        jogo={etapa === "formato" ? "Arena" : `Arena · ${ROTULO_DO_FORMATO[novo.formato]}`}
+        titulo={etapa === "adversarios" && novo.formato === "guilda" ? "Escolha a guilda rival" : etapa === "adversarios" && novo.formato === "solo" ? "Escolha o adversário" : TITULO[etapa]}
+        ajuda={etapa === "formato" ? `${QUANTIDADE_DA_ARENA} questões, uma tentativa cada. Vale Elo.` : etapa === "confirmar" ? "Toque numa vaga ou numa linha para mudar." : undefined}
+        onVoltar={voltar}
+        rodape={rodape}
+        palette={palette}
+        reduzido={reduzido}
+      >
+        <Confronto
+          novo={visto}
+          passo={etapa === "formato" ? "modo" : "montar"}
+          eu={eu}
+          lutadorDe={lutadorDe}
+          minhaGuilda={minhaGuilda?.nome ?? null}
+          guildaRival={guildaRival?.nome ?? null}
+          alvo={null}
+          onVaga={(v) => irPara(etapaDaVaga(v))}
+          clicavel={etapa === "confirmar"}
+          girando={Boolean(previa)}
+          compacto={etapa !== "confirmar" && etapa !== "formato"}
+          palette={palette}
+          reduzido={reduzido}
+        />
 
-        <ScrollView contentContainerStyle={s.rolagem} showsVerticalScrollIndicator={false}>
-          <Confronto
-            novo={visto}
-            passo={passo}
-            eu={eu}
-            lutadorDe={lutadorDe}
-            minhaGuilda={minhaGuilda?.nome ?? null}
-            guildaRival={guildaRival?.nome ?? null}
-            alvo={previa ? null : alvo}
-            onVaga={tocarVaga}
-            girando={Boolean(previa)}
-            palette={palette}
-            reduzido={reduzido}
-          />
-
-          {passo === "modo" ? (
-            <View style={s.bloco}>
-              <Text style={[s.rotulo, { color: palette.textMuted }]}>ESCOLHA O CONFRONTO</Text>
-              {FORMATOS.map((f, i) => (
-                <CartaoDeFormato key={f.key} indice={i} formato={f} bloqueado={f.key === "guilda" && !minhaGuilda} onPress={() => escolherFormato(f.key)} palette={palette} reduzido={reduzido} />
-              ))}
-              {!minhaGuilda && pronto ? <Text style={[s.dica, { color: palette.textMuted }]}>Guilda x guilda abre quando você entra numa guilda (aba Social, Guildas).</Text> : null}
-            </View>
-          ) : (
-            <View style={s.bloco}>
-              <Text style={[s.rotulo, { color: palette.textMuted }]}>MODO</Text>
-              <View style={s.modos}>
-                {MODOS.map((m) => {
-                  const ativo = modo === m.key;
-                  return (
-                    <Pressable key={m.key} onPress={() => setModo(m.key)} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={`${m.rotulo}. ${m.texto}`}
-                      style={[s.modo, { borderColor: ativo ? palette.accent : palette.border, backgroundColor: FUNDO_DO_CARTAO, borderWidth: ativo ? 2 : 1 }]}>
-                      <MaterialCommunityIcons name={m.icone} size={22} color={ativo ? palette.accent : palette.textMuted} />
-                      <Text style={[s.modoRotulo, { color: palette.text }]}>{m.rotulo}</Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <Text style={[s.dica, { color: palette.textMuted }]}>{MODOS.find((m) => m.key === modo)?.texto}</Text>
-
-              <BotaoPartidaRapida girando={Boolean(previa)} guilda={novo.formato === "guilda"} onPress={buscaAleatoria} palette={palette} reduzido={reduzido} />
-
-              <Text style={[s.rotulo, { color: palette.textMuted }]}>
-                {novo.formato === "guilda" ? "OU ESCOLHA A GUILDA RIVAL" : alvo ? `OU TOQUE NUM COLEGA · ${alvo.lado === "aliado" ? "SUA DUPLA" : "ADVERSÁRIO"}` : "CONFRONTO MONTADO · TOQUE PARA TROCAR"}
-              </Text>
-              {novo.formato === "guilda" ? (
-                <View style={s.grade}>
-                  {rivais.length ? rivais.map((g, i) => (
-                    <CartaoDeGuilda key={g.id} indice={i} nome={g.nome} membros={g.membrosAtivos} ativo={novo.guildaRival === g.id}
-                      onPress={() => setNovo({ ...novo, guildaRival: novo.guildaRival === g.id ? null : g.id })} palette={palette} reduzido={reduzido} />
-                  )) : <Text style={[s.dica, { color: palette.textMuted }]}>Nenhuma outra guilda com membros na turma.</Text>}
-                </View>
-              ) : (
-                <View style={s.grade}>
-                  {colegas.length ? colegas.map((p, i) => (
-                    <CartaoDeColega key={p.alunoId} indice={i} lutador={lutadorDe(p.alunoId)!} papel={papelDoColega(visto, p.alunoId)} onPress={() => tocarColega(p.alunoId)} palette={palette} reduzido={reduzido} />
-                  )) : pronto ? <Text style={[s.dica, { color: palette.textMuted }]}>Nenhum colega disponível na turma.</Text> : <ActivityIndicator color={palette.accent} />}
-                </View>
-              )}
-            </View>
-          )}
-        </ScrollView>
-
-        {passo === "montar" ? (
-          <View style={[s.rodape, { borderTopColor: palette.border, backgroundColor: palette.background }]}>
-            {erro ?? problema ? <Text style={[s.aviso, { color: erro ? palette.text : palette.textMuted }]}>{erro ?? problema}</Text> : null}
-            <BotaoComecar pronta={pronta} enviando={enviando} onPress={() => void comecar()} palette={palette} reduzido={reduzido} icone={formato.icone} />
+        {etapa === "formato" ? (
+          <View style={s.bloco}>
+            {FORMATOS.map((f, i) => (
+              <CartaoDeFormato key={f.key} indice={i} formato={f} ativo={novo.formato === f.key} bloqueado={f.key === "guilda" && !minhaGuilda} onPress={() => escolherFormato(f.key)} palette={palette} reduzido={reduzido} />
+            ))}
+            {!minhaGuilda && pronto ? <Text style={[s.dica, { color: palette.textMuted }]}>Guilda x guilda abre quando você entra numa guilda (aba Social, Guildas).</Text> : null}
           </View>
         ) : null}
-      </SafeAreaView>
+
+        {etapa === "modo" ? (
+          <View style={s.bloco}>
+            {MODOS.map((m, i) => (
+              <OpcaoDaEtapa key={m.key} indice={i} icone={m.icone} rotulo={m.rotulo} texto={m.texto} ativa={modo === m.key} onPress={() => setModo(m.key)} palette={palette} reduzido={reduzido} />
+            ))}
+          </View>
+        ) : null}
+
+        {etapa === "dupla" || etapa === "adversarios" ? (
+          <View style={s.bloco}>
+            {etapa === "adversarios" ? <BotaoPartidaRapida girando={Boolean(previa)} guilda={novo.formato === "guilda"} onPress={buscaAleatoria} palette={palette} reduzido={reduzido} /> : null}
+            {novo.formato === "guilda" ? (
+              <>
+                <CampoDeBusca valor={busca} onMudar={setBusca} rotulo="Buscar guilda pelo nome" achados={guildasAchadas.length} total={rivais.length} palette={palette} />
+                <View style={s.grade}>
+                  {guildasAchadas.map((g, i) => (
+                    <CartaoDeGuilda key={g.id} indice={i} nome={g.nome} membros={g.membrosAtivos} ativo={visto.guildaRival === g.id}
+                      onPress={() => setNovo({ ...novo, guildaRival: novo.guildaRival === g.id ? null : g.id })} palette={palette} reduzido={reduzido} />
+                  ))}
+                  {!rivais.length ? <Text style={[s.dica, { color: palette.textMuted }]}>Nenhuma outra guilda com membros na turma.</Text> : null}
+                </View>
+              </>
+            ) : (
+              <>
+                <CampoDeBusca valor={busca} onMudar={setBusca} rotulo="Buscar colega pelo nome" achados={achados.length} total={naLista.length} palette={palette} />
+                <View style={s.grade}>
+                  {achados.map((p, i) => (
+                    <CartaoDeColega key={p.alunoId} indice={i} lutador={lutadorDe(p.alunoId)!} amigo={p.status === "friend"} papel={papelDoColega(visto, p.alunoId)} onPress={() => tocarColega(p.alunoId)} palette={palette} reduzido={reduzido} />
+                  ))}
+                  {!naLista.length ? (pronto ? <Text style={[s.dica, { color: palette.textMuted }]}>Nenhum colega disponível na turma.</Text> : <ActivityIndicator color={palette.accent} />) : null}
+                </View>
+              </>
+            )}
+          </View>
+        ) : null}
+
+        {etapa === "confirmar" ? (
+          <View style={s.bloco}>
+            <LinhaDoResumo rotulo="FORMATO" valor={ROTULO_DO_FORMATO[novo.formato]} onPress={() => irPara("formato")} palette={palette} />
+            <LinhaDoResumo rotulo="MODO" valor={`${modoEscolhido.rotulo}: ${modoEscolhido.texto}`} onPress={() => irPara("modo")} palette={palette} />
+            {novo.formato === "dupla" ? <LinhaDoResumo rotulo="SUA DUPLA" valor={nomes([novo.aliado])} onPress={() => irPara("dupla")} palette={palette} /> : null}
+            <LinhaDoResumo rotulo={novo.formato === "guilda" ? "GUILDA RIVAL" : "ADVERSÁRIOS"} valor={novo.formato === "guilda" ? guildaRival?.nome ?? "—" : nomes(novo.adversarios)} onPress={() => irPara("adversarios")} palette={palette} />
+            <LinhaDoResumo rotulo="PARTIDA" valor={`${QUANTIDADE_DA_ARENA} questões, uma tentativa cada. Vale Elo.`} palette={palette} />
+          </View>
+        ) : null}
+      </TelaEmEtapas>
 
       {intro ? (
         <IntroDoConfronto
@@ -294,7 +317,7 @@ function Escudo({ nome, cor, palette, vazio = false }: { nome: string | null; co
 }
 
 function Confronto({
-  novo, passo, eu, lutadorDe, minhaGuilda, guildaRival, alvo, onVaga, girando, palette, reduzido,
+  novo, passo, eu, lutadorDe, minhaGuilda, guildaRival, alvo, onVaga, clicavel, girando, compacto, palette, reduzido,
 }: {
   novo: NovoDesafio;
   passo: "modo" | "montar";
@@ -304,41 +327,47 @@ function Confronto({
   guildaRival: string | null;
   alvo: Vaga | null;
   onVaga: (v: Vaga) => void;
+  /** Só na confirmação a vaga é tocável: leva à etapa que a preenche. */
+  clicavel: boolean;
   girando: boolean;
+  /** Nas etapas de escolha o confronto encolhe, para a lista caber na tela. */
+  compacto: boolean;
   palette: ProfileShellPalette;
   reduzido: boolean;
 }) {
   const entrada = useEntrada(reduzido, 0, `${passo}-${novo.formato}`);
   const vagas = passo === "modo" ? [] : vagasDoFormato(novo.formato);
+  const grande = compacto ? 64 : 92;
+  const pequeno = compacto ? 52 : 64;
   const ehAlvo = (v: Vaga) => alvo?.lado === v.lado && alvo.indice === v.indice;
   const vaga = (v: Vaga) => (
     <RostoNaArena
       key={`${v.lado}-${v.indice}`}
       lutador={lutadorDe(ocupanteDaVaga(novo, v))}
-      tamanho={novo.formato === "dupla" ? 64 : 92}
+      tamanho={novo.formato === "dupla" ? pequeno : grande}
       cor={v.lado === "aliado" ? palette.accent : corDoRival(palette.accent)}
       palette={palette}
       reduzido={reduzido}
       ativa={ehAlvo(v) || girando}
-      onPress={() => onVaga(v)}
+      onPress={clicavel ? () => onVaga(v) : undefined}
       rotuloVazio={v.lado === "aliado" ? "Vaga da sua dupla" : "Vaga do adversário"}
     />
   );
   const guilda = passo === "montar" && novo.formato === "guilda";
   return (
-    <Animated.View style={[s.confronto, entrada]}>
+    <Animated.View style={[s.confronto, compacto && s.confrontoCompacto, entrada]}>
       <View style={s.ladoConfronto}>
         {guilda ? <Escudo nome={minhaGuilda} cor={palette.accent} palette={palette} /> : (
           <>
-            <RostoNaArena lutador={eu} tamanho={novo.formato === "dupla" && passo === "montar" ? 64 : 92} cor={palette.accent} palette={palette} reduzido={reduzido} />
+            <RostoNaArena lutador={eu} tamanho={novo.formato === "dupla" && passo === "montar" ? pequeno : grande} cor={palette.accent} palette={palette} reduzido={reduzido} />
             {vagas.filter((v) => v.lado === "aliado").map(vaga)}
           </>
         )}
       </View>
-      <EmblemaVs palette={palette} reduzido={reduzido} tamanho={68} />
+      <EmblemaVs palette={palette} reduzido={reduzido} tamanho={compacto ? 52 : 68} />
       <View style={s.ladoConfronto}>
         {guilda ? <Escudo nome={guildaRival} cor={corDoRival(palette.accent)} palette={palette} vazio={!guildaRival} /> : passo === "modo" ? (
-          <RostoNaArena lutador={null} tamanho={92} cor={corDoRival(palette.accent)} palette={palette} reduzido={reduzido} rotuloVazio="Adversário" />
+          <RostoNaArena lutador={null} tamanho={grande} cor={corDoRival(palette.accent)} palette={palette} reduzido={reduzido} rotuloVazio="Adversário" />
         ) : vagas.filter((v) => v.lado === "adversario").map(vaga)}
       </View>
     </Animated.View>
@@ -347,8 +376,8 @@ function Confronto({
 
 // ── Cartões ──────────────────────────────────────────────────────────────────────────────
 
-function CartaoDeFormato({ indice, formato, bloqueado, onPress, palette, reduzido }: {
-  indice: number; formato: (typeof FORMATOS)[number]; bloqueado: boolean; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
+function CartaoDeFormato({ indice, formato, ativo, bloqueado, onPress, palette, reduzido }: {
+  indice: number; formato: (typeof FORMATOS)[number]; ativo: boolean; bloqueado: boolean; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
 }) {
   const entrada = useEntrada(reduzido, 120 + indice * 110);
   const toque = useRef(new Animated.Value(1)).current;
@@ -359,10 +388,10 @@ function CartaoDeFormato({ indice, formato, bloqueado, onPress, palette, reduzid
       <Pressable disabled={bloqueado} onPress={onPress}
         onPressIn={() => !reduzido && Animated.spring(toque, { toValue: 0.97, useNativeDriver: NATIVO }).start()}
         onPressOut={() => Animated.spring(toque, { toValue: 1, friction: 4, useNativeDriver: NATIVO }).start()}
-        accessibilityRole="button" accessibilityLabel={`${rotulo}. ${bloqueado ? "Entre numa guilda para jogar." : formato.texto}`}
-        style={[s.formato, { borderColor: bloqueado ? palette.border : palette.accent, backgroundColor: FUNDO_DO_CARTAO, opacity: bloqueado ? 0.65 : 1 }]}>
-        <View style={[s.formatoIcone, { backgroundColor: palette.accentSoft }]}>
-          <MaterialCommunityIcons name={bloqueado ? "lock-outline" : formato.icone} size={30} color={palette.accent} />
+        accessibilityRole="radio" accessibilityState={{ checked: ativo, disabled: bloqueado }} accessibilityLabel={`${rotulo}. ${bloqueado ? "Entre numa guilda para jogar." : formato.texto}`}
+        style={[s.formato, { borderColor: ativo ? palette.accent : palette.border, borderWidth: ativo ? 2.5 : 1, backgroundColor: FUNDO_DO_CARTAO, opacity: bloqueado ? 0.65 : 1 }]}>
+        <View style={[s.formatoIcone, { backgroundColor: ativo ? palette.accent : palette.accentSoft }]}>
+          <MaterialCommunityIcons name={bloqueado ? "lock-outline" : formato.icone} size={30} color={ativo ? palette.background : palette.accent} />
         </View>
         <View style={s.formatoTexto}>
           <Text style={[s.formatoTitulo, { color: palette.text }]}>{rotulo}</Text>
@@ -380,18 +409,19 @@ function CartaoDeFormato({ indice, formato, bloqueado, onPress, palette, reduzid
   );
 }
 
-function CartaoDeColega({ indice, lutador, papel, onPress, palette, reduzido }: {
-  indice: number; lutador: Lutador; papel: "aliado" | "adversario" | null; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
+function CartaoDeColega({ indice, lutador, amigo, papel, onPress, palette, reduzido }: {
+  indice: number; lutador: Lutador; amigo: boolean; papel: "aliado" | "adversario" | null; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
 }) {
   const entrada = useEntrada(reduzido, Math.min(indice, 10) * 45);
   const cor = papel === "aliado" ? palette.accent : papel === "adversario" ? corDoRival(palette.accent) : palette.border;
   return (
     <Animated.View style={[s.colegaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: Boolean(papel) }}
-        accessibilityLabel={`${lutador.nome}${lutador.online ? ", online" : ""}${papel === "aliado" ? ", sua dupla" : papel === "adversario" ? ", adversário" : ""}`}
+        accessibilityLabel={`${lutador.nome}${lutador.online ? ", online" : ""}${amigo ? ", amigo" : ""}${papel === "aliado" ? ", sua dupla" : papel === "adversario" ? ", adversário" : ""}`}
         style={[s.colega, { borderColor: cor, backgroundColor: FUNDO_DO_CARTAO, borderWidth: papel ? 2 : 1 }]}>
         <RostoNaArena lutador={lutador} tamanho={48} cor={papel ? cor : palette.borderStrong} palette={palette} reduzido={reduzido} />
         {lutador.online ? <View style={[s.online, { borderColor: palette.background }]} /> : null}
+        {amigo ? <Text style={[s.amigo, { color: palette.textMuted }]}>Amigo</Text> : null}
         {papel ? (
           <View style={[s.selo, { backgroundColor: cor }]}>
             <MaterialCommunityIcons name={papel === "aliado" ? "account-multiple" : "sword-cross"} size={12} color={palette.background} />
@@ -436,14 +466,14 @@ function BotaoPartidaRapida({ girando, guilda, onPress, palette, reduzido }: { g
     };
   }, [girando, reduzido, giro]);
   return (
-    <Pressable onPress={onPress} disabled={girando} accessibilityRole="button" accessibilityLabel={guilda ? "Partida rápida: sortear a guilda rival" : "Partida rápida: sortear colegas da turma, quem está online primeiro"}
+    <Pressable onPress={onPress} disabled={girando} accessibilityRole="button" accessibilityLabel={guilda ? "Partida rápida: sortear a guilda rival" : "Partida rápida: sortear as vagas que faltam, quem está online primeiro"}
       style={[s.rapida, { borderColor: palette.accent, backgroundColor: FUNDO_DO_CARTAO }]}>
       <Animated.View style={[s.rapidaIcone, { backgroundColor: palette.accent, transform: [{ rotate: giro.interpolate({ inputRange: [-1, 1], outputRange: ["-18deg", "18deg"] }) }, { scale: giro.interpolate({ inputRange: [-1, 0, 1], outputRange: [1.08, 1, 1.08] }) }] }]}>
         <MaterialCommunityIcons name="dice-5" size={30} color={palette.background} />
       </Animated.View>
       <View style={s.formatoTexto}>
         <Text style={[s.rapidaTitulo, { color: palette.accent }]}>{girando ? "Procurando..." : "Partida rápida"}</Text>
-        <Text style={[s.formatoDescricao, { color: palette.textMuted }]}>{guilda ? "Sorteia uma guilda da turma." : "Sorteia colegas da turma, quem está online primeiro."}</Text>
+        <Text style={[s.formatoDescricao, { color: palette.textMuted }]}>{guilda ? "Sorteia uma guilda da turma." : "Sorteia as vagas que faltam, quem está online primeiro."}</Text>
       </View>
     </Pressable>
   );
@@ -511,20 +541,14 @@ function IntroDoConfronto({ esquerda, direita, nomeEsquerda, nomeDireita, palett
 }
 
 const s = StyleSheet.create({
-  tela: { flex: 1, width: "100%", maxWidth: 820, alignSelf: "center" },
-  topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 6 },
-  botaoTopo: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DA_PECA },
-  topoTexto: { flex: 1 },
-  titulo: { fontFamily: FontFamily.inikaBold, fontSize: 24 },
-  subtitulo: { fontSize: 12, marginTop: 2 },
-  rolagem: { padding: 16, paddingBottom: 32, gap: 18 },
   confronto: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 190, paddingVertical: 14 },
+  confrontoCompacto: { minHeight: 130, paddingVertical: 4 },
+  amigo: { fontSize: 11, fontFamily: FontFamily.interMedium, marginTop: 2 },
   ladoConfronto: { flex: 1, flexDirection: "row", justifyContent: "center", alignItems: "flex-start", gap: 8 },
   escudo: { alignItems: "center", gap: 6, maxWidth: 140 },
   escudoIcone: { width: 76, height: 76, borderRadius: 22, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DA_PECA },
   escudoNome: { fontFamily: FontFamily.inikaBold, fontSize: 14, textAlign: "center" },
   bloco: { gap: 12 },
-  rotulo: { fontSize: 11, letterSpacing: 1.2, fontFamily: FontFamily.poppinsExtraBold },
   dica: { fontSize: 12, lineHeight: 17 },
   formato: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1.5, borderRadius: 20, padding: 16, minHeight: 92 },
   formatoIcone: { width: 58, height: 58, borderRadius: 18, alignItems: "center", justifyContent: "center" },
@@ -535,9 +559,6 @@ const s = StyleSheet.create({
   formacaoLado: { gap: 4 },
   formacaoVs: { fontSize: 12, fontWeight: "800" },
   ponto: { width: 10, height: 10, borderRadius: 5 },
-  modos: { flexDirection: "row", gap: 8 },
-  modo: { flex: 1, alignItems: "center", gap: 4, borderWidth: 1.5, borderRadius: 16, paddingVertical: 12, minHeight: 72, justifyContent: "center" },
-  modoRotulo: { fontFamily: FontFamily.interMedium, fontSize: 13, fontWeight: "700" },
   rapidaIcone: { width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   rapida: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1.5, borderRadius: 18, padding: 14, minHeight: 70 },
   rapidaTitulo: { fontFamily: FontFamily.interMedium, fontSize: 16, fontWeight: "800" },
@@ -549,7 +570,6 @@ const s = StyleSheet.create({
   guildaCaixa: { width: 150 },
   guilda: { alignItems: "center", gap: 6, borderWidth: 1.5, borderRadius: 18, padding: 14 },
   guildaNome: { fontFamily: FontFamily.inikaBold, fontSize: 14, textAlign: "center" },
-  rodape: { borderTopWidth: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12, gap: 8 },
   aviso: { fontSize: 13, textAlign: "center" },
   comecar: { minHeight: 56, borderRadius: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, shadowOpacity: 0.6, shadowRadius: 16, shadowOffset: { width: 0, height: 0 } },
   comecarTexto: { fontFamily: FontFamily.inikaBold, fontSize: 19 },

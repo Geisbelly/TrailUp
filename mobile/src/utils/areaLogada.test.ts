@@ -8,6 +8,7 @@ describe("estaNaAreaLogada", () => {
     assert.equal(estaNaAreaLogada("(tabs)"), true);
     assert.equal(estaNaAreaLogada("desafio"), true);
     assert.equal(estaNaAreaLogada("arena"), true);
+    assert.equal(estaNaAreaLogada("guilda"), true);
   });
 
   it("login e rota desconhecida não são", () => {
