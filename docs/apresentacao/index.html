@@ -159,8 +159,7 @@ html, body { width: 100%; height: 100%; background: var(--fundo-pag); overflow: 
   opacity: var(--cena-op); -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%);
 }
 [data-tema="claro"] #palco > section:not(.marca)::before, [data-tema="claro"] .miniatura > section:not(.marca)::before { filter: saturate(.7) brightness(1.6); }
-/* troca cruzada: o fundo é o mesmo, então o que sai e o que entra se cruzam sem tela vazia;
-   o conteúdo novo desliza no sentido da navegação (ver entrarSlide) */
+/* troca cruzada: o fundo é o mesmo, então o que sai e o que entra se cruzam sem tela vazia */
 #palco > section { opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s linear .22s; }
 #palco > section.on { opacity: 1; visibility: visible; transition: opacity .22s ease, visibility 0s linear 0s; }
 section aside { display: none; }
@@ -1990,34 +1989,8 @@ function contar(sec) {
     else requestAnimationFrame(passo);
   });
 }
-const SEM_MOVIMENTO = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SUAVE = 'cubic-bezier(.16,.9,.25,1)';
-const ENFEITE = '.fundo, .veu, .brilhos, .borb, .folha, aside, .pg';
-// o conteúdo entra deslizando do lado para onde se anda (para a frente, vem da direita).
-// Só desloca, somado ao movimento da cascata: um segundo fade no mesmo elemento acabava antes do outro
-// e o bloco voltava a ficar transparente depois de aparecer.
-function entrarSlide(s, sentido) {
-  [...s.children].filter(el => !el.matches(ENFEITE) && !el.classList.contains('frag')).forEach((el, k) => {
-    el.animate([{ translate: `${sentido * 120}px 0` }, { translate: '0px 0' }],
-      { duration: 480, delay: Math.min(k, 6) * 30, easing: SUAVE, fill: 'backwards', composite: 'add' });
-  });
-}
-// traços de diagramas e gráficos se desenham; o que está num passo espera o passo aparecer
-function desenharLinhas(s) {
-  s.querySelectorAll('svg:not(.svgi) path, svg:not(.svgi) line, svg:not(.svgi) polyline').forEach(el => {
-    if (el.closest('.desenha, defs, marker, .anel')) return;
-    const cs = getComputedStyle(el);
-    if (cs.stroke === 'none' || cs.strokeDasharray !== 'none' || +cs.strokeOpacity === 0) return;
-    let L = 0; try { L = el.getTotalLength(); } catch (e) { return; }
-    if (!(L > 40)) return;
-    const f = el.closest('.frag'), atraso = f ? parseFloat(f.style.getPropertyValue('--atraso')) || 0 : .2;
-    el.animate([{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }],
-      { duration: Math.min(900, 400 + L * .4), delay: atraso * 1000 + 60, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'backwards' });
-  });
-}
 function ir(i, p = 0, anima = true) {
   i = Math.max(0, Math.min(N - 1, i));
-  const sentido = i >= atual ? 1 : -1;
   const mudou = i !== atual || !slides[i].classList.contains('on');
   if (i !== atual) videoBloqueado = false;
   if (videoCheio && i !== videoCheio.slide) sairVideoCheio();
@@ -2030,7 +2003,6 @@ function ir(i, p = 0, anima = true) {
     palco.querySelectorAll('video').forEach(v => { if (!slides[atual].contains(v)) v.pause(); });
     if (anima) {
       const s = slides[atual]; s.querySelectorAll('.anima').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }); contar(s);
-      if (!SEM_MOVIMENTO()) { entrarSlide(s, sentido); desenharLinhas(s); }
     }
   }
   atualizarUI();
