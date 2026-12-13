@@ -610,6 +610,12 @@ def construir(saida: Path) -> None:
     # apresentação final de Desenvolvimento de Sistemas: usa os arquivos e o controle do TCC
     shutil.rmtree(saida / "apresentacao-dsi", ignore_errors=True)
     shutil.copytree(AQUI / "apresentacao-dsi", saida / "apresentacao-dsi", ignore=shutil.ignore_patterns("fonte"))
+    # referências da monografia, para estudo (a pasta mora na raiz do monorepo; só a página vai ao ar)
+    estudo = saida / "estudo-referencias"
+    shutil.rmtree(estudo, ignore_errors=True)
+    estudo.mkdir()
+    for nome in ("index.html", "trailup-estrela.png"):
+        shutil.copy(RAIZ / "estudo-referencias" / nome, estudo / nome)
     guardioes.copiar_midia(RAIZ, saida / "documentacao")
     gamificacao.copiar_midia(RAIZ, saida / "documentacao")
 

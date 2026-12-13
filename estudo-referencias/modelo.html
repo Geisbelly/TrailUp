@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>TrailUp · Referências da monografia para estudo</title>
+<link rel="icon" href="{{ESTRELA}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170f24;--bg2:#1c1329;--sup:#23192e;--sup2:#32273f;--tx:#f9f4fb;--tx2:#d6cbe0;--mu:#a395b3;--li:#3a2e49;--li2:#493a5a;--ac:#ba93e1;--ok:#95dfc9;--risk:#ffad99}
+[data-tema="claro"]{color-scheme:light;--bg:#f6f0fb;--bg2:#efe6f8;--sup:#ffffff;--sup2:#f2ebfa;--tx:#1c1230;--tx2:#3a2f50;--mu:#5d5175;--li:#ddcdf0;--li2:#c3a9e6;--ac:#5b3a94;--ok:#0b6e5c;--risk:#a8442a}
+*{box-sizing:border-box}
+html{scroll-padding-top:9rem}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;text-wrap:balance;margin:0}
+a{color:var(--ac)}
+.fundo{position:fixed;inset:0;z-index:-1;background:radial-gradient(60rem 40rem at 85% -10%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),radial-gradient(40rem 30rem at 0% 100%,color-mix(in srgb,var(--ok) 10%,transparent),transparent 70%)}
+.topo-fixo{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--li)}
+.barra{max-width:1180px;margin:0 auto;padding:.8rem 1.2rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:.55rem;font:700 1.1rem Cinzel,serif;white-space:nowrap}
+.marca img{width:30px;height:30px}
+.busca{flex:1;min-width:220px;display:flex;gap:.5rem}
+.busca input,.busca select{background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.55rem .8rem;font:inherit;font-size:.95rem}
+.busca input{flex:1}
+.btn{background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .8rem;font:600 .85rem Inter,sans-serif;cursor:pointer}
+.filtros{max-width:1180px;margin:0 auto;padding:0 1.2rem .8rem;display:flex;gap:.45rem;flex-wrap:wrap}
+.filtro{--c:var(--ac);background:transparent;color:var(--tx2);border:1px solid color-mix(in srgb,var(--c) 55%,var(--li));border-radius:999px;padding:.3rem .75rem;font:600 .8rem Inter,sans-serif;cursor:pointer}
+.filtro span{color:var(--mu);font-weight:500}
+.filtro.on{background:color-mix(in srgb,var(--c) 28%,transparent);color:var(--tx)}
+main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.intro h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15}
+.intro h1 em{font-style:normal;color:var(--ac)}
+.intro p{color:var(--tx2)}
+.aviso{background:var(--sup);border:1px solid var(--li);border-left:5px solid var(--ok);border-radius:14px;padding:1rem 1.2rem;font-size:.93rem;color:var(--tx2)}
+.aviso b{color:var(--tx)}
+.grupo{margin-top:2.2rem}
+.grupo h2{--c:var(--ac);font-size:1.35rem;margin-bottom:1rem;padding-left:.8rem;border-left:5px solid var(--c)}
+.ficha{--c:var(--ac);background:var(--sup);border:1px solid var(--li);border-top:4px solid var(--c);border-radius:16px;margin-bottom:1rem;overflow:hidden}
+.ficha header{padding:1rem 1.2rem .4rem;cursor:pointer}
+.ficha .topo{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.35rem}
+.tema,.tipo{font:700 .68rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:6px}
+.tema{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--tx)}
+.tipo{border:1px solid var(--li2);color:var(--mu)}
+.ficha h3{font-size:1.15rem;line-height:1.3}
+.sobre{margin:.35rem 0 .2rem;color:var(--tx2);font-size:.95rem}
+.corpo{padding:.2rem 1.2rem 1.1rem;display:grid;gap:.75rem}
+.ficha.fechada .corpo{display:none}
+.rot{display:block;font:700 .7rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:.25rem}
+.corpo ul{margin:.2rem 0 0;padding-left:1.2rem}
+.corpo li{margin:.2rem 0}
+.caixa{border-radius:12px;padding:.7rem 1rem;border:1px solid var(--li)}
+.caixa b{font:700 .72rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.caixa p{margin:.2rem 0 0}
+.app{background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 40%,var(--li))}
+.app b{color:var(--ok)}
+.lim{background:color-mix(in srgb,var(--risk) 9%,transparent);border-color:color-mix(in srgb,var(--risk) 40%,var(--li))}
+.lim b{color:var(--risk)}
+.obs{background:var(--sup2);border-style:dashed}
+.obs b{color:var(--ac)}
+.rodape{border-top:1px dashed var(--li2);padding-top:.6rem}
+.secs{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem}
+.secs .rot{margin:0 .3rem 0 0}
+.sec{font:600 .78rem Inter,sans-serif;background:var(--sup2);border-radius:6px;padding:.1rem .45rem;color:var(--tx2)}
+.ref{font-size:.82rem;color:var(--mu);margin:0;overflow-wrap:anywhere}
+.vazio{display:none;color:var(--mu);text-align:center;padding:3rem 0}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+@media print{.topo-fixo{display:none}.ficha.fechada .corpo{display:grid}.ficha{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="fundo"></div>
+<div class="topo-fixo">
+  <div class="barra">
+    <span class="marca"><img src="{{ESTRELA}}" alt="">TrailUp · estudo</span>
+    <div class="busca"><input id="q" type="search" placeholder="Buscar autor, tema, achado ou seção…" autocomplete="off"><select id="tipo"><option value="">Todos os tipos</option>{{TIPOS}}</select></div>
+    <button class="btn" id="recolher">Só títulos</button>
+    <button class="btn" id="tema-btn">Tema claro</button>
+  </div>
+  <div class="filtros">{{FILTROS}}</div>
+</div>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Referências da monografia, <em>para estudar</em></h1>
+      <p>As {{TOTAL}} obras citadas na monografia do TrailUp, agrupadas por tema. Cada ficha traz o que é a obra, os pontos principais, como ela foi aplicada no TrailUp, o limite declarado e as seções da monografia em que aparece. Use a busca e os filtros acima, ou "Só títulos" para revisar rápido.</p>
+    </div>
+    <div class="aviso"><b>Como estas fichas foram feitas.</b> O conteúdo sai da monografia e das notas de leitura feitas a partir dos PDFs. Nada foi completado com conhecimento geral: se a monografia usa a obra só para um ponto, a ficha é curta. "Nota de estudo" marca divergências ou cuidados para a defesa.</div>
+  </div>
+  {{FICHAS}}
+  <p class="vazio" id="vazio">Nenhuma referência com esses filtros.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s), fichas=[...document.querySelectorAll('.ficha')], grupos=[...document.querySelectorAll('.grupo')];
+let temaSel='';
+function filtrar(){
+  const q=$('#q').value.trim().toLowerCase(), tipo=$('#tipo').value; let n=0;
+  fichas.forEach(f=>{const ok=(!q||f.dataset.busca.includes(q))&&(!tipo||f.dataset.tipo===tipo)&&(!temaSel||f.dataset.tema===temaSel);f.hidden=!ok;if(ok)n++;});
+  grupos.forEach(g=>g.hidden=![...g.querySelectorAll('.ficha')].some(f=>!f.hidden));
+  $('#vazio').style.display=n?'none':'block';
+}
+$('#q').addEventListener('input',filtrar); $('#tipo').addEventListener('change',filtrar);
+document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{temaSel=temaSel===b.dataset.tema?'':b.dataset.tema;document.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('on',x.dataset.tema===temaSel));filtrar();scrollTo({top:0});}));
+fichas.forEach(f=>f.querySelector('header').addEventListener('click',()=>f.classList.toggle('fechada')));
+let fechado=false; $('#recolher').addEventListener('click',()=>{fechado=!fechado;fichas.forEach(f=>f.classList.toggle('fechada',fechado));$('#recolher').textContent=fechado?'Mostrar tudo':'Só títulos';});
+const raiz=document.documentElement, tb=$('#tema-btn');
+function tema(t){raiz.dataset.tema=t;tb.textContent=t==='claro'?'Tema escuro':'Tema claro';try{localStorage.setItem('estudo-tema',t)}catch(e){}}
+tema((()=>{try{return localStorage.getItem('estudo-tema')}catch(e){}})()||'escuro'); tb.addEventListener('click',()=>tema(raiz.dataset.tema==='claro'?'escuro':'claro'));
+</script>
+</body>
+</html>
