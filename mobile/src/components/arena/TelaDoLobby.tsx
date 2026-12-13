@@ -35,7 +35,8 @@ import {
 import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { esperar, estalar, NATIVO, useEntrada, usePulso } from "./animacoes";
-import { corDoRival, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { corDoRival, EmblemaVs, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { useDadosDaArena } from "./useDadosDaArena";
 
 type Icone = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -308,7 +309,7 @@ export function TelaDoLobby({ classeDaRota, formatoInicial, adversarioInicial }:
 function Escudo({ nome, cor, palette, vazio = false }: { nome: string | null; cor: string; palette: ProfileShellPalette; vazio?: boolean }) {
   return (
     <View style={s.escudo}>
-      <View style={[s.escudoIcone, { borderColor: vazio ? palette.borderStrong : cor, borderStyle: vazio ? "dashed" : "solid" }]}>
+      <View style={[s.escudoIcone, { backgroundColor: superficiesDaEtapa(palette).recuo, borderColor: vazio ? superficiesDaEtapa(palette).contorno : cor, borderStyle: vazio ? "dashed" : "solid" }]}>
         <MaterialCommunityIcons name="shield-half-full" size={38} color={vazio ? palette.textMuted : cor} />
       </View>
       <Text numberOfLines={2} style={[s.escudoNome, { color: vazio ? palette.textMuted : palette.text }]}>{nome ?? "?"}</Text>
@@ -389,8 +390,8 @@ function CartaoDeFormato({ indice, formato, ativo, bloqueado, onPress, palette, 
         onPressIn={() => !reduzido && Animated.spring(toque, { toValue: 0.97, useNativeDriver: NATIVO }).start()}
         onPressOut={() => Animated.spring(toque, { toValue: 1, friction: 4, useNativeDriver: NATIVO }).start()}
         accessibilityRole="radio" accessibilityState={{ checked: ativo, disabled: bloqueado }} accessibilityLabel={`${rotulo}. ${bloqueado ? "Entre numa guilda para jogar." : formato.texto}`}
-        style={[s.formato, { borderColor: ativo ? palette.accent : palette.border, borderWidth: ativo ? 2.5 : 1, backgroundColor: FUNDO_DO_CARTAO, opacity: bloqueado ? 0.65 : 1 }]}>
-        <View style={[s.formatoIcone, { backgroundColor: ativo ? palette.accent : palette.accentSoft }]}>
+        style={[s.formato, { borderColor: ativo ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, opacity: bloqueado ? 0.65 : 1 }]}>
+        <View style={[s.formatoIcone, { backgroundColor: ativo ? palette.accent : superficiesDaEtapa(palette).recuo }]}>
           <MaterialCommunityIcons name={bloqueado ? "lock-outline" : formato.icone} size={30} color={ativo ? palette.background : palette.accent} />
         </View>
         <View style={s.formatoTexto}>
@@ -413,13 +414,13 @@ function CartaoDeColega({ indice, lutador, amigo, papel, onPress, palette, reduz
   indice: number; lutador: Lutador; amigo: boolean; papel: "aliado" | "adversario" | null; onPress: () => void; palette: ProfileShellPalette; reduzido: boolean;
 }) {
   const entrada = useEntrada(reduzido, Math.min(indice, 10) * 45);
-  const cor = papel === "aliado" ? palette.accent : papel === "adversario" ? corDoRival(palette.accent) : palette.border;
+  const cor = papel === "aliado" ? palette.accent : papel === "adversario" ? corDoRival(palette.accent) : superficiesDaEtapa(palette).contorno;
   return (
     <Animated.View style={[s.colegaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: Boolean(papel) }}
         accessibilityLabel={`${lutador.nome}${lutador.online ? ", online" : ""}${amigo ? ", amigo" : ""}${papel === "aliado" ? ", sua dupla" : papel === "adversario" ? ", adversário" : ""}`}
-        style={[s.colega, { borderColor: cor, backgroundColor: FUNDO_DO_CARTAO, borderWidth: papel ? 2 : 1 }]}>
-        <RostoNaArena lutador={lutador} tamanho={48} cor={papel ? cor : palette.borderStrong} palette={palette} reduzido={reduzido} />
+        style={[s.colega, { borderColor: cor, backgroundColor: papel ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, borderWidth: papel ? 2 : 1 }]}>
+        <RostoNaArena lutador={lutador} tamanho={48} cor={papel ? cor : superficiesDaEtapa(palette).contorno} palette={palette} reduzido={reduzido} />
         {lutador.online ? <View style={[s.online, { borderColor: palette.background }]} /> : null}
         {amigo ? <Text style={[s.amigo, { color: palette.textMuted }]}>Amigo</Text> : null}
         {papel ? (
@@ -439,7 +440,7 @@ function CartaoDeGuilda({ indice, nome, membros, ativo, onPress, palette, reduzi
   return (
     <Animated.View style={[s.guildaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={`${nome}, ${membros} ${membros === 1 ? "membro" : "membros"}`}
-        style={[s.guilda, { borderColor: ativo ? corDoRival(palette.accent) : palette.border, backgroundColor: FUNDO_DO_CARTAO, borderWidth: ativo ? 2 : 1 }]}>
+        style={[s.guilda, { borderColor: ativo ? corDoRival(palette.accent) : superficiesDaEtapa(palette).contorno, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, borderWidth: ativo ? 2 : 1 }]}>
         <MaterialCommunityIcons name="shield-half-full" size={30} color={ativo ? corDoRival(palette.accent) : palette.textMuted} />
         <Text numberOfLines={2} style={[s.guildaNome, { color: palette.text }]}>{nome}</Text>
         <Text style={[s.dica, { color: palette.textMuted }]}>{membros} {membros === 1 ? "membro" : "membros"}</Text>
@@ -467,7 +468,7 @@ function BotaoPartidaRapida({ girando, guilda, onPress, palette, reduzido }: { g
   }, [girando, reduzido, giro]);
   return (
     <Pressable onPress={onPress} disabled={girando} accessibilityRole="button" accessibilityLabel={guilda ? "Partida rápida: sortear a guilda rival" : "Partida rápida: sortear as vagas que faltam, quem está online primeiro"}
-      style={[s.rapida, { borderColor: palette.accent, backgroundColor: FUNDO_DO_CARTAO }]}>
+      style={[s.rapida, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).peca }]}>
       <Animated.View style={[s.rapidaIcone, { backgroundColor: palette.accent, transform: [{ rotate: giro.interpolate({ inputRange: [-1, 1], outputRange: ["-18deg", "18deg"] }) }, { scale: giro.interpolate({ inputRange: [-1, 0, 1], outputRange: [1.08, 1, 1.08] }) }] }]}>
         <MaterialCommunityIcons name="dice-5" size={30} color={palette.background} />
       </Animated.View>
@@ -490,11 +491,11 @@ function BotaoComecar({ pronta, enviando, onPress, palette, reduzido, icone }: {
       <Pressable disabled={!pronta} onPress={onPress} accessibilityRole="button" accessibilityLabel="Começar a partida" accessibilityState={{ disabled: !pronta, busy: enviando }}
         style={[s.comecar, ligado
           ? { backgroundColor: palette.accent, shadowColor: palette.accent }
-          : { backgroundColor: FUNDO_DO_CARTAO, borderWidth: 1, borderColor: palette.borderStrong, shadowOpacity: 0 }]}>
+          : { backgroundColor: superficiesDaEtapa(palette).peca, borderWidth: 1, borderColor: superficiesDaEtapa(palette).contorno, shadowOpacity: 0 }]}>
         {enviando ? <ActivityIndicator color={palette.background} /> : (
           <>
-            <MaterialCommunityIcons name={icone} size={22} color={ligado ? palette.background : palette.textMuted} />
-            <Text style={[s.comecarTexto, { color: ligado ? palette.background : palette.textMuted }]}>Começar</Text>
+            <MaterialCommunityIcons name={icone} size={22} color={ligado ? palette.background : superficiesDaEtapa(palette).textoApagado} />
+            <Text style={[s.comecarTexto, { color: ligado ? palette.background : superficiesDaEtapa(palette).textoApagado }]}>Começar</Text>
           </>
         )}
       </Pressable>
@@ -546,7 +547,7 @@ const s = StyleSheet.create({
   amigo: { fontSize: 11, fontFamily: FontFamily.interMedium, marginTop: 2 },
   ladoConfronto: { flex: 1, flexDirection: "row", justifyContent: "center", alignItems: "flex-start", gap: 8 },
   escudo: { alignItems: "center", gap: 6, maxWidth: 140 },
-  escudoIcone: { width: 76, height: 76, borderRadius: 22, borderWidth: 2, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DA_PECA },
+  escudoIcone: { width: 76, height: 76, borderRadius: 22, borderWidth: 2, alignItems: "center", justifyContent: "center" },
   escudoNome: { fontFamily: FontFamily.inikaBold, fontSize: 14, textAlign: "center" },
   bloco: { gap: 12 },
   dica: { fontSize: 12, lineHeight: 17 },

@@ -9,7 +9,6 @@ import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { NATIVO, usePulso } from "./animacoes";
 
-import { FUNDO_DA_PECA } from "./cores";
 
 export { COR_ACERTO, COR_ERRO, COR_RIVAL, COR_RIVAL_FRIA, corDoRival, FUNDO_DA_PECA, FUNDO_DO_CARTAO } from "./cores";
 
@@ -120,7 +119,7 @@ export function RostoNaArena({
       </View>
     </Animated.View>
   ) : (
-    <Animated.View style={[s.vazia, { width: tamanho, height: tamanho, borderRadius: tamanho, borderColor: ativa ? cor : palette.borderStrong, backgroundColor: FUNDO_DA_PECA, transform: [{ scale: pulso.escala }] }]}>
+    <Animated.View style={[s.vazia, { width: tamanho, height: tamanho, borderRadius: tamanho, borderColor: ativa ? cor : palette.borderStrong, backgroundColor: palette.background, transform: [{ scale: pulso.escala }] }]}>
       <MaterialCommunityIcons name="account-question" size={tamanho * 0.42} color={ativa ? cor : palette.textMuted} />
     </Animated.View>
   );

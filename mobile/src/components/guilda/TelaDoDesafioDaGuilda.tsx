@@ -3,7 +3,7 @@ import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { FUNDO_DO_CARTAO } from "@/components/arena/cores";
+import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
 import { BotaoContinuar, CampoDeBusca, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
@@ -123,7 +123,7 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
       <PalcoDaArena profile={profile} palette={palette} reduzido={reduzido}>
         <TelaEmEtapas etapa={0} total={1} jogo={guilda ? `Desafio · ${guilda.nome}` : "Desafio da guilda"} titulo="Desafio enviado" ajuda={`O desafio está no chat de ${guilda?.nome ?? "sua guilda"}. Quem joga abre por lá.`} onVoltar={() => router.back()}
           rodape={<BotaoContinuar falta={null} rotulo="Voltar ao Social" onPress={() => router.back()} palette={palette} />} palette={palette} reduzido={reduzido}>
-          <View style={[s.feito, { borderColor: palette.accent, backgroundColor: FUNDO_DO_CARTAO }]}>
+          <View style={[s.feito, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).peca }]}>
             <MaterialCommunityIcons name="sword-cross" size={40} color={palette.accent} />
             <Text style={[s.feitoTexto, { color: palette.text }]}>{rotulo(FORMATOS, formato)} · {rotulo(REGRAS, regra)} · {rotulo(DIFICULDADES, dificuldade)} · {rotulo(CONSEQUENCIAS, consequencia)}</Text>
           </View>
@@ -193,8 +193,8 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
                 const lutador = lutadorDe(m.alunoId, m.nome);
                 return (
                   <Pressable key={m.alunoId} onPress={() => setAliado(ativo ? null : m.alunoId)} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={m.nome}
-                    style={[s.membro, { borderColor: ativo ? palette.accent : palette.border, borderWidth: ativo ? 2.5 : 1, backgroundColor: FUNDO_DO_CARTAO }]}>
-                    <RostoNaArena lutador={lutador} tamanho={52} cor={ativo ? palette.accent : palette.borderStrong} palette={palette} reduzido={reduzido} />
+                    style={[s.membro, { borderColor: ativo ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                    <RostoNaArena lutador={lutador} tamanho={52} cor={ativo ? palette.accent : superficiesDaEtapa(palette).contorno} palette={palette} reduzido={reduzido} />
                   </Pressable>
                 );
               })}

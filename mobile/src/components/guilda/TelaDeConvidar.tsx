@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
-import { FUNDO_DO_CARTAO } from "@/components/arena/cores";
+import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
 import { CampoDeBusca, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
@@ -63,11 +63,11 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
       ) : (
         <Pressable disabled={!marcados.length || enviando} onPress={() => void convidar()} accessibilityRole="button" accessibilityState={{ disabled: !marcados.length, busy: enviando }}
           accessibilityLabel={marcados.length ? `Convidar ${marcados.length} ${marcados.length === 1 ? "colega" : "colegas"}` : "Marque quem convidar"}
-          style={[s.botao, marcados.length ? { backgroundColor: palette.accent } : { backgroundColor: FUNDO_DO_CARTAO, borderWidth: 1, borderColor: palette.borderStrong }]}>
+          style={[s.botao, marcados.length ? { backgroundColor: palette.accent } : { backgroundColor: superficiesDaEtapa(palette).peca, borderWidth: 1, borderColor: superficiesDaEtapa(palette).contorno }]}>
           {enviando ? <ActivityIndicator color={palette.background} /> : (
             <>
-              <MaterialCommunityIcons name="account-plus-outline" size={20} color={marcados.length ? palette.background : palette.textMuted} />
-              <Text style={[s.botaoTexto, { color: marcados.length ? palette.background : palette.textMuted }]}>
+              <MaterialCommunityIcons name="account-plus-outline" size={20} color={marcados.length ? palette.background : superficiesDaEtapa(palette).textoApagado} />
+              <Text style={[s.botaoTexto, { color: marcados.length ? palette.background : superficiesDaEtapa(palette).textoApagado }]}>
                 {marcados.length ? `Convidar ${marcados.length} ${marcados.length === 1 ? "colega" : "colegas"}` : "Marque quem convidar"}
               </Text>
             </>
@@ -93,8 +93,8 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
                 return (
                   <Pressable key={p.alunoId} onPress={() => alternar(p.alunoId)} accessibilityRole="checkbox" accessibilityState={{ checked: marcado }}
                     accessibilityLabel={`${p.apelido || p.nome}${p.online ? ", online" : ""}${p.status === "friend" ? ", amigo" : ""}`}
-                    style={[s.linha, { borderColor: marcado ? palette.accent : palette.border, borderWidth: marcado ? 2 : 1, backgroundColor: FUNDO_DO_CARTAO }]}>
-                    <RostoNaArena lutador={lutadorDe(p.alunoId)} tamanho={40} cor={marcado ? palette.accent : palette.borderStrong} palette={palette} reduzido semNome />
+                    style={[s.linha, { borderColor: marcado ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: marcado ? 2 : 1, backgroundColor: marcado ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                    <RostoNaArena lutador={lutadorDe(p.alunoId)} tamanho={40} cor={marcado ? palette.accent : superficiesDaEtapa(palette).contorno} palette={palette} reduzido semNome />
                     <View style={s.linhaTexto}>
                       <Text numberOfLines={1} style={[s.nome, { color: palette.text }]}>{p.apelido || p.nome}</Text>
                       <Text style={[s.dica, { color: palette.textMuted }]}>{[p.online ? "Online" : null, p.status === "friend" ? "Amigo" : null, p.guildaNome ? `Na guilda ${p.guildaNome}` : null].filter(Boolean).join(" · ") || "Colega da turma"}</Text>

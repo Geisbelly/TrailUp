@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { GuildIcon } from "@/assets/social/guild-icons";
-import { FUNDO_DO_CARTAO } from "@/components/arena/cores";
+import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
 import { BotaoContinuar, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
@@ -114,10 +114,10 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
           <View style={s.campos}>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>NOME</Text>
             <TextInput accessibilityLabel="Nome da guilda" value={nome} onChangeText={setNome} placeholder="Ex.: Corujas da Lógica" placeholderTextColor={palette.textMuted} maxLength={40}
-              style={[s.campo, { color: palette.text, borderColor: palette.borderStrong }]} />
+              style={[s.campo, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
             <Text style={[s.rotulo, { color: palette.textMuted }]}>DESCRIÇÃO (OPCIONAL)</Text>
             <TextInput accessibilityLabel="Descrição da guilda" value={descricao} onChangeText={setDescricao} placeholder="O que une a guilda" placeholderTextColor={palette.textMuted} maxLength={180} multiline
-              style={[s.campo, s.multilinha, { color: palette.text, borderColor: palette.borderStrong }]} />
+              style={[s.campo, s.multilinha, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
             <Text style={[s.contador, { color: palette.textMuted }]}>{descricao.length}/180</Text>
           </View>
         ) : null}
@@ -128,14 +128,14 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
             <View style={s.emblemas}>
               {EMBLEMAS.map((e) => (
                 <Pressable key={e} onPress={() => setEmblema(e)} accessibilityRole="radio" accessibilityState={{ checked: emblema === e }} accessibilityLabel={`Emblema ${EMBLEMAS.indexOf(e) + 1}`}
-                  style={[s.emblema, { borderColor: emblema === e ? palette.accent : palette.border, borderWidth: emblema === e ? 2.5 : 1 }]}>
+                  style={[s.emblema, { borderColor: emblema === e ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: emblema === e ? 2.5 : 1, backgroundColor: emblema === e ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
                   <GuildIcon color={emblema === e ? palette.accent : palette.textMuted} size={30} />
                 </Pressable>
               ))}
             </View>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>LOGO (OPCIONAL)</Text>
             <TextInput accessibilityLabel="Endereço da logo" value={logo} onChangeText={setLogo} placeholder="https://..." placeholderTextColor={palette.textMuted} autoCapitalize="none" autoCorrect={false}
-              style={[s.campo, { color: palette.text, borderColor: palette.borderStrong }]} />
+              style={[s.campo, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
           </View>
         ) : null}
 
@@ -150,7 +150,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
                   const cor = getProfileShellPalette(p).accent;
                   return (
                     <Pressable key={p} onPress={() => setPerfil(p)} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={rotuloDoPerfil(p)}
-                      style={[s.perfil, { borderColor: ativo ? cor : palette.border, borderWidth: ativo ? 2.5 : 1, backgroundColor: FUNDO_DO_CARTAO }]}>
+                      style={[s.perfil, { borderColor: ativo ? cor : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
                       <View style={[s.bolinha, { backgroundColor: cor }]} />
                       <Text style={[s.perfilNome, { color: palette.text }]}>{rotuloDoPerfil(p)}</Text>
                       {ativo ? <MaterialCommunityIcons name="check" size={16} color={cor} /> : null}
@@ -178,11 +178,11 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
 const s = StyleSheet.create({
   campos: { gap: 10 },
   rotulo: { fontSize: 11, letterSpacing: 1.1, fontFamily: FontFamily.poppinsExtraBold },
-  campo: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontFamily: FontFamily.interMedium, fontSize: 16, backgroundColor: FUNDO_DO_CARTAO },
+  campo: { borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontFamily: FontFamily.interMedium, fontSize: 16 },
   multilinha: { minHeight: 96, textAlignVertical: "top" },
   contador: { fontSize: 12, alignSelf: "flex-end" },
   emblemas: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  emblema: { width: 60, height: 60, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DO_CARTAO },
+  emblema: { width: 60, height: 60, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   perfis: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   perfil: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minWidth: 140 },
   bolinha: { width: 14, height: 14, borderRadius: 7 },
