@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { GuildIcon } from "@/assets/social/guild-icons";
 import { FramedProfileImage } from "@/components/FramedProfileImage";
+import { MarcaDaGuilda } from "@/components/guilda/MarcaDaGuilda";
 import { GuildChatModal, type GuildShareOption } from "@/components/social/GuildChatModal";
 import { normalizeBrainHexProfile } from "@/constants/profileImages";
 import { eventoEmDestaque, rankingDasGuildas, type EventoDaTurma } from "@/services/eventos/eventoModel";
 import { carregarEventosDaTurma, carregarGuildasDoEvento } from "@/services/eventos/eventosDaTurma";
 import type { Guild } from "@/services/social/guildModel";
 import type { SocialSnapshot } from "@/services/social/socialModel";
-import { useUrlDeImagem } from "@/hooks/useFonteDeImagem";
 import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 
@@ -36,8 +35,6 @@ export function SocialLateralDesktop({
   onAbrirGuildas: () => void;
 }) {
   const minhaGuilda = guildas.find((g) => g.souMembro) ?? null;
-  // A logo enviada pelo app é uma referência privada do Storage: assina na hora.
-  const logoDaMinhaGuilda = useUrlDeImagem(minhaGuilda?.logoUrl ?? null);
   const [chatAberto, setChatAberto] = useState(false);
   const [evento, setEvento] = useState<EventoDaTurma | null>(null);
   const [linhasDoEvento, setLinhasDoEvento] = useState<unknown[]>([]);
@@ -110,11 +107,7 @@ export function SocialLateralDesktop({
         <View style={[s.cartao, cartao]}>
           <Text style={[s.titulo, { color: palette.textMuted }]}>GUILDA EM DESTAQUE</Text>
           <View style={s.destaque}>
-            {logoDaMinhaGuilda ? (
-              <Image source={{ uri: logoDaMinhaGuilda }} style={s.emblema} />
-            ) : (
-              <GuildIcon emblema={minhaGuilda.emblema} color={palette.accent} size={48} />
-            )}
+            <MarcaDaGuilda logoUrl={minhaGuilda.logoUrl} emblema={minhaGuilda.emblema} color={palette.accent} size={48} style={s.emblema} />
             <Text style={[s.destaqueNome, { color: palette.text }]} numberOfLines={2}>{minhaGuilda.nome}</Text>
             <Text style={[s.nota, s.centro, { color: palette.textSubtle }]}>
               {minhaGuilda.membrosAtivos === 1 ? "1 membro" : `${minhaGuilda.membrosAtivos} membros`}
