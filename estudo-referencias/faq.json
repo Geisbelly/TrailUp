@@ -741,5 +741,53 @@
     "evitar": "",
     "secao": "5.2 e 5.3",
     "dificuldade": "difícil"
+  },
+  {
+    "tema": "Trabalhos relacionados",
+    "pergunta": "O que é o r = 0,22 de Monterrat et al. (2015), e por que vocês dizem que é fraco?",
+    "resposta": "r é o coeficiente de correlação, de −1 a 1, em que 0 indica nenhuma relação. O estudo comparou o que um modelo previa pelo perfil BrainHex com a motivação que 140 usuários declararam por cinco recursos de jogo: a versão dos especialistas chegou a r = 0,22, e a aprendida dos dados, a 0,18. É fraca porque fica perto de 0: elevando ao quadrado, o perfil explica cerca de 5% da variação da preferência. E o estudo mediu preferência e tempo de uso, não aprendizagem. Por isso o TrailUp trata o perfil como hipótese, que só desempata a ordem do material.",
+    "apoio": [
+      "Seção 2 e Quadro 2 da monografia.",
+      "Ficha de Monterrat et al. (2015)."
+    ],
+    "evitar": "Não dizer que o perfil BrainHex prevê o que o aluno prefere.",
+    "secao": "2 e 3.4",
+    "dificuldade": "básica"
+  },
+  {
+    "tema": "Trabalhos relacionados",
+    "pergunta": "O estudo da Cidade do Cabo prova que a gamificação melhora a nota?",
+    "resposta": "Não. A nota média foi de 70,8% para 74,9% de um ano para o outro, com p = 0,031, e a presença ficou em 79,1%, contra 30% a 60% em outros cursos. Mas a comparação foi com a turma do ano anterior, sem grupo sorteado; os professores mudaram; o curso usado como controle também subiu (64,2% para 67,4%); e a gamificação valia nota, com pontos que compravam prorrogação de prazo. O p diz que a diferença dificilmente veio do acaso, não que veio da gamificação. Por isso a proposta de avaliação do TrailUp sorteia por aluno, e o XP começa valendo 0 na nota.",
+    "apoio": [
+      "Seção 2 da monografia.",
+      "Ficha de O’Donovan, Gain e Marais (2013)."
+    ],
+    "evitar": "Não apresentar a subida da nota como efeito comprovado da gamificação.",
+    "secao": "2 e 3.4",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Trabalhos relacionados",
+    "pergunta": "O que quer dizer o efeito de 0,63 desvio-padrão de Kestin et al. (2025)?",
+    "resposta": "O desvio-padrão é a unidade usada para medir o tamanho do efeito. Com 0,63 DP, o aluno médio com o tutor de IA ficou à frente de cerca de 74% dos alunos da aula de aprendizagem ativa, se as notas seguirem a curva normal: em educação, é um efeito grande. Cada um dos 194 estudantes passou pelas duas condições, em ordem sorteada. O detalhe que importa é que o tutor seguia roteiros escritos por especialistas, e o material era o mesmo para todos; o resultado vale para esse tutor guiado, não para qualquer IA.",
+    "apoio": [
+      "Seção 3.4 e Quadro 2 da monografia.",
+      "Ficha de Kestin et al. (2025)."
+    ],
+    "evitar": "Não dizer que IA, sozinha, melhora a aprendizagem em 0,63 DP.",
+    "secao": "3.4",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Trabalhos relacionados",
+    "pergunta": "O que é a queda de 17% de Bastani et al. (2025), e o que ela mudou no TrailUp?",
+    "resposta": "Num experimento com cerca de mil estudantes de matemática do ensino médio, um tutor de IA sem salvaguardas (instruções para dar dica em vez da resposta) elevou as notas enquanto esteve disponível, e elas caíram 17% depois que ele foi retirado: os alunos o usaram como muleta. Com salvaguardas, a queda praticamente sumiu, mas também não houve ganho. O número é do ensino médio e não se transfere para a graduação. No TrailUp, o Guardião dá dica e não entrega a resposta, e uma barreira de vazamento do gabarito vem antes do juiz.",
+    "apoio": [
+      "Seção 3.4 da monografia.",
+      "Ficha de Bastani et al. (2025)."
+    ],
+    "evitar": "Não dizer que o Guardião foi desenhado a partir desse artigo: a auditoria registra que a decisão é anterior à leitura.",
+    "secao": "3.4",
+    "dificuldade": "média"
   }
 ]
