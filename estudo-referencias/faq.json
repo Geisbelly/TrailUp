@@ -757,7 +757,7 @@
   {
     "tema": "Trabalhos relacionados",
     "pergunta": "O estudo da Cidade do Cabo prova que a gamificação melhora a nota?",
-    "resposta": "Não. A nota média foi de 70,8% para 74,9% de um ano para o outro, com p = 0,031, e a presença ficou em 79,1%, contra 30% a 60% em outros cursos. Mas a comparação foi com a turma do ano anterior, sem grupo sorteado; os professores mudaram; o curso usado como controle também subiu (64,2% para 67,4%); e a gamificação valia nota, com pontos que compravam prorrogação de prazo. O p diz que a diferença dificilmente veio do acaso, não que veio da gamificação. Por isso a proposta de avaliação do TrailUp sorteia por aluno, e o XP começa valendo 0 na nota.",
+    "resposta": "Não. A nota média foi de 70,8% para 74,9% de um ano para o outro, com p = 0,031, e a presença ficou em 79,1%, contra 30% a 60% nos outros cursos de Computação do departamento (a comparação é com outros cursos, não com o ano anterior). Mas a comparação foi com a turma do ano anterior, sem grupo sorteado; os professores mudaram; o curso usado como controle também subiu (64,2% para 67,4%); e a gamificação valia nota, com pontos que compravam prorrogação de prazo. O p diz que a diferença dificilmente veio do acaso, não que veio da gamificação. Por isso a proposta de avaliação do TrailUp sorteia por aluno, e o XP começa valendo 0 na nota.",
     "apoio": [
       "Seção 2 da monografia.",
       "Ficha de O’Donovan, Gain e Marais (2013)."
