@@ -17,6 +17,7 @@ seções da monografia em que aparece.
 | Arquivo | O que é |
 |---|---|
 | `fichas.json` | as fichas (fonte da verdade; edite aqui) |
+| `algoritmos.json` | a aba Algoritmos: cada algoritmo com passos, exemplo, simulador, limite e pergunta da banca |
 | `modelo.html` | o modelo da página |
 | `gerar.py` | monta `index.html` a partir dos dois |
 | `index.html` | a página gerada (abre direto no navegador) |

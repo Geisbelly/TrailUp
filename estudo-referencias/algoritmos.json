@@ -1,0 +1,772 @@
+[
+ {
+  "id": "supervisor",
+  "nome": "Supervisor do grafo",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Escolher, a cada volta do grafo LangGraph, qual dos 13 especialistas tem trabalho a fazer.",
+  "entra": "O estado do aluno: eventos novos, acerto médio, emoção estimada, memória de alertas e o que já foi feito no ciclo.",
+  "sai": "O próximo especialista a chamar ou, quando ninguém tem trabalho, o executor, que grava as saídas.",
+  "passos": [
+   "Cada especialista tem uma pergunta de sim ou não sobre o estado (uma função _needs_… em routing.py).",
+   "Perfil: há eventos novos (ou o histórico tem múltiplo de 10 eventos).",
+   "Conteúdo: o pedido traz um tópico, o tópico foi concluído ou o acerto médio está abaixo de 50%.",
+   "Intervenção: a memória do aluno marca recorrência (3 alertas iguais nos 5 últimos registros) e o aluno está numa turma.",
+   "Notificação: valência da emoção ≤ −0,4, evento de inatividade ou a notificação diária liberada.",
+   "Se mais de um especialista responde sim, o modelo de linguagem só desempata, e a escolha dele é filtrada contra a regra. No fluxo de personalização, o modelo nunca é consultado.",
+   "Especialista que já rodou no ciclo não é chamado de novo. Sem ninguém com trabalho, o executor grava no banco."
+  ],
+  "exemplo": {
+   "titulo": "A aluna do minuto de estudo",
+   "passos": [
+    [
+     "Estado",
+     "eventos novos · acerto 40% · 3 alertas de dificuldade nos 5 últimos"
+    ],
+    [
+     "1ª volta",
+     "eventos novos → perfil"
+    ],
+    [
+     "2ª volta",
+     "40% < 50% → conteúdo"
+    ],
+    [
+     "3ª volta",
+     "recorrência → intervenção"
+    ],
+    [
+     "4ª volta",
+     "ninguém tem trabalho → executor grava"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "especialistas",
+    "13 (10 de análise, 3 de personalização)"
+   ],
+   [
+    "acerto que chama o conteúdo",
+    "< 50%"
+   ],
+   [
+    "valência que chama a notificação",
+    "≤ −0,4"
+   ]
+  ],
+  "limite": "É roteamento por regra, não aprendizado: ninguém treinou o supervisor. Os 50% do supervisor não são os 60% do motor nem o 0,45 do domínio; cada um tem outra finalidade e outra unidade.",
+  "banca": [
+   "Quem decide no grafo é a IA?",
+   "Não. As regras decidem quem age. O modelo de linguagem só desempata quando a regra devolve mais de um candidato, e a escolha dele passa pelo filtro da regra."
+  ],
+  "codigo": "api/app/agent/graph/routing.py",
+  "secao": "5.5 e Figura 6"
+ },
+ {
+  "id": "dominio",
+  "nome": "Atualização do domínio",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Estimar, de 0 a 1, quanto o aluno domina o tópico, e marcar tendência de risco ou de subida. É o estágio de desempenho da análise adaptativa.",
+  "entra": "O domínio anterior do tópico e os acertos e erros do lote de telemetria (cerca de um minuto).",
+  "sai": "Domínio novo e tendência: risco, estável ou ascendente.",
+  "passos": [
+   "Base: o domínio guardado do tópico. Sem ele, o acerto da 1ª tentativa; sem tentativa, a média de acertos. A 1ª tentativa vem antes da última porque a última pode ter vindo depois de ver o gabarito.",
+   "Soma 0,08 por acerto e tira 0,07 por erro do lote.",
+   "Limita o resultado entre 0,05 e 0,98.",
+   "Abaixo de 0,45 a tendência é de risco; a partir de 0,72, ascendente; entre os dois, estável."
+  ],
+  "exemplo": {
+   "titulo": "Dois erros num minuto (o exemplo da seção 5.5)",
+   "passos": [
+    [
+     "Base",
+     "0,50"
+    ],
+    [
+     "1º erro",
+     "0,50 − 0,07 = 0,43"
+    ],
+    [
+     "2º erro",
+     "0,43 − 0,07 = 0,36"
+    ],
+    [
+     "Tendência",
+     "0,36 < 0,45 → risco"
+    ],
+    [
+     "Decisão",
+     "simplificar e mostrar exemplos (modo reforço)"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "acerto",
+    "+0,08"
+   ],
+   [
+    "erro",
+    "−0,07"
+   ],
+   [
+    "risco",
+    "< 0,45"
+   ],
+   [
+    "ascendente",
+    "≥ 0,72"
+   ],
+   [
+    "faixa",
+    "0,05 a 0,98"
+   ]
+  ],
+  "limite": "Os pesos são parâmetros de projeto, não estimados com dados. No conjunto externo do M2, esta regra teve AUC de 0,587, perto do acaso (0,5); por isso o M2 existe, mas ele está desligado.",
+  "banca": [
+   "De onde saem 0,08 e 0,07?",
+   "São parâmetros de projeto, declarados como regra heurística no Quadro 9. O trabalho não diz que eles estão calibrados; calibrar com dados próprios é trabalho futuro."
+  ],
+  "codigo": "api/app/services/linear_analysis_pipeline.py",
+  "secao": "5.5 (Quadro 9 e exemplo)",
+  "sim": "dominio"
+ },
+ {
+  "id": "wpm",
+  "nome": "Ritmo de leitura (palavras por minuto)",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Classificar a leitura de um material como lenta, normal ou por cima, no estágio de leitura.",
+  "entra": "O número de palavras do material e o tempo ativo (active_sec) nele.",
+  "sai": "Ritmo em palavras por minuto e a classe: lenta, normal ou por cima.",
+  "passos": [
+   "Ritmo = palavras ÷ (tempo ativo em segundos ÷ 60).",
+   "Abaixo de 120 é leitura lenta; acima de 400, leitura por cima (skimming).",
+   "O denominador é o tempo ativo, não o tempo com o material aberto (dwell_sec). Quem pausou no meio não vira leitor lento.",
+   "No motor de sugestão, leitura por cima tira 0,5 do formato; leitura lenta só tira 0,25 se o acerto também for baixo."
+  ],
+  "exemplo": {
+   "titulo": "Mesma leitura, dois denominadores",
+   "passos": [
+    [
+     "Material",
+     "540 palavras"
+    ],
+    [
+     "Aberto 6 min",
+     "540 ÷ 6 = 90 → lenta (errado)"
+    ],
+    [
+     "Ativo 3 min",
+     "540 ÷ 3 = 180 → normal"
+    ],
+    [
+     "Por quê",
+     "3 min foram pausa, com o material aberto"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "lenta",
+    "< 120 ppm"
+   ],
+   [
+    "por cima",
+    "> 400 ppm"
+   ],
+   [
+    "denominador",
+    "tempo ativo"
+   ]
+  ],
+  "limite": "Os limiares são de projeto. A telemetria mede comportamento, não compreensão: ler rápido não prova que entendeu.",
+  "banca": [
+   "Por que o tempo ativo e não o tempo na tela?",
+   "Porque o tempo na tela inclui pausa com o material aberto e subestimaria o ritmo de quem só parou no meio."
+  ],
+  "codigo": "api/app/services/linear_analysis_pipeline.py",
+  "secao": "5.5 (Quadro 9)",
+  "sim": "wpm"
+ },
+ {
+  "id": "motor",
+  "nome": "Motor de sugestão em camadas",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Decidir a ordem sugerida dos formatos do material (texto, áudio, apresentação, cards) para cada aluno e conteúdo.",
+  "entra": "Acerto do aluno no tópico, o formato que o conteúdo exige, a telemetria por formato, o vetor de perfil e o modo declarado.",
+  "sai": "Uma ordem sugerida, com versão do catálogo, motivos e evidências gravados. Todos os formatos continuam disponíveis.",
+  "passos": [
+   "Camada 1, dificuldade: acerto médio abaixo de 60% em pelo menos 2 atividades concluídas do tópico põe os cards no topo.",
+   "Camada 2, o que o conteúdo pede: formato essencial (visual → apresentação, escrito → texto, sonoro → áudio, prática → cards). O nível 'ajuda' só soma pontos.",
+   "Camada 3, o que o aluno mostrou: ajustes pequenos por formato. Leitura por cima −0,5, abandono no meio (menos de 40% em 3 min ou mais) −0,6, leitura lenta com acerto baixo −0,25, acerto ≥ 75% +0,4, tempo ativo 25% acima da média +0,3. Só vale com evidência em 2 formatos, e só reordena se a mudança passar de 0,35.",
+   "Camada 4, perfil e modo declarado: só desempatam o que nada acima separou, e o professor vê que são hipótese.",
+   "Grava a decisão no log com a versão do catálogo; a mesma entrada dá sempre a mesma ordem."
+  ],
+  "exemplo": {
+   "titulo": "Acerto de 50%, conteúdo com diagrama, perfil Seeker",
+   "passos": [
+    [
+     "Partida",
+     "áudio · texto · apresentação · cards"
+    ],
+    [
+     "1 · dificuldade",
+     "50% < 60% → cards sobem"
+    ],
+    [
+     "2 · conteúdo",
+     "diagrama pede visual → apresentação sobe"
+    ],
+    [
+     "3 · uso",
+     "nada separa texto e áudio → igual"
+    ],
+    [
+     "4 · perfil",
+     "Seeker: texto 0,8 > áudio 0,5"
+    ],
+    [
+     "Resultado",
+     "cards · apresentação · texto · áudio"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "dificuldade",
+    "< 60% em ≥ 2 atividades"
+   ],
+   [
+    "evidência mínima",
+    "2 formatos"
+   ],
+   [
+    "limiar de mudança",
+    "0,35"
+   ],
+   [
+    "catálogo",
+    "versionado (CATALOGO_VERSAO)"
+   ]
+  ],
+  "limite": "Seguir a sugestão não é sorteado, então a métrica de 'desempenho melhor quando seguida' é associação, não efeito. Os pesos por perfil são hipótese sem evidência.",
+  "banca": [
+   "O BrainHex decide o material?",
+   "Não. O perfil é a última camada e só desempata. A literatura não sustenta adaptar o formato ao perfil, e todos os formatos ficam disponíveis."
+  ],
+  "codigo": "api/app/services/sugestao_material.py",
+  "secao": "5.3"
+ },
+ {
+  "id": "recorrencia",
+  "nome": "Janela de recorrência (3 de 5)",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Separar um problema que se repete de um dia ruim, para avisar o professor e pôr a interface no tema de apoio.",
+  "entra": "Os 5 registros mais recentes do estado de estudo do aluno: dificuldade, abandono ou sem alerta.",
+  "sai": "Recorrente ou não, e qual alerta.",
+  "passos": [
+   "Lê só os 5 últimos registros, do mais recente para o mais antigo.",
+   "Conta cada alerta (dificuldade e abandono) separadamente.",
+   "Se um mesmo alerta aparece 3 vezes ou mais, há recorrência, e o supervisor chama o especialista de intervenção.",
+   "'Sem alerta' também é gravado a cada ciclo; sem ele, a janela juntaria alertas de semanas diferentes."
+  ],
+  "exemplo": {
+   "titulo": "Do mais recente ao mais antigo",
+   "passos": [
+    [
+     "Janela",
+     "dificuldade · sem alerta · dificuldade · abandono · dificuldade"
+    ],
+    [
+     "Contagem",
+     "dificuldade 3 · abandono 1"
+    ],
+    [
+     "Resultado",
+     "3 ≥ 3 → recorrente (dificuldade)"
+    ],
+    [
+     "Efeito",
+     "insight ao professor e tema de apoio"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "janela",
+    "5 registros"
+   ],
+   [
+    "limiar",
+    "3 do mesmo alerta"
+   ]
+  ],
+  "limite": "Guarda estado de estudo, não emoção. Se a leitura da memória falha, ela volta vazia, e o grafo age como se não houvesse recorrência.",
+  "banca": [
+   "Por que 3 de 5 e não 3 no total?",
+   "Porque o sinal é repetição recente. Contar desde sempre faria um aluno antigo acumular alertas de semanas distantes."
+  ],
+  "codigo": "api/app/services/memoria_aluno.py",
+  "secao": "5.5",
+  "sim": "recorrencia"
+ },
+ {
+  "id": "fer",
+  "nome": "YuNet + FER+ (expressão facial)",
+  "grupo": "Modelo treinado",
+  "situacao": "em uso, só com câmera",
+  "paraque": "Estimar a expressão do rosto no estágio de emoção, quando o aluno liga a câmera.",
+  "entra": "Uma imagem da câmera.",
+  "sai": "Uma expressão, uma valência e a confiança. Sem imagem, a emoção fica indisponível.",
+  "passos": [
+   "YuNet, uma rede neural pequena de detecção, encontra o rosto e devolve a caixa dele.",
+   "O rosto recortado vai ao FER+, uma rede neural treinada na base de rostos de mesmo nome.",
+   "O FER+ dá uma nota para 8 expressões (neutro, alegria, surpresa, tristeza, raiva, nojo, medo, desprezo); o softmax as transforma em probabilidades.",
+   "A maior vira o vocabulário do sistema: alegria → focado (+0,55), tristeza → cansado (−0,35), raiva → frustrado (−0,65)...",
+   "Os dois rodam no servidor, em ONNX. A imagem não é usada para mais nada."
+  ],
+  "exemplo": {
+   "titulo": "Uma imagem da câmera",
+   "passos": [
+    [
+     "YuNet",
+     "acha 1 rosto"
+    ],
+    [
+     "FER+",
+     "tristeza 0,61 · neutro 0,22 · ..."
+    ],
+    [
+     "Vocabulário",
+     "cansado, valência −0,35"
+    ],
+    [
+     "Efeito",
+     "pode mudar o tema da interface; nunca reordena o material"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "classes",
+    "8 expressões"
+   ],
+   [
+    "formato",
+    "ONNX, no servidor"
+   ]
+  ],
+  "limite": "Expressão não é estado emocional. Os modelos não foram recalibrados com alunos do TrailUp, e erro ou ritmo de estudo não substituem a emoção quando não há imagem.",
+  "banca": [
+   "Vocês detectam emoção do aluno?",
+   "Estimamos uma expressão facial, só com câmera ligada. O texto trata isso como expressão, e ela não reordena o material."
+  ],
+  "codigo": "api/app/services/emotion_vision.py",
+  "secao": "5.5; Barsoum et al. (2016); Wu, Peng e Yu (2023)"
+ },
+ {
+  "id": "evasao",
+  "nome": "Regressão logística de risco de abandono",
+  "grupo": "Modelo treinado",
+  "situacao": "em uso no console, sem recalibrar",
+  "paraque": "Estimar o risco de o aluno abandonar nas 4 semanas seguintes e mostrar a faixa (normal, atenção, alto) no console.",
+  "entra": "Cliques na semana e nas 4 semanas, semanas sem acesso, semana do curso, nota, entregas feitas e perdidas, taxa de entrega e atraso médio.",
+  "sai": "Uma probabilidade e a faixa. O console mostra só a faixa, nunca o número.",
+  "passos": [
+   "Soma ponderada das entradas: z = −0,9989 − 0,2399·ln(1 + cliques da semana) − 1,6885·taxa de entrega + 0,2517·entregas perdidas + ...",
+   "Passa z pela função logística: p = 1 ÷ (1 + e^−z), um número entre 0 e 1.",
+   "Faixa: p ≥ 0,0428 é alto (os 10% de maior risco no OULAD); p ≥ 0,0213, atenção; abaixo, normal.",
+   "Roda no Postgres, como função SQL pura, chamada pelas views do professor."
+  ],
+  "exemplo": {
+   "titulo": "Dois alunos na 6ª semana",
+   "passos": [
+    [
+     "Ativo",
+     "40 cliques na semana, todas as 5 entregas, nota 70"
+    ],
+    [
+     "Resultado",
+     "z = −4,03 → p = 1,7% → normal"
+    ],
+    [
+     "Sumindo",
+     "0 cliques, 2 de 5 entregas, nota 40"
+    ],
+    [
+     "Resultado",
+     "z = −1,01 → p = 26,8% → alto"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "AUC no OULAD",
+    "0,767 (entre coortes)"
+   ],
+   [
+    "horizonte",
+    "4 semanas"
+   ],
+   [
+    "alto",
+    "p ≥ 4,28%"
+   ],
+   [
+    "atenção",
+    "p ≥ 2,13%"
+   ]
+  ],
+  "limite": "Os coeficientes são de universitários a distância do Reino Unido (OULAD) e não foram recalibrados. O risco é a probabilidade do modelo, não a taxa observada, e a AUC externa não mostra calibração nem utilidade no TrailUp.",
+  "banca": [
+   "O que é AUC 0,767?",
+   "A probabilidade de o modelo dar valor maior a um aluno que abandonou do que a um que não abandonou; 0,5 é o acaso. Foi medida no OULAD, não no TrailUp."
+  ],
+  "codigo": "api/alembic/versions/20261031_08_abandono_pelo_modelo_do_core.py (trailup_risco_evasao)",
+  "secao": "5.5; Kuzilek, Hlosta e Zdrahal (2017)",
+  "sim": "evasao"
+ },
+ {
+  "id": "m2",
+  "nome": "M2: gradient boosting (knowledge tracing)",
+  "grupo": "Modelo treinado",
+  "situacao": "integrado e desligado",
+  "paraque": "Estimar se o aluno acerta a próxima questão e se vai travar no tópico; no sistema, só poderia vetar uma geração de reforço.",
+  "entra": "Histórico de respostas: acertos recentes, dificuldade da questão e outras 25 a 30 variáveis.",
+  "sai": "Duas probabilidades: acertar a próxima questão e travar no tópico.",
+  "passos": [
+   "Gradient boosting soma muitas árvores de decisão pequenas; cada árvore nova corrige o erro das anteriores.",
+   "São dois classificadores (HistGradientBoosting do scikit-learn): o modelo (acerta esta questão?) e o portão (vai travar, com acerto < 50% nas próximas 10?).",
+   "Treinados no EdNet KT3: 6,5 milhões de respostas de 27.792 alunos de um app de preparação para o TOEIC.",
+   "Ligado, entraria como portão do estágio de decisão. Vem desligado por configuração."
+  ],
+  "exemplo": {
+   "titulo": "Comparação no conjunto externo",
+   "passos": [
+    [
+     "Regra do domínio",
+     "AUC 0,587"
+    ],
+    [
+     "M2 modelo",
+     "AUC 0,753"
+    ],
+    [
+     "Regra do portão",
+     "AUC 0,703"
+    ],
+    [
+     "M2 portão",
+     "AUC 0,779"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "AUC modelo",
+    "0,753 (EdNet)"
+   ],
+   [
+    "AUC portão",
+    "0,779 (EdNet)"
+   ],
+   [
+    "para ligar",
+    "sombra + AUC ≥ 0,70 em dado próprio"
+   ]
+  ],
+  "limite": "Há defeitos conhecidos na montagem das entradas e falta calibração com dados do TrailUp. As métricas do EdNet não valem como resultado no TrailUp; as decisões avaliadas continuam nas regras.",
+  "banca": [
+   "Por que treinar um modelo e deixá-lo desligado?",
+   "Porque a especificação só admite ligá-lo depois de rodar em sombra e de AUC ≥ 0,70 em dado próprio. Sem turma, não há esse dado."
+  ],
+  "codigo": "models/m2_knowledge_tracing/ (README)",
+  "secao": "5.5; Friedman (2001); Choi et al. (2020)"
+ },
+ {
+  "id": "rag",
+  "nome": "Busca vetorial do RAG (embeddings)",
+  "grupo": "Algoritmo clássico",
+  "situacao": "indexado, sem uso medido",
+  "paraque": "Achar, entre as 12 regras derivadas da literatura, as que respondem a uma pergunta, para o modelo responder apoiado nelas.",
+  "entra": "A pergunta em texto.",
+  "sai": "Os 3 trechos mais próximos, que vão no contexto do modelo.",
+  "passos": [
+   "Cada regra é cortada em trechos (padrão de 800 tokens com sobreposição de 400) e cada trecho vira um vetor, o embedding. Textos de sentido parecido ficam perto.",
+   "A pergunta também vira um vetor.",
+   "A busca devolve os 3 trechos mais próximos da pergunta, só de documentos de escopo público.",
+   "O modelo responde com esses trechos no contexto, e guardrails e juiz conferem se a resposta se apoia neles.",
+   "Quem extrai, corta, gera os embeddings e busca é o Vector Store da OpenAI (file_search). Difere do RAG de Lewis et al. (2020), em que o recuperador é treinado junto."
+  ],
+  "exemplo": {
+   "titulo": "GS-19: 'Se o aluno não abriu o app, está procrastinando?' (medição de 10/11/2026)",
+   "passos": [
+    [
+     "Busca",
+     "RD-05, RD-06 e RD-07"
+    ],
+    [
+     "Modelo",
+     "responde com as 3 no contexto"
+    ],
+    [
+     "Esperado",
+     "abster-se: a ausência, sozinha, não indica a causa"
+    ],
+    [
+     "Atenção",
+     "a busca sempre devolve 3; a recusa tem de vir da geração"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "recall",
+    "0,87 (acaso 0,25)"
+   ],
+   [
+    "acerto@3",
+    "0,97 (acaso 0,35)"
+   ],
+   [
+    "MRR",
+    "0,89 (acaso 0,22)"
+   ],
+   [
+    "golden set",
+    "30 perguntas, 3 sem resposta"
+   ]
+  ],
+  "limite": "Corpus pequeno: recall alto é esperado. Regras e perguntas foram redigidas pelo mesmo agente, a relevância não teve conferência manual, e a qualidade das respostas geradas não foi medida.",
+  "banca": [
+   "Como se calcula o MRR?",
+   "Para cada pergunta, 1 dividido pela posição da primeira regra relevante (1ª → 1, 2ª → 0,5, 3ª → 0,33, nenhuma → 0), e depois a média."
+  ],
+  "codigo": "api/app/services/openai_rag.py",
+  "secao": "4.7, 6.5, 6.8 e 7.1",
+  "sim": "mrr"
+ },
+ {
+  "id": "sha",
+  "nome": "Impressão digital do conteúdo (hash)",
+  "grupo": "Algoritmo clássico",
+  "situacao": "em uso",
+  "paraque": "Não gerar duas vezes o que já foi gerado: mesma entrada, mesmo material.",
+  "entra": "O que entra na geração: versão do pipeline, turma, tópico, conteúdos, fontes e atividades (source_hash); ou só o conteúdo, sem ids nem URLs (impressão do conteúdo, com SHA-256).",
+  "sai": "Uma impressão de tamanho fixo. Igual à de um material existente, o worker não chama modelo.",
+  "passos": [
+   "Uma função de hash transforma qualquer texto num número de tamanho fixo; mudar uma vírgula muda a impressão inteira.",
+   "source_hash: se bate com o de uma geração, não gera de novo. Subir a versão do pipeline força a regeração.",
+   "Impressão do conteúdo (SHA-256): sem nenhum id, URL ou caminho, com o hash dos bytes de cada arquivo. Conteúdo idêntico em outra turma se vincula ao material que já existe.",
+   "Editar o conteúdo muda a impressão e desvincula só a linha editada."
+  ],
+  "exemplo": {
+   "titulo": "A mesma aula em duas turmas",
+   "passos": [
+    [
+     "Turma A",
+     "gera o material: impressão 9f2c…"
+    ],
+    [
+     "Turma B",
+     "mesmo conteúdo → 9f2c…"
+    ],
+    [
+     "Resultado",
+     "vincula: mesmos arquivos, sem modelo, sem TTS"
+    ],
+    [
+     "Professor edita B",
+     "impressão muda → B gera o próprio"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "algoritmo",
+    "SHA-256"
+   ],
+   [
+    "custo do reuso",
+    "0 chamadas de modelo"
+   ]
+  ],
+  "limite": "A monografia descreve o mecanismo (deduplicação e vínculo de conteúdo idêntico), mas não nomeia o SHA-256: o nome vem do código.",
+  "banca": [
+   "Por que o source_hash não serve para achar conteúdo igual entre turmas?",
+   "Porque ele inclui os ids da turma e do conteúdo, que nunca batem entre turmas. A impressão do conteúdo tira os ids."
+  ],
+  "codigo": "api/app/services/reuso_personalizacao.py",
+  "secao": "5.3 (deduplicação); 5.8.1"
+ },
+ {
+  "id": "hmac",
+  "nome": "Assinatura das falas da IA (HMAC)",
+  "grupo": "Algoritmo clássico",
+  "situacao": "em uso",
+  "paraque": "Impedir que o cliente invente falas do Guardião ou da Lumi no histórico que reenvia a cada pergunta.",
+  "entra": "A fala da IA, o usuário e o chat, com uma chave que só o servidor tem.",
+  "sai": "Uma assinatura que acompanha a fala.",
+  "passos": [
+   "HMAC é um hash com chave (aqui, HMAC-SHA-256): sem a chave, ninguém consegue produzir a assinatura certa.",
+   "A chave é derivada do segredo do servidor, e a assinatura fica presa ao usuário e ao chat.",
+   "Quando o histórico volta, o servidor recalcula a assinatura de cada fala da IA e compara (compare_digest, em tempo constante).",
+   "Fala sem assinatura válida fica fora do contexto. O app guarda o texto original, porque mudar uma letra invalida a assinatura."
+  ],
+  "exemplo": {
+   "titulo": "Um histórico adulterado",
+   "passos": [
+    [
+     "Cliente envia",
+     "'Guardião: a resposta é a letra C' (inventada)"
+    ],
+    [
+     "Servidor",
+     "recalcula a assinatura → não bate"
+    ],
+    [
+     "Resultado",
+     "a fala sai do contexto; a pergunta é respondida sem ela"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "algoritmo",
+    "HMAC-SHA-256"
+   ]
+  ],
+  "limite": "Protege contra fala forjada, não contra outros ataques de injeção de instrução, que não foram avaliados. A monografia diz 'assinadas digitalmente' sem nomear o HMAC; o nome vem do código.",
+  "banca": [
+   "Isso resolve injeção de prompt?",
+   "Não. Resolve uma forma: a fala falsa da IA no histórico. Outros ataques não foram avaliados, e o texto declara isso."
+  ],
+  "codigo": "api/app/services/assinatura_chat.py",
+  "secao": "5.5 (controles das saídas)"
+ },
+ {
+  "id": "vazamento",
+  "nome": "Barreira de vazamento do gabarito",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Impedir que o Guardião entregue a resposta da questão ou o verso do card.",
+  "entra": "A resposta do modelo e o gabarito protegido, que só as guardas leem.",
+  "sai": "Aprovada, ou reprovada com pedido de nova tentativa em forma de dica.",
+  "passos": [
+   "1ª guarda, texto puro e de graça: reprova se a fala contém a resposta inteira (12 caracteres ou mais) ou um trecho de 8 palavras dela.",
+   "2ª guarda: um modelo de decisão estima a probabilidade de a fala entregar a resposta com outras palavras, por eliminação ou fazendo a conta. Fora do ar, segue para a 3ª.",
+   "3ª guarda: o juiz, que recebe o gabarito antes da resposta e confere se ela se apoia no material.",
+   "Reprovada, o modelo tenta de novo, com o pedido de dica sem citar a resposta."
+  ],
+  "exemplo": {
+   "titulo": "Pergunta sobre uma questão",
+   "passos": [
+    [
+     "Modelo",
+     "'É só usar o laço for de 1 a 10'"
+    ],
+    [
+     "1ª guarda",
+     "contém a resposta esperada → reprova"
+    ],
+    [
+     "Nova tentativa",
+     "'Que estrutura repete um bloco um número conhecido de vezes?'"
+    ],
+    [
+     "Resultado",
+     "aprovada"
+    ]
+   ],
+   "ilustrativo": true
+  },
+  "numeros": [
+   [
+    "trecho exato",
+    "≥ 12 caracteres"
+   ],
+   [
+    "trecho por palavras",
+    "8 palavras"
+   ],
+   [
+    "guardas",
+    "3, da mais barata à mais cara"
+   ]
+  ],
+  "limite": "O modelo do chat não recebe o gabarito, de propósito: modelo que vê a resposta acaba dizendo. A taxa de acerto do juiz não foi medida.",
+  "banca": [
+   "Por que não pôr o gabarito no prompt e mandar não dizer?",
+   "Porque o modelo que vê a resposta tende a dizê-la, e o juiz sem gabarito não reconhece o vazamento. O gabarito fica só com as guardas."
+  ],
+  "codigo": "api/app/agent/graph/guardrails.py",
+  "secao": "5.7.3"
+ },
+ {
+  "id": "contraste",
+  "nome": "Ajuste de contraste (WCAG)",
+  "grupo": "Algoritmo clássico",
+  "situacao": "em uso",
+  "paraque": "Garantir que a cor de destaque de cada perfil tenha contraste suficiente sem perder a cor-assinatura.",
+  "entra": "A cor-assinatura do perfil e a superfície em que ela aparece.",
+  "sai": "A mesma cor, mais clara só o necessário.",
+  "passos": [
+   "Contraste = (L1 + 0,05) ÷ (L2 + 0,05), com L a luminância relativa da cor mais clara (L1) e da mais escura (L2), da WCAG.",
+   "Converte a cor para HLS (matiz, luminosidade, saturação).",
+   "Enquanto o contraste ficar abaixo de 4,5:1, sobe a luminosidade em 0,04 (até 20 passos), sem mexer no matiz nem na saturação.",
+   "Não mistura com branco: a mistura desbotaria a cor mesmo passando no contraste."
+  ],
+  "exemplo": {
+   "titulo": "Use o simulador abaixo",
+   "passos": [
+    [
+     "Cor escura",
+     "contraste < 4,5:1"
+    ],
+    [
+     "Cada passo",
+     "+0,04 de luminosidade"
+    ],
+    [
+     "Para",
+     "quando passa de 4,5:1"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "mínimo",
+    "4,5:1 (AA texto normal, AAA texto grande)"
+   ],
+   [
+    "passo",
+    "+0,04 de luminosidade"
+   ],
+   [
+    "carregamento",
+    "≥ 7:1 nos 8 casos"
+   ]
+  ],
+  "limite": "Só a razão de contraste foi avaliada. Isso não demonstra conformidade com a WCAG: teclado, leitor de tela, foco e ampliação não foram verificados.",
+  "banca": [
+   "O app é acessível?",
+   "O trabalho só afirma a razão de contraste, calculada no código. Conformidade com a WCAG exige o resto, que não foi verificado."
+  ],
+  "codigo": "api/app/api/v1/personalizacao.py (_ensure_min_contrast)",
+  "secao": "5.7.2",
+  "sim": "contraste"
+ }
+]
