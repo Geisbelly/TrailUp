@@ -65,6 +65,69 @@
   "secao": "5.5 e Figura 6"
  },
  {
+  "id": "interacao",
+  "nome": "Estado de interação (HiddenMarkov)",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Dizer se, neste lote, o aluno estava disperso, hesitante, engajado ou passivo. É o estágio de interação da análise adaptativa. O nome HiddenMarkov marca o algoritmo pretendido: não há cadeia de Markov, estado oculto nem memória entre lotes.",
+  "entra": "Os eventos do lote (abandono, inatividade, erro, atividade errada ou iniciada), toques, sinais, trocas de conteúdo, material e atividade, e os segundos ativos em atividade e em material.",
+  "sai": "Um de quatro estados: disperso, hesitante, engajado ou passivo.",
+  "passos": [
+   "Disperso: houve abandono de atividade ou inatividade, ou 5 trocas ou mais com menos de 25 s ativos em atividade.",
+   "Se não, hesitante: erro recorrente, 2 atividades erradas ou mais, ou 3 trocas ou mais com menos de 35 s ativos em atividade.",
+   "Se não, engajado: 12 toques ou mais, 5 sinais ou mais, uma atividade iniciada, 30 s ou mais ativos em atividade, ou 45 s ou mais em material.",
+   "Se nada disso, passivo.",
+   "A ordem importa: a primeira regra que bate decide. Quem errou duas vezes e tocou 20 vezes é hesitante, não engajado."
+  ],
+  "exemplo": {
+   "titulo": "Dois erros num minuto (o exemplo da seção 5.5)",
+   "passos": [
+    [
+     "Eventos",
+     "2 atividades erradas, nenhum abandono"
+    ],
+    [
+     "Disperso?",
+     "não: sem abandono, sem inatividade, poucas trocas"
+    ],
+    [
+     "Hesitante?",
+     "sim: 2 atividades erradas"
+    ],
+    [
+     "Estado",
+     "hesitante"
+    ],
+    [
+     "Efeito",
+     "−0,05 no placar de atenção"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "disperso",
+    "5 trocas e < 25 s"
+   ],
+   [
+    "hesitante",
+    "2 erros, ou 3 trocas e < 35 s"
+   ],
+   [
+    "engajado",
+    "12 toques, 30 s ou 45 s"
+   ]
+  ],
+  "limite": "Cada lote é decidido sozinho, sem histórico, e os limiares são de projeto, não calibrados. O nome do estágio não descreve o que roda: o Quadro 9 da monografia descreve.",
+  "banca": [
+   "Por que o estágio se chama HiddenMarkov se não há modelo de Markov?",
+   "O nome marca o algoritmo pretendido para quando houver dados do TrailUp. Hoje é regra, com limiares de projeto, e a monografia diz isso no Quadro 9."
+  ],
+  "codigo": "api/app/services/linear_analysis_pipeline.py (HiddenMarkovInteractionAnalyzer)",
+  "secao": "5.5 (Quadro 9 e exemplo)",
+  "sim": "interacao"
+ },
+ {
   "id": "dominio",
   "nome": "Atualização do domínio",
   "grupo": "Regra",
@@ -133,6 +196,145 @@
   "codigo": "api/app/services/linear_analysis_pipeline.py",
   "secao": "5.5 (Quadro 9 e exemplo)",
   "sim": "dominio"
+ },
+ {
+  "id": "atencao",
+  "nome": "Placar de atenção (RandomForest)",
+  "grupo": "Regra",
+  "situacao": "em uso",
+  "paraque": "Juntar o que os estágios anteriores disseram num placar de 0 a 1 e classificar o lote em atenção alta, moderada ou baixa. Também classifica dificuldade, frustração e engajamento, que a decisão usa. O nome RandomForest marca o algoritmo pretendido: é uma soma de pesos fixos, sem árvore nem treino.",
+  "entra": "Status da leitura, estado de interação, domínio, valência da emoção (só com câmera), segundos ociosos, foco no material, ociosidade dentro do item, trocas de conteúdo e material, e segundos ativos em atividade.",
+  "sai": "Placar e atenção (alta ≥ 0,7; baixa < 0,4; moderada entre os dois), dificuldade, frustração e engajamento.",
+  "passos": [
+   "Começa em 0,5.",
+   "Leitura fluida +0,18; anômala −0,16; regular ou fragmentada, 0.",
+   "Interação engajada +0,16; dispersa −0,18; hesitante −0,05; passiva, 0.",
+   "Domínio a partir de 0,70: +0,14; abaixo de 0,45: −0,10.",
+   "Com câmera: valência da emoção × 0,22. Sem câmera, nada entra.",
+   "Ociosidade: tira segundos ociosos ÷ 300, no máximo 0,18. Foco no material a partir de 0,62: +0,08; abaixo de 0,32: −0,08. Ociosidade dentro do item: tira até 0,16.",
+   "4 trocas ou mais de conteúdo e material: −0,08. 35 s ou mais ativos em atividade: +0,05. Corta o resultado entre 0 e 1.",
+   "Dificuldade alta se o domínio está abaixo de 0,45. Frustração alta só com câmera e expressão frustrado ou ansioso; sem câmera, indisponível. Engajamento alto se a interação é engajada e a leitura fluida; baixo se passiva ou dispersa."
+  ],
+  "exemplo": {
+   "titulo": "O mesmo minuto da seção 5.5",
+   "ilustrativo": true,
+   "passos": [
+    [
+     "Início",
+     "0,50"
+    ],
+    [
+     "Leitura regular",
+     "0"
+    ],
+    [
+     "Interação hesitante",
+     "−0,05"
+    ],
+    [
+     "Domínio 0,36",
+     "−0,10"
+    ],
+    [
+     "Sem câmera, sem ociosidade",
+     "0 (foco entre 0,32 e 0,62)"
+    ],
+    [
+     "Placar",
+     "0,35 < 0,4 → atenção baixa; dificuldade alta"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "começa em",
+    "0,5"
+   ],
+   [
+    "alta",
+    "≥ 0,7"
+   ],
+   [
+    "baixa",
+    "< 0,4"
+   ],
+   [
+    "emoção",
+    "valência × 0,22"
+   ],
+   [
+    "ociosidade",
+    "até −0,18"
+   ]
+  ],
+  "limite": "É um placar de comportamento observável: a telemetria não mede atenção, e o nome do estágio é herdado. Os pesos são escritos à mão, não estimados com dados; mudar um peso muda o comportamento na hora, sem treino.",
+  "banca": [
+   "O sistema mede a atenção do aluno?",
+   "Não. Mede comportamento observável (tempo ativo, ociosidade, toques, trocas de item) e chama o resultado de atenção por convenção do pipeline. O resultado não é mostrado ao aluno."
+  ],
+  "codigo": "api/app/services/linear_analysis_pipeline.py (RandomForestAttentionAnalyzer)",
+  "secao": "5.5 (Quadro 9); 5.6",
+  "sim": "atencao"
+ },
+ {
+  "id": "decisao",
+  "nome": "Decisão (XGBoost)",
+  "grupo": "Regra",
+  "situacao": "em uso; portão do M2 desligado",
+  "paraque": "Transformar a atenção e o domínio em ações sobre o material e num modo sugerido. São quatro condições explícitas; o nome XGBoost marca o algoritmo pretendido. Com o portão do M2 ligado, o modelo poderia só dispensar uma geração de reforço.",
+  "entra": "Frustração, atenção e engajamento (do placar de atenção) e o domínio. Com o portão ligado, também a probabilidade de travar dada pelo M2.",
+  "sai": "Lista de ações (simplificar, mostrar exemplos, reduzir ruído visual, sugerir pausa, aumentar dificuldade ou manter o fluxo) e o modo: reforço, desafio ou imediato.",
+  "passos": [
+   "Frustração alta ou domínio abaixo de 0,45: simplificar o conteúdo e mostrar exemplos; modo reforço.",
+   "Atenção baixa: reduzir o ruído visual e sugerir uma pausa curta.",
+   "Engajamento alto e domínio acima de 0,78: aumentar a dificuldade; modo desafio, se ainda não for reforço.",
+   "Nenhuma condição: manter o fluxo atual; modo imediato.",
+   "Portão do M2 (desligado): se a probabilidade de travar fica abaixo de 0,15 e o modo é reforço, troca por manter o fluxo. Ele nunca pede geração nova, só pode dispensar uma.",
+   "Se o plano do tópico lista uma das ações, o app pede um novo ciclo e refaz só a camada leve, sem gerar mídia de novo."
+  ],
+  "exemplo": {
+   "titulo": "O mesmo minuto da seção 5.5",
+   "passos": [
+    [
+     "Domínio 0,36",
+     "< 0,45 → simplificar + mostrar exemplos; reforço"
+    ],
+    [
+     "Atenção baixa",
+     "→ reduzir ruído + sugerir pausa"
+    ],
+    [
+     "Engajamento",
+     "não é alto → nada a acrescentar"
+    ],
+    [
+     "Resultado",
+     "4 ações, modo reforço"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "reforço",
+    "domínio < 0,45"
+   ],
+   [
+    "desafio",
+    "domínio > 0,78"
+   ],
+   [
+    "portão do M2",
+    "< 0,15"
+   ]
+  ],
+  "limite": "É regra, não modelo, e as ações são sugestões: o professor continua no circuito do material-base. O M2 está desligado; ligá-lo depende de rodar em sombra e de AUC ≥ 0,70 em dado do TrailUp.",
+  "banca": [
+   "Quem decide o que muda no material: a IA?",
+   "Uma regra de quatro condições, que dá para ler no código e fica registrada no log de decisões. O modelo de linguagem só escreve o ajuste da camada leve depois que a regra decidiu."
+  ],
+  "codigo": "api/app/services/linear_analysis_pipeline.py (XGBoostDecisionEngine, M2GatedDecisionEngine)",
+  "secao": "5.5 (Quadro 9 e exemplo)",
+  "sim": "decisao"
  },
  {
   "id": "wpm",
@@ -768,5 +970,69 @@
   "codigo": "api/app/api/v1/personalizacao.py (_ensure_min_contrast)",
   "secao": "5.7.2",
   "sim": "contraste"
+ },
+ {
+  "id": "fila",
+  "nome": "Fila de geração: coalescência e uma base por vez",
+  "grupo": "Algoritmo clássico",
+  "situacao": "em uso",
+  "paraque": "Evitar que o mesmo material seja gerado várias vezes ao mesmo tempo, gastando a cota gratuita do Gemini. É controle de concorrência: exclusão mútua com trava do PostgreSQL.",
+  "entra": "Cada gravação do professor no editor (tópicos, conteúdos, atividades, questões, cards) e os alvos de cada job (turma × tópico × conteúdo × perfil × aluno × mídia).",
+  "sai": "No máximo um job pendente por turma e no máximo um alvo em processamento por base.",
+  "passos": [
+   "Salvar no editor dispara um gatilho do banco. Se a turma já tem um job pendente, o gatilho trava essa linha (FOR UPDATE) e funde o evento nela; se não, cria o job.",
+   "Na fusão, se um dos lados pediu o tópico inteiro, o resultado é o tópico inteiro: juntar só as listas de conteúdo encolheria o escopo.",
+   "Job já em processamento nunca é reaproveitado: o worker já leu o total de alvos dele.",
+   "O worker pega um alvo sob pg_advisory_xact_lock na chave da base. Se outro alvo da mesma base está em processamento recente, este volta a pendente sem gastar tentativa.",
+   "A trava é de transação, e não de sessão, porque a conexão passa pelo pooler em modo transação.",
+   "Na nova tentativa, só o que falhou é refeito: o caminho do arquivo embute a chave da geração."
+  ],
+  "exemplo": {
+   "titulo": "Reordenar tópicos e pedir de novo",
+   "passos": [
+    [
+     "Professor reordena 10 tópicos",
+     "10 UPDATEs → 1 job pendente da turma"
+    ],
+    [
+     "Pedido manual + retry",
+     "2 jobs com o mesmo alvo"
+    ],
+    [
+     "Worker A pega o alvo",
+     "trava a base e marca processamento"
+    ],
+    [
+     "Worker B tenta",
+     "base ocupada → alvo volta a pendente, sem gastar tentativa"
+    ],
+    [
+     "Sem a trava (02/11)",
+     "a base do Achiever da turma 68 foi gerada 5 vezes"
+    ]
+   ]
+  },
+  "numeros": [
+   [
+    "jobs pendentes por turma",
+    "1"
+   ],
+   [
+    "alvos por base em processamento",
+    "1"
+   ],
+   [
+    "trava",
+    "pg_advisory_xact_lock"
+   ]
+  ],
+  "limite": "A duração de cada formato só é medida se o alvo passa pelo estado de processamento; caminho novo do worker que pule esse estado fica sem medida.",
+  "banca": [
+   "Por que a fila fica no banco e não na API?",
+   "Enfileirar não tem IA, então é banco (regra de fronteira): salvar funciona mesmo com a API fora do ar. Processar a fila é geração, então é API."
+  ],
+  "codigo": "gatilhos fn_enqueue_* (banco); api/app/repositories/personalizacao_jobs.py (tomar_target_para_processar)",
+  "secao": "5.2 e 5.3",
+  "sim": null
  }
 ]
