@@ -367,7 +367,6 @@ export default function TrilhaConteudoScreen() {
   const concluirTopicoRef = useRef<(() => Promise<void>) | null>(null);
   const lastOpenedSignalRef = useRef<string | null>(null);
   const emitSignalRef = useRef(emitSignal);
-  const autoViewedContentRef = useRef<string | null>(null);
   const moduleSessionStartedAtRef = useRef<number | null>(null);
   const progressGuideTargetRef = useRef<View | null>(null);
   const timerGuideTargetRef = useRef<View | null>(null);
@@ -1579,21 +1578,6 @@ export default function TrilhaConteudoScreen() {
     ]
   );
 
-  useEffect(() => {
-    if (!atualBlock || index < 0 || mostrarResumo) return;
-    if (atualBlock.kind !== "conteudo") return;
-
-    const conteudoId = Number(atualBlock.conteudo.id);
-    const autoViewKey = `${topicoId ?? "sem-topico"}:${conteudoId}:${index}`;
-    if (autoViewedContentRef.current === autoViewKey) return;
-    autoViewedContentRef.current = autoViewKey;
-    handleMarcarConteudoVisto(conteudoId);
-  }, [atualBlock, index, mostrarResumo, handleMarcarConteudoVisto, topicoId]);
-
-  useEffect(() => {
-    autoViewedContentRef.current = null;
-  }, [topicoId]);
-
   const avaliarPulo = useCallback(
     async (mapa: Record<number, AtividadeResolvida>) => {
       if (!pulouConteudos || !topicoId) return;
@@ -2467,6 +2451,13 @@ Nesta versão: {progressoVisual.concluidos} de {progressoVisual.total} blocos co
                     return;
                   }
                   if (canContinue) {
+                    // O conteúdo conta como concluído quando o aluno sai dele pelo Continuar,
+                    // não ao abrir (decisão de 13/12, achados 2 e 25 dos testes dos jogos):
+                    // abrir já concluía, dava o golpe no boss e liberava portões antes da leitura.
+                    // O "Concluir módulo" conclui o conteúdo aberto em `handleConcluirTopico`.
+                    if (atualBlock?.kind === "conteudo" && (!proxima || proxima.bloco !== index)) {
+                      void handleMarcarConteudoVisto(Number(atualBlock.conteudo.id), currentContentItemKey);
+                    }
                     irParaPagina(paginaAtual + 1);
                   } else {
                     await handleConcluirTopico();

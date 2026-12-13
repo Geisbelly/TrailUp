@@ -21,6 +21,7 @@ let retries = 0;
 let turmasTentadas: number[] = [];
 let childMounts = 0;
 let logoutScope: string | null = null;
+const ordemDaSaida: string[] = [];
 const buttons: { label: string; onPress: () => void }[] = [];
 
 function Host({ children }: { children?: React.ReactNode }) { return <div>{children}</div>; }
@@ -47,7 +48,9 @@ mockModule("@/hooks/useDesktopWeb", { useDesktopWeb: () => false });
 mockModule("@/components/web/EscolhaTurmaDesktop", { EscolhaTurmaDesktop: () => null });
 // O esqueleto anima (Animated); aqui basta saber que ele aparece no lugar da lista.
 mockModule("@/components/carregamento/EsqueletoDasTurmas", { EsqueletoDasTurmas: () => <span>esqueleto das turmas</span> });
-mockModule("@/database/supabase", { supabase: { auth: { signOut: async ({ scope }: { scope: string }) => { logoutScope = scope; return { error: null }; } } } });
+mockModule("@/database/supabase", { supabase: { auth: { signOut: async ({ scope }: { scope: string }) => { logoutScope = scope; ordemDaSaida.push("sair"); return { error: null }; } } } });
+// Fechar a presença vem antes de sair (achado 23): depois, o banco já não sabe quem pede.
+mockModule("@/services/notificacoesDb", { encerrarSessao: async () => { ordemDaSaida.push("presenca"); } });
 mockModule("expo-router", {
   usePathname: () => pathname,
   Redirect: ({ href }: { href: string }) => <span>redirect:{href}</span>,
@@ -117,7 +120,7 @@ test("carregamento não mostra vazio nem permite entrar prematuramente", () => {
   assert.equal(childMounts, 0);
 });
 
-test("sem matrícula há orientação, atualização e saída da conta", () => {
+test("sem matrícula há orientação, atualização e saída da conta", async () => {
   availableClasses = [];
   const html = render();
   assert.match(html, /Peça ao professor/);
@@ -126,7 +129,9 @@ test("sem matrícula há orientação, atualização e saída da conta", () => {
   buttons[0].onPress();
   assert.equal(retries, 1);
   buttons[1].onPress();
+  await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(logoutScope, "local");
+  assert.deepEqual(ordemDaSaida, ["presenca", "sair"]);
   assert.equal(childMounts, 0);
 });
 

@@ -9,6 +9,7 @@ import { Image, Pressable, StyleSheet, Text, View, Platform } from "react-native
 import { shadowStyle } from "@/utils/webShadow";
 import { paletaDoBossNoPerfil } from "@/utils/bossPerfilPalette";
 import { getProfileShellPalette } from "@/utils/profileShellTheme";
+import { rotuloDoArquetipo } from "./rotuloDoArquetipo";
 
 const IS_WEB = Platform.OS === "web";
 
@@ -195,9 +196,9 @@ export function IABattlePanel({ scope, surface = "inline" }: Props) {
 
         <Text style={[styles.nomeLateral, { color: palette.textColor }]}>{enemy.name}</Text>
         <View style={styles.fichasLateral}>
-          {enemy.archetype ? (
+          {rotuloDoArquetipo(enemy.archetype) ? (
             <View style={[styles.fichaLateral, { backgroundColor: `${palette.primaryColor}22` }]}>
-              <Text style={[styles.fichaLateralTexto, { color: palette.accentColor }]}>{enemy.archetype}</Text>
+              <Text style={[styles.fichaLateralTexto, { color: palette.accentColor }]}>{rotuloDoArquetipo(enemy.archetype)}</Text>
             </View>
           ) : null}
           {tempo ? (
@@ -296,8 +297,8 @@ export function IABattlePanel({ scope, surface = "inline" }: Props) {
 
         <View style={styles.heroTextColumn}>
           <Text style={[styles.enemyName, { color: palette.textColor }]}>{enemy.name}</Text>
-          {enemy.archetype ? (
-            <Text style={[styles.enemyType, { color: `${palette.textColor}CC` }]}>{enemy.archetype}</Text>
+          {rotuloDoArquetipo(enemy.archetype) ? (
+            <Text style={[styles.enemyType, { color: `${palette.textColor}CC` }]}>{rotuloDoArquetipo(enemy.archetype)}</Text>
           ) : null}
           {secondsLeft != null ? (
             <View

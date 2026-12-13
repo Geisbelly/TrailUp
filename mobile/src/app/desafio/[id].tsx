@@ -1,4 +1,5 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { HeaderBackButton } from "@react-navigation/elements";
+import { Stack, router, useLocalSearchParams } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -169,6 +170,16 @@ export default function DesafioDaMissaoTela() {
         headerTintColor: palette.text,
         headerTitleStyle: { color: palette.text, fontFamily: FontFamily.inikaBold, fontSize: 15 },
         headerShadowVisible: false,
+        // Aberto pela URL (ou recarregado), não há tela atrás na pilha e o cabeçalho ficava sem
+        // seta (achado 15 dos testes dos jogos). Sem histórico, volta para a Social, de onde o
+        // desafio é aberto.
+        headerLeft: () => (
+          <HeaderBackButton
+            tintColor={palette.text}
+            accessibilityLabel="Voltar"
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/social"))}
+          />
+        ),
       }}
     />
   );
@@ -222,7 +233,7 @@ export default function DesafioDaMissaoTela() {
             {/* Durante o "Conferir" nada muda: a gravação adiada não pode recriar o rascunho que o
                 acerto apagou. */}
             {desafio.tipo === "cruzadinha" ? (
-              <Cruzadinha desafio={desafio} celulas={celulas} onMudar={setCelulas} somenteLeitura={somenteLeitura} palette={palette} />
+              <Cruzadinha desafio={desafio} celulas={celulas} onMudar={(c) => { setCelulas(c); if (!retorno?.indisponivel) setRetorno(null); }} somenteLeitura={somenteLeitura} palette={palette} />
             ) : (
               <DesafioDeLogica desafio={desafio} resposta={resposta} onMudar={setResposta} somenteLeitura={somenteLeitura} palette={palette} />
             )}

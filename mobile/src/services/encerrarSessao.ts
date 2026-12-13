@@ -22,6 +22,13 @@
 export type ResultadoSignOut = { error?: unknown | null };
 
 export type DependenciasLogout = {
+  /**
+   * Fecha a sessao de presenca no banco (`notificacoes_encerrar_sessao`). Roda ANTES do
+   * `signOutRemoto`: a funcao do banco descobre o aluno por `auth.uid()`, e depois da saida o
+   * pedido chega sem sessao e ela volta sem fechar nada. Era o que deixava o ponto verde de online
+   * aceso depois de sair da conta (achado 23 dos testes dos jogos). Melhor esforco, com prazo.
+   */
+  fecharPresenca?: () => Promise<unknown>;
   /** `supabase.auth.signOut()`: revoga o token no servidor. Pode falhar. */
   signOutRemoto: () => Promise<ResultadoSignOut>;
   /** Apaga a sessao do storage e os caches em memoria. Nao usa rede. */
@@ -37,9 +44,51 @@ export type ResultadoLogout = {
   localOk: boolean;
 };
 
+/** Quanto o logout espera a presenca fechar antes de seguir sem ela. */
+export const PRAZO_FECHAR_PRESENCA_MS = 2000;
+
+/**
+ * Fecha a presenca antes de uma saida que nao passa por `encerrarSessaoDoAluno` (as telas de escolha
+ * de turma saem so deste aparelho). Nunca lanca e nunca espera mais que o prazo.
+ */
+export async function fecharPresencaAntesDeSair(
+  fecharPresenca: () => Promise<unknown>,
+  prazoMs: number = PRAZO_FECHAR_PRESENCA_MS,
+): Promise<void> {
+  try {
+    await comPrazo(fecharPresenca, prazoMs);
+  } catch {
+    // Melhor esforco: o ponto verde apaga sozinho quando a ultima batida passa de 3 min.
+  }
+}
+
+async function comPrazo(acao: () => Promise<unknown>, prazoMs: number): Promise<void> {
+  let relogio: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      acao(),
+      new Promise<void>((resolve) => {
+        relogio = setTimeout(resolve, prazoMs);
+      }),
+    ]);
+  } finally {
+    if (relogio) clearTimeout(relogio);
+  }
+}
+
 export async function encerrarSessaoDoAluno(
   deps: DependenciasLogout,
+  prazoPresencaMs: number = PRAZO_FECHAR_PRESENCA_MS,
 ): Promise<ResultadoLogout> {
+  if (deps.fecharPresenca) {
+    // Sem rede, o logout nao pode ficar preso aqui: no maximo o prazo, e falha nao muda nada.
+    try {
+      await comPrazo(deps.fecharPresenca, prazoPresencaMs);
+    } catch (erro) {
+      deps.aoFalhar?.(erro);
+    }
+  }
+
   let remotoOk = false;
 
   try {
