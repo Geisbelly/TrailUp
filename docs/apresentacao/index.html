@@ -663,6 +663,7 @@ video { border-radius: 4px; }
 #conectar h3 { font: 700 24px "Cinzel", serif; margin-bottom: 14px; }
 #conectar h4 { font: 700 17px Inter, sans-serif; margin-bottom: 8px; color: var(--lil); }
 #conectar .cx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+#conectar .cx-caixa.tres { width: min(1180px, 95vw); } #conectar .tres .cx-cols { grid-template-columns: 1fr 1fr 1fr; gap: 26px; } #conectar .tres .cx-qr { width: 200px; height: 200px; }
 #conectar .cx-col p, #conectar ol { margin-bottom: 10px; } #conectar p, #conectar li { font-size: 15px; line-height: 1.5; } #conectar ol { padding-left: 20px; }
 #conectar .cx-qr { width: 230px; height: 230px; display: block; border-radius: 12px; margin: 4px 0 10px; overflow: hidden; }
 #conectar .cx-qr-svg svg { width: 100%; height: 100%; display: block; }
@@ -2170,7 +2171,7 @@ function enviarEstado() {
 }
 
 // ---------- celular e passador (servidor.cjs) ----------
-const remoto = { ativo: false, modo: null, info: null, ponte: null, controles: 0, ultimo: 0, timer: null };
+const remoto = { ativo: false, modo: null, info: null, ponte: null, controles: 0, bluetooth: 0, ultimo: 0, timer: null };
 // página do controle publicada no GitHub Pages do espelho; o canal vai depois do #
 const URL_CONTROLE = 'https://geisbelly.github.io/TrailUp/controle/';
 const CHAVE_TOPICO = 'trailup-ponte-topico';
@@ -2225,7 +2226,7 @@ async function ligarRemoto() {
   es.onmessage = e => {
     const d = JSON.parse(e.data);
     if (d.tipo === 'cmd') executar(d.cmd, d);
-    else if (d.tipo === 'conexoes') { remoto.controles = d.controles; marcarConexao(); }
+    else if (d.tipo === 'conexoes') { remoto.controles = d.controles; remoto.bluetooth = d.bluetooth || 0; marcarConexao(); }
   };
   es.onopen = () => enviarEstado();
   enviarEstado();
@@ -2235,13 +2236,17 @@ function marcarConexao() {
   const st = document.getElementById('cx-status');
   if (st) st.textContent = remoto.controles > 0 ? `Celular conectado (${remoto.controles})` : 'Aguardando o celular ler o QR…';
   if (st) st.classList.toggle('ok', remoto.controles > 0);
+  const sb = document.getElementById('cx-bt');
+  if (sb) { sb.textContent = remoto.bluetooth > 0 ? `Celular conectado por Bluetooth (${remoto.bluetooth})` : 'Aguardando o celular conectar em "TrailUp"…'; sb.classList.toggle('ok', remoto.bluetooth > 0); }
 }
 async function abrirConectar() {
   let el = document.getElementById('conectar');
   if (el && el.classList.contains('on')) { el.classList.remove('on'); return; }
   if (!el) { el = document.createElement('div'); el.id = 'conectar'; el.className = 'ui'; document.body.append(el); el.addEventListener('click', e => { if (e.target === el || e.target.closest('.fechar')) el.classList.remove('on'); }); }
-  let info = remoto.info;
-  if (!info && /^https?:$/.test(location.protocol)) { try { const r = await fetch('/api/info', { cache: 'no-store' }); if (r.ok) info = await r.json(); } catch (e) {} }
+  // sempre lido de novo: a situação do Bluetooth muda depois que a apresentação abre
+  let info = null;
+  if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('/api/info', { cache: 'no-store' }); if (r.ok) info = await r.json(); } catch (e) {} }
+  if (!info) info = remoto.info;
   const passador = `<div class="cx-col"><h4>Passador</h4>
     <p>Conecte o receptor USB (ou o Bluetooth) no notebook: não precisa configurar nada, ele funciona como teclado.</p>
     <p><kbd>▶</kbd> avança &nbsp; <kbd>◀</kbd> volta</p>
@@ -2276,7 +2281,18 @@ async function abrirConectar() {
       <p>Sem o atalho: no Terminal, na pasta, <code>npm start</code> e abra <code>http://localhost:8765/</code>.</p>
       <p>Aberta direto do arquivo, ela só aceita teclado, mouse e passador.</p></div>`;
   }
-  el.innerHTML = `<div class="cx-caixa"><button class="fechar" aria-label="Fechar">×</button><h3>Controle remoto</h3><div class="cx-cols">${passador}${celular}</div></div>`;
+  // Bluetooth: só com o servidor local no Mac (controle/bluetooth/ponte-bluetooth)
+  let bluetooth = '';
+  const b = info && info.bluetooth;
+  if (b && b.estado !== 'indisponivel' && window.QRTrailUp) {
+    const msg = { desligado: 'O Bluetooth do notebook está desligado. Ligue e abra este painel de novo.', sem_permissao: 'O macOS não deu permissão de Bluetooth. Em Ajustes do Sistema > Privacidade e Segurança > Bluetooth, ligue "TrailUp Bluetooth" e reabra o atalho.', sem_suporte: 'Este notebook não tem Bluetooth Low Energy.' }[b.estado];
+    bluetooth = `<div class="cx-col"><h4>Celular por Bluetooth</h4>` + (msg ? `<p>${msg}</p>` : `
+      <div class="cx-qr cx-qr-svg">${QRTrailUp(URL_CONTROLE + '#bt')}</div>
+      <p>Não depende do Wi-Fi. O celular abre o controle pelo QR (precisa de internet só para abrir a página) e toca em <b>Conectar por Bluetooth</b>; na lista, escolha <b>TrailUp</b>.</p>
+      <p>Android: Chrome. iPhone: app Bluefy (o Safari não usa Bluetooth em páginas).</p>
+      <p id="cx-bt">Aguardando o celular conectar em "TrailUp"…</p>`) + `</div>`;
+  }
+  el.innerHTML = `<div class="cx-caixa${bluetooth ? ' tres' : ''}"><button class="fechar" aria-label="Fechar">×</button><h3>Controle remoto</h3><div class="cx-cols">${passador}${celular}${bluetooth}</div></div>`;
   el.classList.add('on'); marcarConexao();
   const novo = el.querySelector('.cx-novo');
   if (novo) novo.addEventListener('click', e => { e.stopPropagation(); iniciarPonte(true); el.classList.remove('on'); abrirConectar(); });
