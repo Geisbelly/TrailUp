@@ -76,6 +76,11 @@ def ficha(f: dict) -> str:
 </article>"""
 
 
+def _ler(nome: str, padrao):
+    arq = AQUI / nome
+    return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else padrao
+
+
 def main() -> None:
     fichas = json.loads((AQUI / "fichas.json").read_text(encoding="utf-8"))
     ordem = {t: i for i, (t, _) in enumerate(TEMAS)}
@@ -98,10 +103,15 @@ def main() -> None:
     pagina = (pagina.replace("{{TOTAL}}", str(len(fichas)))
               .replace("{{FILTROS}}", filtros).replace("{{TIPOS}}", sel_tipo)
               .replace("{{FICHAS}}", "\n".join(blocos)).replace("{{ESTRELA}}", estrela))
+    cq = _ler("cards-quiz.json", {"cards": [], "quiz": []})
+    faq = _ler("faq.json", [])
+    js = lambda v: json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
+    pagina = pagina.replace("{{CARDS}}", js(cq["cards"])).replace("{{QUIZ}}", js(cq["quiz"])).replace("{{FAQ}}", js(faq)).replace("{{AUD}}", js(_ler("auditoria.json", [])))
     (AQUI / "index.html").write_text(pagina, encoding="utf-8")
     if ESTRELA.exists() and not (AQUI / estrela).exists():
         (AQUI / estrela).write_bytes(ESTRELA.read_bytes())
-    print(f"index.html com {len(fichas)} fichas")
+    print(f"index.html com {len(fichas)} fichas, {len(_ler('cards-quiz.json', {'cards': []})['cards'])} cards, "
+          f"{len(_ler('cards-quiz.json', {'quiz': []})['quiz'])} questões e {len(_ler('faq.json', []))} perguntas no FAQ")
 
 
 if __name__ == "__main__":

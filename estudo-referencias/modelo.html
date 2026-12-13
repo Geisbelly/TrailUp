@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>TrailUp · Referências da monografia para estudo</title>
+<title>TrailUp · Estudo para a defesa</title>
 <link rel="icon" href="{{ESTRELA}}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -66,6 +66,58 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
 .sec{font:600 .78rem Inter,sans-serif;background:var(--sup2);border-radius:6px;padding:.1rem .45rem;color:var(--tx2)}
 .ref{font-size:.82rem;color:var(--mu);margin:0;overflow-wrap:anywhere}
 .vazio{display:none;color:var(--mu);text-align:center;padding:3rem 0}
+
+.abas{max-width:1180px;margin:0 auto;padding:0 1.2rem .7rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.aba{background:transparent;color:var(--tx2);border:1px solid var(--li2);border-radius:10px;padding:.45rem .9rem;font:700 .88rem Inter,sans-serif;cursor:pointer}
+.aba.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.painel[hidden]{display:none!important}
+.so-refs[hidden]{display:none!important}
+.ferr{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.ferr select{background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .7rem;font:inherit;font-size:.92rem}
+.ferr .info{color:var(--mu);font-size:.9rem;margin-left:auto}
+.cartao{perspective:1600px;max-width:820px;margin:0 auto;height:340px;cursor:pointer}
+.cartao .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.cartao.virado .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid var(--li2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem 2.4rem;gap:.8rem}
+.frente{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 22%,var(--sup)),var(--sup))}
+.verso{background:var(--sup);transform:rotateY(180deg);border-color:color-mix(in srgb,var(--ok) 50%,var(--li2))}
+.face .t{font:700 .72rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.frente h3{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.25}
+.verso p{font-size:1.12rem;line-height:1.5;margin:0;color:var(--tx)}
+.dica{color:var(--mu);font-size:.85rem}
+.ctrl{display:flex;justify-content:center;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap}
+.btn.ok{border-color:var(--ok);color:var(--ok)} .btn.no{border-color:var(--risk);color:var(--risk)}
+.q{max-width:860px;margin:0 auto;background:var(--sup);border:1px solid var(--li);border-radius:18px;padding:1.6rem 1.8rem}
+.q h3{font-family:Inter,sans-serif;font-size:1.2rem;line-height:1.4;margin:.4rem 0 1rem}
+.opc{display:block;width:100%;text-align:left;background:var(--sup2);color:var(--tx);border:1.5px solid var(--li2);border-radius:12px;padding:.75rem 1rem;margin:.5rem 0;font:500 1rem Inter,sans-serif;cursor:pointer}
+.opc:hover{border-color:var(--ac)}
+.opc.certa{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--sup2))}
+.opc.errada{border-color:var(--risk);background:color-mix(in srgb,var(--risk) 14%,var(--sup2))}
+.expl{margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;background:var(--sup2);border-left:4px solid var(--ac)}
+.placar{font:700 .95rem Inter,sans-serif;color:var(--tx2)}
+.faq{background:var(--sup);border:1px solid var(--li);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font:700 1.2rem Inter;color:var(--ac);width:1rem;flex:none;line-height:1.2}
+.faq[open] summary::before{content:"−"}
+.faq .nv{margin-left:auto;flex:none;font:700 .66rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;border-radius:6px;border:1px solid var(--li2);color:var(--mu)}
+.faq .nv.difícil{border-color:var(--risk);color:var(--risk)} .faq .nv.média{border-color:var(--ac);color:var(--ac)}
+.faq .resp{padding:0 1.2rem 1.1rem 3rem;display:grid;gap:.6rem}
+.faq .resp p{margin:0}
+.faq .evitar{border-radius:10px;padding:.6rem .9rem;background:color-mix(in srgb,var(--risk) 9%,transparent);border:1px solid color-mix(in srgb,var(--risk) 40%,var(--li))}
+.faq .evitar b{color:var(--risk);font:700 .72rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.faq ul{margin:0;padding-left:1.1rem}
+.tab-aud{overflow-x:auto;border:1px solid var(--li);border-radius:14px}
+.tab-aud table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:1000px;table-layout:fixed}
+.tab-aud td{overflow-wrap:anywhere}
+.tab-aud col.c1{width:3.2rem}.tab-aud col.c2{width:15%}.tab-aud col.c3{width:7.5rem}.tab-aud col.c4{width:24%}.tab-aud col.c6{width:22%}
+.tab-aud th{position:sticky;top:0;background:var(--sup2);text-align:left;padding:.6rem .7rem;font:700 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.tab-aud td{padding:.6rem .7rem;border-top:1px solid var(--li);vertical-align:top;line-height:1.45}
+.tab-aud td:nth-child(1){color:var(--mu)}
+.cl{display:inline-block;font:700 .7rem Inter,sans-serif;padding:.15rem .5rem;border-radius:6px;white-space:nowrap}
+.cl-Erro{background:color-mix(in srgb,#f5788a 30%,transparent)} .cl-Impreciso{background:color-mix(in srgb,#e3bd4e 30%,transparent)} .cl-Sem.fonte{background:color-mix(in srgb,#ff8a63 30%,transparent)}
+.cl-Fonte.inacessível,.cl-Defeito.de.forma{background:var(--sup2)} .cl-Conferido{background:color-mix(in srgb,#95dfc9 30%,transparent)}
+.tab-aud .bl{display:block;color:var(--mu);font-size:.78rem;margin-bottom:.2rem}
 @media (max-width:760px){.intro{grid-template-columns:1fr}}
 @media print{.topo-fixo{display:none}.ficha.fechada .corpo{display:grid}.ficha{break-inside:avoid}}
 </style>
@@ -75,13 +127,15 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
 <div class="topo-fixo">
   <div class="barra">
     <span class="marca"><img src="{{ESTRELA}}" alt="">TrailUp · estudo</span>
-    <div class="busca"><input id="q" type="search" placeholder="Buscar autor, tema, achado ou seção…" autocomplete="off"><select id="tipo"><option value="">Todos os tipos</option>{{TIPOS}}</select></div>
-    <button class="btn" id="recolher">Só títulos</button>
+    <div class="busca so-refs"><input id="q" type="search" placeholder="Buscar autor, tema, achado ou seção…" autocomplete="off"><select id="tipo"><option value="">Todos os tipos</option>{{TIPOS}}</select></div>
+    <button class="btn so-refs" id="recolher">Só títulos</button>
     <button class="btn" id="tema-btn">Tema claro</button>
   </div>
-  <div class="filtros">{{FILTROS}}</div>
+  <div class="abas"><button class="aba on" data-aba="refs">Referências</button><button class="aba" data-aba="cards">Cards</button><button class="aba" data-aba="quiz">Perguntas rápidas</button><button class="aba" data-aba="faq">FAQ da defesa</button><button class="aba" data-aba="aud">Auditoria da monografia</button></div>
+  <div class="filtros so-refs">{{FILTROS}}</div>
 </div>
 <main>
+ <div class="painel" id="p-refs">
   <div class="intro">
     <div>
       <h1>Referências da monografia, <em>para estudar</em></h1>
@@ -91,7 +145,29 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
   </div>
   {{FICHAS}}
   <p class="vazio" id="vazio">Nenhuma referência com esses filtros.</p>
+ </div>
+ <div class="painel" id="p-cards" hidden>
+  <div class="ferr"><select id="c-tema"><option value="">Todos os temas</option></select><select id="c-modo"><option value="">Todos os cards</option><option value="rever">Só os marcados para rever</option></select><button class="btn" id="c-emb">Embaralhar</button><span class="info" id="c-info"></span></div>
+  <div class="cartao" id="cartao"><div class="in"><div class="face frente"><span class="t" id="c-tema-f"></span><h3 id="c-frente"></h3><span class="dica">clique ou espaço para virar</span></div><div class="face verso"><span class="t">Resposta</span><p id="c-verso"></p><span class="dica" id="c-sec"></span></div></div></div>
+  <div class="ctrl"><button class="btn" id="c-ant">← Anterior</button><button class="btn no" id="c-rever">Rever depois</button><button class="btn ok" id="c-sabia">Sabia</button><button class="btn" id="c-prox">Próximo →</button></div>
+  <p class="dica" style="text-align:center;margin-top:1rem">Atalhos: ← → trocam de card, espaço vira, S marca "sabia", R marca "rever". As marcas ficam salvas neste navegador.</p>
+ </div>
+ <div class="painel" id="p-quiz" hidden>
+  <div class="ferr"><select id="q-tema"><option value="">Todos os temas</option></select><button class="btn" id="q-novo">Recomeçar embaralhado</button><span class="info placar" id="q-placar"></span></div>
+  <div class="q"><span class="tema" id="q-tema-r" style="--c:var(--ac)"></span><h3 id="q-perg"></h3><div id="q-opcs"></div><div class="expl" id="q-expl" hidden></div>
+   <div class="ctrl" style="justify-content:flex-end"><button class="btn" id="q-prox">Próxima →</button></div></div>
+ </div>
+ <div class="painel" id="p-faq" hidden>
+  <div class="ferr"><select id="f-tema"><option value="">Todos os temas</option></select><select id="f-nv"><option value="">Todas as dificuldades</option><option>básica</option><option>média</option><option>difícil</option></select><input id="f-q" type="search" placeholder="Buscar no FAQ…" style="flex:1;min-width:200px;background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .7rem;font:inherit"><button class="btn" id="f-abrir">Abrir todas</button><span class="info" id="f-info"></span></div>
+  <div id="f-lista"></div>
+ </div>
+ <div class="painel" id="p-aud" hidden>
+  <div class="aviso" style="margin-bottom:1rem"><b>Auditoria de 13/12/2026.</b> Cada afirmação verificável da monografia entregue foi conferida contra a fonte: o código no commit 6350d3c6 (a versão descrita), os PRs e os artigos. A monografia não será corrigida; a tabela serve para saber onde o texto diverge e o que dizer se a banca perguntar. "Fonte inacessível" não é erro: é o que não deu para abrir. Cerca de 450 afirmações conferidas estão certas e não aparecem aqui.</div>
+  <div class="ferr"><select id="a-classe"><option value="">Todas as classes</option></select><select id="a-bloco"><option value="">Todos os blocos</option></select><input id="a-q" type="search" placeholder="Buscar na auditoria…" style="flex:1;min-width:200px;background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .7rem;font:inherit"><span class="info" id="a-info"></span></div>
+  <div class="tab-aud"><table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><thead><tr><th>Nº</th><th>Local</th><th>Classe</th><th>Trecho da monografia</th><th>O que a fonte diz</th><th>Correção sugerida</th></tr></thead><tbody id="a-corpo"></tbody></table></div>
+ </div>
 </main>
+<script>const CARDS={{CARDS}}, QUIZ={{QUIZ}}, FAQ={{FAQ}}, AUD={{AUD}};</script>
 <script>
 const $=s=>document.querySelector(s), fichas=[...document.querySelectorAll('.ficha')], grupos=[...document.querySelectorAll('.grupo')];
 let temaSel='';
@@ -108,6 +184,62 @@ let fechado=false; $('#recolher').addEventListener('click',()=>{fechado=!fechado
 const raiz=document.documentElement, tb=$('#tema-btn');
 function tema(t){raiz.dataset.tema=t;tb.textContent=t==='claro'?'Tema escuro':'Tema claro';try{localStorage.setItem('estudo-tema',t)}catch(e){}}
 tema((()=>{try{return localStorage.getItem('estudo-tema')}catch(e){}})()||'escuro'); tb.addEventListener('click',()=>tema(raiz.dataset.tema==='claro'?'escuro':'claro'));
+
+// ---------- abas ----------
+const paineis={refs:$('#p-refs'),cards:$('#p-cards'),quiz:$('#p-quiz'),faq:$('#p-faq')};
+function abrirAba(a){document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===a));Object.entries(paineis).forEach(([k,p])=>p.hidden=k!==a);document.querySelectorAll('.so-refs').forEach(e=>e.hidden=a!=='refs');history.replaceState(null,'','#'+a);scrollTo({top:0});}
+document.querySelectorAll('.aba').forEach(b=>b.addEventListener('click',()=>abrirAba(b.dataset.aba)));
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const embaralhar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const temasDe=l=>[...new Set(l.map(x=>x.tema))];
+const opcs=(sel,l)=>temasDe(l).forEach(t=>sel.insertAdjacentHTML('beforeend',`<option>${esc(t)}</option>`));
+const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+// ---------- cards ----------
+let marcas=ler('estudo-marcas',{}), lista=CARDS.map((c,i)=>i), ic=0;
+opcs($('#c-tema'),CARDS);
+function filtrarCards(emb){const t=$('#c-tema').value,m=$('#c-modo').value;lista=CARDS.map((c,i)=>i).filter(i=>(!t||CARDS[i].tema===t)&&(!m||marcas[i]==='rever'));if(emb)lista=embaralhar(lista);ic=0;mostrarCard();}
+function mostrarCard(){const c=$('#cartao');c.classList.remove('virado');if(!lista.length){$('#c-frente').textContent='Nenhum card aqui.';$('#c-verso').textContent='';$('#c-info').textContent='';return;}
+ const k=lista[ic],x=CARDS[k];$('#c-tema-f').textContent=x.tema;$('#c-frente').textContent=x.frente;$('#c-verso').textContent=x.verso;$('#c-sec').textContent=x.secao?('Monografia: '+x.secao):'';
+ const s=Object.values(marcas).filter(v=>v==='sabia').length;$('#c-info').textContent=`${ic+1} de ${lista.length} · ${s} marcados como sabia`+(marcas[k]?` · este: ${marcas[k]}`:'');}
+function moverCard(d){if(!lista.length)return;ic=(ic+d+lista.length)%lista.length;mostrarCard();}
+function marcar(v){if(!lista.length)return;marcas[lista[ic]]=v;guardar('estudo-marcas',marcas);moverCard(1);}
+$('#cartao').addEventListener('click',()=>$('#cartao').classList.toggle('virado'));
+$('#c-ant').addEventListener('click',()=>moverCard(-1));$('#c-prox').addEventListener('click',()=>moverCard(1));
+$('#c-sabia').addEventListener('click',()=>marcar('sabia'));$('#c-rever').addEventListener('click',()=>marcar('rever'));
+$('#c-emb').addEventListener('click',()=>filtrarCards(true));$('#c-tema').addEventListener('change',()=>filtrarCards(false));$('#c-modo').addEventListener('change',()=>filtrarCards(false));
+addEventListener('keydown',e=>{if(paineis.cards.hidden||e.target.closest('input,select'))return;if(e.key==='ArrowRight')moverCard(1);else if(e.key==='ArrowLeft')moverCard(-1);else if(e.key===' '){e.preventDefault();$('#cartao').classList.toggle('virado');}else if(e.key==='s'||e.key==='S')marcar('sabia');else if(e.key==='r'||e.key==='R')marcar('rever');});
+filtrarCards(false);
+// ---------- quiz ----------
+let ql=[],qi=0,acertos=0,respondidas=0,respondida=false;
+opcs($('#q-tema'),QUIZ);
+function novoQuiz(){const t=$('#q-tema').value;ql=embaralhar(QUIZ.filter(q=>!t||q.tema===t));qi=0;acertos=0;respondidas=0;mostrarQ();}
+function mostrarQ(){respondida=false;$('#q-expl').hidden=true;const q=ql[qi];
+ if(!q){$('#q-perg').textContent=ql.length?`Fim: ${acertos} de ${respondidas} certas.`:'Nenhuma questão aqui.';$('#q-opcs').innerHTML='';$('#q-tema-r').textContent='';$('#q-placar').textContent='';return;}
+ $('#q-tema-r').textContent=q.tema;$('#q-perg').textContent=q.pergunta;
+ const ordem=embaralhar(q.opcoes.map((o,i)=>i));$('#q-opcs').innerHTML=ordem.map(i=>`<button class="opc" data-i="${i}">${esc(q.opcoes[i])}</button>`).join('');
+ $('#q-placar').textContent=`Questão ${qi+1} de ${ql.length} · ${acertos} de ${respondidas} certas`;
+ document.querySelectorAll('.opc').forEach(b=>b.addEventListener('click',()=>{if(respondida)return;respondida=true;respondidas++;const i=+b.dataset.i;if(i===q.correta)acertos++;
+  document.querySelectorAll('.opc').forEach(x=>{if(+x.dataset.i===q.correta)x.classList.add('certa');else if(x===b)x.classList.add('errada');});
+  $('#q-expl').hidden=false;$('#q-expl').innerHTML=`<b>${i===q.correta?'Certo.':'Não.'}</b> ${esc(q.explicacao)}`+(q.secao?` <span class="dica">· Monografia: ${esc(q.secao)}</span>`:'');
+  $('#q-placar').textContent=`Questão ${qi+1} de ${ql.length} · ${acertos} de ${respondidas} certas`;}));}
+$('#q-prox').addEventListener('click',()=>{qi++;mostrarQ();});$('#q-novo').addEventListener('click',novoQuiz);$('#q-tema').addEventListener('change',novoQuiz);
+novoQuiz();
+// ---------- faq ----------
+opcs($('#f-tema'),FAQ);
+$('#f-lista').innerHTML=FAQ.map((f,i)=>`<details class="faq" data-tema="${esc(f.tema)}" data-nv="${esc(f.dificuldade)}" data-busca="${esc((f.pergunta+' '+f.resposta+' '+(f.apoio||[]).join(' ')).toLowerCase())}"><summary><span>${esc(f.pergunta)}</span><span class="nv ${esc(f.dificuldade)}">${esc(f.dificuldade)}</span></summary><div class="resp"><p>${esc(f.resposta)}</p>${(f.apoio&&f.apoio.length)?'<ul>'+f.apoio.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul>':''}${f.evitar?`<div class="evitar"><b>Evitar</b><p>${esc(f.evitar)}</p></div>`:''}<span class="dica">${esc(f.tema)}${f.secao?' · Monografia: '+esc(f.secao):''}</span></div></details>`).join('');
+function filtrarFaq(){const t=$('#f-tema').value,n=$('#f-nv').value,q=$('#f-q').value.trim().toLowerCase();let k=0;document.querySelectorAll('.faq').forEach(d=>{const ok=(!t||d.dataset.tema===t)&&(!n||d.dataset.nv===n)&&(!q||d.dataset.busca.includes(q));d.hidden=!ok;if(ok)k++;});$('#f-info').textContent=`${k} perguntas`;}
+['#f-tema','#f-nv'].forEach(s=>$(s).addEventListener('change',filtrarFaq));$('#f-q').addEventListener('input',filtrarFaq);
+let abertas=false;$('#f-abrir').addEventListener('click',()=>{abertas=!abertas;document.querySelectorAll('.faq').forEach(d=>{if(!d.hidden)d.open=abertas});$('#f-abrir').textContent=abertas?'Fechar todas':'Abrir todas';});
+filtrarFaq();
+
+// ---------- auditoria ----------
+const paineisA=$('#p-aud'); paineis.aud=paineisA;
+[...new Set(AUD.map(a=>a.classe))].forEach(c=>$('#a-classe').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+[...new Set(AUD.map(a=>a.bloco))].forEach(c=>$('#a-bloco').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+$('#a-corpo').innerHTML=AUD.map(a=>`<tr data-classe="${esc(a.classe)}" data-bloco="${esc(a.bloco)}" data-busca="${esc((a.local+' '+a.trecho+' '+a.fonte+' '+a.correcao).toLowerCase())}"><td>${a.n}</td><td><span class="bl">${esc(a.bloco)}</span>${esc(a.local)}</td><td><span class="cl cl-${esc(a.classe).replace(/ /g,'.')}">${esc(a.classe)}</span></td><td>${esc(a.trecho)}</td><td>${esc(a.fonte)}</td><td>${esc(a.correcao)}</td></tr>`).join('');
+function filtrarAud(){const c=$('#a-classe').value,b=$('#a-bloco').value,q=$('#a-q').value.trim().toLowerCase();let k=0;document.querySelectorAll('#a-corpo tr').forEach(r=>{const ok=(!c||r.dataset.classe===c)&&(!b||r.dataset.bloco===b)&&(!q||r.dataset.busca.includes(q));r.hidden=!ok;if(ok)k++;});$('#a-info').textContent=`${k} achados`;}
+['#a-classe','#a-bloco'].forEach(s=>$(s).addEventListener('change',filtrarAud));$('#a-q').addEventListener('input',filtrarAud);filtrarAud();
+abrirAba(['cards','quiz','faq','aud'].includes(location.hash.slice(1))?location.hash.slice(1):'refs');
 </script>
 </body>
 </html>
