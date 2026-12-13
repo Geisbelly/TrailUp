@@ -7,6 +7,7 @@ import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efei
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
+import { BrasaoDaGuilda } from "./BrasaoDaGuilda";
 import { BotaoContinuar, CampoDeBusca, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
 import { carregarEventosDaTurma } from "@/services/eventos/eventosDaTurma";
 import {
@@ -107,6 +108,13 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
   }
 
   const rotulo = <T extends { chave: string; rotulo: string }>(lista: readonly T[], chave: string) => lista.find((x) => x.chave === chave)?.rotulo ?? chave;
+  // O palco do desafio: quem joga, conforme o formato escolhido. Muda na hora em que se escolhe.
+  const brasao = guilda ? (
+    <BrasaoDaGuilda nome={guilda.nome} subtitulo={`${rotulo(FORMATOS, formato)} · ${rotulo(DIFICULDADES, dificuldade)}`}
+      icone={formato === "turma" ? "school-outline" : undefined}
+      integrantes={formato === "solo" ? [lutadorDe(meuId)] : formato === "dupla" ? [lutadorDe(meuId), lutadorDe(aliado)] : formato === "guilda" ? guilda.membros.map((m) => lutadorDe(m.alunoId, m.nome)) : []}
+      destaque={aliado ? [aliado] : []} chave={`${formato}-${aliado ?? ""}`} palette={palette} reduzido={reduzido} />
+  ) : null;
   const falta = etapa === "parceiro" && !aliado ? (parceiros.length ? "Escolha o parceiro." : "Convide alguém para a guilda antes de jogar em dupla.") : null;
 
   if (pronto && !guilda) {
@@ -124,6 +132,7 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
       <PalcoDaArena profile={profile} palette={palette} reduzido={reduzido}>
         <TelaEmEtapas etapa={0} total={1} jogo={guilda ? `Desafio · ${guilda.nome}` : "Desafio da guilda"} titulo="Desafio enviado" ajuda={`O desafio está no chat de ${guilda?.nome ?? "sua guilda"}. Quem joga abre por lá.`} onVoltar={() => router.back()}
           rodape={<BotaoContinuar falta={null} rotulo="Voltar ao Social" onPress={() => router.back()} palette={palette} />} palette={palette} reduzido={reduzido}>
+          {brasao}
           <View style={[s.feito, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).peca }]}>
             <MaterialCommunityIcons name="sword-cross" size={40} color={palette.accent} />
             <Text style={[s.feitoTexto, { color: palette.text }]}>{rotulo(FORMATOS, formato)} · {rotulo(REGRAS, regra)} · {rotulo(DIFICULDADES, dificuldade)} · {rotulo(CONSEQUENCIAS, consequencia)}</Text>
@@ -163,6 +172,7 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
         reduzido={reduzido}
       >
         {!pronto ? <ActivityIndicator color={palette.accent} /> : null}
+        {brasao}
 
         {etapa === "quem" ? FORMATOS.map((f, i) => (
           <OpcaoDaEtapa key={f.chave} indice={i} icone={ICONE_DO_FORMATO[f.chave]} rotulo={f.rotulo} texto={f.ajuda} ativa={formato === f.chave}

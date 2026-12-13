@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
+import { BrasaoDaGuilda } from "./BrasaoDaGuilda";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
 import { CampoDeBusca, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
@@ -89,6 +90,14 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
           <Text style={[s.dica, { color: palette.textMuted }]}>Você não está mais nesta guilda.</Text>
         ) : (
           <>
+            {/* Quem está, quem você marcou (com a cor do perfil) e as vagas que ainda sobram. */}
+            <BrasaoDaGuilda nome={guilda.nome} subtitulo={guilda.modoPerfil === "perfil" ? `Só ${rotuloDoPerfil(guilda.perfilAlvo)}` : "Mista"}
+              integrantes={[
+                ...guilda.membros.map((m) => lutadorDe(m.alunoId, m.nome)),
+                ...marcados.slice(0, vagas).map((id) => lutadorDe(id)),
+                ...Array.from({ length: Math.max(0, vagas - marcados.length) }, () => null),
+              ]}
+              destaque={marcados} chave={String(marcados.length)} palette={palette} reduzido={reduzido} />
             <CampoDeBusca valor={busca} onMudar={setBusca} rotulo="Buscar colega pelo nome" achados={achados.length} total={candidatos.length} palette={palette} />
             <View style={s.lista}>
               {achados.map((p) => {

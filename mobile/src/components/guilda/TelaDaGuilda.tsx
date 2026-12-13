@@ -8,6 +8,7 @@ import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efei
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
+import { BrasaoDaGuilda } from "./BrasaoDaGuilda";
 import { BotaoContinuar, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
 import { ETAPAS_DA_GUILDA, faltaNaEtapaDaGuilda, rotuloDoPerfil, type EtapaDaGuilda } from "@/services/social/etapasModel";
 import { atualizarGuilda, criarGuilda } from "@/services/social/guildService";
@@ -33,7 +34,7 @@ const TITULO: Record<EtapaDaGuilda, string> = {
  * nunca batia com o `seeker` que `guilda_convidar` compara.
  */
 export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string | string[] | undefined; guildaId: string | undefined }) {
-  const { classeId, profile, palette, reduzido, guildas, pronto } = useDadosDaArena(classeDaRota);
+  const { classeId, meuId, profile, palette, reduzido, guildas, pronto, lutadorDe } = useDadosDaArena(classeDaRota);
   const editando = guildas.find((g) => g.id === guildaId && g.souCriador) ?? null;
   const [etapa, setEtapa] = useState<EtapaDaGuilda>("nome");
   const [nome, setNome] = useState("");
@@ -112,6 +113,11 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
       <TelaEmEtapas etapa={indice} total={ETAPAS_DA_GUILDA.length} jogo={jogo} titulo={TITULO[etapa]}
         ajuda={etapa === "visual" ? "A logo é opcional: sem ela, aparece o emblema." : etapa === "confirmar" ? "Toque numa linha para mudar." : undefined}
         onVoltar={voltar} rodape={rodape} palette={palette} reduzido={reduzido}>
+        {/* Prévia ao vivo: o nome, a composição e quem já está, mudando enquanto se escreve e escolhe. */}
+        <BrasaoDaGuilda nome={nome.trim() || "Sua guilda"} chave={`${emblema}-${modo}-${perfil ?? ""}`}
+          subtitulo={modo === "perfil" ? (perfil ? `Só ${rotuloDoPerfil(perfil)}` : "Um perfil: escolha qual") : "Mista: qualquer colega da turma"}
+          integrantes={editando ? editando.membros.map((m) => lutadorDe(m.alunoId, m.nome)) : [lutadorDe(meuId)]}
+          palette={palette} reduzido={reduzido} />
         {etapa === "nome" ? (
           <View style={s.campos}>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>NOME</Text>
