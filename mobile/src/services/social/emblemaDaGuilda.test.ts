@@ -13,8 +13,13 @@ describe("emblemaDaGuilda", () => {
     }
   });
 
-  it("mantém as chaves que o banco já guarda, com constellation como padrão", () => {
-    assert.deepEqual(EMBLEMAS_DA_GUILDA.map((e) => e.chave), ["constellation", "shield-star", "sword-cross", "star-four-points", "compass-outline"]);
+  it("oferece pelo menos 14 emblemas", () => {
+    assert.ok(EMBLEMAS_DA_GUILDA.length >= 14, String(EMBLEMAS_DA_GUILDA.length));
+  });
+
+  it("mantém as chaves que o banco já guarda, na frente, com constellation como padrão", () => {
+    assert.deepEqual(EMBLEMAS_DA_GUILDA.slice(0, 5).map((e) => e.chave), ["constellation", "shield-star", "sword-cross", "star-four-points", "compass-outline"]);
+    assert.equal(emblemaDaGuilda("owl").nome, "Coruja");
     assert.equal(emblemaDaGuilda("compass-outline").icone, "lighthouse");
     assert.equal(emblemaDaGuilda("qualquer-outro").chave, "constellation");
     assert.equal(emblemaDaGuilda(null).chave, "constellation");
