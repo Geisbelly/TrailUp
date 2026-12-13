@@ -1600,8 +1600,8 @@ const palco = document.getElementById('palco');
 const slides = [...palco.querySelectorAll(':scope > section')];
 const N = slides.length;
 MAPA.forEach(m => { m.inicio = slides.findIndex(x => x.id === m.id); });
-// duas linhas: a principal (o que se apresenta) e a de apoio (referências e slides para as perguntas), que abre pela tecla A
-const ehDeApoio = i => slides[i].classList.contains('apoio') || /^refs/.test(slides[i].id);
+// duas linhas: a principal (a apresentação e as referências) e a de apoio (slides para as perguntas), que abre pela tecla A
+const ehDeApoio = i => slides[i].classList.contains('apoio');
 const LINHA = { principal: slides.map((_, i) => i).filter(i => !ehDeApoio(i)), apoio: slides.map((_, i) => i).filter(ehDeApoio) };
 const linhaDe = i => ehDeApoio(i) ? LINHA.apoio : LINHA.principal;
 const MAPA_P = MAPA.filter(m => m.inicio >= 0 && !ehDeApoio(m.inicio));
@@ -1939,7 +1939,7 @@ function montarUI() {
     <div id="trilha"><div class="caminho"></div><div class="feito"></div>${marcos}<img class="estrela" src="assets/marca/estrela.png" alt=""></div>
     <span class="sep"></span>
     <button id="b-geral" title="Visão geral (O)" aria-label="Visão geral">${ICO.grade}</button>
-    <button id="b-apoio" title="Slides de apoio e referências (A)" aria-label="Slides de apoio" style="width:auto; padding:0 12px; font:700 13px Inter, sans-serif;">Apoio</button>
+    <button id="b-apoio" title="Slides de apoio (A)" aria-label="Slides de apoio" style="width:auto; padding:0 12px; font:700 13px Inter, sans-serif;">Apoio</button>
     <button id="b-notas" title="Notas (N)" aria-label="Notas">${ICO.notas}</button>
     <button id="b-ap" title="Modo apresentador (P)" aria-label="Modo apresentador">${ICO.ap}</button>
     <button id="b-laser" title="Apontador (L)" aria-label="Apontador">${ICO.laser}</button>
@@ -1958,7 +1958,7 @@ function montarUI() {
     <kbd>←</kbd>voltar<br><kbd>Home</kbd><kbd>End</kbd>primeiro e último<br>
     <kbd>3</kbd><kbd>Enter</kbd>ir para o slide 3<br>
     <kbd>F</kbd>tela cheia · <kbd>T</kbd>tema · <kbd>N</kbd>notas<br>
-    <kbd>P</kbd>modo apresentador · <kbd>O</kbd>visão geral<br><kbd>A</kbd>slides de apoio e referências (de novo: volta à apresentação)<br>
+    <kbd>P</kbd>modo apresentador · <kbd>O</kbd>visão geral<br><kbd>A</kbd>slides de apoio (de novo: volta à apresentação)<br>
     <kbd>L</kbd>apontador · <kbd>B</kbd>tela preta · <kbd>?</kbd>esta ajuda<br><kbd>C</kbd>celular e passador · <kbd>F5</kbd>play/pausa do vídeo<br><kbd>V</kbd>vídeo em tela cheia (tocar já abre em tela cheia)<br><kbd>Q</kbd>treino da banca: <kbd>→</kbd>resposta e próxima · <kbd>A</kbd>slide de apoio · <kbd>K</kbd>acertei · <kbd>R</kbd>rever · <kbd>E</kbd>tema</div>`;
   document.body.append(aj);
   aplicarTema(raiz.dataset.tema);
