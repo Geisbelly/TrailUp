@@ -56,6 +56,9 @@ body.treinando #notas, body.treinando #nav, body.treinando #v-linha, body.treina
 #tr-ok { background: rgba(151,228,210,.18); border-color: #97e4d2; }
 #tr-rever { background: rgba(255,174,151,.15); border-color: #ffae97; }
 #b-treino.on { background: #f2cd78; color: #180f26; border-color: #f2cd78; }
+#bt-linha.oculto { display: none; }
+#bt.on { background: rgba(151,228,210,.18); border-color: #97e4d2; color: #97e4d2; }
+#bt.destaque { background: #97e4d2; color: #180f26; border-color: #97e4d2; font-size: 18px; min-height: 64px; }
 </style>
 </head>
 <body>
@@ -86,15 +89,33 @@ body.treinando #notas, body.treinando #nav, body.treinando #v-linha, body.treina
   <button id="mais" class="peq" aria-label="Aumentar notas">A+</button>
 </div>
 <div class="linha"><button id="b-treino" class="peq">Treino da banca</button></div>
+<div class="linha oculto" id="bt-linha"><button id="bt" class="peq">Conectar por Bluetooth</button></div>
 <script src="ponte.js"></script>
 <script>
 const chave = new URLSearchParams(location.search).get('k') || '';
+const pedeBt = /(^|[#&])bt\b/.test(location.hash);
 const $ = id => document.getElementById(id);
 let deckOn = 0, estado = null, recebidoEm = 0;
 // pelo QR da apresentação aberta direto do arquivo: #t=<canal>; pelo servidor local: ?k=<chave>
 const topico = new URLSearchParams(location.hash.slice(1)).get('t');
 let ponte = null;
 
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// Wi-Fi instável: a resposta que não volta em 2,5 s é tentada de novo, com o mesmo id
+// (o servidor descarta o repetido, então o slide não avança duas vezes)
+async function postarCmd(corpo) {
+  for (let t = 0; ; t++) {
+    const ac = new AbortController(), limite = setTimeout(() => ac.abort(), 2500);
+    try {
+      const r = await fetch('/api/cmd?k=' + encodeURIComponent(chave), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), signal: ac.signal });
+      clearTimeout(limite); return r;
+    } catch (e) {
+      clearTimeout(limite);
+      if (t >= 2) throw e;
+      await new Promise(ok => setTimeout(ok, 300));
+    }
+  }
+}
 function status(ok, txt) { $('ponto').classList.toggle('ok', ok); $('status').textContent = txt; }
 function aviso(txt) { $('aviso').textContent = txt || ''; $('aviso').classList.toggle('on', !!txt); }
 
@@ -106,8 +127,15 @@ async function mandar(cmd, extra) {
     else if (!t0 && !acum && (cmd === 'prox' || cmd === 'video')) alternarCron();
     return;
   }
+  if (bt.ativo) {
+    const ok = await mandarBt(cmd, extra);
+    if (!ok) aviso('O comando não chegou pelo Bluetooth. Reconectando…');
+    else if (!t0 && !acum && (cmd === 'prox' || cmd === 'video')) alternarCron();
+    return;
+  }
+  if (!chave) { aviso(pedeBt ? 'Toque em "Conectar por Bluetooth" primeiro.' : 'Abra este controle pelo QR code da apresentação (tecla C no notebook).'); return; }
   try {
-    const r = await fetch('/api/cmd?k=' + encodeURIComponent(chave), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd, ...extra }) });
+    const r = await postarCmd({ cmd, ...extra, id: novoId() });
     const d = await r.json();
     if (!r.ok) aviso(d.erro === 'chave inválida' ? 'Este link expirou: leia o QR de novo na apresentação.' : 'Comando recusado.');
     else if (!d.decks) aviso('A apresentação não está aberta pelo servidor. No notebook, abra http://localhost:8765/');
@@ -195,17 +223,96 @@ function desenhar() {
   }
 }
 
+// O servidor manda um pulso a cada 4 s. Sem nada em 10 s, a conexão morreu sem avisar
+// (o Wi-Fi trocou de ponto, o celular dormiu): fecha e abre outra na hora.
+let es = null, ultimoSinal = 0;
 function conectar() {
-  const es = new EventSource('/api/eventos?papel=controle&k=' + encodeURIComponent(chave));
+  if (es) es.close();
+  ultimoSinal = Date.now();
+  es = new EventSource('/api/eventos?papel=controle&k=' + encodeURIComponent(chave));
+  es.addEventListener('pulso', () => { ultimoSinal = Date.now(); });
   es.onmessage = e => {
+    ultimoSinal = Date.now();
     const d = JSON.parse(e.data);
     if (d.tipo === 'conexoes') {
       deckOn = d.deck;
       status(deckOn > 0, deckOn > 0 ? 'Conectado à apresentação' : 'Servidor ok · abra a apresentação no notebook');
     } else if (d.tipo === 'estado') { estado = d; recebidoEm = Date.now(); desenhar(); }
   };
-  es.onerror = () => { status(false, 'Reconectando…'); };
-  es.onopen = () => aviso('');
+  es.onerror = () => { status(false, 'Reconectando…'); if (es.readyState === EventSource.CLOSED) setTimeout(conectar, 1000); };
+  es.onopen = () => { ultimoSinal = Date.now(); aviso(''); };
+}
+function vigiar() {
+  if (!chave || ponte || bt.ativo) return;
+  if (Date.now() - ultimoSinal > 10000) { status(false, 'Reconectando…'); conectar(); }
+}
+setInterval(vigiar, 3000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') vigiar(); });
+
+// ---------- Bluetooth ----------
+// O notebook (servidor local, no Mac) anuncia "TrailUp". Não precisa de rede: depois de
+// aberta, esta página conversa com o notebook só pelo Bluetooth. O navegador exige HTTPS,
+// por isso o QR do Bluetooth abre a página no GitHub Pages.
+const BT_SERVICO = '7a3e0001-5c1b-4e0a-9b6d-54524c555030';
+const BT_COMANDO = '7a3e0002-5c1b-4e0a-9b6d-54524c555030';
+const BT_ESTADO = '7a3e0003-5c1b-4e0a-9b6d-54524c555030';
+const bt = { disp: null, cmd: null, ativo: false, buf: '', dec: null, fila: Promise.resolve(), timer: null, tentativas: 0, manual: false };
+const temBt = !!(navigator.bluetooth && window.isSecureContext);
+async function conectarBt(escolher) {
+  clearTimeout(bt.timer);
+  try {
+    if (escolher || !bt.disp) {
+      const d = await navigator.bluetooth.requestDevice({ filters: [{ services: [BT_SERVICO] }] });
+      if (bt.disp && bt.disp !== d) bt.disp.removeEventListener('gattserverdisconnected', caiuBt);
+      bt.disp = d; d.addEventListener('gattserverdisconnected', caiuBt);
+    }
+    status(false, 'Conectando por Bluetooth…');
+    const srv = await bt.disp.gatt.connect();
+    const s = await srv.getPrimaryService(BT_SERVICO);
+    bt.cmd = await s.getCharacteristic(BT_COMANDO);
+    const est = await s.getCharacteristic(BT_ESTADO);
+    bt.buf = ''; bt.dec = new TextDecoder();
+    est.addEventListener('characteristicvaluechanged', e => receberBt(e.target.value));
+    await est.startNotifications();
+    bt.ativo = true; bt.tentativas = 0;
+    if (es) { es.close(); es = null; }
+    status(true, 'Conectado por Bluetooth'); aviso('');
+    $('bt').textContent = 'Bluetooth conectado'; $('bt').classList.remove('destaque'); $('bt').classList.add('on');
+  } catch (e) {
+    if (e && e.name === 'NotFoundError') { aviso('Nenhum "TrailUp" escolhido. Confira se a apresentação está aberta pelo atalho no notebook e com o Bluetooth ligado.'); return; }
+    if (e && e.name === 'SecurityError') { aviso('O navegador recusou o Bluetooth. Toque de novo em "Conectar por Bluetooth".'); return; }
+    caiuBt();
+  }
+}
+function caiuBt() {
+  bt.ativo = false; bt.cmd = null;
+  if (!bt.disp) return;
+  $('bt').textContent = 'Reconectar Bluetooth'; $('bt').classList.remove('on');
+  status(false, 'Bluetooth caiu. Reconectando…');
+  clearTimeout(bt.timer);
+  bt.timer = setTimeout(() => conectarBt(false), Math.min(5000, 700 * ++bt.tentativas));
+}
+function receberBt(dv) {
+  bt.buf += bt.dec.decode(dv, { stream: true });
+  let i;
+  while ((i = bt.buf.indexOf('\n')) >= 0) {
+    const linha = bt.buf.slice(0, i); bt.buf = bt.buf.slice(i + 1);
+    try { estado = JSON.parse(linha); recebidoEm = Date.now(); desenhar(); } catch (e) {}
+  }
+}
+// uma escrita por vez: o Bluetooth recusa operação nova com outra em andamento
+function mandarBt(cmd, extra) {
+  const dados = new TextEncoder().encode(JSON.stringify({ cmd, ...(extra || {}), id: novoId() }) + '\n');
+  const vez = bt.fila.then(async () => {
+    if (!bt.cmd) return false;
+    try { await bt.cmd.writeValueWithResponse(dados); return true; } catch (e) { caiuBt(); return false; }
+  });
+  bt.fila = vez.catch(() => false);
+  return vez;
+}
+if (temBt) {
+  $('bt-linha').classList.remove('oculto');
+  $('bt').onclick = () => conectarBt(!bt.disp);
 }
 if (topico && window.PonteTrailUp) {
   ponte = PonteTrailUp.controle({
@@ -216,6 +323,8 @@ if (topico && window.PonteTrailUp) {
   });
   $('status').onclick = () => ponte.reconectar();
 } else if (chave) conectar();
+else if (pedeBt && temBt) { status(false, 'Toque em "Conectar por Bluetooth"'); $('bt').classList.add('destaque'); }
+else if (pedeBt) aviso('Este navegador não usa Bluetooth. No Android, abra o QR pelo Chrome. No iPhone, abra este endereço no app Bluefy (o Safari não tem Bluetooth para páginas).');
 else aviso('Abra este controle pelo QR code da apresentação (tecla C no notebook).');
 
 // tela do celular sempre acesa enquanto o controle estiver aberto
