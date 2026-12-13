@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findSelectedClass, isTopicOutsideSelectedClass } from "./classSelection";
+import { findSelectedClass, gravarTurmaDaSessao, isTopicOutsideSelectedClass, lerTurmaDaSessao } from "./classSelection";
 
 const classes = [
   { classe_id: 32, aluno_id: "aluno", topicos: [{ id: 125 }] },
@@ -43,4 +43,34 @@ test("links diretos só retomam tópico da turma que o aluno escolheu", () => {
   for (const route of ["/", "/(tabs)", "/trilha", "/trilha/index", "/perfil", "/notificacoes"]) {
     assert.equal(isTopicOutsideSelectedClass(route, classes[0]), false);
   }
+});
+
+function sessaoFalsa() {
+  const dados = new Map<string, string>();
+  return {
+    dados,
+    getItem: (k: string) => dados.get(k) ?? null,
+    setItem: (k: string, v: string) => void dados.set(k, v),
+    removeItem: (k: string) => void dados.delete(k),
+  };
+}
+
+test("a turma escolhida sobrevive a recarregar a aba, por aluno (achados 16 e 17)", () => {
+  const sessao = sessaoFalsa();
+  gravarTurmaDaSessao("aluno", 54, sessao);
+  assert.equal(lerTurmaDaSessao("aluno", sessao), 54);
+  // Outro aluno na mesma aba não herda a escolha.
+  assert.equal(lerTurmaDaSessao("outro", sessao), null);
+  // Trocar de turma ou sair esquece.
+  gravarTurmaDaSessao("aluno", null, sessao);
+  assert.equal(lerTurmaDaSessao("aluno", sessao), null);
+});
+
+test("sem sessão (aparelho) ou com valor estranho, nada é restaurado", () => {
+  assert.equal(lerTurmaDaSessao("aluno", null), null);
+  const sessao = sessaoFalsa();
+  sessao.setItem("@trailup/turma-da-sessao/aluno", "abc");
+  assert.equal(lerTurmaDaSessao("aluno", sessao), null);
+  // A turma lida só vale se ainda for uma matrícula do aluno.
+  assert.equal(findSelectedClass(classes, 99, "aluno"), null);
 });
