@@ -145,7 +145,7 @@
   --ui-bg: rgba(255, 255, 255, .94); --ui-fg: #1c1230; --ui-line: #ddcdf0;
 }
 html, body { width: 100%; height: 100%; background: var(--fundo-pag); overflow: hidden; font-family: "Inter", sans-serif; }
-#palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; counter-reset: page; }
+#palco { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; counter-reset: page; }
 #palco > section, .miniatura > section {
   counter-increment: page; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
   background: var(--bg); color: var(--text); font-size: 30px; line-height: 1.35; isolation: isolate;
@@ -791,11 +791,20 @@ html.retrato, html.retrato body { background: var(--bg); }
 .retrato #palco > section.fixo { width: 1920px; height: 1080px; padding: 92px 128px 150px 128px; transform-origin: 0 0; transform: translateY(var(--fy, 0px)) scale(var(--fk, 1)); }
 .retrato #palco > section.fixo::after { content: ""; position: absolute; inset: -2000px 0; z-index: -3; background: var(--bg); }
 @media print { #palco { --sw: 1920px !important; --sh: 1080px !important; --ox: 0px !important; --oy: 0px !important; } }
+/* modo empilhado: piso para rótulos e notas pequenas, que viravam 10 px no celular */
+.retrato #palco > section:not(.fixo) :is(.rot, .xs, .fonte, [style*="font-size:19px"], [style*="font-size:20px"], [style*="font-size:21px"]) { font-size: 23px !important; }
+.retrato #palco > section:not(.fixo) .chip { font-size: 24px; }
+.retrato #palco > section:not(.fixo) .head .kicker { padding-right: 70px; }
+/* slide que não se reorganiza (diagrama): em pé, sugere girar o celular */
+#dica-giro { display: none; position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 60; padding: 8px 16px; border-radius: 999px; background: var(--surface, #fff); border: 1.5px solid var(--line-2, #ccc); color: var(--text, #222); font: 600 14px "Inter", sans-serif; box-shadow: var(--sombra); white-space: nowrap; pointer-events: none; }
+@media (orientation: portrait) { html.retrato.slide-fixo #dica-giro { display: block; } }
+@media print { #dica-giro { display: none !important; } }
 @media (max-width: 1100px) { #trilha { display: none; } }
 @media (max-width: 600px) { #barra { bottom: 10px; padding: 4px 6px; gap: 2px; max-width: calc(100vw - 16px); overflow-x: auto; } #barra button { width: 36px; height: 36px; } }
 </style>
 </head>
 <body>
+<div id="dica-giro" role="status">Gire o celular para ver este slide maior</div>
 <div id="palco">
 <section id="descanso" class="marca sem-pg" style="justify-content:center; align-items:center; text-align:center; gap:30px;">
 <img class="fundo" src="assets/cenas/journey-dawn.webp" alt=""><div class="veu" style="background:radial-gradient(900px 600px at 50% 50%, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 92%, transparent));"></div><div class="borb" style="left:1380px; top:300px;"></div><div class="borb b2" style="left:420px; top:720px;"></div>
@@ -1793,22 +1802,30 @@ function passaDaLargura(s) {
   return false;
 }
 function ajustar() {
-  const W = innerWidth, H = innerHeight, retrato = W / H < 0.9;
+  // clientWidth e não innerWidth: no celular, innerWidth cresce quando o navegador afasta a página, e o palco
+  // crescia junto, num ciclo que deixava o slide cortado à direita
+  const W = document.documentElement.clientWidth || innerWidth, H = document.documentElement.clientHeight || innerHeight;
+  // modo empilhado: celular em pé, ou tela baixa demais (celular deitado), onde o slide 16:9 inteiro deixaria o texto miúdo
+  const retrato = W / H < 0.9 || H < 520;
   raiz.classList.toggle('retrato', retrato);
   if (retrato) {
-    const e = W / 1000, sh = H / e;
-    palco.style.setProperty('--sw', '1000px'); palco.style.setProperty('--sh', sh + 'px');
+    // página virtual mais estreita em tela pequena: a escala fica perto de 0,55 e o menor texto (24 px) passa de 13 px de verdade
+    const vw = Math.round(Math.min(1000, Math.max(620, W / 0.55)));
+    const e = W / vw, sh = H / e;
+    palco.style.setProperty('--sw', vw + 'px'); palco.style.setProperty('--sh', sh + 'px');
     palco.style.setProperty('--ox', '0px'); palco.style.setProperty('--oy', '0px');
     palco.style.transform = `scale(${e})`;
     // o slide que não se reorganiza (diagrama, ou algo mais largo que a página) aparece inteiro, reduzido
-    const k = 1000 / 1920;
+    const k = Math.min(vw / 1920, sh / 1080);
     slides.forEach(s => {
       s.classList.remove('fixo');
       if (s.querySelector('.diag') || passaDaLargura(s)) s.classList.add('fixo');
       s.style.setProperty('--fk', k); s.style.setProperty('--fy', Math.max(0, (sh - 1080 * k) / 2) + 'px');
     });
+    raiz.classList.toggle('slide-fixo', !!(slides[atual] && slides[atual].classList.contains('fixo')));
     return;
   }
+  raiz.classList.remove('slide-fixo');
   slides.forEach(s => s.classList.remove('fixo'));
   const e = Math.min(W / 1920, H / 1080), sw = W / e, sh = H / e;
   palco.style.setProperty('--sw', sw + 'px'); palco.style.setProperty('--sh', sh + 'px');
@@ -1900,6 +1917,7 @@ function idx(id) { return slides.findIndex(s => s.id === id); }
 // ---------- interface ----------
 const ICO = {"cel": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"/><path d=\"M11 18h2\"/></svg>", "ant": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"15 18 9 12 15 6\"/></svg>", "prox": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg>", "grade": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "notas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"/><line x1=\"8\" y1=\"17\" x2=\"13\" y2=\"17\"/></svg>", "ap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"8\" y1=\"21\" x2=\"16\" y2=\"21\"/><line x1=\"12\" y1=\"17\" x2=\"12\" y2=\"21\"/><line x1=\"6\" y1=\"8\" x2=\"12\" y2=\"8\"/><line x1=\"6\" y1=\"12\" x2=\"10\" y2=\"12\"/></svg>", "laser": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3\"/></svg>", "tela": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3\"/></svg>", "ajuda": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/></svg>", "sol": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/></svg>", "lua": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>"};
 function atualizarUI() {
+  raiz.classList.toggle('slide-fixo', !!(slides[atual] && slides[atual].classList.contains('fixo')));
   const c = document.getElementById('contador'); if (!c) return;
   const { L, k, apoio } = posEm(atual);
   c.textContent = rotuloDe(atual);
