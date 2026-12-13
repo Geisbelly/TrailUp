@@ -91,7 +91,7 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
         ) : (
           <>
             {/* Quem está, quem você marcou (com a cor do perfil) e as vagas que ainda sobram. */}
-            <BrasaoDaGuilda nome={guilda.nome} subtitulo={guilda.modoPerfil === "perfil" ? `Só ${rotuloDoPerfil(guilda.perfilAlvo)}` : "Mista"}
+            <BrasaoDaGuilda nome={guilda.nome} emblema={guilda.emblema} subtitulo={guilda.modoPerfil === "perfil" ? `Só ${rotuloDoPerfil(guilda.perfilAlvo)}` : "Mista"}
               integrantes={[
                 ...guilda.membros.map((m) => lutadorDe(m.alunoId, m.nome)),
                 ...marcados.slice(0, vagas).map((id) => lutadorDe(id)),

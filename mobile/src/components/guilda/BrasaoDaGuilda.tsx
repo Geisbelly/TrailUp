@@ -21,6 +21,8 @@ type Props = {
   integrantes: (Lutador | null)[];
   /** Ids que acabaram de entrar (marcados para convite, o parceiro escolhido): ganham a cor do perfil. */
   destaque?: readonly string[];
+  /** O emblema que a guilda escolheu (`guildas.emblema`). */
+  emblema: string | null;
   /** No lugar do emblema: a turma inteira, por exemplo. */
   icone?: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
   /** Muda quando a cara da guilda muda (emblema, nome): o brasão estala. */
@@ -34,7 +36,7 @@ type Props = {
  * respira, o nome e a fileira de quem está nela. As vagas e quem acabou de ser escolhido aparecem
  * na hora, para a escolha da etapa ter um efeito visível.
  */
-export function BrasaoDaGuilda({ nome, subtitulo, integrantes, destaque = [], icone, chave, palette, reduzido }: Props) {
+export function BrasaoDaGuilda({ nome, emblema, subtitulo, integrantes, destaque = [], icone, chave, palette, reduzido }: Props) {
   const sup = superficiesDaEtapa(palette);
   const giro = useRef(new Animated.Value(0)).current;
   const estalo = useRef(new Animated.Value(1)).current;
@@ -63,7 +65,7 @@ export function BrasaoDaGuilda({ nome, subtitulo, integrantes, destaque = [], ic
         <Animated.View pointerEvents="none"
           style={[s.aro, { borderColor: palette.accent, transform: [{ rotate: giro.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }] }]} />
         <View style={[s.emblema, { backgroundColor: sup.peca, borderColor: palette.accent, shadowColor: palette.accent }]}>
-          {icone ? <MaterialCommunityIcons name={icone} size={38} color={palette.accent} /> : <GuildIcon color={palette.accent} size={42} />}
+          {icone ? <MaterialCommunityIcons name={icone} size={38} color={palette.accent} /> : <GuildIcon emblema={emblema} color={palette.accent} size={42} />}
         </View>
       </Animated.View>
       <View style={s.textos}>

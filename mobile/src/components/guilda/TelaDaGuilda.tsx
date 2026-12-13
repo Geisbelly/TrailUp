@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { GuildIcon } from "@/assets/social/guild-icons";
+import { EMBLEMAS_DA_GUILDA, emblemaDaGuilda } from "@/services/social/emblemaDaGuilda";
 import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena } from "@/components/arena/pecas";
@@ -18,7 +19,6 @@ import { FontFamily } from "@/styles/GlobalStyle";
 import { TODOS_OS_PERFIS } from "@/utils/brainHex";
 import { getProfileShellPalette } from "@/utils/profileShellTheme";
 
-const EMBLEMAS = ["constellation", "shield-star", "sword-cross", "star-four-points", "compass-outline"];
 
 const TITULO: Record<EtapaDaGuilda, string> = {
   nome: "Como a guilda se chama?",
@@ -39,7 +39,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
   const [etapa, setEtapa] = useState<EtapaDaGuilda>("nome");
   const [nome, setNome] = useState("");
   const [descricao, setDescricao] = useState("");
-  const [emblema, setEmblema] = useState(EMBLEMAS[0]);
+  const [emblema, setEmblema] = useState(EMBLEMAS_DA_GUILDA[0].chave);
   const [logo, setLogo] = useState("");
   const [modo, setModo] = useState<"misto" | "perfil">("misto");
   const [perfil, setPerfil] = useState<string | null>(null);
@@ -114,7 +114,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
         ajuda={etapa === "visual" ? "A logo é opcional: sem ela, aparece o emblema." : etapa === "confirmar" ? "Toque numa linha para mudar." : undefined}
         onVoltar={voltar} rodape={rodape} palette={palette} reduzido={reduzido}>
         {/* Prévia ao vivo: o nome, a composição e quem já está, mudando enquanto se escreve e escolhe. */}
-        <BrasaoDaGuilda nome={nome.trim() || "Sua guilda"} chave={`${emblema}-${modo}-${perfil ?? ""}`}
+        <BrasaoDaGuilda nome={nome.trim() || "Sua guilda"} emblema={emblema} chave={`${emblema}-${modo}-${perfil ?? ""}`}
           subtitulo={modo === "perfil" ? (perfil ? `Só ${rotuloDoPerfil(perfil)}` : "Um perfil: escolha qual") : "Mista: qualquer colega da turma"}
           integrantes={editando ? editando.membros.map((m) => lutadorDe(m.alunoId, m.nome)) : [lutadorDe(meuId)]}
           palette={palette} reduzido={reduzido} />
@@ -134,15 +134,16 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
           <View style={s.campos}>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>EMBLEMA</Text>
             <View style={s.emblemas}>
-              {EMBLEMAS.map((e) => (
-                <Pressable key={e} onPress={() => setEmblema(e)} accessibilityRole="radio" accessibilityState={{ checked: emblema === e }} accessibilityLabel={`Emblema ${EMBLEMAS.indexOf(e) + 1}`}
+              {EMBLEMAS_DA_GUILDA.map(({ chave: e, nome: nomeDoEmblema }) => (
+                <Pressable key={e} onPress={() => setEmblema(e)} accessibilityRole="radio" accessibilityState={{ checked: emblema === e }} accessibilityLabel={`Emblema ${nomeDoEmblema}`}
                   style={[s.emblema, { borderColor: emblema === e ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: emblema === e ? 2.5 : 1, backgroundColor: emblema === e ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
                   <HaloDaEscolha ativa={emblema === e} palette={palette} reduzido={reduzido} raio={16} />
                   <LuzDaPeca palette={palette} raio={16} />
-                  <GuildIcon color={emblema === e ? palette.accent : palette.textMuted} size={30} />
+                  <GuildIcon emblema={e} color={emblema === e ? palette.accent : palette.textMuted} size={30} />
                 </Pressable>
               ))}
             </View>
+            <Text style={[s.nomeDoEmblema, { color: palette.text }]}>{emblemaDaGuilda(emblema).nome}</Text>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>LOGO (OPCIONAL)</Text>
             <TextInput accessibilityLabel="Endereço da logo" value={logo} onChangeText={setLogo} placeholder="https://..." placeholderTextColor={palette.textMuted} autoCapitalize="none" autoCorrect={false}
               style={[s.campo, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
@@ -178,7 +179,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
           <View style={s.campos}>
             <LinhaDoResumo rotulo="NOME" valor={nome.trim()} onPress={() => irPara("nome")} palette={palette} />
             {descricao.trim() ? <LinhaDoResumo rotulo="DESCRIÇÃO" valor={descricao.trim()} onPress={() => irPara("nome")} palette={palette} /> : null}
-            <LinhaDoResumo rotulo="LOGO" valor={logo.trim() ? "Com logo" : "Emblema"} onPress={() => irPara("visual")} palette={palette} />
+            <LinhaDoResumo rotulo="EMBLEMA" valor={logo.trim() ? `${emblemaDaGuilda(emblema).nome}, com logo` : emblemaDaGuilda(emblema).nome} onPress={() => irPara("visual")} palette={palette} />
             <LinhaDoResumo rotulo="QUEM ENTRA" valor={modo === "misto" ? "Mista" : `Só ${rotuloDoPerfil(perfil)}`} onPress={() => irPara("composicao")} palette={palette} />
           </View>
         ) : null}
@@ -194,6 +195,7 @@ const s = StyleSheet.create({
   multilinha: { minHeight: 96, textAlignVertical: "top" },
   contador: { fontSize: 12, alignSelf: "flex-end" },
   emblemas: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  nomeDoEmblema: { fontFamily: FontFamily.interMedium, fontSize: 13, fontWeight: "700" },
   emblema: { width: 60, height: 60, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   perfis: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   perfil: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minWidth: 140 },

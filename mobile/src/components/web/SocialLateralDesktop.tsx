@@ -110,7 +110,7 @@ export function SocialLateralDesktop({
             {minhaGuilda.logoUrl ? (
               <Image source={{ uri: minhaGuilda.logoUrl }} style={s.emblema} />
             ) : (
-              <GuildIcon color={palette.accent} size={48} />
+              <GuildIcon emblema={minhaGuilda.emblema} color={palette.accent} size={48} />
             )}
             <Text style={[s.destaqueNome, { color: palette.text }]} numberOfLines={2}>{minhaGuilda.nome}</Text>
             <Text style={[s.nota, s.centro, { color: palette.textSubtle }]}>

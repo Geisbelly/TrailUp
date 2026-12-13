@@ -2,6 +2,7 @@ src/services/social/guildChatModel.test.ts
 src/services/social/desafioModel.test.ts
 src/services/social/arenaModel.test.ts
 src/services/social/partidaModel.test.ts
+src/services/social/emblemaDaGuilda.test.ts
 src/components/arena/cores.test.ts
 src/components/etapas/superficies.test.ts
 src/services/social/etapasModel.test.ts

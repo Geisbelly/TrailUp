@@ -110,7 +110,7 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
   const rotulo = <T extends { chave: string; rotulo: string }>(lista: readonly T[], chave: string) => lista.find((x) => x.chave === chave)?.rotulo ?? chave;
   // O palco do desafio: quem joga, conforme o formato escolhido. Muda na hora em que se escolhe.
   const brasao = guilda ? (
-    <BrasaoDaGuilda nome={guilda.nome} subtitulo={`${rotulo(FORMATOS, formato)} · ${rotulo(DIFICULDADES, dificuldade)}`}
+    <BrasaoDaGuilda nome={guilda.nome} emblema={guilda.emblema} subtitulo={`${rotulo(FORMATOS, formato)} · ${rotulo(DIFICULDADES, dificuldade)}`}
       icone={formato === "turma" ? "school-outline" : undefined}
       integrantes={formato === "solo" ? [lutadorDe(meuId)] : formato === "dupla" ? [lutadorDe(meuId), lutadorDe(aliado)] : formato === "guilda" ? guilda.membros.map((m) => lutadorDe(m.alunoId, m.nome)) : []}
       destaque={aliado ? [aliado] : []} chave={`${formato}-${aliado ?? ""}`} palette={palette} reduzido={reduzido} />
