@@ -641,6 +641,42 @@
    "frente": "Como o contraste da cor do perfil é ajustado?",
    "verso": "Sobe só a luminosidade (HLS) em passos de 0,04 até o contraste chegar a 4,5:1, sem misturar com branco, para não desbotar a cor-assinatura.",
    "secao": "5.7.2"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como o estágio de interação (HiddenMarkov) decide o estado?",
+   "verso": "Regras em ordem, só sobre o lote: disperso (abandono, inatividade, ou 5 trocas com < 25 s em atividade); hesitante (erro recorrente, 2 atividades erradas, ou 3 trocas com < 35 s); engajado (12 toques, 5 sinais, atividade iniciada, 30 s em atividade ou 45 s em material); senão passivo.",
+   "secao": "5.5 (Quadro 9)"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como é calculado o placar de atenção?",
+   "verso": "Começa em 0,5 e soma pesos fixos: leitura fluida +0,18 / anômala −0,16; interação engajada +0,16 / dispersa −0,18 / hesitante −0,05; domínio ≥ 0,70 +0,14 / < 0,45 −0,10; valência × 0,22 (só com câmera); ociosidade até −0,18. Alta ≥ 0,7; baixa < 0,4.",
+   "secao": "5.5 (Quadro 9)"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Quais são as quatro condições da decisão (XGBoost)?",
+   "verso": "1) Frustração alta ou domínio < 0,45 → simplificar e mostrar exemplos, modo reforço. 2) Atenção baixa → reduzir ruído e sugerir pausa. 3) Engajamento alto e domínio > 0,78 → aumentar dificuldade, modo desafio. 4) Nada disso → manter o fluxo, modo imediato.",
+   "secao": "5.5 (Quadro 9)"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que o portão do M2 faria na decisão, se estivesse ligado?",
+   "verso": "Só no modo reforço: se a probabilidade de o aluno travar ficasse abaixo de 0,15, trocaria o reforço por manter o fluxo e dispensaria a geração. Nunca pede geração nova. Está desligado.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que é a coalescência da fila de geração?",
+   "verso": "O gatilho do banco funde cada gravação do professor no job pendente da turma (travando a linha com FOR UPDATE), em vez de criar um job por linha. Reordenar 10 tópicos vira 1 job, não 10.",
+   "secao": "5.2 e 5.3"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como o worker garante uma base por vez?",
+   "verso": "Pega o alvo sob pg_advisory_xact_lock na chave da base (turma × tópico × conteúdo × perfil × aluno × mídia). Se outro alvo da mesma base está em processamento recente, este volta a pendente sem gastar tentativa.",
+   "secao": "5.3"
   }
  ],
  "quiz": [
@@ -1411,6 +1447,58 @@
    ],
    "correta": 2,
    "explicacao": "Subir só a luminosidade mantém matiz e saturação; misturar com branco desbotaria a cor-assinatura."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "No lote, o aluno errou 2 atividades e tocou 20 vezes na tela, sem abandono nem inatividade. Qual o estado de interação?",
+   "opcoes": [
+    "Engajado, porque passou de 12 toques",
+    "Hesitante, porque errou 2 atividades",
+    "Disperso, porque errou",
+    "Passivo, porque não iniciou atividade"
+   ],
+   "correta": 1,
+   "explicacao": "As regras são avaliadas em ordem e a primeira que bate decide: hesitante vem antes de engajado.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Sem câmera, com leitura fluida, interação engajada e domínio 0,80 (sem ociosidade nem trocas), quanto dá o placar de atenção?",
+   "opcoes": [
+    "0,98, atenção alta",
+    "0,84, atenção alta",
+    "0,66, atenção moderada",
+    "1,00, atenção alta"
+   ],
+   "correta": 0,
+   "explicacao": "0,5 + 0,18 + 0,16 + 0,14 = 0,98, acima de 0,7: atenção alta. Sem câmera, a emoção não entra.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Domínio 0,85, engajamento alto e atenção alta. O que a decisão propõe?",
+   "opcoes": [
+    "Simplificar e mostrar exemplos",
+    "Manter o fluxo atual",
+    "Aumentar a dificuldade, modo desafio",
+    "Sugerir uma pausa curta"
+   ],
+   "correta": 2,
+   "explicacao": "Engajamento alto e domínio acima de 0,78 levam a aumentar a dificuldade, no modo desafio.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Por que a trava da fila é pg_advisory_xact_lock e não pg_advisory_lock?",
+   "opcoes": [
+    "Porque é mais rápida",
+    "Porque a conexão passa pelo pooler em modo transação: uma trava de sessão podia ficar presa noutro backend",
+    "Porque o Supabase não permite trava de sessão",
+    "Porque a API não usa transação"
+   ],
+   "correta": 1,
+   "explicacao": "No pooler em modo transação, cada transação pode cair num backend diferente; o unlock rodaria noutro e a trava ficaria presa. A trava de transação morre com a transação.",
+   "secao": "5.3"
   }
  ]
 }

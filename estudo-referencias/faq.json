@@ -717,5 +717,29 @@
     "evitar": "Não afirmar que o vazamento é impossível.",
     "secao": "5.7.3",
     "dificuldade": "média"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Como o sistema passa de um minuto de estudo para uma mudança no material?",
+    "resposta": "Por cinco estágios de regra em sequência. A leitura mede o ritmo pelo tempo ativo; a interação classifica o lote (dois erros dão hesitante); o domínio cai 0,07 por erro (0,50 → 0,36); o placar de atenção soma pesos fixos a partir de 0,5 (dá 0,35, baixa); a decisão aplica quatro condições (domínio < 0,45 → reforço; atenção baixa → reduzir ruído e pausa). Se o plano do tópico lista essas ações, o app pede um novo ciclo e só a camada leve é refeita, sem gerar mídia de novo.",
+    "apoio": [
+      "Seção 5.5, exemplo de um minuto de estudo.",
+      "Quadro 9: o que cada estágio executa de fato."
+    ],
+    "evitar": "Não dizer que um modelo de aprendizado de máquina decide a adaptação.",
+    "secao": "5.5",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "O que impede de gerar o mesmo material duas vezes e gastar a cota?",
+    "resposta": "Duas travas. No banco, o gatilho funde cada gravação do professor no job pendente da turma (coalescência), então reordenar dez tópicos vira um job. No worker, um alvo só começa se nenhum outro da mesma base estiver em processamento, sob pg_advisory_xact_lock. Antes disso, em 02/11, a mesma base foi gerada cinco vezes. Além delas, conteúdo idêntico em outra turma é vinculado pela impressão SHA-256, sem gerar.",
+    "apoio": [
+      "Seções 5.2 e 5.3.",
+      "Regra de fronteira: enfileirar é banco; processar é API."
+    ],
+    "evitar": "",
+    "secao": "5.2 e 5.3",
+    "dificuldade": "difícil"
   }
 ]
