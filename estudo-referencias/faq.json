@@ -626,5 +626,96 @@
     "evitar": "Não usar o número como medida do efeito do TrailUp.",
     "secao": "1.1 e Referências",
     "dificuldade": "básica"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Vocês dizem usar XGBoost e Hidden Markov. O que roda de fato?",
+    "resposta": "Os seis estágios têm nomes de algoritmo (DeepFace, IsolationForest, HiddenMarkov, DeepKnowledgeTracing, RandomForest, XGBoost) que marcam o que se pretende usar. Hoje, leitura, interação, desempenho, atenção e decisão executam regras heurísticas. Os modelos treinados em uso são YuNet com FER+, só com câmera, e a regressão logística de evasão, sem recalibrar; o M2 está integrado e desligado. O Quadro 9 descreve o que efetivamente roda.",
+    "apoio": [
+      "Seção 5.5 e Quadro 9.",
+      "Limitação 8.1 (a)."
+    ],
+    "evitar": "Não dizer que o sistema usa aprendizado de máquina para decidir a adaptação.",
+    "secao": "5.5 e 8.1",
+    "dificuldade": "difícil"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "De onde vêm os limiares (0,45, 50%, 60%, 120 e 400 ppm)?",
+    "resposta": "São parâmetros de projeto, declarados como tal, e cada um tem uma finalidade e unidade diferente: 0,45 é domínio estimado (estágio de desempenho), 50% é acerto médio que aciona o especialista de conteúdo, 60% é o acerto que põe os cards no topo no motor, e 120 e 400 ppm classificam o ritmo de leitura. Nenhum foi calibrado com dados do TrailUp; calibrar é trabalho futuro.",
+    "apoio": [
+      "Seção 5.3: o limiar do motor não se confunde com o do supervisor nem com o do domínio."
+    ],
+    "evitar": "Não apresentar os limiares como achados da literatura.",
+    "secao": "5.3 e 5.5",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Por que o motor de sugestão é de regras e não um modelo?",
+    "resposta": "Porque precisa ser auditável e explicável ao professor: mesma entrada, mesma ordem, com versão do catálogo, motivos e evidências gravados. Sem dados de turma, um modelo não teria com que ser treinado nem validado. O perfil entra só como desempate, porque a literatura não sustenta adaptar o formato ao perfil.",
+    "apoio": [
+      "Seção 5.3.",
+      "Regras derivadas da Evidence Base."
+    ],
+    "evitar": "Não dizer que regra é sempre melhor que modelo: é a escolha possível sem dado próprio.",
+    "secao": "5.3",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Explique, com números, o exemplo do minuto de estudo.",
+    "resposta": "A aluna, maior de idade e com câmera desligada, erra duas vezes num tópico com domínio 0,50. Sem imagem, a emoção fica indisponível. A interação vira hesitante, o desempenho cai 0,07 por erro e chega a 0,36, abaixo de 0,45 (risco), a atenção registra dificuldade alta e a decisão propõe simplificar e mostrar exemplos, no modo reforço. O supervisor chama perfil e conteúdo e, havendo recorrência, intervenção; o executor grava, e o app refaz só a camada leve do material.",
+    "apoio": [
+      "Seção 5.5, exemplo do caminho inteiro."
+    ],
+    "evitar": "Não dizer que a emoção reordena o material: não reordena.",
+    "secao": "5.5",
+    "dificuldade": "básica"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "O modelo de evasão está validado para o TrailUp?",
+    "resposta": "Não. É uma regressão logística com AUC de 0,767 entre coortes no OULAD, de universitários a distância do Reino Unido, e os coeficientes não foram recalibrados. O risco é uma probabilidade do modelo, não a taxa observada, e o console mostra só a faixa. A AUC externa não mostra calibração nem utilidade da decisão no sistema.",
+    "apoio": [
+      "Seção 5.5.",
+      "Kuzilek, Hlosta e Zdrahal (2017); Yu, Lee e Kizilcec (2021)."
+    ],
+    "evitar": "Não citar 0,767 como desempenho no TrailUp.",
+    "secao": "5.5",
+    "dificuldade": "difícil"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Recall de 0,87 não é alto demais para ser verdade?",
+    "resposta": "Com 12 arquivos curtos e 3 resultados por busca, recall alto é esperado: ao acaso daria 0,25, acerto@3 de 0,35 e MRR de 0,22, e os números são sempre mostrados ao lado do acaso. Além disso, regras e perguntas foram redigidas pelo mesmo agente e a relevância não teve conferência manual. A medida diz que a busca acha as regras, não que as respostas são boas.",
+    "apoio": [
+      "Seções 4.7 e 7.1."
+    ],
+    "evitar": "Não usar o recall como evidência de qualidade das respostas.",
+    "secao": "4.7 e 7.1",
+    "dificuldade": "difícil"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Qual a diferença entre o seu RAG e o de Lewis et al. (2020)?",
+    "resposta": "No de Lewis et al., o recuperador neural é ajustado junto com o gerador. No TrailUp, a recuperação é um serviço fechado, o Vector Store da OpenAI com file_search, que extrai, corta (800 tokens com sobreposição de 400, o padrão), gera os embeddings e busca. O TrailUp não define a segmentação.",
+    "apoio": [
+      "Seção 6.5."
+    ],
+    "evitar": "Não dizer que o projeto treinou embeddings.",
+    "secao": "6.5",
+    "dificuldade": "média"
+  },
+  {
+    "tema": "Algoritmos",
+    "pergunta": "Como vocês impedem o Guardião de dar a resposta?",
+    "resposta": "O modelo do chat não recebe o gabarito. O gabarito fica só com três guardas, da mais barata à mais cara: comparação de texto (resposta de 12 caracteres ou mais, ou trecho de 8 palavras), um modelo de decisão que avalia entrega por outras palavras e o juiz, que recebe o gabarito. Reprovada, a fala é refeita como dica. A taxa de acerto do juiz não foi medida.",
+    "apoio": [
+      "Seção 5.7.3."
+    ],
+    "evitar": "Não afirmar que o vazamento é impossível.",
+    "secao": "5.7.3",
+    "dificuldade": "média"
   }
 ]
