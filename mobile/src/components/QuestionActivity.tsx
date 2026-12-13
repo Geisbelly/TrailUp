@@ -695,9 +695,17 @@ export default function QuestionActivity({
     setQuestaoIndex(nextIndex);
   }, [atividade?.id, initialQuestionIndex, questoes.length]);
 
+  // Avisa só quando o índice muda. Com a função nas dependências, cada desenho da trilha (que passa
+  // uma função nova) reenviava o índice de antes de `initialQuestionIndex` chegar: a trilha avançava
+  // para a questão 2, recebia a 1 de volta, e o contador dizia "5 de 8" com a questão 1 na tela
+  // (achado 9 dos testes dos jogos).
+  const avisarIndiceRef = useRef(onQuestionIndexChange);
   useEffect(() => {
-    onQuestionIndexChange?.(questaoIndex);
-  }, [onQuestionIndexChange, questaoIndex]);
+    avisarIndiceRef.current = onQuestionIndexChange;
+  }, [onQuestionIndexChange]);
+  useEffect(() => {
+    avisarIndiceRef.current?.(questaoIndex);
+  }, [questaoIndex]);
   // A nova tentativa começa na primeira questão a refazer.
   useEffect(() => {
     if (!questoesARefazer?.length) return;
