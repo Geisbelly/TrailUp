@@ -29,7 +29,7 @@ type ShowDialog = (opts: {
 type ShowConfirm = (opts: {
   title: string;
   description?: string;
-  tone?: "info" | "warning" | "error";
+  tone?: "info" | "warning" | "error" | "success";
   confirmLabel?: string;
   cancelLabel?: string;
   confirmVariant?: "primary" | "secondary" | "danger";
@@ -239,6 +239,9 @@ export function useTopicoCompletion(args: {
       const proximo = proximos[0];
       showConfirm({
         title: "Módulo concluído!",
+        // Conquista, não alerta: o padrão do confirm é "warning", e o ícone amarelo de alerta
+        // num "Módulo concluído!" diz o contrário do texto (achado 5 dos testes dos jogos).
+        tone: "success",
         description: `Deseja ir para o próximo módulo "${proximo.nome}"?`,
         confirmLabel: "Ir para o próximo módulo",
         cancelLabel: "Ficar aqui",

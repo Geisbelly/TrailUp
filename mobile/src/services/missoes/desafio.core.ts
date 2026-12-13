@@ -268,14 +268,18 @@ export function palavraDaCelula(
 }
 
 /**
- * Para onde o cursor vai depois de escrever em `atual`: a próxima casa vazia da palavra. Pula as
- * preenchidas e, sem vazia adiante, para na última casa — nunca pula para outra palavra.
+ * Para onde o cursor vai depois de escrever em `atual`: a casa seguinte da palavra, preenchida ou
+ * não, parando na última — nunca pula para outra palavra.
+ *
+ * Pulava as casas já preenchidas (um cruzamento com a letra da outra palavra), e quem digitava a
+ * palavra inteira de uma vez via as letras saírem do lugar: "REFERENCIAL" virava "REEFERENCIL"
+ * (achado 11 dos testes dos jogos). Escrever por cima de um cruzamento troca a letra dele, como
+ * em qualquer cruzadinha.
  */
-export function proximaCelula(palavra: PalavraNaGrade, preenchimento: Preenchimento, atual: Celula): Celula {
+export function proximaCelula(palavra: PalavraNaGrade, _preenchimento: Preenchimento, atual: Celula): Celula {
   const casas = celulasDaPalavra(palavra);
   const i = casas.findIndex((c) => c.linha === atual.linha && c.coluna === atual.coluna);
-  const vazia = casas.slice(i + 1).find((c) => letra(preenchimento, c) === "");
-  return vazia ?? casas[casas.length - 1];
+  return casas[Math.min(casas.length - 1, i + 1)];
 }
 
 /**
@@ -308,14 +312,23 @@ export function celulaAnterior(palavra: PalavraNaGrade, atual: Celula): Celula {
 }
 
 /**
- * O que fica na casa depois de digitar: a última letra ou algarismo do campo, em maiúscula.
+ * O que fica na casa depois de digitar: a letra ou algarismo novo, em maiúscula.
  *
- * O campo da casa recebe o que já estava e a tecla nova ("Bc"), e vale a nova. O acento fica como
- * veio: a grade é sem acento, mas a RPC normaliza a resposta antes de comparar.
+ * O campo da casa recebe o que já estava e a tecla nova, e vale a nova. Ela pode vir depois
+ * ("Bc") ou antes ("cB", quando o toque pôs o cursor no começo): com a letra `anterior` da casa,
+ * tira-se uma ocorrência dela e fica o que sobrou. Sem `anterior`, vale a última. O acento fica
+ * como veio: a grade é sem acento, mas a RPC normaliza a resposta antes de comparar.
  */
-export function letraDigitada(texto: string): string {
-  const letras = Array.from(texto).filter((ch) => /[\p{L}\p{N}]/u.test(ch));
-  return letras.length ? letras[letras.length - 1].toLocaleUpperCase("pt-BR") : "";
+export function letraDigitada(texto: string, anterior = ""): string {
+  const letras = Array.from(texto)
+    .filter((ch) => /[\p{L}\p{N}]/u.test(ch))
+    .map((ch) => ch.toLocaleUpperCase("pt-BR"));
+  const velha = anterior.trim().toLocaleUpperCase("pt-BR");
+  if (letras.length > 1 && velha) {
+    const i = letras.indexOf(velha);
+    if (i >= 0) letras.splice(i, 1);
+  }
+  return letras.length ? letras[letras.length - 1] : "";
 }
 
 export type CasaDaGrade = {

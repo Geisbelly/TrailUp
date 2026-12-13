@@ -6,7 +6,7 @@ import { inflateSync } from 'node:zlib';
 import tinycolor from 'tinycolor2';
 import { bossVisuals } from '../constants/bossVisuals';
 import type { BrainHexProfile } from '../constants/brainHexProfiles';
-import { BOSSES_DO_PERFIL, bossDoPerfil, resolveBossVisualId, resolveContentBossVisual } from './contentBossVisual';
+import { BOSSES_DO_PERFIL, BOSSES_PARECIDOS_COM_GUARDIOES, bossDoPerfil, resolveBossVisualId, resolveContentBossVisual } from './contentBossVisual';
 
 const topics = [
   { id: 1, conteudos: [{ id: 10, metadata: { boss_visual: 'boss-01' } }, { id: 11, metadata: { boss_visual: 'boss-31' } }] },
@@ -46,7 +46,18 @@ test('os 7 perfis têm bosses próprios, todos do catálogo e sem repetir entre 
   const todos = perfis.flatMap((perfil) => BOSSES_DO_PERFIL[perfil]);
   assert.equal(new Set(todos).size, todos.length);
   for (const id of todos) assert.ok(id in bossVisuals, `${id} não está no catálogo`);
-  for (const perfil of perfis) assert.ok(BOSSES_DO_PERFIL[perfil].length >= 3, perfil);
+  // O Achiever tem só 2 artes douradas fora da família dos guardiões; os outros têm pelo menos 3.
+  for (const perfil of perfis) assert.ok(BOSSES_DO_PERFIL[perfil].length >= (perfil === 'achiever' ? 2 : 3), perfil);
+});
+
+test('o sorteio nunca põe o aluno contra um boss que é o desenho de um guardião', () => {
+  const todos = perfis.flatMap((perfil) => BOSSES_DO_PERFIL[perfil]);
+  for (const id of BOSSES_PARECIDOS_COM_GUARDIOES) assert.ok(!todos.includes(id), id);
+  for (const perfil of perfis) {
+    for (let i = 0; i < 200; i += 1) {
+      assert.ok(!(BOSSES_PARECIDOS_COM_GUARDIOES as readonly string[]).includes(bossDoPerfil(perfil, `content:${i}`)), `${perfil} ${i}`);
+    }
+  }
 });
 
 // Decodificador mínimo de PNG 8-bit RGBA sem entrelaçamento — o formato dos 31 bosses.

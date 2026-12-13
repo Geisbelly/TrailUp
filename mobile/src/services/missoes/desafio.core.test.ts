@@ -63,11 +63,14 @@ describe("cruzadinha no aparelho", () => {
     assert.equal(palavraDaCelula(GRADE, 1, 1, noInicio(P1H)), null);
   });
 
-  it("proximaCelula pula célula preenchida e para no fim da palavra", () => {
+  it("proximaCelula anda uma casa, preenchida ou não, e para no fim da palavra", () => {
     const parcial = { "0,0": "B", "0,1": "A", "0,2": "N" };
-    assert.deepEqual(proximaCelula(P1H, parcial, { linha: 0, coluna: 0 }), { linha: 0, coluna: 3 });
-    // Tudo preenchido daqui em diante: o cursor para na última casa, não pula para outra palavra.
-    assert.deepEqual(proximaCelula(P1H, CHEIA, { linha: 0, coluna: 1 }), { linha: 0, coluna: 4 });
+    // Não pula a casa já preenchida: quem digita a palavra inteira não pode ver as letras saírem
+    // do lugar (achado 11).
+    assert.deepEqual(proximaCelula(P1H, parcial, { linha: 0, coluna: 0 }), { linha: 0, coluna: 1 });
+    assert.deepEqual(proximaCelula(P1H, CHEIA, { linha: 0, coluna: 1 }), { linha: 0, coluna: 2 });
+    // Na última casa, fica nela: não pula para outra palavra.
+    assert.deepEqual(proximaCelula(P1H, CHEIA, { linha: 0, coluna: 4 }), { linha: 0, coluna: 4 });
     assert.deepEqual(proximaCelula(P1H, parcial, { linha: 0, coluna: 4 }), { linha: 0, coluna: 4 });
     // Na vertical anda pela linha.
     assert.deepEqual(proximaCelula(P1V, { "0,0": "B" }, { linha: 0, coluna: 0 }), { linha: 1, coluna: 0 });
@@ -104,6 +107,11 @@ describe("cruzadinha no aparelho", () => {
     assert.equal(letraDigitada("a"), "A");
     // Escrever por cima da letra que já estava: o campo recebe as duas, vale a nova.
     assert.equal(letraDigitada("Bc"), "C");
+    // Sem a seleção do campo, o cursor pode estar antes da letra: a nova vem na frente.
+    assert.equal(letraDigitada("cB", "B"), "C");
+    assert.equal(letraDigitada("Bc", "B"), "C");
+    // A mesma letra por cima dela mesma continua.
+    assert.equal(letraDigitada("BB", "B"), "B");
     // A grade não tem acento, mas a RPC normaliza: o "ç" digitado vale "Ç" e o banco aceita.
     assert.equal(letraDigitada("ç"), "Ç");
     assert.equal(letraDigitada("7"), "7");

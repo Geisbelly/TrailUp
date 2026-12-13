@@ -222,7 +222,7 @@ export default function DesafioDaMissaoTela() {
             {/* Durante o "Conferir" nada muda: a gravação adiada não pode recriar o rascunho que o
                 acerto apagou. */}
             {desafio.tipo === "cruzadinha" ? (
-              <Cruzadinha desafio={desafio} celulas={celulas} onMudar={setCelulas} somenteLeitura={somenteLeitura} palette={palette} />
+              <Cruzadinha desafio={desafio} celulas={celulas} onMudar={(c) => { setCelulas(c); if (!retorno?.indisponivel) setRetorno(null); }} somenteLeitura={somenteLeitura} palette={palette} />
             ) : (
               <DesafioDeLogica desafio={desafio} resposta={resposta} onMudar={setResposta} somenteLeitura={somenteLeitura} palette={palette} />
             )}

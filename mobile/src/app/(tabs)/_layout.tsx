@@ -122,6 +122,11 @@ export default function TabLayout() {
   // Uma leitura das não lidas para a barra e a aba Social; sem o Social aberto, nada a contar.
   useContagemDeNaoLidas(aberturas.social ? usuario?.id : null);
   const [portaoBloqueado, setPortaoBloqueado] = useState<Funcionalidade | null>(null);
+  // O aviso "ainda bloqueado" sai quando a funcionalidade abre: senão ele ficava por baixo da
+  // cerimônia e o aluno via dois "Ranking liberado" empilhados (achado 4 dos testes dos jogos).
+  useEffect(() => {
+    if (portaoBloqueado && aberturas[portaoBloqueado]) setPortaoBloqueado(null);
+  }, [portaoBloqueado, aberturas]);
 
   // Foto privada do Storage (#195): URL assinada curta; enquanto isso, o padrao.
   const fotoAssinada = useUrlDeImagem(usuario?.foto_url);
@@ -326,7 +331,7 @@ export default function TabLayout() {
                 onClose={concluirCerimonia}
               />
               <DesbloqueioModal
-                funcionalidade={portaoBloqueado}
+                funcionalidade={cerimoniaAtual ? null : portaoBloqueado}
                 color={palette.accent}
                 bloqueado
                 onClose={() => setPortaoBloqueado(null)}

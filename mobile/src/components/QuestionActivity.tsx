@@ -1713,7 +1713,7 @@ export default function QuestionActivity({
             '';
           if (acertou) {
             const mensagemBase = !atividadeCompleta
-              ? 'Sua resposta foi registrada. Avance para as proximas questoes para concluir a atividade.'
+              ? 'Sua resposta foi registrada. Avance para as próximas questões para concluir a atividade.'
               : viuAntes
               ? `Você já tinha visto o gabarito. Pontuação reduzida para ${pontosGanhos || 0} pontos (20%).`
               : timedOut
@@ -1740,7 +1740,7 @@ export default function QuestionActivity({
               titulo: isPensante ? 'Quer tentar de novo?' : 'Revise e tente de novo',
               descricao: isPensante
                 ? 'Modo pensante ativo: mostramos apenas se está certo ou errado. Quer ver o gabarito ou tentar novamente? A nova tentativa vale metade da pontuação.'
-                : `${gabaritoTxt}${gabaritoTxt && explicacao ? '\n\n' : ''}${explicacao || 'Revise o conteudo e tente novamente.'}`,
+                : `${gabaritoTxt}${gabaritoTxt && explicacao ? '\n\n' : ''}${explicacao || 'Revise o conteúdo e tente novamente.'}`,
               acerto: false,
               // Expressão é questão nova, escrita em LaTeX: o gabarito sai desenhado.
               rico: rica || forma === 'expressao',

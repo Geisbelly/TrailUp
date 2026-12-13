@@ -269,7 +269,10 @@ export function ToastContainer() {
 
       {activeModal && (
         <Modal transparent animationType="fade" visible={true} onRequestClose={() => removeToast(activeModal.id)}>
-          <NotificationModal item={activeModal} onRemove={() => removeToast(activeModal.id)} />
+          {/* `key`: cada aviso é um componente novo. Sem ela, o segundo aviso de uma fila (duas
+              conquistas juntas) herdava a opacidade 0 com que o primeiro saiu, e a entrada não
+              rodava de novo: sobrava só o véu escuro segurando os cliques (achado 3). */}
+          <NotificationModal key={activeModal.id} item={activeModal} onRemove={() => removeToast(activeModal.id)} />
         </Modal>
       )}
     </View>
