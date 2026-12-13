@@ -755,6 +755,40 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 .lado .tit { font-size: 27px; }
 .lim-col li { font-size: 34px !important; line-height: 1.3 !important; }
 .lim-col h3 { font-size: 36px !important; }
+/* ---------- responsivo ----------
+   Paisagem: o slide ocupa a tela toda, sem faixas; a área de 1920x1080 fica no centro
+   (--ox/--oy) e o fundo cresce para os lados. Retrato (celular em pé): a página tem
+   1000px de largura e o conteúdo se reorganiza em coluna, com rolagem dentro do slide;
+   o slide que não cabe assim (diagrama) aparece inteiro, reduzido, no meio da tela. */
+#palco { width: var(--sw, 1920px); height: var(--sh, 1080px); }
+#palco > section { width: var(--sw, 1920px); height: var(--sh, 1080px);
+  padding: calc(var(--oy, 0px) + var(--pt, 92px)) calc(var(--ox, 0px) + 128px) calc(var(--oy, 0px) + 150px) calc(var(--ox, 0px) + 128px); }
+#palco .fonte { left: calc(var(--ox, 0px) + 128px); top: calc(var(--oy, 0px) + 930px); }
+#palco .pg { left: calc(var(--ox, 0px) + 1632px); top: calc(var(--oy, 0px) + 930px); }
+#palco .selo { left: calc(var(--ox, 0px) + 1740px); top: calc(var(--oy, 0px) + 64px); }
+#palco .diag { left: var(--ox, 0px); top: var(--oy, 0px); }
+#palco .marca .fundo { width: 100%; height: 100%; }
+#palco .marca .estrela-grande { right: calc(var(--ox, 0px) + 230px); top: calc(var(--oy, 0px) + 270px); }
+#palco .marca .obj-sec { right: calc(var(--ox, 0px) + 250px); top: calc(var(--oy, 0px) + 300px); }
+html.retrato, html.retrato body { background: var(--bg); }
+.retrato #palco > section:not(.fixo) { padding: 64px 46px 120px !important; gap: 24px; overflow-y: auto; overflow-x: hidden; justify-content: flex-start !important; }
+.retrato #palco > section:not(.fixo) * { max-width: 100%; }
+.retrato #palco > section:not(.fixo) .row { flex-direction: column; align-items: stretch !important; flex-wrap: nowrap; }
+.retrato #palco > section:not(.fixo) .row > [style*="align-self:center"] { transform: rotate(90deg); }
+.retrato #palco > section:not(.fixo) [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+.retrato #palco > section:not(.fixo) .fonte { position: static; width: auto; flex: none; }
+.retrato #palco > section:not(.fixo) .pg { left: auto; right: 46px; top: 22px; }
+.retrato #palco > section:not(.fixo) .selo { left: auto; right: 46px; top: 60px; width: 40px; height: 40px; }
+.retrato #palco > section:not(.fixo) h1 { font-size: 72px; }
+.retrato #palco > section:not(.fixo) h2 { font-size: 46px; padding-right: 40px; }
+.retrato #palco .marca h1 { font-size: 84px; }
+.retrato #palco .marca .estrela-grande, .retrato #palco .marca .obj-sec { right: 40px; top: auto; bottom: 120px; width: 220px; height: 220px; opacity: .5; }
+.retrato #palco > section:not(.fixo) video { width: 100% !important; height: auto !important; }
+.retrato #palco > section.fixo { width: 1920px; height: 1080px; padding: 92px 128px 150px 128px; transform-origin: 0 0; transform: translateY(var(--fy, 0px)) scale(var(--fk, 1)); }
+.retrato #palco > section.fixo::after { content: ""; position: absolute; inset: -2000px 0; z-index: -3; background: var(--bg); }
+@media print { #palco { --sw: 1920px !important; --sh: 1080px !important; --ox: 0px !important; --oy: 0px !important; } }
+@media (max-width: 1100px) { #trilha { display: none; } }
+@media (max-width: 600px) { #barra { bottom: 10px; padding: 4px 6px; gap: 2px; max-width: calc(100vw - 16px); overflow-x: auto; } #barra button { width: 36px; height: 36px; } }
 </style>
 </head>
 <body>
@@ -1033,13 +1067,31 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <aside>[55 s] QP2: a personalização funciona de ponta a ponta, do professor à geração, à aprovação, ao aluno, à telemetria e à análise, em produção. Em 5 de dezembro, 9.861 testes automatizados passaram: API, console, app e microsserviço. São testes, não uso real. [passo] QP3: a infraestrutura da validação com especialistas está implementada, da inscrição à guarda das respostas, mas a validação não foi aplicada. [passo] QP4: o protocolo foi definido antes da coleta, e parte dele já está no banco: a janela trava, grupos pequenos ficam ocultos e cada mudança vira marco. Antes de aplicar, faltam o grupo e a retenção por aluno.</aside>
 </section>
 
-<section id="limites" style="gap:22px;">
-<div class="head"><p class="kicker">Limitações e continuidade</p><h2>Os resultados valem <em class="w">dentro dos limites do MVP</em></h2></div>
-<div class="row" style="gap:34px; align-items:stretch;"><div class="card c-lim frag" style="flex:1.15; gap:10px; padding:24px 28px;"><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Limitações</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:14px 24px;"><p style="font-size:29px; line-height:1.28;">· nenhuma turma real usou o sistema</p><p style="font-size:29px; line-height:1.28;">· eficácia educacional não avaliada</p><p style="font-size:29px; line-height:1.28;">· vários estágios são heurísticos</p><p style="font-size:29px; line-height:1.28;">· modelos externos sem recalibração</p><p style="font-size:29px; line-height:1.28;">· BrainHex como hipótese inicial</p><p style="font-size:29px; line-height:1.28;">· RAG com corpus pequeno</p><p style="font-size:29px; line-height:1.28;">· qualidade das respostas não medida</p><p style="font-size:29px; line-height:1.28;">· aprovar não garante ler tudo</p><p style="font-size:29px; line-height:1.28;">· operação e escala a avaliar</p></div></div><div class="col" style="flex:1; gap:14px;"><div class="card c-prof frag" data-junto="1" style="gap:6px; padding:20px 26px;"><div class="row" style="gap:12px; align-items:center;"><span class="num c-prof" style="width:46px; height:46px; font-size:23px;">1</span><h3 style="font-size:30px;">Fase 1: especialistas</h3></div><p style="font-size:28px;">professores avaliam o sistema numa turma de demonstração</p></div><div class="card c-aluno frag" data-junto="1" style="gap:6px; padding:20px 26px;"><div class="row" style="gap:12px; align-items:center;"><span class="num c-aluno" style="width:46px; height:46px; font-size:23px;">2</span><h3 style="font-size:30px;">Fase 2: sala de aula</h3></div><p style="font-size:28px;">6 a 8 turmas, sorteio por aluno, retenção depois do fim</p></div><div class="card c-ia frag" data-junto="1" style="gap:6px; padding:20px 26px;"><h3 style="font-size:28px;">Também</h3><p style="font-size:28px;">respostas com e sem RAG · calibrar modelos · evoluir o modelo adaptativo</p></div></div></div>
-<div class="bloco c-prof frag" style="padding:16px 28px;"><div><p style="font-size:28px;">A continuidade não é o que faltou terminar: é a próxima etapa de investigação, que parte do que foi construído.</p></div></div>
-<p class="fonte">Fonte: monografia, seções 7.5, 8.1 e 8.2.</p>
+<section id="limites" style="gap:26px;">
+<div class="head"><p class="kicker">Limitações</p><h2>Os resultados valem <em class="w">dentro dos limites do MVP</em></h2></div>
+<div class="row" style="gap:24px; align-items:stretch; margin-top:14px;"><div class="lado c-lim frag" data-junto="1" style="flex:1; gap:22px; padding:34px 34px;"><p class="tit">Evidência</p><p style="font-size:35px; line-height:1.28;">· nenhuma turma real usou o sistema</p><p style="font-size:35px; line-height:1.28;">· eficácia educacional não avaliada</p><p style="font-size:35px; line-height:1.28;">· qualidade das respostas geradas não medida</p></div><div class="lado c-lim frag" data-junto="1" style="flex:1; gap:22px; padding:34px 34px;"><p class="tit">Adaptação</p><p style="font-size:35px; line-height:1.28;">· vários estágios são heurísticos</p><p style="font-size:35px; line-height:1.28;">· modelos externos sem recalibração com dados do TrailUp</p><p style="font-size:35px; line-height:1.28;">· BrainHex como hipótese inicial</p></div><div class="lado c-lim frag" data-junto="1" style="flex:1; gap:22px; padding:34px 34px;"><p class="tit">Operação</p><p style="font-size:35px; line-height:1.28;">· RAG com corpus pequeno</p><p style="font-size:35px; line-height:1.28;">· aprovar não garante ler todo o material</p><p style="font-size:35px; line-height:1.28;">· operação contínua e escala a avaliar</p></div></div>
+<div class="bloco c-prof frag" style="padding:16px 28px;"><div><p style="font-size:28px;">Por isso a resposta deste TCC é de engenharia: o que foi construído e verificado, <b>não o efeito na aprendizagem</b>.</p></div></div>
+<p class="fonte">Fonte: monografia, seções 7.5 e 8.1.</p>
 <img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
-<aside>[45 s] Os resultados valem dentro dos limites do MVP: nenhuma turma real usou o sistema, e a eficácia não foi avaliada. Vários estágios são heurísticos, os modelos externos não foram recalibrados, o BrainHex é hipótese inicial, o RAG tem corpus pequeno e a qualidade das respostas não foi medida. Aprovar também não garante que o professor leu tudo. [passo] A continuidade tem duas fases: especialistas avaliam o sistema numa turma de demonstração; depois, de 6 a 8 turmas, com sorteio por aluno e retenção medida depois do fim. E ainda comparar respostas com e sem RAG e calibrar os modelos. [passo] Não é o que faltou terminar: é a próxima etapa de investigação.</aside>
+<aside>[35 s] Os resultados valem dentro dos limites do MVP. Na evidência: nenhuma turma real usou o sistema, a eficácia educacional não foi avaliada e a qualidade das respostas geradas não foi medida. Na adaptação: vários estágios são heurísticos, os modelos treinados fora não foram recalibrados com dados do TrailUp, e o BrainHex é hipótese inicial. Na operação: o RAG tem corpus pequeno, aprovar não garante que o professor leu tudo, e a operação contínua e a escala ainda precisam ser avaliadas. [passo] Por isso a resposta deste TCC é de engenharia: o que foi construído e verificado, não o efeito na aprendizagem.</aside>
+</section>
+
+<section id="futuros" style="gap:22px;">
+<div class="head"><p class="kicker">Trabalhos futuros</p><h2>Validação com professores e <em class="a">estudo em sala</em></h2></div>
+<div style="position:relative; margin-top:30px;">
+  <div style="position:absolute; left:16%; right:16%; top:62px; border-top:4px dashed var(--line-2);"></div>
+  <div class="row" style="gap:20px;"><div class="marco-t c-prof"><span class="quando">Hoje · TCC</span><span class="ponto"></span><img class="shot" src="assets/exemplos/trilha-web.jpg" alt="" style="width:440px; height:250px; object-fit:cover;"><h3>Sistema pronto</h3><p>em produção e verificado</p></div><div class="marco-t c-ia futuro frag"><span class="quando">Fase 1</span><span class="ponto"></span><div class="card" style="width:440px; height:250px; gap:14px; padding:24px 28px; text-align:left; align-items:flex-start; justify-content:center;">
+  <p class="kicker" style="font-size:22px;">Professor avalia</p>
+  <p style="font-size:30px;"><b>Ajuda a ensinar?</b></p>
+  <div class="row" style="gap:12px;"><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; border:3px solid var(--ia);"></span></div></div><h3>Validação com especialistas</h3><p>professores, turma de demonstração</p></div><div class="marco-t c-aluno futuro frag"><span class="quando">Fase 2</span><span class="ponto"></span><div class="card" style="width:440px; height:250px; gap:16px; padding:24px 28px; justify-content:center;">
+  <div class="row" style="gap:8px; height:56px;"><div style="flex:2.2; border-radius:10px; background:var(--line-2); display:grid; place-items:center; font-size:22px; white-space:nowrap;">base 2 sem.</div><div style="flex:5; border-radius:10px; background:color-mix(in srgb, var(--aluno) 50%, transparent); display:grid; place-items:center; font-size:23px; font-weight:700;">intervenção 6 sem.</div></div></div><h3>Estudo em sala</h3><p>6 a 8 turmas, retenção medida</p></div></div>
+</div>
+
+<p class="frag" style="font-size:27px; text-align:center; margin-top:6px;">Também: respostas com e sem RAG · calibração dos modelos · evolução do modelo adaptativo · validação do questionário</p>
+<div class="bloco c-prof frag" style="padding:14px 28px;"><div><p style="font-size:27px;">Não é o que faltou terminar: é a próxima etapa de investigação, que parte do artefato e da infraestrutura deste TCC.</p></div></div>
+<p class="fonte">Fonte: monografia, seção 8.2.</p>
+<img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
+<aside>[40 s] Hoje, o sistema está pronto, em produção e verificado. As duas fases seguintes ficam para a continuidade, no mestrado. [passo] Fase 1: professores avaliam o sistema numa turma de demonstração, sem alunos; a estrutura já está no sistema. [passo] Fase 2: de 6 a 8 turmas de graduação, duas semanas de linha de base e seis de intervenção, sorteio por aluno e retenção medida depois do fim; é ela que testa a hipótese. [passo] Ficam também a comparação das respostas com e sem RAG, a calibração dos modelos e a evolução do modelo adaptativo. [passo] Não é o que faltou terminar: é a próxima etapa de investigação, que parte do que foi construído.</aside>
 </section>
 
 <section id="conclusao" style="gap:30px;">
@@ -1194,21 +1246,6 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <aside>[50 s] Na evidência: nenhuma turma usou o sistema, a qualidade das respostas do RAG não foi medida e a validação não foi aplicada. No método: o questionário BrainHex é uma adaptação sem validação local, a análise de uso roda por heurísticas, e uma só pessoa decidiu e revisou. [passo] E riscos que permanecem: a aprovação sem leitura, com até 28 itens por tópico; a troca de material entre grupos da mesma turma, que pode alterar a comparação; e a cota diária do modelo de linguagem.</aside>
 </section>
 
-<section id="futuros" class="sem-pg apoio">
-<div class="head"><p class="kicker">Apoio às perguntas · Trabalhos futuros</p><h2>Validação com professores e <em class="a">estudo em sala</em></h2></div>
-<div style="position:relative; margin-top:30px;">
-  <div style="position:absolute; left:16%; right:16%; top:62px; border-top:4px dashed var(--line-2);"></div>
-  <div class="row" style="gap:20px;"><div class="marco-t c-prof"><span class="quando">Hoje · TCC</span><span class="ponto"></span><img class="shot" src="assets/exemplos/trilha-web.jpg" alt="" style="width:440px; height:250px; object-fit:cover;"><h3>Sistema pronto</h3><p>em produção e verificado</p></div><div class="marco-t c-ia futuro frag"><span class="quando">Fase 1</span><span class="ponto"></span><div class="card" style="width:440px; height:250px; gap:14px; padding:24px 28px; text-align:left; align-items:flex-start; justify-content:center;">
-  <p class="kicker" style="font-size:22px;">Professor avalia</p>
-  <p style="font-size:30px;"><b>Ajuda a ensinar?</b></p>
-  <div class="row" style="gap:12px;"><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; background:var(--ia);"></span><span style="width:40px; height:40px; border-radius:50%; border:3px solid var(--ia);"></span></div></div><h3>Validação com especialistas</h3><p>professores, turma de demonstração</p></div><div class="marco-t c-aluno futuro frag"><span class="quando">Fase 2 · mestrado</span><span class="ponto"></span><div class="card" style="width:440px; height:250px; gap:16px; padding:24px 28px; justify-content:center;">
-  <div class="row" style="gap:8px; height:56px;"><div style="flex:2.2; border-radius:10px; background:var(--line-2); display:grid; place-items:center; font-size:22px; white-space:nowrap;">base 2 sem.</div><div style="flex:5; border-radius:10px; background:color-mix(in srgb, var(--aluno) 50%, transparent); display:grid; place-items:center; font-size:23px; font-weight:700;">intervenção 6 sem.</div></div></div><h3>Estudo em sala</h3><p>6 a 8 turmas, retenção medida</p></div></div>
-</div>
-
-<p class="frag" style="font-size:28px; text-align:center; margin-top:10px;">Também: respostas com e sem RAG · validação do questionário · perfil observado × declarado</p>
-<img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
-<aside>[45 s] Hoje, o sistema está pronto, em produção e verificado. [passo] A fase 1, proposta para o mestrado: professores avaliam o sistema numa turma de demonstração, sem alunos. [passo] A fase 2: 6 a 8 turmas de graduação, duas semanas de linha de base e seis de intervenção, sorteio por aluno e retenção medida depois do fim; é ela que testa a hipótese. [passo] Ficam também a comparação das respostas com e sem RAG, a validação do questionário e a comparação do perfil observado com o declarado.</aside>
-</section>
 
 <section id="cabo" class="sem-pg apoio">
 <div class="head"><p class="kicker">Apoio às perguntas · Cidade do Cabo, só o que está na monografia</p><h2>Gamificação de uma disciplina <em class="a">na Cidade do Cabo</em></h2></div>
@@ -1688,7 +1725,7 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 <script src="../controle/ponte.js"></script>
 <script>
 
-const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "Estrutura", "id": "estrutura"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Trabalhos relacionados", "id": "relacionados"}, {"nome": "Estudo da Cidade do Cabo", "id": "cabo-historia"}, {"nome": "Pergunta e objetivo", "id": "pergunta"}, {"nome": "Vídeo", "id": "video"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "Literatura e sistema", "id": "literatura-sistema"}, {"nome": "Arquitetura", "id": "arquitetura"}, {"nome": "Pipeline de geração", "id": "pipeline"}, {"nome": "Motor de sugestão", "id": "motor"}, {"nome": "Telemetria", "id": "telemetria"}, {"nome": "Grafo e RAG", "id": "grafo"}, {"nome": "Avaliação técnica", "id": "metodo-verif"}, {"nome": "Resultados", "id": "qp1"}, {"nome": "Limitações e continuidade", "id": "limites"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Perguntas", "id": "obrigado"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Apoio às perguntas", "id": "riscos"}];
+const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "Estrutura", "id": "estrutura"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Trabalhos relacionados", "id": "relacionados"}, {"nome": "Estudo da Cidade do Cabo", "id": "cabo-historia"}, {"nome": "Pergunta e objetivo", "id": "pergunta"}, {"nome": "Vídeo", "id": "video"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "Literatura e sistema", "id": "literatura-sistema"}, {"nome": "Arquitetura", "id": "arquitetura"}, {"nome": "Pipeline de geração", "id": "pipeline"}, {"nome": "Motor de sugestão", "id": "motor"}, {"nome": "Telemetria", "id": "telemetria"}, {"nome": "Grafo e RAG", "id": "grafo"}, {"nome": "Avaliação técnica", "id": "metodo-verif"}, {"nome": "Resultados", "id": "qp1"}, {"nome": "Limitações", "id": "limites"}, {"nome": "Trabalhos futuros", "id": "futuros"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Perguntas", "id": "obrigado"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Apoio às perguntas", "id": "riscos"}];
 const raiz = document.documentElement;
 const palco = document.getElementById('palco');
 const slides = [...palco.querySelectorAll(':scope > section')];
@@ -1876,9 +1913,42 @@ slides.forEach(s => {
   });
 });
 
+// padding-top próprio do slide vira variável, para somar à margem do modo responsivo
+slides.forEach(s => { if (s.style.paddingTop) { s.style.setProperty('--pt', s.style.paddingTop); s.style.paddingTop = ''; } });
+// algo no fluxo do slide (não enfeite com posição absoluta) mais largo que a página?
+function passaDaLargura(s) {
+  const lim = s.getBoundingClientRect().right + 2;
+  for (const el of s.querySelectorAll('*')) {
+    if (el.closest('aside')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') continue;
+    if (el.parentElement.closest('[style*="position:absolute"], .diag, .brilhos')) continue;
+    if (el.getBoundingClientRect().right > lim) return true;
+  }
+  return false;
+}
 function ajustar() {
-  const e = Math.min(innerWidth / 1920, innerHeight / 1080);
-  palco.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`;
+  const W = innerWidth, H = innerHeight, retrato = W / H < 0.9;
+  raiz.classList.toggle('retrato', retrato);
+  if (retrato) {
+    const e = W / 1000, sh = H / e;
+    palco.style.setProperty('--sw', '1000px'); palco.style.setProperty('--sh', sh + 'px');
+    palco.style.setProperty('--ox', '0px'); palco.style.setProperty('--oy', '0px');
+    palco.style.transform = `scale(${e})`;
+    // o slide que não se reorganiza (diagrama, ou algo mais largo que a página) aparece inteiro, reduzido
+    const k = 1000 / 1920;
+    slides.forEach(s => {
+      s.classList.remove('fixo');
+      if (s.querySelector('.diag') || passaDaLargura(s)) s.classList.add('fixo');
+      s.style.setProperty('--fk', k); s.style.setProperty('--fy', Math.max(0, (sh - 1080 * k) / 2) + 'px');
+    });
+    return;
+  }
+  slides.forEach(s => s.classList.remove('fixo'));
+  const e = Math.min(W / 1920, H / 1080), sw = W / e, sh = H / e;
+  palco.style.setProperty('--sw', sw + 'px'); palco.style.setProperty('--sh', sh + 'px');
+  palco.style.setProperty('--ox', (sw - 1920) / 2 + 'px'); palco.style.setProperty('--oy', (sh - 1080) / 2 + 'px');
+  palco.style.transform = `scale(${e})`;
 }
 function mostrarPassos(i, p) {
   grupos[i].forEach((g, k) => g.forEach(el => el.classList.toggle('vis', k < p)));
