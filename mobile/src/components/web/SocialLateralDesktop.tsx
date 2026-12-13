@@ -1,3 +1,4 @@
+import { convitesDeGuildaRecebidos } from "@/components/social/ConvitesDeGuilda";
 import React, { useEffect, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -67,7 +68,8 @@ export function SocialLateralDesktop({
   const rede: [string, number][] = [
     ["Amigos", social?.friends.length ?? 0],
     ["Guildas", guildas.filter((g) => g.souMembro).length],
-    ["Convites pendentes", social?.incoming.length ?? 0],
+    // Convite de guilda também conta (achado 19): é a mesma espera por resposta.
+    ["Convites pendentes", (social?.incoming.length ?? 0) + convitesDeGuildaRecebidos(guildas).length],
     ["Bloqueados", social?.blocked.length ?? 0],
   ];
   const cartao = { backgroundColor: palette.surface, borderColor: palette.border };
