@@ -4,7 +4,9 @@ import tinycolor from "tinycolor2";
 
 import { buildProfileShellPaletteFromAccent, resolveSystemVisualTheme } from "@/utils/profileShellPalette";
 
-import { superficiesDaEtapa } from "./superficies";
+import { COR_ACERTO, COR_ERRO } from "@/components/arena/cores";
+
+import { camadasDoCartao, pecaTingida, PIOR_FUNDO_DO_CENARIO, sobre, superficiesDaEtapa } from "./superficies";
 
 // Cor-assinatura de cada perfil (constants/profileImages.ts).
 const ASSINATURA = {
@@ -43,6 +45,36 @@ describe("superficiesDaEtapa", () => {
     it(`${perfil}: contornos passam 3:1 contra a base (WCAG 1.4.11)`, () => {
       assert.ok(contraste(sup.contorno, sup.base) >= 3);
       assert.ok(contraste(sup.contornoAtivo, sup.base) >= 3);
+    });
+
+    it(`${perfil}: alternativa certa e errada tingidas sem tirar o texto do AAA`, () => {
+      for (const cor of [COR_ACERTO, COR_ERRO]) {
+        const fundo = pecaTingida(palette, cor);
+        assert.ok(contraste(palette.text, fundo) >= 7, `${cor}: ${contraste(palette.text, fundo)}`);
+        assert.ok(contraste(cor, sup.base) >= 3, `${cor} como borda: ${contraste(cor, sup.base)}`);
+      }
+    });
+
+    it(`${perfil}: texto AAA no alto do cartão com arte branca sob o véu e o brilho do topo`, () => {
+      const cam = camadasDoCartao(palette);
+      // Pior caso: arte branca sob o véu do palco.
+      const alto = sobre(PIOR_FUNDO_DO_CENARIO, cam.gradiente[0]);
+      const altoComBrilho = sobre(alto, cam.brilhoDoTopo);
+      assert.ok(contraste(palette.text, altoComBrilho) >= 7, `${contraste(palette.text, altoComBrilho)}`);
+      assert.ok(contraste(palette.text, sobre(PIOR_FUNDO_DO_CENARIO, cam.gradiente[1])) >= 7);
+      // As orbes ficam no meio e embaixo, sobre a parada do meio.
+      assert.ok(contraste(palette.text, sobre(sobre(PIOR_FUNDO_DO_CENARIO, cam.gradiente[1]), cam.orbe)) >= 7);
+    });
+
+    it(`${perfil}: a luz no alto da peça não tira o texto do AAA`, () => {
+      const forca = tinycolor(camadasDoCartao(palette).luzDaPeca).getAlpha() * 100;
+      assert.ok(contraste(palette.text, tinycolor.mix(sup.peca, "#ffffff", forca).toHexString()) >= 7);
+      assert.ok(contraste(palette.text, tinycolor.mix(sup.pecaAtiva, "#ffffff", forca).toHexString()) >= 7);
+    });
+
+    it(`${perfil}: o gradiente do botão não piora o texto escuro dele`, () => {
+      const [claro, cheio] = camadasDoCartao(palette).botao;
+      assert.ok(contraste(palette.background, claro) >= contraste(palette.background, cheio));
     });
 
     it(`${perfil}: o accent continua legível como ícone na peça ativa`, () => {

@@ -36,6 +36,7 @@ import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { esperar, estalar, NATIVO, useEntrada, usePulso } from "./animacoes";
 import { corDoRival, EmblemaVs, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { useDadosDaArena } from "./useDadosDaArena";
 
@@ -391,6 +392,8 @@ function CartaoDeFormato({ indice, formato, ativo, bloqueado, onPress, palette, 
         onPressOut={() => Animated.spring(toque, { toValue: 1, friction: 4, useNativeDriver: NATIVO }).start()}
         accessibilityRole="radio" accessibilityState={{ checked: ativo, disabled: bloqueado }} accessibilityLabel={`${rotulo}. ${bloqueado ? "Entre numa guilda para jogar." : formato.texto}`}
         style={[s.formato, { borderColor: ativo ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, opacity: bloqueado ? 0.65 : 1 }]}>
+        <HaloDaEscolha ativa={ativo} palette={palette} reduzido={reduzido} raio={20} />
+        <LuzDaPeca palette={palette} raio={20} />
         <View style={[s.formatoIcone, { backgroundColor: ativo ? palette.accent : superficiesDaEtapa(palette).recuo }]}>
           <MaterialCommunityIcons name={bloqueado ? "lock-outline" : formato.icone} size={30} color={ativo ? palette.background : palette.accent} />
         </View>
@@ -420,6 +423,7 @@ function CartaoDeColega({ indice, lutador, amigo, papel, onPress, palette, reduz
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: Boolean(papel) }}
         accessibilityLabel={`${lutador.nome}${lutador.online ? ", online" : ""}${amigo ? ", amigo" : ""}${papel === "aliado" ? ", sua dupla" : papel === "adversario" ? ", adversário" : ""}`}
         style={[s.colega, { borderColor: cor, backgroundColor: papel ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, borderWidth: papel ? 2 : 1 }]}>
+        <LuzDaPeca palette={palette} raio={18} />
         <RostoNaArena lutador={lutador} tamanho={48} cor={papel ? cor : superficiesDaEtapa(palette).contorno} palette={palette} reduzido={reduzido} />
         {lutador.online ? <View style={[s.online, { borderColor: palette.background }]} /> : null}
         {amigo ? <Text style={[s.amigo, { color: palette.textMuted }]}>Amigo</Text> : null}
@@ -441,6 +445,8 @@ function CartaoDeGuilda({ indice, nome, membros, ativo, onPress, palette, reduzi
     <Animated.View style={[s.guildaCaixa, entrada]}>
       <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={`${nome}, ${membros} ${membros === 1 ? "membro" : "membros"}`}
         style={[s.guilda, { borderColor: ativo ? corDoRival(palette.accent) : superficiesDaEtapa(palette).contorno, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca, borderWidth: ativo ? 2 : 1 }]}>
+        <HaloDaEscolha ativa={ativo} palette={palette} reduzido={reduzido} />
+        <LuzDaPeca palette={palette} raio={18} />
         <MaterialCommunityIcons name="shield-half-full" size={30} color={ativo ? corDoRival(palette.accent) : palette.textMuted} />
         <Text numberOfLines={2} style={[s.guildaNome, { color: palette.text }]}>{nome}</Text>
         <Text style={[s.dica, { color: palette.textMuted }]}>{membros} {membros === 1 ? "membro" : "membros"}</Text>
@@ -469,6 +475,8 @@ function BotaoPartidaRapida({ girando, guilda, onPress, palette, reduzido }: { g
   return (
     <Pressable onPress={onPress} disabled={girando} accessibilityRole="button" accessibilityLabel={guilda ? "Partida rápida: sortear a guilda rival" : "Partida rápida: sortear as vagas que faltam, quem está online primeiro"}
       style={[s.rapida, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).peca }]}>
+      <HaloDaEscolha ativa palette={palette} reduzido={reduzido} />
+      <LuzDaPeca palette={palette} raio={18} />
       <Animated.View style={[s.rapidaIcone, { backgroundColor: palette.accent, transform: [{ rotate: giro.interpolate({ inputRange: [-1, 1], outputRange: ["-18deg", "18deg"] }) }, { scale: giro.interpolate({ inputRange: [-1, 0, 1], outputRange: [1.08, 1, 1.08] }) }] }]}>
         <MaterialCommunityIcons name="dice-5" size={30} color={palette.background} />
       </Animated.View>
@@ -492,6 +500,7 @@ function BotaoComecar({ pronta, enviando, onPress, palette, reduzido, icone }: {
         style={[s.comecar, ligado
           ? { backgroundColor: palette.accent, shadowColor: palette.accent }
           : { backgroundColor: superficiesDaEtapa(palette).peca, borderWidth: 1, borderColor: superficiesDaEtapa(palette).contorno, shadowOpacity: 0 }]}>
+        {ligado ? <FundoDoBotao palette={palette} reduzido={reduzido} /> : null}
         {enviando ? <ActivityIndicator color={palette.background} /> : (
           <>
             <MaterialCommunityIcons name={icone} size={22} color={ligado ? palette.background : superficiesDaEtapa(palette).textoApagado} />

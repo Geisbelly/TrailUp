@@ -13,7 +13,9 @@ import { faseDaPartida, ladosDoPlacar, ordemDaEspera, rotuloDoModo, ROTULO_DO_FO
 import { avisarFalha } from "@/services/saude/medicao";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 import { estalar, NATIVO, tremer, useEntrada, usePulso } from "./animacoes";
-import { BarraDeEnergia, COR_ACERTO, COR_ERRO, corDoRival, EmblemaVs, FUNDO_DA_PECA, FUNDO_DO_CARTAO, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
+import { CartaoPrincipal, FundoDoBotao, LuzDaPeca } from "@/components/etapas/efeitos";
+import { pecaTingida, superficiesDaEtapa } from "@/components/etapas/superficies";
+import { BarraDeEnergia, COR_ACERTO, COR_ERRO, corDoRival, EmblemaVs, PalcoDaArena, RostoNaArena, type Lutador } from "./pecas";
 import { useDadosDaArena } from "./useDadosDaArena";
 
 const ATENCAO = "#F5B544";
@@ -149,12 +151,15 @@ export function TelaDaPartida({ id, classeDaRota, recemCriada = false }: Props) 
 
   const lados = resumo ? ladosDoPlacar(resumo, meuId) : null;
   const ajudante = (p: { alunoId: string; nome: string }) => lutadorDe(p.alunoId, p.nome);
+  const sup = superficiesDaEtapa(palette);
 
   return (
     <PalcoDaArena profile={profile} palette={palette} reduzido={reduzido}>
       <SafeAreaView style={s.tela} edges={["top", "bottom"]}>
-        <View style={s.topo}>
-          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Sair da partida. As respostas já dadas ficam valendo." hitSlop={10} style={[s.botaoTopo, { borderColor: palette.border }]}>
+        {/* O mesmo cartão principal das telas em etapas: o cenário fica na moldura em volta. */}
+        <CartaoPrincipal palette={palette} reduzido={reduzido} style={s.base}>
+        <View style={[s.topo, { borderBottomColor: sup.contorno }]}>
+          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Sair da partida. As respostas já dadas ficam valendo." hitSlop={10} style={[s.botaoTopo, { borderColor: sup.contorno, backgroundColor: sup.peca }]}>
             <MaterialCommunityIcons name="arrow-left" size={22} color={palette.text} />
           </Pressable>
           <View style={s.topoTexto}>
@@ -200,6 +205,7 @@ export function TelaDaPartida({ id, classeDaRota, recemCriada = false }: Props) 
               cima no meio de um toque. */}
           {convite ? <Faixa texto="Convite enviado. A partida vale quando o outro lado aceitar, e você já pode jogar." palette={palette} reduzido={reduzido} /> : null}
         </ScrollView>
+        </CartaoPrincipal>
       </SafeAreaView>
     </PalcoDaArena>
   );
@@ -227,7 +233,7 @@ function Placar({ meu, rival, lutadorDe, palette, reduzido }: { meu: LadoDoPlaca
     </View>
   );
   return (
-    <Animated.View style={[s.placar, { borderColor: palette.border, backgroundColor: FUNDO_DO_CARTAO, transform: [{ translateX: golpe }] }]}
+    <Animated.View style={[s.placar, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).recuo, transform: [{ translateX: golpe }] }]}
       accessible accessibilityLabel={`Placar: ${meu.nome} ${meu.acertos} acertos, ${rival.nome} ${rival.acertos} acertos.`}>
       <View style={s.placarLado}>
         <View style={s.placarCabeca}>
@@ -253,7 +259,7 @@ function Placar({ meu, rival, lutadorDe, palette, reduzido }: { meu: LadoDoPlaca
 function Faixa({ texto, palette, reduzido }: { texto: string; palette: ProfileShellPalette; reduzido: boolean }) {
   const entrada = useEntrada(reduzido);
   return (
-    <Animated.View style={[s.faixa, { borderColor: palette.accent, backgroundColor: FUNDO_DO_CARTAO }, entrada]} accessibilityLiveRegion="polite">
+    <Animated.View style={[s.faixa, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).peca }, entrada]} accessibilityLiveRegion="polite">
       <MaterialCommunityIcons name="send-check" size={18} color={palette.accent} />
       <Text style={[s.faixaTexto, { color: palette.text }]}>{texto}</Text>
     </Animated.View>
@@ -276,7 +282,7 @@ function Relogio({ segundos, velocidade, palette, reduzido }: { segundos: number
   return (
     <View style={s.relogio} accessibilityLabel={`${resta} segundos${velocidade ? ". No empate, vale quem respondeu mais rápido." : ""}`}>
       <MaterialCommunityIcons name="timer-sand" size={16} color={cor} />
-      <View style={[s.relogioTrilho, { borderColor: palette.border }]}>
+      <View style={[s.relogioTrilho, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).recuo }]}>
         <Animated.View style={{ height: "100%", borderRadius: 999, backgroundColor: cor, width: reduzido ? `${(resta / segundos) * 100}%` : v.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }) }} />
       </View>
       <Text style={[s.relogioTexto, { color: cor }]}>{resta}s</Text>
@@ -313,11 +319,11 @@ function CartaoDaQuestao({
 
   return (
     <Animated.View style={[entrada, { transform: [...entrada.transform, { translateX: tremida }] }]}>
-      <View style={[s.questao, { borderColor: palette.borderStrong, backgroundColor: FUNDO_DO_CARTAO }]}>
+      <View style={[s.questao, { borderColor: superficiesDaEtapa(palette).contorno }]}>
         <View style={s.questaoTopo}>
           <View style={s.pips} accessibilityLabel={`Questão ${ordem} de ${total}`}>
             {Array.from({ length: total }, (_, i) => {
-              const cor = i < respondidas.length ? (respondidas[i] ? COR_ACERTO : COR_ERRO) : i === respondidas.length ? palette.accent : palette.border;
+              const cor = i < respondidas.length ? (respondidas[i] ? COR_ACERTO : COR_ERRO) : i === respondidas.length ? palette.accent : superficiesDaEtapa(palette).contorno;
               return <View key={i} style={[s.pip, { backgroundColor: cor, width: i === respondidas.length ? 22 : 10 }]} />;
             })}
           </View>
@@ -337,10 +343,10 @@ function CartaoDaQuestao({
         ) : (
           <View style={s.livre}>
             <TextInput value={texto} onChangeText={onTexto} onSubmitEditing={() => onResponder(texto)} editable={!escolha} placeholder="Digite sua resposta" placeholderTextColor={palette.textMuted}
-              style={[s.entrada, { color: palette.text, borderColor: escolha?.estado === "certa" ? COR_ACERTO : escolha?.estado === "errada" ? COR_ERRO : palette.border }]} />
+              style={[s.entrada, { color: palette.text, borderColor: escolha?.estado === "certa" ? COR_ACERTO : escolha?.estado === "errada" ? COR_ERRO : superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
             <Pressable disabled={Boolean(escolha) || !texto.trim()} onPress={() => onResponder(texto)} accessibilityRole="button" accessibilityLabel="Enviar resposta"
-              style={[s.enviar, { backgroundColor: texto.trim() && !escolha ? palette.accent : palette.borderStrong }]}>
-              <MaterialCommunityIcons name="send" size={18} color={palette.background} />
+              style={[s.enviar, texto.trim() && !escolha ? { backgroundColor: palette.accent } : { backgroundColor: superficiesDaEtapa(palette).peca, borderWidth: 1, borderColor: superficiesDaEtapa(palette).contorno }]}>
+              <MaterialCommunityIcons name="send" size={18} color={texto.trim() && !escolha ? palette.background : superficiesDaEtapa(palette).textoApagado} />
             </Pressable>
           </View>
         )}
@@ -372,8 +378,8 @@ function Opcao({ letra, texto, largo, estado, onPress, palette, reduzido }: {
   useEffect(() => {
     if (estado === "certa") estalar(toque, reduzido, 1.08);
   }, [estado, reduzido, toque]);
-  const cor = estado === "certa" || estado === "gabarito" ? COR_ACERTO : estado === "errada" ? COR_ERRO : estado === "enviando" ? palette.accent : palette.border;
-  const fundo = estado === "certa" ? "rgba(98,219,155,0.18)" : estado === "errada" ? "rgba(255,156,156,0.16)" : estado === "enviando" ? palette.accentMuted : "rgba(255,255,255,0.04)";
+  const cor = estado === "certa" || estado === "gabarito" ? COR_ACERTO : estado === "errada" ? COR_ERRO : estado === "enviando" ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno;
+  const fundo = estado === "certa" || estado === "gabarito" ? pecaTingida(palette, COR_ACERTO) : estado === "errada" ? pecaTingida(palette, COR_ERRO) : estado === "enviando" ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca;
   const icone = estado === "certa" || estado === "gabarito" ? "check-circle" : estado === "errada" ? "close-circle" : null;
   return (
     <Animated.View style={[largo ? s.opcaoLarga : null, { opacity: estado === "apagada" ? 0.6 : 1, transform: [{ scale: toque }, { scale: pulso.escala }] }]}>
@@ -382,6 +388,7 @@ function Opcao({ letra, texto, largo, estado, onPress, palette, reduzido }: {
         onPressOut={() => estado === "livre" && Animated.spring(toque, { toValue: 1, friction: 4, useNativeDriver: NATIVO }).start()}
         accessibilityRole="button" accessibilityLabel={`Alternativa ${letra}: ${texto}`}
         style={[s.opcao, { borderColor: cor, backgroundColor: fundo }]}>
+        <LuzDaPeca palette={palette} raio={16} />
         <View style={[s.letra, { borderColor: cor, backgroundColor: estado === "livre" || estado === "apagada" ? "transparent" : cor }]}>
           <Text style={[s.letraTexto, { color: estado === "livre" || estado === "apagada" ? palette.textMuted : palette.background }]}>{letra}</Text>
         </View>
@@ -399,7 +406,7 @@ function Espera({ desafio, resumo, meuId, lutadorDe, palette, reduzido }: { desa
   const acertos = desafio.questoes.filter((q) => q.correta === true).length;
   const pulso = usePulso(reduzido, true, 1.15, 1400);
   return (
-    <Animated.View style={[s.cartao, { borderColor: palette.borderStrong, backgroundColor: FUNDO_DO_CARTAO }, entrada]}>
+    <Animated.View style={[s.cartao, { borderColor: superficiesDaEtapa(palette).contorno }, entrada]}>
       <View style={s.esperaTopo}>
         <Animated.View style={{ transform: [{ scale: pulso.escala }] }}>
           <MaterialCommunityIcons name="account-clock" size={40} color={palette.accent} />
@@ -411,7 +418,8 @@ function Espera({ desafio, resumo, meuId, lutadorDe, palette, reduzido }: { desa
       </View>
       <View style={s.esperaLista}>
         {ordemDaEspera(resumo, meuId).map((p) => (
-          <View key={p.alunoId} style={[s.esperaLinha, { borderColor: palette.border }]}>
+          <View key={p.alunoId} style={[s.esperaLinha, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]}>
+            <LuzDaPeca palette={palette} raio={16} />
             <RostoNaArena lutador={lutadorDe(p)} tamanho={38} cor={p.equipe === (resumo.minhaEquipe ?? 1) ? palette.accent : corDoRival(palette.accent)} palette={palette} reduzido={reduzido} semNome />
             <View style={s.esperaTexto}>
               <Text style={[s.esperaNome, { color: palette.text }]}>{lutadorDe(p)?.nome ?? p.nome}</Text>
@@ -421,7 +429,7 @@ function Espera({ desafio, resumo, meuId, lutadorDe, palette, reduzido }: { desa
               {Array.from({ length: resumo.questoes }, (_, i) => (
                 // A ordem das respostas de cada um o resumo não traz: os acertos vêm primeiro, os erros
                 // depois. Basta para ler "quantos de quantos" de relance.
-                <View key={i} style={[s.miniPip, { backgroundColor: i < p.acertos ? COR_ACERTO : i < p.respondidas ? COR_ERRO : palette.border }]} />
+                <View key={i} style={[s.miniPip, { backgroundColor: i < p.acertos ? COR_ACERTO : i < p.respondidas ? COR_ERRO : superficiesDaEtapa(palette).recuo }]} />
               ))}
             </View>
           </View>
@@ -457,7 +465,7 @@ function Explosao({ cor, reduzido }: { cor: string; reduzido: boolean }) {
   );
 }
 
-function ContadorDeElo({ elo, reduzido }: { elo: MeuElo; reduzido: boolean }) {
+function ContadorDeElo({ elo, palette, reduzido }: { elo: MeuElo; palette: ProfileShellPalette; reduzido: boolean }) {
   const [valor, setValor] = useState(reduzido ? elo.ratingDepois : elo.ratingAntes);
   useEffect(() => {
     if (reduzido) {
@@ -469,12 +477,13 @@ function ContadorDeElo({ elo, reduzido }: { elo: MeuElo; reduzido: boolean }) {
     Animated.timing(v, { toValue: elo.ratingDepois, duration: 1400, delay: 500, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
     return () => v.removeListener(id);
   }, [elo, reduzido]);
-  const cor = elo.delta > 0 ? COR_ACERTO : elo.delta < 0 ? COR_ERRO : "#ffffff";
+  const sup = superficiesDaEtapa(palette);
+  const cor = elo.delta > 0 ? COR_ACERTO : elo.delta < 0 ? COR_ERRO : palette.text;
   const sinal = elo.delta > 0 ? `+${elo.delta}` : elo.delta < 0 ? `−${Math.abs(elo.delta)}` : "±0";
   return (
-    <View style={s.elo} accessible accessibilityLabel={`Elo: ${sinal}, agora ${elo.ratingDepois}`}>
-      <Text style={[s.eloRotulo, { color: "#ffffff" }]}>ELO</Text>
-      <Text style={[s.eloValor, { color: "#ffffff" }]}>{valor}</Text>
+    <View style={[s.elo, { backgroundColor: sup.peca, borderColor: sup.contorno }]} accessible accessibilityLabel={`Elo: ${sinal}, agora ${elo.ratingDepois}`}>
+      <Text style={[s.eloRotulo, { color: palette.textMuted }]}>ELO</Text>
+      <Text style={[s.eloValor, { color: palette.text }]}>{valor}</Text>
       <Text style={[s.eloDelta, { color: cor }]}>{sinal}</Text>
     </View>
   );
@@ -520,10 +529,10 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
 
       <Animated.View style={[s.heroi, heroi]}>
         <Image source={guardianFullImages[profile]} resizeMode="contain" style={[s.guardiao, { opacity: resultado === "derrota" ? 0.55 : 1 }]} accessibilityIgnoresInvertColors accessibilityLabel="Seu guardião" />
-        {desafio.meuElo ? <ContadorDeElo elo={desafio.meuElo} reduzido={reduzido} /> : null}
+        {desafio.meuElo ? <ContadorDeElo elo={desafio.meuElo} palette={palette} reduzido={reduzido} /> : null}
       </Animated.View>
 
-      <Animated.View style={[s.cartao, { borderColor: palette.borderStrong, backgroundColor: FUNDO_DO_CARTAO }, lista]}>
+      <Animated.View style={[s.cartao, { borderColor: superficiesDaEtapa(palette).contorno }, lista]}>
         <View style={s.finalPlacar}>
           <View style={s.finalLado}>
             <Text numberOfLines={1} style={[s.esperaNome, { color: palette.text }]}>{lados.meu.nome}</Text>
@@ -541,7 +550,7 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
           <MaterialCommunityIcons name={verRespostas ? "chevron-up" : "chevron-down"} size={22} color={palette.textMuted} />
         </Pressable>
         {verRespostas ? desafio.questoes.filter((q) => q.minhaResposta !== null).map((q) => (
-          <View key={q.questaoId} style={[s.revisada, { borderColor: palette.border }]}>
+          <View key={q.questaoId} style={[s.revisada, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]}>
             <MaterialCommunityIcons name={q.correta ? "check-circle-outline" : "close-circle-outline"} size={18} color={q.correta ? COR_ACERTO : COR_ERRO} />
             <View style={s.esperaTexto}>
               <Text style={[s.revisadaTexto, { color: palette.text }]}>{q.enunciado}</Text>
@@ -554,13 +563,15 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
             à Arena: lá pode começar outra partida se quiser. */}
         <View style={s.acoes}>
           {pedeRevanche ? (
-            <Pressable onPress={revanche} accessibilityRole="button" style={[s.principal, { backgroundColor: palette.accent }]}>
+            <Pressable onPress={revanche} accessibilityRole="button" style={[s.principal, { backgroundColor: palette.accent, shadowColor: palette.accent }]}>
+              <FundoDoBotao palette={palette} reduzido={reduzido} raio={14} />
               <MaterialCommunityIcons name="sword-cross" size={20} color={palette.background} />
               <Text style={[s.principalTexto, { color: palette.background }]}>Revanche</Text>
             </Pressable>
           ) : null}
           <Pressable onPress={() => router.back()} accessibilityRole="button"
-            style={pedeRevanche ? [s.secundario, { borderColor: palette.accent, flex: 1 }] : [s.principal, { backgroundColor: palette.accent }]}>
+            style={pedeRevanche ? [s.secundario, { borderColor: palette.accent, flex: 1 }] : [s.principal, { backgroundColor: palette.accent, shadowColor: palette.accent }]}>
+            {pedeRevanche ? null : <FundoDoBotao palette={palette} reduzido={reduzido} raio={14} />}
             <Text style={pedeRevanche ? [s.secundarioTexto, { color: palette.accent }] : [s.principalTexto, { color: palette.background }]}>Voltar à Arena</Text>
           </Pressable>
         </View>
@@ -571,15 +582,16 @@ function Resultado({ desafio, resumo, profile, palette, reduzido, classeId, meuI
 
 const s = StyleSheet.create({
   tela: { flex: 1, width: "100%", maxWidth: 820, alignSelf: "center" },
-  topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 6 },
-  botaoTopo: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DA_PECA },
+  base: { flex: 1, margin: 12 },
+  topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1 },
+  botaoTopo: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   topoTexto: { flex: 1 },
   titulo: { fontFamily: FontFamily.inikaBold, fontSize: 22 },
   subtitulo: { fontSize: 12.5, lineHeight: 18 },
   rolagem: { padding: 16, paddingBottom: 40, gap: 16 },
   carregando: { marginTop: 60 },
   aviso: { fontSize: 13, textAlign: "center" },
-  placar: { marginHorizontal: 16, marginTop: 4, flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 20, padding: 12 },
+  placar: { marginHorizontal: 16, marginTop: 12, flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 20, padding: 12 },
   placarLado: { flex: 1, gap: 6 },
   placarLadoDireito: { alignItems: "stretch" },
   placarCabeca: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
@@ -594,7 +606,7 @@ const s = StyleSheet.create({
   pip: { height: 10, borderRadius: 5 },
   questaoOrdem: { fontSize: 11, letterSpacing: 1.1, fontFamily: FontFamily.poppinsExtraBold },
   relogio: { flexDirection: "row", alignItems: "center", gap: 8 },
-  relogioTrilho: { flex: 1, height: 8, borderRadius: 999, borderWidth: 1, overflow: "hidden", backgroundColor: FUNDO_DA_PECA },
+  relogioTrilho: { flex: 1, height: 8, borderRadius: 999, borderWidth: 1, overflow: "hidden" },
   relogioTexto: { fontFamily: FontFamily.poppinsExtraBold, fontSize: 12, minWidth: 32, textAlign: "right" },
   enunciado: { fontFamily: FontFamily.inikaBold, fontSize: 20, lineHeight: 28 },
   opcoes: { gap: 10 },
@@ -628,7 +640,7 @@ const s = StyleSheet.create({
   faisca: { position: "absolute", width: 6, height: 14, borderRadius: 3 },
   heroi: { alignItems: "center", flexDirection: "row", justifyContent: "center", gap: 12 },
   guardiao: { width: 150, height: 170 },
-  elo: { alignItems: "center", backgroundColor: FUNDO_DO_CARTAO, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 18 },
+  elo: { alignItems: "center", borderWidth: 1, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 18 },
   eloRotulo: { fontSize: 11, letterSpacing: 1.6, fontFamily: FontFamily.poppinsExtraBold },
   eloValor: { fontFamily: FontFamily.inikaBold, fontSize: 38 },
   eloDelta: { fontFamily: FontFamily.poppinsExtraBold, fontSize: 18 },
@@ -639,6 +651,6 @@ const s = StyleSheet.create({
   revisada: { flexDirection: "row", alignItems: "flex-start", gap: 10, borderWidth: 1, borderRadius: 14, padding: 10 },
   revisadaTexto: { fontSize: 14 },
   acoes: { flexDirection: "row", gap: 10 },
-  principal: { flex: 1, minHeight: 50, borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  principal: { flex: 1, minHeight: 50, borderRadius: 14, shadowOpacity: 0.55, shadowRadius: 16, shadowOffset: { width: 0, height: 4 }, elevation: 6, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   principalTexto: { fontFamily: FontFamily.inikaBold, fontSize: 17 },
 });

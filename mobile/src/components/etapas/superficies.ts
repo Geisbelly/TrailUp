@@ -41,7 +41,7 @@ function clarearAte(cor: string, fundo: string, minimo: number): string {
 }
 
 /** Mistura `cor` em `fundo` (até `porcento`), reduzindo até o texto passar `minimo` sobre o resultado. */
-function misturarAteOTextoPassar(fundo: string, cor: string, texto: string, porcento: number, minimo: number): string {
+export function misturarAteOTextoPassar(fundo: string, cor: string, texto: string, porcento: number, minimo: number): string {
   for (let p = porcento; p > 0; p -= 1) {
     const resultado = tinycolor.mix(fundo, cor, p).toHexString();
     if (tinycolor.readability(texto, resultado) >= minimo) return resultado;
@@ -72,4 +72,76 @@ function calcular(palette: ProfileShellPalette): SuperficiesDaEtapa {
   // textMuted vem com alfa; a conta de contraste precisa da cor já composta sobre a peça.
   const textoApagado = clarearAte(tinycolor.mix(peca, palette.text, 74).toHexString(), peca, CONTRASTE_DO_TEXTO_APAGADO);
   return { base, recuo: tinycolor(palette.background).toHexString(), peca, pecaAtiva, contorno, contornoAtivo, textoApagado };
+}
+
+/** Fundo de uma peça marcada por uma cor de estado (acerto, erro): tinge sem tirar o texto do AAA. */
+export function pecaTingida(palette: ProfileShellPalette, cor: string): string {
+  return misturarAteOTextoPassar(superficiesDaEtapa(palette).peca, cor, palette.text, 18, 7);
+}
+
+/** Cores das camadas de efeito (efeitos.tsx). O texto é conferido contra o pior caso delas. */
+export type CamadasDoCartao = {
+  /** Gradiente do cartão, do alto (com o tom do perfil) para baixo. Levemente translúcido. */
+  gradiente: [string, string, string];
+  brilhoDoTopo: string;
+  /** Luz das orbes que flutuam no meio e embaixo do cartão. */
+  orbe: string;
+  reflexo: string;
+  /** Luz no alto das peças; a força cai onde o texto perderia o AAA. */
+  luzDaPeca: string;
+  botao: [string, string];
+};
+
+/**
+ * O pior fundo que o cenário pode deixar atrás do cartão: arte branca sob o véu do palco
+ * (`PalcoDaArena`, preto a 50% no alto). O alto do cartão é ajustado contra ele.
+ */
+export const PIOR_FUNDO_DO_CENARIO = "#808080";
+
+/** Cor final de `cor` (com alfa) pintada sobre `fundo` opaco. */
+export function sobre(fundo: string, cor: string): string {
+  const c = tinycolor(cor);
+  return tinycolor.mix(fundo, c.clone().setAlpha(1), c.getAlpha() * 100).toHexString();
+}
+
+const memoriaDasCamadas = new WeakMap<ProfileShellPalette, CamadasDoCartao>();
+
+export function camadasDoCartao(palette: ProfileShellPalette): CamadasDoCartao {
+  const pronta = memoriaDasCamadas.get(palette);
+  if (pronta) return pronta;
+  const sup = superficiesDaEtapa(palette);
+  // O alto do cartão leva o tom do perfil, um brilho do accent e deixa o cenário aparecer um pouco.
+  // Começa forte e cede, nesta ordem, até o texto passar 7:1 no pior caso: brilho, tom, opacidade.
+  let tom = 24;
+  let brilho = 0.2;
+  let opacidade = 0.9;
+  const altoFinal = () => sobre(sobre(PIOR_FUNDO_DO_CENARIO, tinycolor(tinycolor.mix(sup.base, palette.accent, tom)).setAlpha(opacidade).toRgbString()), tinycolor(palette.accent).setAlpha(brilho).toRgbString());
+  for (let i = 0; i < 60 && tinycolor.readability(palette.text, altoFinal()) < 7; i++) {
+    if (brilho > 0.08) brilho = Math.round((brilho - 0.02) * 100) / 100;
+    else if (tom > 8) tom -= 2;
+    else opacidade = Math.min(0.98, Math.round((opacidade + 0.01) * 100) / 100);
+  }
+  const topo = tinycolor.mix(sup.base, palette.accent, tom).toHexString();
+  const meio = tinycolor(sup.base).setAlpha(Math.max(opacidade, 0.94)).toRgbString();
+  let orbe = 0.22;
+  while (orbe > 0.04 && tinycolor.readability(palette.text, sobre(sobre(PIOR_FUNDO_DO_CENARIO, meio), tinycolor(palette.accent).setAlpha(orbe).toRgbString())) < 7) {
+    orbe = Math.round((orbe - 0.02) * 100) / 100;
+  }
+  const comAlfa = (cor: string, a: number) => tinycolor(cor).setAlpha(a).toRgbString();
+  let luz = 0.08;
+  while (luz > 0 && (
+    tinycolor.readability(palette.text, tinycolor.mix(sup.peca, "#ffffff", luz * 100)) < 7
+    || tinycolor.readability(palette.text, tinycolor.mix(sup.pecaAtiva, "#ffffff", luz * 100)) < 7)) {
+    luz = Math.round((luz - 0.01) * 100) / 100;
+  }
+  const camadas: CamadasDoCartao = {
+    gradiente: [comAlfa(topo, opacidade), comAlfa(sup.base, Math.max(opacidade, 0.94)), comAlfa(sup.recuo, 0.97)],
+    brilhoDoTopo: comAlfa(palette.accent, brilho),
+    orbe: comAlfa(palette.accent, orbe),
+    reflexo: comAlfa(palette.text, 0.09),
+    luzDaPeca: `rgba(255,255,255,${luz})`,
+    botao: [tinycolor.mix(palette.accent, "#ffffff", 18).toHexString(), tinycolor(palette.accent).toHexString()],
+  };
+  memoriaDasCamadas.set(palette, camadas);
+  return camadas;
 }

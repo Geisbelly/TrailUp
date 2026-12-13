@@ -3,6 +3,7 @@ import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
@@ -137,6 +138,7 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
       {erro ? <Text accessibilityLiveRegion="assertive" style={[s.erro, { color: palette.text }]}>{erro}</Text> : null}
       <Pressable disabled={enviando || !guilda} onPress={() => void criar()} accessibilityRole="button" accessibilityLabel="Criar o desafio" accessibilityState={{ busy: enviando }}
         style={[s.criar, { backgroundColor: palette.accent }]}>
+        <FundoDoBotao palette={palette} reduzido={reduzido} />
         {enviando ? <ActivityIndicator color={palette.background} /> : (
           <>
             <MaterialCommunityIcons name="sword-cross" size={22} color={palette.background} />
@@ -194,6 +196,8 @@ export function TelaDoDesafioDaGuilda({ classeDaRota, guildaId }: { classeDaRota
                 return (
                   <Pressable key={m.alunoId} onPress={() => setAliado(ativo ? null : m.alunoId)} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={m.nome}
                     style={[s.membro, { borderColor: ativo ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                    <HaloDaEscolha ativa={ativo} palette={palette} reduzido={reduzido} raio={18} />
+                    <LuzDaPeca palette={palette} raio={18} />
                     <RostoNaArena lutador={lutador} tamanho={52} cor={ativo ? palette.accent : superficiesDaEtapa(palette).contorno} palette={palette} reduzido={reduzido} />
                   </Pressable>
                 );

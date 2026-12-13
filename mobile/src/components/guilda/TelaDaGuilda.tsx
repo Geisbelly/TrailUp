@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { GuildIcon } from "@/assets/social/guild-icons";
+import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
@@ -100,6 +101,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
       {erro ? <Text accessibilityLiveRegion="assertive" style={[s.erro, { color: palette.text }]}>{erro}</Text> : null}
       <Pressable disabled={enviando} onPress={() => void salvar()} accessibilityRole="button" accessibilityLabel={editando ? "Salvar a guilda" : "Criar a guilda"} accessibilityState={{ busy: enviando }}
         style={[s.salvar, { backgroundColor: palette.accent }]}>
+        <FundoDoBotao palette={palette} reduzido={reduzido} />
         {enviando ? <ActivityIndicator color={palette.background} /> : <Text style={[s.salvarTexto, { color: palette.background }]}>{editando ? "Salvar" : "Criar guilda"}</Text>}
       </Pressable>
     </>
@@ -129,6 +131,8 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
               {EMBLEMAS.map((e) => (
                 <Pressable key={e} onPress={() => setEmblema(e)} accessibilityRole="radio" accessibilityState={{ checked: emblema === e }} accessibilityLabel={`Emblema ${EMBLEMAS.indexOf(e) + 1}`}
                   style={[s.emblema, { borderColor: emblema === e ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: emblema === e ? 2.5 : 1, backgroundColor: emblema === e ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                  <HaloDaEscolha ativa={emblema === e} palette={palette} reduzido={reduzido} raio={16} />
+                  <LuzDaPeca palette={palette} raio={16} />
                   <GuildIcon color={emblema === e ? palette.accent : palette.textMuted} size={30} />
                 </Pressable>
               ))}
@@ -151,6 +155,8 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
                   return (
                     <Pressable key={p} onPress={() => setPerfil(p)} accessibilityRole="radio" accessibilityState={{ checked: ativo }} accessibilityLabel={rotuloDoPerfil(p)}
                       style={[s.perfil, { borderColor: ativo ? cor : superficiesDaEtapa(palette).contorno, borderWidth: ativo ? 2.5 : 1, backgroundColor: ativo ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                      <HaloDaEscolha ativa={ativo} palette={palette} reduzido={reduzido} raio={14} />
+                      <LuzDaPeca palette={palette} raio={14} />
                       <View style={[s.bolinha, { backgroundColor: cor }]} />
                       <Text style={[s.perfilNome, { color: palette.text }]}>{rotuloDoPerfil(p)}</Text>
                       {ativo ? <MaterialCommunityIcons name="check" size={16} color={cor} /> : null}

@@ -4,6 +4,8 @@ import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput,
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useEntrada } from "@/components/arena/animacoes";
 import { textoDeBusca } from "@/services/social/etapasModel";
+import { useMovimentoReduzido } from "@/hooks/useMovimentoReduzido";
+import { CartaoPrincipal, FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "./efeitos";
 import { superficiesDaEtapa } from "./superficies";
 import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
@@ -37,7 +39,7 @@ export function TelaEmEtapas({ etapa, total, titulo, jogo, ajuda, onVoltar, roda
     <SafeAreaView style={s.tela} edges={["top", "bottom"]}>
       {/* O cartão principal é a base de tudo: o cenário fica só na moldura em volta, em vez de
           disputar a atenção com cada peça da etapa. */}
-      <View style={[s.base, { backgroundColor: sup.base, borderColor: sup.contorno }]}>
+      <CartaoPrincipal palette={palette} reduzido={reduzido} style={s.base}>
       <View style={[s.topo, { borderBottomColor: sup.contorno }]}>
         <Pressable onPress={onVoltar} accessibilityRole="button" accessibilityLabel={etapa === 0 ? "Voltar" : "Voltar uma etapa"} hitSlop={10}
           style={[s.voltar, { borderColor: sup.contorno, backgroundColor: sup.peca }]}>
@@ -64,8 +66,8 @@ export function TelaEmEtapas({ etapa, total, titulo, jogo, ajuda, onVoltar, roda
           {children}
         </Animated.View>
       </ScrollView>
-      {rodape ? <View style={[s.rodape, { borderTopColor: sup.contorno, backgroundColor: sup.base }]}>{rodape}</View> : null}
-      </View>
+      {rodape ? <View style={[s.rodape, { borderTopColor: sup.contorno }]}>{rodape}</View> : null}
+      </CartaoPrincipal>
     </SafeAreaView>
   );
 }
@@ -74,11 +76,13 @@ export function TelaEmEtapas({ etapa, total, titulo, jogo, ajuda, onVoltar, roda
 export function BotaoContinuar({ falta, onPress, rotulo = "Continuar", palette }: { falta: string | null; onPress: () => void; rotulo?: string; palette: ProfileShellPalette }) {
   const ligado = !falta;
   const sup = superficiesDaEtapa(palette);
+  const reduzido = useMovimentoReduzido();
   return (
     <>
       {falta ? <Text style={[s.falta, { color: sup.textoApagado }]}>{falta}</Text> : null}
       <Pressable disabled={!ligado} onPress={onPress} accessibilityRole="button" accessibilityLabel={rotulo} accessibilityState={{ disabled: !ligado }}
-        style={[s.continuar, ligado ? { backgroundColor: palette.accent } : { backgroundColor: sup.peca, borderWidth: 1, borderColor: sup.contorno }]}>
+        style={[s.continuar, ligado ? { backgroundColor: palette.accent, shadowColor: palette.accent } : { backgroundColor: sup.peca, borderWidth: 1, borderColor: sup.contorno, shadowOpacity: 0 }]}>
+        {ligado ? <FundoDoBotao palette={palette} reduzido={reduzido} /> : null}
         <Text style={[s.continuarTexto, { color: ligado ? palette.background : sup.textoApagado }]}>{rotulo}</Text>
         <MaterialCommunityIcons name="arrow-right" size={20} color={ligado ? palette.background : sup.textoApagado} />
       </Pressable>
@@ -98,6 +102,7 @@ export function CampoDeBusca({ valor, onMudar, rotulo, achados, total, palette }
   return (
     <View style={s.buscaCaixa}>
       <View style={[s.busca, { borderColor: buscando ? sup.contornoAtivo : sup.contorno, backgroundColor: sup.peca }]}>
+        <LuzDaPeca palette={palette} raio={14} />
         <MaterialCommunityIcons name="magnify" size={20} color={sup.textoApagado} />
         <TextInput value={valor} onChangeText={onMudar} placeholder={rotulo} placeholderTextColor={sup.textoApagado} accessibilityLabel={rotulo}
           autoCorrect={false} autoCapitalize="none" returnKeyType="search" style={[s.buscaTexto, SEM_CONTORNO_NA_WEB, { color: palette.text }]} />
@@ -134,6 +139,8 @@ export function OpcaoDaEtapa({ icone, rotulo, texto, ativa, desligada, onPress, 
     <Animated.View style={entrada}>
       <Pressable disabled={desligada} onPress={onPress} accessibilityRole="radio" accessibilityState={{ checked: ativa, disabled: desligada }} accessibilityLabel={`${rotulo}. ${texto}`}
         style={[s.opcao, { borderColor: ativa ? sup.contornoAtivo : sup.contorno, borderWidth: ativa ? 2.5 : 1, backgroundColor: ativa ? sup.pecaAtiva : sup.peca, opacity: desligada ? 0.65 : 1 }]}>
+        <HaloDaEscolha ativa={ativa} palette={palette} reduzido={reduzido} />
+        <LuzDaPeca palette={palette} raio={18} />
         <View style={[s.opcaoIcone, { backgroundColor: ativa ? palette.accent : sup.recuo, borderColor: ativa ? palette.accent : sup.contorno }]}>
           <MaterialCommunityIcons name={icone} size={26} color={ativa ? palette.background : palette.accent} />
         </View>
@@ -153,6 +160,7 @@ export function LinhaDoResumo({ rotulo, valor, onPress, palette }: { rotulo: str
   return (
     <Pressable disabled={!onPress} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${rotulo}: ${valor}${onPress ? ". Toque para mudar" : ""}`}
       style={[s.resumo, { borderColor: sup.contorno, backgroundColor: sup.peca }]}>
+      <LuzDaPeca palette={palette} raio={14} />
       <Text style={[s.resumoRotulo, { color: sup.textoApagado }]}>{rotulo}</Text>
       <Text numberOfLines={2} style={[s.resumoValor, { color: palette.text }]}>{valor}</Text>
       {onPress ? <Text style={[s.resumoMudar, { color: palette.accent }]}>Mudar</Text> : null}
@@ -162,7 +170,7 @@ export function LinhaDoResumo({ rotulo, valor, onPress, palette }: { rotulo: str
 
 const s = StyleSheet.create({
   tela: { flex: 1, width: "100%", maxWidth: 820, alignSelf: "center" },
-  base: { flex: 1, margin: 12, borderRadius: 24, borderWidth: 1, overflow: "hidden", shadowColor: "#000", shadowOpacity: 0.35, shadowRadius: 28, shadowOffset: { width: 0, height: 10 }, elevation: 10 },
+  base: { flex: 1, margin: 12 },
   topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1 },
   voltar: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: "center", justifyContent: "center", },
   topoTexto: { flex: 1, gap: 8 },
@@ -176,7 +184,7 @@ const s = StyleSheet.create({
   ajuda: { fontFamily: FontFamily.interMedium, fontSize: 14, lineHeight: 20 },
   rodape: { borderTopWidth: 1, paddingHorizontal: 16, paddingVertical: 12, gap: 8 },
   falta: { fontSize: 13, textAlign: "center" },
-  continuar: { minHeight: 54, borderRadius: 16, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  continuar: { minHeight: 54, borderRadius: 16, shadowOpacity: 0.55, shadowRadius: 16, shadowOffset: { width: 0, height: 4 }, elevation: 6, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   continuarTexto: { fontFamily: FontFamily.inikaBold, fontSize: 18 },
   buscaCaixa: { gap: 6 },
   busca: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1.5, borderRadius: 14, paddingHorizontal: 12, minHeight: 48 },

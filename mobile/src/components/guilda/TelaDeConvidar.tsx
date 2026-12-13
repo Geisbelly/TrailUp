@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
 import { superficiesDaEtapa } from "@/components/etapas/superficies";
 import { PalcoDaArena, RostoNaArena } from "@/components/arena/pecas";
 import { useDadosDaArena } from "@/components/arena/useDadosDaArena";
@@ -58,12 +59,14 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
       ) : null}
       {resultado && !marcados.length ? (
         <Pressable onPress={() => router.back()} accessibilityRole="button" style={[s.botao, { backgroundColor: palette.accent }]}>
+        <FundoDoBotao palette={palette} reduzido={reduzido} />
           <Text style={[s.botaoTexto, { color: palette.background }]}>Voltar ao Social</Text>
         </Pressable>
       ) : (
         <Pressable disabled={!marcados.length || enviando} onPress={() => void convidar()} accessibilityRole="button" accessibilityState={{ disabled: !marcados.length, busy: enviando }}
           accessibilityLabel={marcados.length ? `Convidar ${marcados.length} ${marcados.length === 1 ? "colega" : "colegas"}` : "Marque quem convidar"}
           style={[s.botao, marcados.length ? { backgroundColor: palette.accent } : { backgroundColor: superficiesDaEtapa(palette).peca, borderWidth: 1, borderColor: superficiesDaEtapa(palette).contorno }]}>
+          {marcados.length ? <FundoDoBotao palette={palette} reduzido={reduzido} /> : null}
           {enviando ? <ActivityIndicator color={palette.background} /> : (
             <>
               <MaterialCommunityIcons name="account-plus-outline" size={20} color={marcados.length ? palette.background : superficiesDaEtapa(palette).textoApagado} />
@@ -94,6 +97,8 @@ export function TelaDeConvidar({ classeDaRota, guildaId }: { classeDaRota: strin
                   <Pressable key={p.alunoId} onPress={() => alternar(p.alunoId)} accessibilityRole="checkbox" accessibilityState={{ checked: marcado }}
                     accessibilityLabel={`${p.apelido || p.nome}${p.online ? ", online" : ""}${p.status === "friend" ? ", amigo" : ""}`}
                     style={[s.linha, { borderColor: marcado ? superficiesDaEtapa(palette).contornoAtivo : superficiesDaEtapa(palette).contorno, borderWidth: marcado ? 2 : 1, backgroundColor: marcado ? superficiesDaEtapa(palette).pecaAtiva : superficiesDaEtapa(palette).peca }]}>
+                    <HaloDaEscolha ativa={marcado} palette={palette} reduzido={reduzido} raio={16} />
+                    <LuzDaPeca palette={palette} raio={16} />
                     <RostoNaArena lutador={lutadorDe(p.alunoId)} tamanho={40} cor={marcado ? palette.accent : superficiesDaEtapa(palette).contorno} palette={palette} reduzido semNome />
                     <View style={s.linhaTexto}>
                       <Text numberOfLines={1} style={[s.nome, { color: palette.text }]}>{p.apelido || p.nome}</Text>
