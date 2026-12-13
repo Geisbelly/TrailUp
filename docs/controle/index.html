@@ -179,7 +179,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2
 function desenhar() {
   if (!estado) return;
   desenharTreino(estado.treino || null);
-  $('num').textContent = `Slide ${estado.atual + 1} de ${estado.n}` + (estado.passos ? ` · passo ${estado.passo}/${estado.passos}` : '');
+  $('num').textContent = (estado.rotulo ? `Slide ${estado.rotulo.replace(" / ", " de ")}` : `Slide ${estado.atual + 1} de ${estado.n}`) + (estado.passos ? ` · passo ${estado.passo}/${estado.passos}` : '');
   $('titulo').textContent = estado.titulo || '';
   $('notas').textContent = estado.nota || 'Sem notas.';
   $('preto').classList.toggle('on', !!estado.preto);
