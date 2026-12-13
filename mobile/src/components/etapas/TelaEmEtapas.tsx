@@ -34,7 +34,10 @@ export function TelaEmEtapas({ etapa, total, titulo, jogo, ajuda, onVoltar, roda
   const entrada = useEntrada(reduzido, 0, `${etapa}-${titulo}`);
   return (
     <SafeAreaView style={s.tela} edges={["top", "bottom"]}>
-      <View style={s.topo}>
+      {/* O cartão principal é a base de tudo: o cenário fica só na moldura em volta, em vez de
+          disputar a atenção com cada peça da etapa. */}
+      <View style={[s.base, { backgroundColor: palette.surface, borderColor: palette.border, shadowColor: palette.accent }]}>
+      <View style={[s.topo, { borderBottomColor: palette.border }]}>
         <Pressable onPress={onVoltar} accessibilityRole="button" accessibilityLabel={etapa === 0 ? "Voltar" : "Voltar uma etapa"} hitSlop={10}
           style={[s.voltar, { borderColor: palette.border }]}>
           <MaterialCommunityIcons name="arrow-left" size={22} color={palette.text} />
@@ -60,7 +63,8 @@ export function TelaEmEtapas({ etapa, total, titulo, jogo, ajuda, onVoltar, roda
           {children}
         </Animated.View>
       </ScrollView>
-      {rodape ? <View style={[s.rodape, { borderTopColor: palette.border, backgroundColor: palette.background }]}>{rodape}</View> : null}
+      {rodape ? <View style={[s.rodape, { borderTopColor: palette.border, backgroundColor: palette.surfaceElevated }]}>{rodape}</View> : null}
+      </View>
     </SafeAreaView>
   );
 }
@@ -153,13 +157,14 @@ export function LinhaDoResumo({ rotulo, valor, onPress, palette }: { rotulo: str
 
 const s = StyleSheet.create({
   tela: { flex: 1, width: "100%", maxWidth: 820, alignSelf: "center" },
-  topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 8 },
+  base: { flex: 1, margin: 12, borderRadius: 24, borderWidth: 1, overflow: "hidden", shadowOpacity: 0.25, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
+  topo: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1 },
   voltar: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: "center", justifyContent: "center", backgroundColor: FUNDO_DA_PECA },
   topoTexto: { flex: 1, gap: 8 },
   jogo: { fontFamily: FontFamily.poppinsExtraBold, fontSize: 11, letterSpacing: 1.1 },
   trilho: { flexDirection: "row", gap: 6 },
   segmento: { flex: 1, height: 5, borderRadius: 3 },
-  rolagem: { padding: 16, paddingBottom: 32 },
+  rolagem: { padding: 18, paddingBottom: 28 },
   corpo: { gap: 16 },
   cabeca: { gap: 4 },
   titulo: { fontFamily: FontFamily.inikaBold, fontSize: 26 },
