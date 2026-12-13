@@ -73,3 +73,12 @@ export function extensaoDoMime(mime: string | null | undefined): string {
 export function nomeDoArquivoDeFoto(uid: string, mime: string | null | undefined, agora: number): string {
   return `${uid}/${agora}.${extensaoDoMime(mime)}`;
 }
+
+/**
+ * A logo da guilda vai para `perfil_fotos`, na pasta de quem a sobe. A guilda é da turma, e a
+ * policy de leitura desse bucket já deixa os colegas de turma e o professor do dono lerem
+ * (`trailup_pode_ler_arquivo`): nenhuma migration. O prefixo `guilda-` só separa da foto.
+ */
+export function nomeDoArquivoDaLogo(uid: string, mime: string | null | undefined, agora: number): string {
+  return `${uid}/guilda-${agora}.${extensaoDoMime(mime)}`;
+}

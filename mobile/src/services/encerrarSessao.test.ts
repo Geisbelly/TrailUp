@@ -102,3 +102,36 @@ test("reporta a falha para quem quiser registrar", async () => {
 
   assert.equal(vistos.length, 1, "a falha silenciosa era metade do bug");
 });
+
+test("fecha a presenca ANTES de sair: depois, o banco ja nao sabe quem pede", async () => {
+  const { base, chamadas } = deps({
+    fecharPresenca: async () => {
+      chamadas.push("presenca");
+    },
+  });
+
+  await encerrarSessaoDoAluno(base);
+
+  assert.deepEqual(chamadas, ["presenca", "remoto", "local"]);
+});
+
+test("presenca que falha ou nao responde nao segura o logout", async () => {
+  const falhas: unknown[] = [];
+  const { base, chamadas } = deps({
+    fecharPresenca: async () => {
+      throw new Error("Network request failed");
+    },
+    aoFalhar: (erro) => falhas.push(erro),
+  });
+  const r = await encerrarSessaoDoAluno(base);
+  assert.equal(r.localOk, true);
+  assert.deepEqual(chamadas, ["remoto", "local"]);
+  assert.equal(falhas.length, 1);
+
+  const presa = deps({ fecharPresenca: () => new Promise(() => {}) });
+  const inicio = Date.now();
+  const r2 = await encerrarSessaoDoAluno(presa.base, 30);
+  assert.ok(Date.now() - inicio < 1000);
+  assert.equal(r2.localOk, true);
+  assert.deepEqual(presa.chamadas, ["remoto", "local"]);
+});

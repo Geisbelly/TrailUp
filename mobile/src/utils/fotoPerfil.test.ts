@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { extensaoDoMime, nomeDoArquivoDeFoto, refDeImagem } from "./fotoPerfil";
+import { extensaoDoMime, nomeDoArquivoDaLogo, nomeDoArquivoDeFoto, refDeImagem } from "./fotoPerfil";
 import { limparCacheDeImagens, resolverUrlDeImagem, urlDeImagemEmCache } from "./imagemPrivada";
 
 const UID = "6f1c2d3e-4a5b-4c6d-8e9f-0a1b2c3d4e5f";
@@ -32,6 +32,10 @@ test("o que nao e' foto do Storage nao vira ref", () => {
 test("nome do arquivo fica na pasta do aluno, com extensao pelo mime", () => {
   assert.equal(nomeDoArquivoDeFoto(UID, "image/png", 1700), `${UID}/1700.png`);
   assert.equal(nomeDoArquivoDeFoto(UID, "image/jpeg; charset=x", 1), `${UID}/1.jpg`);
+  // A logo da guilda: mesma pasta do dono (é o que a policy confere), com prefixo próprio, e a
+  // referência gravada é lida como imagem privada.
+  assert.equal(nomeDoArquivoDaLogo(UID, "image/png", 1700), `${UID}/guilda-1700.png`);
+  assert.deepEqual(refDeImagem(`perfil_fotos/${UID}/guilda-1700.png`), { bucket: "perfil_fotos", caminho: `${UID}/guilda-1700.png` });
   assert.equal(extensaoDoMime("application/octet-stream"), "jpg");
 });
 

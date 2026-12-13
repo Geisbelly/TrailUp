@@ -1,3 +1,5 @@
+import { fecharPresencaAntesDeSair } from "@/services/encerrarSessao";
+import { encerrarSessao as encerrarSessaoDePresenca } from "@/services/notificacoesDb";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -50,6 +52,7 @@ export function EscolhaTurmaDesktop({ classes, carregando, erro, perfil, onSelec
   const sair = async () => {
     setSaindo(true);
     try {
+      await fecharPresencaAntesDeSair(encerrarSessaoDePresenca);
       await supabase.auth.signOut({ scope: "local" });
     } finally {
       setSaindo(false);

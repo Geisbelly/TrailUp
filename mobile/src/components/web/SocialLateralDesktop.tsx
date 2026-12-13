@@ -1,8 +1,9 @@
+import { convitesDeGuildaRecebidos } from "@/components/social/ConvitesDeGuilda";
 import React, { useEffect, useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { GuildIcon } from "@/assets/social/guild-icons";
 import { FramedProfileImage } from "@/components/FramedProfileImage";
+import { MarcaDaGuilda } from "@/components/guilda/MarcaDaGuilda";
 import { GuildChatModal, type GuildShareOption } from "@/components/social/GuildChatModal";
 import { normalizeBrainHexProfile } from "@/constants/profileImages";
 import { eventoEmDestaque, rankingDasGuildas, type EventoDaTurma } from "@/services/eventos/eventoModel";
@@ -67,7 +68,8 @@ export function SocialLateralDesktop({
   const rede: [string, number][] = [
     ["Amigos", social?.friends.length ?? 0],
     ["Guildas", guildas.filter((g) => g.souMembro).length],
-    ["Convites pendentes", social?.incoming.length ?? 0],
+    // Convite de guilda também conta (achado 19): é a mesma espera por resposta.
+    ["Convites pendentes", (social?.incoming.length ?? 0) + convitesDeGuildaRecebidos(guildas).length],
     ["Bloqueados", social?.blocked.length ?? 0],
   ];
   const cartao = { backgroundColor: palette.surface, borderColor: palette.border };
@@ -107,11 +109,7 @@ export function SocialLateralDesktop({
         <View style={[s.cartao, cartao]}>
           <Text style={[s.titulo, { color: palette.textMuted }]}>GUILDA EM DESTAQUE</Text>
           <View style={s.destaque}>
-            {minhaGuilda.logoUrl ? (
-              <Image source={{ uri: minhaGuilda.logoUrl }} style={s.emblema} />
-            ) : (
-              <GuildIcon color={palette.accent} size={48} />
-            )}
+            <MarcaDaGuilda logoUrl={minhaGuilda.logoUrl} emblema={minhaGuilda.emblema} color={palette.accent} size={48} style={s.emblema} />
             <Text style={[s.destaqueNome, { color: palette.text }]} numberOfLines={2}>{minhaGuilda.nome}</Text>
             <Text style={[s.nota, s.centro, { color: palette.textSubtle }]}>
               {minhaGuilda.membrosAtivos === 1 ? "1 membro" : `${minhaGuilda.membrosAtivos} membros`}

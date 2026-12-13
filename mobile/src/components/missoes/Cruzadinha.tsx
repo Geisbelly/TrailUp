@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 
 import {
   casasDaGrade,
@@ -37,7 +37,7 @@ const mesmaPalavra = (a: PalavraNaGrade | undefined, b: PalavraNaGrade) => !!a &
  *
  * Cada casa é um campo de uma letra, com o rótulo de leitor de tela "linha 2, coluna 3, palavra 4
  * horizontal". O toque escolhe a palavra (`palavraDaCelula`: o segundo toque na mesma casa troca
- * de direção), digitar anda para a próxima casa vazia (`proximaCelula`) e apagar numa casa vazia
+ * de direção), digitar anda para a casa seguinte (`proximaCelula`) e apagar numa casa vazia
  * volta uma (`celulaAnterior`). Tocar numa pista escolhe a palavra dela.
  *
  * A grade não tem a resposta: quem confere é o banco.
@@ -85,7 +85,7 @@ export function Cruzadinha({ desafio, celulas, onMudar, somenteLeitura, palette 
 
   const escrever = (linha: number, coluna: number, texto: string) => {
     const chave = chaveDaCelula(linha, coluna);
-    const letra = letraDigitada(texto);
+    const letra = letraDigitada(texto, celulasRef.current[chave] ?? "");
     const novo = { ...celulasRef.current, [chave]: letra };
     if (!letra) delete novo[chave];
     celulasRef.current = novo;
@@ -173,14 +173,16 @@ export function Cruzadinha({ desafio, celulas, onMudar, somenteLeitura, palette 
                       editable={!somenteLeitura}
                       accessibilityLabel={rotuloDaCelula(desafio, linha, coluna)}
                       accessibilityState={{ selected: noCursor, disabled: somenteLeitura }}
-                      selectTextOnFocus
                       autoCapitalize="characters"
                       autoCorrect={false}
                       autoComplete="off"
                       spellCheck={false}
                       contextMenuHidden
                       caretHidden
-                      style={[s.letra, { color: palette.text, fontSize: Math.round(lado * 0.5) }]}
+                      // Sem `selectTextOnFocus`: a letra selecionada ganhava o realce do navegador
+                      // (rosado na web, achado 14). A casa já mostra o cursor pela borda, e
+                      // `letraDigitada` acha a letra nova com o cursor em qualquer ponta.
+                      style={[s.letra, s.semContorno, { color: palette.text, fontSize: Math.round(lado * 0.5) }]}
                     />
                   </View>
                 );
@@ -231,6 +233,8 @@ const s = StyleSheet.create({
   vazia: { margin: 1 },
   numero: { position: "absolute", top: 1, left: 3, fontSize: 9, fontFamily: FontFamily.interMedium },
   letra: { width: "100%", height: "100%", padding: 0, textAlign: "center", fontFamily: FontFamily.interMedium, fontWeight: "700" },
+  // O contorno de foco do navegador; a borda da casa já marca o cursor.
+  semContorno: Platform.OS === "web" ? ({ outlineStyle: "none" } as object) : {},
   secao: { gap: 6 },
   secaoTitulo: { fontFamily: FontFamily.interMedium, fontSize: 11, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase" },
   lista: { gap: 2 },

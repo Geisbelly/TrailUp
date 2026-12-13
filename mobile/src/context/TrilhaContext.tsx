@@ -36,7 +36,7 @@ import {
   normalizeRemoteMapTheme,
 } from '@/utils/classMapTheme';
 import { buildClasseResumoFallback } from '@/utils/classeMetrics';
-import { findSelectedClass } from '@/utils/classSelection';
+import { findSelectedClass, gravarTurmaDaSessao, lerTurmaDaSessao } from '@/utils/classSelection';
 import { manterDetalheAnterior } from '@/utils/detalheDasTurmas';
 import {
   buildSlideBonusDedupeKey,
@@ -829,6 +829,8 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
   // salvo) no seu useCallback — caso contrario cada marcacao de progresso recria fetchGraphData
   // e realimenta o useEffect que o dispara, num loop que nunca deixa o grafo/progresso estabilizar.
   const classeAtualRef = useRef<Classe | null>(null)
+  // Quem estava logado: ao sair, a turma guardada na sessão da aba é esquecida.
+  const ultimoAlunoRef = useRef<string | null>(null)
   // O relógio de estudo grava a visita a cada 60 s; reler a turma a cada
   // gravação derrubou a produção em 17/11 (ver `recargaPorTempo.ts`). As
   // ações que mudam status ou percentual continuam relendo na hora.
@@ -1111,6 +1113,8 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
   const carregarClasses = useCallback(async () => {
     const requestId = ++classesRequestRef.current
     if (!usuario?.id) {
+      gravarTurmaDaSessao(ultimoAlunoRef.current, null)
+      ultimoAlunoRef.current = null
       setClasses([])
       setClasseAtual(null)
       setNodesState([])
@@ -1121,6 +1125,7 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
       setCarregando(false)
       return
     }
+    ultimoAlunoRef.current = usuario.id
     setCarregando(true)
     setErro(null)
     try {
@@ -1133,10 +1138,13 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
       // O login exige escolha, inclusive com uma única matrícula. Um refresh
       // conserva a escolha, mas nunca escolhe outra turma se ela foi removida.
       // Turma sem detalhe não abre: volta para a escolha, onde aparece o aviso dela.
-      const found = findSelectedClass(lista, classeAtualRef.current?.classe_id, usuario.id)
+      // Recarregar a página na web perde a memória: vale a turma guardada na sessão da aba.
+      const escolhida = classeAtualRef.current?.classe_id ?? lerTurmaDaSessao(usuario.id)
+      const found = findSelectedClass(lista, escolhida, usuario.id)
       const selected = found?.detalheErro ? null : found
       classeAtualRef.current = selected
       setClasseAtual(selected)
+      gravarTurmaDaSessao(usuario.id, selected?.classe_id ?? null)
     } catch (e: any) {
       if (requestId === classesRequestRef.current) setErro(e)
     } finally {
@@ -1156,6 +1164,7 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
       if (!selected || selected.detalheErro) return
       classeAtualRef.current = selected
       setClasseAtual(selected)
+      gravarTurmaDaSessao(usuario?.id, selected.classe_id)
     },
     [classes, usuario?.id]
   )
@@ -1181,7 +1190,8 @@ export const TrilhaProvider: React.FC<{ children: React.ReactNode }> = ({
   const trocarTurma = useCallback(() => {
     classeAtualRef.current = null
     setClasseAtual(null)
-  }, [])
+    gravarTurmaDaSessao(usuario?.id, null)
+  }, [usuario?.id])
 
   const buildPayloadForTopico = useCallback(
     (

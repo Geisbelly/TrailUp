@@ -1,5 +1,6 @@
 import { getSessionSafe, removerSessaoLocal, supabase } from "@/database/supabase";
 import { encerrarSessaoDoAluno } from "@/services/encerrarSessao";
+import { encerrarSessao as encerrarSessaoDePresenca } from "@/services/notificacoesDb";
 import {
   BrainHexProfile,
   normalizeBrainHexProfile,
@@ -389,6 +390,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const sair = useCallback(async () => {
     const resultado = await encerrarSessaoDoAluno({
+      fecharPresenca: () => encerrarSessaoDePresenca(),
       signOutRemoto: () => supabase.auth.signOut(),
       limparSessaoLocal: removerSessaoLocal,
       aoFalhar: (erro) => {

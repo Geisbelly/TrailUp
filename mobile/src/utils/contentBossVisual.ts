@@ -9,14 +9,22 @@ type BossTopic = { id: number; conteudos?: { id: number; metadata?: unknown }[] 
 // diferentes (01–06, 07–12, 13–20). O Survivor (ardósia, quase sem saturação) não tem par nas
 // famílias: fica com o necromante, o único boss dessaturado, e os golems glaciais, que têm o
 // mesmo matiz frio. `contentBossVisual.test.ts` mede o matiz de cada PNG contra o do perfil.
+//
+// A família 07–12 fica FORA do sorteio: são os sete guardiões redesenhados (a 08 é a Amina, a 07 a
+// Ember, a 09 o Idris, a 10 a Amara, a 11 o Kwame, a 12 Mateo e Zuri), e no Automático o aluno
+// enfrentava o próprio guardião (achado 7 dos testes dos jogos). O professor ainda pode escolhê-las
+// à mão no editor: aí é decisão dele. Sem ela, o Achiever fica com só 2 artes douradas, até
+// entrar arte nova no catálogo.
+export const BOSSES_PARECIDOS_COM_GUARDIOES = ['boss-07', 'boss-08', 'boss-09', 'boss-10', 'boss-11', 'boss-12'] as const;
+
 export const BOSSES_DO_PERFIL: Record<BrainHexProfile, readonly string[]> = {
-  seeker: ['boss-04', 'boss-10', 'boss-13', 'boss-18', 'boss-28'],
+  seeker: ['boss-04', 'boss-13', 'boss-18', 'boss-28'],
   survivor: ['boss-29', 'boss-23', 'boss-24', 'boss-25', 'boss-26', 'boss-27'],
-  daredevil: ['boss-01', 'boss-07', 'boss-17', 'boss-30'],
-  mastermind: ['boss-03', 'boss-09', 'boss-15', 'boss-20', 'boss-31'],
-  conqueror: ['boss-02', 'boss-08', 'boss-14', 'boss-19'],
-  socializer: ['boss-06', 'boss-12', 'boss-21'],
-  achiever: ['boss-05', 'boss-11', 'boss-16'],
+  daredevil: ['boss-01', 'boss-17', 'boss-30'],
+  mastermind: ['boss-03', 'boss-15', 'boss-20', 'boss-31'],
+  conqueror: ['boss-02', 'boss-14', 'boss-19'],
+  socializer: ['boss-06', 'boss-21', 'boss-22'],
+  achiever: ['boss-05', 'boss-16'],
 };
 
 export function resolveContentBossVisual(

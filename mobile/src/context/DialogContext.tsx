@@ -33,7 +33,7 @@ type DialogOptions = {
 type ConfirmOptions = {
   title: string;
   description?: string;
-  tone?: Exclude<DialogTone, "success">;
+  tone?: DialogTone;
   confirmLabel?: string;
   cancelLabel?: string;
   confirmVariant?: DialogActionVariant;
