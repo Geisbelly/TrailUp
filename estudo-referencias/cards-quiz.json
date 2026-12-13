@@ -527,6 +527,120 @@
    "frente": "60% e 39% (Inep)",
    "verso": "Dos que ingressaram na graduação em 2015, 60% tinham deixado o curso dez anos depois e 39% o concluíram. Situa o problema, mas não mostra causa nem que a personalização o reduza.",
    "secao": "1.1"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Quais são os três modelos treinados do TrailUp e a situação de cada um?",
+   "verso": "YuNet + FER+ (rosto e expressão), em uso só com câmera; regressão logística de risco de abandono, em uso no console sem recalibrar; M2 (gradient boosting, EdNet KT3), integrado e desligado.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como o domínio do tópico é atualizado a cada lote?",
+   "verso": "Base (domínio guardado, senão acerto da 1ª tentativa, senão média) + 0,08 por acerto − 0,07 por erro, limitado entre 0,05 e 0,98. Abaixo de 0,45: risco; a partir de 0,72: ascendente.",
+   "secao": "5.5 (Quadro 9)"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Domínio 0,50 e dois erros no minuto. Qual o resultado?",
+   "verso": "0,50 − 0,07 − 0,07 = 0,36, abaixo de 0,45: tendência de risco. A decisão propõe simplificar e mostrar exemplos, no modo reforço.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Quais limiares classificam o ritmo de leitura, e qual é o denominador?",
+   "verso": "Abaixo de 120 palavras por minuto é leitura lenta; acima de 400, leitura por cima. O denominador é o tempo ativo, não o tempo com o material aberto.",
+   "secao": "5.5 (Quadro 9)"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Quais são as 4 camadas do motor de sugestão, da mais forte para a mais fraca?",
+   "verso": "1) dificuldade do aluno (acerto < 60% em 2 atividades → cards no topo); 2) o formato que o conteúdo exige; 3) o que o aluno mostrou por formato; 4) perfil e modo declarado, só como desempate.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que torna o motor de sugestão auditável?",
+   "verso": "Ele é determinístico (mesma entrada, mesma ordem), grava cada decisão com a versão do catálogo, os motivos e as evidências, e não depende do RAG.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que é a janela de recorrência?",
+   "verso": "Dos 5 registros mais recentes do estado de estudo, 3 com o mesmo alerta (dificuldade ou abandono) marcam recorrência e chamam o especialista de intervenção. 'Sem alerta' também é gravado.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como o supervisor do grafo escolhe o especialista?",
+   "verso": "Por regras sobre o estado (ex.: eventos novos → perfil; acerto < 50% → conteúdo; recorrência → intervenção). O modelo de linguagem só desempata quando há mais de um candidato, e a escolha é filtrada pela regra.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que YuNet e FER+ fazem, em ordem?",
+   "verso": "YuNet detecta o rosto na imagem; FER+ dá probabilidades para 8 expressões; a maior vira o vocabulário do sistema (ex.: tristeza → cansado, valência −0,35). Rodam no servidor, em ONNX.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como a regressão logística chega ao risco de abandono?",
+   "verso": "Soma ponderada das entradas (cliques, entregas, nota, atraso...) dá z; a função logística p = 1 ÷ (1 + e^−z) dá a probabilidade. p ≥ 4,28% é alto, p ≥ 2,13% é atenção. Roda como função SQL no Postgres.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que significa AUC 0,767 no modelo de evasão?",
+   "verso": "A probabilidade de o modelo dar risco maior a um aluno que abandonou do que a um que não abandonou (0,5 = acaso), medida entre coortes no OULAD. Não mostra calibração nem utilidade no TrailUp.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "O que é gradient boosting?",
+   "verso": "Um modelo que soma muitas árvores de decisão pequenas, em que cada árvore nova corrige o erro das anteriores (Friedman, 2001). É o algoritmo do M2.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Por que o M2 está desligado?",
+   "verso": "Há defeitos conhecidos na montagem das entradas, falta calibração com dados do TrailUp e a especificação exige rodar em sombra e AUC ≥ 0,70 em dado próprio antes de ligar.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como funciona a busca vetorial do RAG?",
+   "verso": "Cada trecho das 12 regras vira um vetor (embedding); a pergunta também; a busca devolve os 3 trechos mais próximos, que vão no contexto do modelo. Quem faz isso é o Vector Store da OpenAI.",
+   "secao": "6.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como se calculam recall, acerto@3 e MRR?",
+   "verso": "Recall: proporção das regras relevantes entre as 3 primeiras. Acerto@3: perguntas com ao menos uma relevante nas 3. MRR: média de 1 ÷ posição da primeira relevante (0 se nenhuma).",
+   "secao": "4.7"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Para que serve a impressão digital (hash) do conteúdo?",
+   "verso": "Para não gerar duas vezes: o source_hash deduplica a geração, e a impressão do conteúdo (SHA-256, sem ids nem URLs) vincula conteúdo idêntico de outra turma ao material existente, sem chamar modelo.",
+   "secao": "5.3"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Para que serve a assinatura das falas da IA?",
+   "verso": "Um HMAC-SHA-256 com chave do servidor, preso ao usuário e ao chat. Fala da IA sem assinatura válida no histórico reenviado fica fora do contexto: o cliente não forja falas do Guardião.",
+   "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Quais são as três guardas contra vazamento do gabarito?",
+   "verso": "1) texto puro: resposta inteira (≥ 12 caracteres) ou trecho de 8 palavras; 2) modelo de decisão sobre entrega por outras palavras; 3) juiz com o gabarito. O modelo do chat nunca vê o gabarito.",
+   "secao": "5.7.3"
+  },
+  {
+   "tema": "Algoritmos",
+   "frente": "Como o contraste da cor do perfil é ajustado?",
+   "verso": "Sobe só a luminosidade (HLS) em passos de 0,04 até o contraste chegar a 4,5:1, sem misturar com branco, para não desbotar a cor-assinatura.",
+   "secao": "5.7.2"
   }
  ],
  "quiz": [
@@ -1153,6 +1267,150 @@
    "correta": 0,
    "explicacao": "A fase 1 prevê de 12 a 16 especialistas humanos; a API tem oito workers; as regras derivadas são 12.",
    "secao": "5.5"
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Domínio de 0,50, um acerto e dois erros no lote. Qual a tendência?",
+   "opcoes": [
+    "Ascendente: 0,50 + 0,08 = 0,58",
+    "Risco: 0,50 + 0,08 − 0,14 = 0,44",
+    "Estável: 0,50 + 0,08 − 0,14 = 0,44",
+    "Risco: 0,50 − 0,21 = 0,29"
+   ],
+   "correta": 1,
+   "explicacao": "+0,08 pelo acerto e −0,07 por erro dão 0,44, abaixo de 0,45: tendência de risco."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Qual dos itens abaixo é um modelo treinado em uso no TrailUp?",
+   "opcoes": [
+    "O motor de sugestão em camadas",
+    "A janela de recorrência 3 de 5",
+    "A regressão logística de risco de abandono",
+    "O M2 de knowledge tracing"
+   ],
+   "correta": 2,
+   "explicacao": "O motor e a recorrência são regras. O M2 é treinado, mas está desligado. A regressão logística está em uso no console, sem recalibrar."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Um material de 540 palavras ficou aberto 6 min, com 3 min de tempo ativo. Como o estágio de leitura o classifica?",
+   "opcoes": [
+    "Leitura lenta, 90 ppm",
+    "Leitura normal, 180 ppm",
+    "Leitura por cima, 540 ppm",
+    "Sem classificação: faltam erros"
+   ],
+   "correta": 1,
+   "explicacao": "O denominador é o tempo ativo: 540 ÷ 3 = 180, entre 120 e 400. Pelo tempo aberto daria 90, e a pausa viraria leitura lenta."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "No motor de sugestão, quando o perfil BrainHex muda a ordem do material?",
+   "opcoes": [
+    "Sempre: é a primeira camada",
+    "Quando o acerto fica abaixo de 60%",
+    "Só quando nada nas camadas de cima separou os formatos",
+    "Nunca: o perfil não entra no motor"
+   ],
+   "correta": 2,
+   "explicacao": "O perfil e o modo declarado são a última camada e só desempatam. A literatura não sustenta adaptar o formato ao perfil."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Registros do mais recente ao mais antigo: abandono, dificuldade, sem alerta, dificuldade, abandono. Há recorrência?",
+   "opcoes": [
+    "Sim, 4 alertas em 5",
+    "Sim, de dificuldade",
+    "Sim, de abandono",
+    "Não: nenhum alerta aparece 3 vezes"
+   ],
+   "correta": 3,
+   "explicacao": "A contagem é por alerta: dificuldade 2, abandono 2. Nenhum chega a 3."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Numa busca, a primeira regra relevante apareceu em 2º lugar. Quanto essa pergunta soma ao MRR?",
+   "opcoes": [
+    "1",
+    "0,5",
+    "0,33",
+    "2"
+   ],
+   "correta": 1,
+   "explicacao": "O MRR usa o inverso da posição da primeira relevante: 1 ÷ 2 = 0,5. A média dessas parcelas nas perguntas é o MRR."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Por que a recusa em responder perguntas sem base no corpus não acontece na busca vetorial?",
+   "opcoes": [
+    "Porque a busca sempre devolve as 3 regras mais próximas",
+    "Porque a busca usa só palavras-chave",
+    "Porque o corpus tem só perguntas respondíveis",
+    "Porque o juiz roda antes da busca"
+   ],
+   "correta": 0,
+   "explicacao": "A busca devolve as 3 mais próximas mesmo quando nenhuma responde; a abstenção depende da geração e dos controles."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Qual afirmação sobre o M2 está correta?",
+   "opcoes": [
+    "Decide a ordem do material",
+    "Substituiu a regra do domínio no estágio de desempenho",
+    "Poderia só vetar uma geração de reforço, e está desligado",
+    "Foi treinado com alunos do TrailUp"
+   ],
+   "correta": 2,
+   "explicacao": "O M2 é um portão opcional do estágio de decisão, treinado no EdNet KT3, desligado até rodar em sombra e ter AUC ≥ 0,70 em dado próprio."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Quando o supervisor consulta o modelo de linguagem?",
+   "opcoes": [
+    "Em toda volta do grafo",
+    "Só para desempatar quando a regra dá mais de um candidato",
+    "Só no fluxo de personalização",
+    "Nunca"
+   ],
+   "correta": 1,
+   "explicacao": "As regras escolhem o especialista; o modelo só desempata e a escolha dele é filtrada pela regra. No fluxo de personalização ele nunca é consultado."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Para que serve a impressão do conteúdo com SHA-256?",
+   "opcoes": [
+    "Cifrar o material no R2",
+    "Assinar as falas do Guardião",
+    "Reconhecer conteúdo idêntico em outra turma e vincular sem gerar",
+    "Medir o contraste das cores"
+   ],
+   "correta": 2,
+   "explicacao": "A impressão tira ids e URLs e usa o hash dos bytes dos arquivos; se bate, o material existente é vinculado sem chamar modelo."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "O que o FER+ estima?",
+   "opcoes": [
+    "O estado emocional do aluno",
+    "A expressão facial, entre 8 classes",
+    "A atenção do aluno",
+    "O perfil BrainHex"
+   ],
+   "correta": 1,
+   "explicacao": "O FER+ estima uma expressão do rosto, que o texto não trata como estado emocional, e ela não reordena o material."
+  },
+  {
+   "tema": "Algoritmos",
+   "pergunta": "Como o contraste da cor do perfil é corrigido?",
+   "opcoes": [
+    "Misturando com branco até 4,5:1",
+    "Trocando a cor por uma neutra",
+    "Subindo só a luminosidade, em passos de 0,04, até 4,5:1",
+    "Escurecendo o fundo"
+   ],
+   "correta": 2,
+   "explicacao": "Subir só a luminosidade mantém matiz e saturação; misturar com branco desbotaria a cor-assinatura."
   }
  ]
 }
