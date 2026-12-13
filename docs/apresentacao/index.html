@@ -159,9 +159,10 @@ html, body { width: 100%; height: 100%; background: var(--fundo-pag); overflow: 
   opacity: var(--cena-op); -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%); mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.55) 35%, transparent 75%);
 }
 [data-tema="claro"] #palco > section:not(.marca)::before, [data-tema="claro"] .miniatura > section:not(.marca)::before { filter: saturate(.7) brightness(1.6); }
-/* troca sem sobrepor: o slide que sai some em .18s, e o que entra só começa depois */
-#palco > section { opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s linear .18s; }
-#palco > section.on { opacity: 1; visibility: visible; transition: opacity .4s ease .18s, visibility 0s linear 0s; }
+/* troca cruzada: o fundo é o mesmo, então o que sai e o que entra se cruzam sem tela vazia;
+   o conteúdo novo desliza no sentido da navegação (ver entrarSlide) */
+#palco > section { opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s linear .22s; }
+#palco > section.on { opacity: 1; visibility: visible; transition: opacity .22s ease, visibility 0s linear 0s; }
 section aside { display: none; }
 h1, h2 { font-family: "Cinzel", Georgia, serif; color: var(--text); letter-spacing: .5px; }
 h1 { font-size: 92px; font-weight: 700; line-height: 1.05; }
@@ -246,6 +247,7 @@ video { background: #0e0818; border-radius: 20px; box-shadow: 0 30px 70px rgba(6
 .marca .veu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(24,15,38,.96) 0%, rgba(24,15,38,.82) 42%, rgba(24,15,38,.18) 100%), linear-gradient(to top, rgba(24,15,38,.9), transparent 40%); }
 .marca .logo { display: flex; align-items: center; gap: 22px; }
 .marca .logo img { width: 92px; height: 92px; filter: drop-shadow(0 0 22px rgba(255,255,255,.75)) drop-shadow(0 0 50px rgba(201,168,245,.8)); animation: estrela 5s ease-in-out infinite; }
+.marca .ulbra { position: absolute; right: 110px; top: 84px; height: 92px; width: auto; opacity: .95; filter: drop-shadow(0 2px 14px rgba(24,13,41,.6)); }
 .marca .logo span { font-family: "Cinzel", serif; font-size: 46px; font-weight: 700; color: #fff4ff; letter-spacing: 1px; }
 .marca h1 { font-size: 120px; text-shadow: 0 4px 30px rgba(24,13,41,.7); }
 .marca .sub { font-family: "Cinzel", serif; font-size: 38px; line-height: 1.35; color: #fff0fb; width: 1120px; text-shadow: 0 2px 14px #201131; }
@@ -270,12 +272,12 @@ video { background: #0e0818; border-radius: 20px; box-shadow: 0 30px 70px rgba(6
 .perfil b { font-family: "Cinzel", serif; font-size: 25px; }
 .perfil span { font-size: 20px; color: var(--muted); }
 /* passo a passo */
-.frag { opacity: 0; transform: translateY(20px) scale(.98); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
-.frag.vis { opacity: 1; transform: none; }
+.frag { opacity: 0; translate: 0 28px; transition: opacity .4s ease, translate .55s cubic-bezier(.16,.9,.25,1); }
+.frag.vis { opacity: 1; translate: none; }
 #palco > section.on .frag.vis { transition-delay: var(--atraso, 0s); }
 /* ---------- animações ---------- */
-@keyframes sobe { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-@keyframes surge { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes sobe { from { opacity: 0; translate: 0 28px; } }
+@keyframes surge { from { opacity: 0; scale: .4; rotate: -10deg; } }
 @keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
 @keyframes estrela { 0%, 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 22px rgba(255,255,255,.7)) drop-shadow(0 0 50px rgba(201,168,245,.7)); } 50% { transform: scale(1.06) rotate(8deg); filter: drop-shadow(0 0 34px rgba(255,255,255,.95)) drop-shadow(0 0 90px rgba(201,168,245,1)); } }
 @keyframes pisca { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1) rotate(10deg); } }
@@ -286,8 +288,8 @@ video { background: #0e0818; border-radius: 20px; box-shadow: 0 30px 70px rgba(6
 @keyframes voo { 0% { transform: translate(0, 0) rotate(-8deg) scale(1); } 25% { transform: translate(-140px, -90px) rotate(6deg) scale(.92); } 50% { transform: translate(-60px, -200px) rotate(-10deg) scale(1.05); } 75% { transform: translate(90px, -110px) rotate(8deg) scale(.95); } 100% { transform: translate(0, 0) rotate(-8deg) scale(1); } }
 @keyframes cai { 0% { transform: translate(0, -80px) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(-260px, 1100px) rotate(540deg); opacity: 0; } }
 @keyframes vagalume { 0%, 100% { opacity: 0; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-24px); } }
-#palco > section.on .anima { animation: sobe .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
-#palco > section.on .anima.ic, #palco > section.on .anima.pop { animation-name: surge; }
+#palco > section.on .anima { animation: sobe .5s cubic-bezier(.16,.9,.25,1) backwards; animation-delay: calc(min(var(--i, 0), 8) * 40ms + 40ms); }
+#palco > section.on .anima.ic, #palco > section.on .anima.pop { animation: surge .45s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: calc(min(var(--i, 0), 8) * 40ms + 40ms); }
 #palco > section.on .desenha { animation: risca 1.6s cubic-bezier(.6,.1,.2,1) .4s forwards; }
 #palco > section.on .anel .val { animation: enche 1.6s cubic-bezier(.2,.7,.2,1) .5s forwards; }
 #palco > section.on .barra-c > i { animation: cresce 1.4s cubic-bezier(.2,.7,.2,1) .6s forwards; }
@@ -642,6 +644,7 @@ video { border-radius: 4px; }
 [data-tema="claro"] .marca { background: #f6f0fb !important; }
 [data-tema="claro"] .marca .veu { background: linear-gradient(90deg, rgba(246,240,251,.97) 0%, rgba(246,240,251,.86) 42%, rgba(246,240,251,.25) 100%), linear-gradient(to top, rgba(246,240,251,.9), transparent 40%); }
 [data-tema="claro"] .marca .logo span { color: #1c1230; }
+[data-tema="claro"] .marca .ulbra { filter: brightness(0); opacity: .8; }
 [data-tema="claro"] .marca .logo img { filter: brightness(0) saturate(100%) invert(52%) sepia(68%) saturate(560%) hue-rotate(8deg) brightness(.95) drop-shadow(0 0 18px rgba(242,205,120,.6)); }
 [data-tema="claro"] .marca h1 { text-shadow: none; }
 [data-tema="claro"] .marca .sub { color: #2e2445; text-shadow: none; }
@@ -777,6 +780,7 @@ section .kicker, section:not(.marca) .kicker { font-size: 24px; }
 html.retrato, html.retrato body { background: var(--bg); }
 .retrato #palco > section:not(.fixo) { padding: 64px 46px 120px !important; gap: 24px; overflow-y: auto; overflow-x: hidden; justify-content: flex-start !important; }
 .retrato #palco > section:not(.fixo) * { max-width: 100%; }
+.retrato .marca .ulbra { position: static; align-self: flex-start; height: 64px; order: -1; }
 .retrato #palco > section:not(.fixo) .row { flex-direction: column; align-items: stretch !important; flex-wrap: nowrap; }
 .retrato #palco > section:not(.fixo) .row > [style*="align-self:center"] { transform: rotate(90deg); }
 .retrato #palco > section:not(.fixo) [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
@@ -847,16 +851,17 @@ html.retrato, html.retrato body { background: var(--bg); }
 
 <section id="capa" class="marca" style="justify-content:center; gap:22px;">
 <img class="fundo" src="assets/cenas/journey-dawn.webp" alt=""><div class="veu"></div><div class="brilhos"><i style="left:743px; top:274px; animation-delay:-2.0s; animation-duration:3.7s;"></i><i style="left:1761px; top:668px; animation-delay:-0.5s; animation-duration:5.5s;"></i><i style="left:1119px; top:339px; animation-delay:-0.2s; animation-duration:5.0s;"></i><i style="left:223px; top:366px; animation-delay:-0.5s; animation-duration:5.0s;"></i><i style="left:1773px; top:699px; animation-delay:-0.6s; animation-duration:4.3s;"></i><i style="left:1364px; top:716px; animation-delay:-4.7s; animation-duration:5.5s;"></i><i style="left:892px; top:170px; animation-delay:-4.9s; animation-duration:3.7s;"></i><i style="left:1838px; top:256px; animation-delay:-1.4s; animation-duration:4.0s;"></i><i style="left:321px; top:704px; animation-delay:-1.5s; animation-duration:6.4s;"></i><i style="left:450px; top:225px; animation-delay:-2.9s; animation-duration:5.7s;"></i><i style="left:842px; top:219px; animation-delay:-2.7s; animation-duration:3.7s;"></i><i style="left:202px; top:753px; animation-delay:-1.0s; animation-duration:5.9s;"></i><i style="left:955px; top:915px; animation-delay:-1.6s; animation-duration:5.5s;"></i><i style="left:1008px; top:490px; animation-delay:-1.5s; animation-duration:6.3s;"></i><i style="left:1511px; top:918px; animation-delay:-1.2s; animation-duration:5.5s;"></i><i style="left:1155px; top:626px; animation-delay:-4.4s; animation-duration:6.1s;"></i><i style="left:669px; top:743px; animation-delay:-4.9s; animation-duration:3.9s;"></i><i style="left:936px; top:288px; animation-delay:-3.8s; animation-duration:4.0s;"></i><i style="left:1081px; top:551px; animation-delay:-0.2s; animation-duration:5.8s;"></i><i style="left:1645px; top:691px; animation-delay:-2.9s; animation-duration:6.6s;"></i><i style="left:722px; top:468px; animation-delay:-3.5s; animation-duration:5.6s;"></i><i style="left:1267px; top:936px; animation-delay:-2.3s; animation-duration:6.4s;"></i></div><div class="borb" style="left:1500px; top:760px;"></div><div class="borb b2" style="left:1180px; top:860px;"></div><div class="borb b3" style="left:1700px; top:520px;"></div><div class="folha" style="left:1600px; top:0;"></div><div class="folha f2" style="left:1300px; top:0;"></div>
-<div class="logo"><img src="assets/marca/estrela.png" alt=""><span>TrailUp</span></div>
+<img class="ulbra" src="assets/marca/ulbra-palmas.png" alt="ULBRA Palmas"><div class="logo"><img src="assets/marca/estrela.png" alt=""><span>TrailUp</span></div>
 <p class="kicker" style="margin-top:40px;">Trabalho de Conclusão de Curso · Ciência da Computação</p>
 <h1 style="font-size:58px; width:1320px; line-height:1.14;">TrailUp: plataforma adaptativa de aprendizagem com personalização por perfil, gamificação, telemetria e inteligência artificial</h1>
 <div class="row" style="gap:90px; margin-top:30px;">
   <div class="col" style="gap:4px;"><p class="xs muted" style="letter-spacing:3px; text-transform:uppercase;">Autora</p><p style="font-size:30px; font-weight:600;">Geisbelly Victória Feitosa Moraes Domiciano</p></div>
   <div class="col" style="gap:4px;"><p class="xs muted" style="letter-spacing:3px; text-transform:uppercase;">Orientador</p><p style="font-size:30px; font-weight:600;">Prof. Esp. Fábio Castro Araújo</p></div>
 </div>
+<div class="col" style="gap:4px;"><p class="xs muted" style="letter-spacing:3px; text-transform:uppercase;">Banca examinadora</p><p style="font-size:27px; font-weight:600;">Prof. Dr. Jackson Gomes de Souza (UFT) · Prof. Me. Fabiano Fagundes (ULBRA Palmas)</p></div>
 <p class="small muted">Centro Universitário Luterano de Palmas (ULBRA Palmas) · Palmas – TO · 2026</p>
 <p class="pg"></p>
-<aside>[15 s] Nome, curso e orientador. Em uma frase: o TrailUp é uma plataforma em que a IA prepara o material para cada perfil de aluno, o professor aprova o que chega à turma, e as decisões de personalização têm fundamento e limite declarados.</aside>
+<aside>[15 s] Nome, curso, orientador e banca: Prof. Dr. Jackson Gomes de Souza, da UFT, e Prof. Me. Fabiano Fagundes, da ULBRA Palmas. Em uma frase: o TrailUp é uma plataforma em que a IA prepara o material para cada perfil de aluno, o professor aprova o que chega à turma, e as decisões de personalização têm fundamento e limite declarados.</aside>
 </section>
 
 <section id="estrutura" style="gap:26px;">
@@ -885,11 +890,11 @@ html.retrato, html.retrato body { background: var(--bg); }
 
 <section id="relacionados" style="gap:24px;">
 <div class="head"><p class="kicker">Trabalhos relacionados</p><h2>Os trabalhos investigam <em class="a">partes do problema</em>, não a combinação</h2></div>
-<div class="row" style="gap:22px; align-items:stretch;"><div class="card c-aluno frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">Perfil de jogador</h3><p style="font-size:27px; line-height:1.25;">· Monterrat et al. (2015, 2017)</p><p style="font-size:27px; line-height:1.25;">· Oliveira et al. (2022)</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">preferência e uso mudam com o perfil</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">previsão fraca (r = 0,22); aprendizagem não medida</p></div><div class="card c-prof frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">Gamificação na graduação</h3><p style="font-size:27px; line-height:1.25;">· O’Donovan, Gain e Marais (2013)</p><p style="font-size:27px; line-height:1.25;">· Cidade do Cabo, BrainHex</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">presença e nota subiram</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">sem controle equivalente; pontos na nota</p></div><div class="card c-ia frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">IA educacional</h3><p style="font-size:27px; line-height:1.25;">· Kestin et al. (2025)</p><p style="font-size:27px; line-height:1.25;">· Bastani et al. (2025)</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">0,63 DP com roteiro de especialistas</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">sem salvaguardas, nota 17% menor depois</p></div></div>
+<div class="row" style="gap:22px; align-items:stretch;"><div class="card c-aluno frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">Perfil de jogador</h3><p style="font-size:27px; line-height:1.25;">· Monterrat et al. (2015, 2017)</p><p style="font-size:27px; line-height:1.25;">· Oliveira et al. (2022)</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">preferência e uso mudam com o perfil</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">previsão fraca (r = 0,22); aprendizagem não medida</p></div><div class="card c-prof frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">Gamificação na graduação</h3><p style="font-size:27px; line-height:1.25;">· O’Donovan, Gain e Marais (2013)</p><p style="font-size:27px; line-height:1.25;">· Cidade do Cabo, BrainHex</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">presença de 79,1%; nota de 70,8% para 74,9%</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">sem controle equivalente; pontos na nota</p></div><div class="card c-ia frag" data-junto="1" style="flex:1; gap:12px; padding:26px 28px;"><h3 style="font-size:37px;">IA educacional</h3><p style="font-size:27px; line-height:1.25;">· Kestin et al. (2025)</p><p style="font-size:27px; line-height:1.25;">· Bastani et al. (2025)</p><p class="cor c-aluno" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Achado</p><p style="font-size:32px; line-height:1.25;">0,63 DP com roteiro de especialistas</p><p class="cor c-lim" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:6px;">Limite</p><p style="font-size:32px; line-height:1.25;">sem salvaguardas, nota 17% menor depois</p></div></div>
 <div class="bloco c-prof frag" style="padding:20px 30px;"><div><p class="rot">Lacuna: a combinação</p><p style="font-size:31px;">personalização + IA + <b>professor no circuito</b> + telemetria + decisões rastreáveis + avaliação posterior</p></div></div>
 <p class="fonte">Fontes: Monterrat et al. (2015); Monterrat, Lavoué e George (2017); Oliveira et al. (2022); O’Donovan, Gain e Marais (2013); Kestin et al. (2025); Bastani et al. (2025).</p>
 <img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
-<aside>[30 s] Os estudos anteriores tratam partes do problema. Personalizar pelo tipo de jogador mudou preferência e, num caso, tempo de uso, mas a previsão foi fraca, r = 0,22, e a aprendizagem não foi medida. Na graduação, a gamificação da Cidade do Cabo aumentou presença e nota, com variáveis de confusão; é o próximo slide. Com IA, há ganho em condições controladas e queda quando faltam salvaguardas. A lacuna é combinar personalização, IA, professor no circuito, telemetria, decisões rastreáveis e avaliação posterior.</aside>
+<aside>[30 s] Os estudos anteriores tratam partes do problema. Personalizar pelo tipo de jogador mudou preferência e, num caso, tempo de uso, mas a previsão foi fraca, r = 0,22, e a aprendizagem não foi medida. Na graduação, a gamificação da Cidade do Cabo teve presença de 79,1%, acima dos outros cursos, e a nota subiu de 70,8% para 74,9%, com variáveis de confusão; é o próximo slide. Com IA, há ganho em condições controladas e queda quando faltam salvaguardas. A lacuna é combinar personalização, IA, professor no circuito, telemetria, decisões rastreáveis e avaliação posterior.</aside>
 </section>
 
 <section id="cabo-historia" style="gap:24px;">
@@ -1196,18 +1201,6 @@ html.retrato, html.retrato body { background: var(--bg); }
 <aside>[40 s] Quatro contribuições. Integração: IA, personalização, gamificação, telemetria e o professor no circuito num mesmo sistema. Evidência: cada decisão com fonte, população, confiança e limite. Engenharia: a arquitetura, o pipeline de geração, o motor de regras, a análise adaptativa, o RAG, os controles de IA e os testes. Pesquisa: parte da infraestrutura da avaliação já está no sistema. O TrailUp não demonstra, neste TCC, que a personalização ou a inteligência artificial melhoram a aprendizagem. O que esta monografia demonstra é que foi possível construir e verificar tecnicamente um ambiente em que a produção da IA é integrada à decisão do professor, as adaptações possuem limites explícitos e a própria infraestrutura necessária para avaliar essa hipótese começa a fazer parte do sistema.</aside>
 </section>
 
-<section id="obrigado" class="marca" style="justify-content:center; gap:22px;">
-<img class="fundo" src="assets/cenas/journey-lanterns.webp" alt=""><div class="veu"></div><div class="brilhos"><i style="left:632px; top:605px; animation-delay:-3.5s; animation-duration:3.7s;"></i><i style="left:1577px; top:838px; animation-delay:-1.5s; animation-duration:5.5s;"></i><i style="left:1475px; top:961px; animation-delay:-2.2s; animation-duration:6.0s;"></i><i style="left:1449px; top:475px; animation-delay:-0.1s; animation-duration:5.1s;"></i><i style="left:424px; top:745px; animation-delay:-0.6s; animation-duration:3.7s;"></i><i style="left:1653px; top:414px; animation-delay:-0.6s; animation-duration:4.4s;"></i><i style="left:880px; top:628px; animation-delay:-0.4s; animation-duration:5.1s;"></i><i style="left:1205px; top:404px; animation-delay:-4.4s; animation-duration:6.4s;"></i><i style="left:1206px; top:405px; animation-delay:-3.5s; animation-duration:7.0s;"></i><i style="left:1478px; top:509px; animation-delay:-4.8s; animation-duration:4.0s;"></i><i style="left:440px; top:274px; animation-delay:-1.2s; animation-duration:4.3s;"></i><i style="left:1073px; top:971px; animation-delay:-2.9s; animation-duration:4.4s;"></i><i style="left:88px; top:269px; animation-delay:-2.1s; animation-duration:4.8s;"></i><i style="left:1239px; top:446px; animation-delay:-4.8s; animation-duration:5.9s;"></i><i style="left:1135px; top:752px; animation-delay:-3.3s; animation-duration:6.1s;"></i><i style="left:1015px; top:918px; animation-delay:-4.8s; animation-duration:5.9s;"></i><i style="left:1225px; top:521px; animation-delay:-2.0s; animation-duration:4.9s;"></i><i style="left:1066px; top:769px; animation-delay:-2.0s; animation-duration:4.2s;"></i><i style="left:507px; top:571px; animation-delay:-0.8s; animation-duration:4.7s;"></i><i style="left:187px; top:224px; animation-delay:-0.0s; animation-duration:4.0s;"></i></div><div class="borb" style="left:1500px; top:760px;"></div><div class="borb b2" style="left:1180px; top:860px;"></div><div class="borb b3" style="left:1700px; top:520px;"></div><div class="folha" style="left:1600px; top:0;"></div><div class="folha f2" style="left:1300px; top:0;"></div>
-<div class="logo"><img src="assets/marca/estrela.png" alt=""><span>TrailUp</span></div>
-<p class="kicker" style="margin-top:24px;">Obrigada</p>
-<h1 style="font-size:104px;">Perguntas?</h1>
-<div class="row" style="gap:40px;"><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> trailup.vercel.app</span><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> github.com/Geisbelly/TrailUp</span></div>
-<p class="small muted">Geisbelly Victória Feitosa Moraes Domiciano · Orientador: Prof. Esp. Fábio Castro Araújo</p>
-
-<p class="pg"></p>
-<aside>Abrir para perguntas. A tecla O abre a visão geral para voltar a qualquer slide; as referências completas estão nos slides seguintes. O console e o app estão no ar, se pedirem demonstração.</aside>
-</section>
-
 <section id="refs1" style="gap:24px; padding-top:80px; --cena:none;">
   <div class="head">
     <p class="kicker">Referências · 1 de 5</p>
@@ -1253,6 +1246,18 @@ html.retrato, html.retrato body { background: var(--bg); }
 <aside>Referências citadas nos slides, no padrão ABNT da monografia.</aside>
 </section>
 
+<section id="obrigado" class="marca" style="justify-content:center; gap:22px;">
+<img class="fundo" src="assets/cenas/journey-lanterns.webp" alt=""><div class="veu"></div><div class="brilhos"><i style="left:632px; top:605px; animation-delay:-3.5s; animation-duration:3.7s;"></i><i style="left:1577px; top:838px; animation-delay:-1.5s; animation-duration:5.5s;"></i><i style="left:1475px; top:961px; animation-delay:-2.2s; animation-duration:6.0s;"></i><i style="left:1449px; top:475px; animation-delay:-0.1s; animation-duration:5.1s;"></i><i style="left:424px; top:745px; animation-delay:-0.6s; animation-duration:3.7s;"></i><i style="left:1653px; top:414px; animation-delay:-0.6s; animation-duration:4.4s;"></i><i style="left:880px; top:628px; animation-delay:-0.4s; animation-duration:5.1s;"></i><i style="left:1205px; top:404px; animation-delay:-4.4s; animation-duration:6.4s;"></i><i style="left:1206px; top:405px; animation-delay:-3.5s; animation-duration:7.0s;"></i><i style="left:1478px; top:509px; animation-delay:-4.8s; animation-duration:4.0s;"></i><i style="left:440px; top:274px; animation-delay:-1.2s; animation-duration:4.3s;"></i><i style="left:1073px; top:971px; animation-delay:-2.9s; animation-duration:4.4s;"></i><i style="left:88px; top:269px; animation-delay:-2.1s; animation-duration:4.8s;"></i><i style="left:1239px; top:446px; animation-delay:-4.8s; animation-duration:5.9s;"></i><i style="left:1135px; top:752px; animation-delay:-3.3s; animation-duration:6.1s;"></i><i style="left:1015px; top:918px; animation-delay:-4.8s; animation-duration:5.9s;"></i><i style="left:1225px; top:521px; animation-delay:-2.0s; animation-duration:4.9s;"></i><i style="left:1066px; top:769px; animation-delay:-2.0s; animation-duration:4.2s;"></i><i style="left:507px; top:571px; animation-delay:-0.8s; animation-duration:4.7s;"></i><i style="left:187px; top:224px; animation-delay:-0.0s; animation-duration:4.0s;"></i></div><div class="borb" style="left:1500px; top:760px;"></div><div class="borb b2" style="left:1180px; top:860px;"></div><div class="borb b3" style="left:1700px; top:520px;"></div><div class="folha" style="left:1600px; top:0;"></div><div class="folha f2" style="left:1300px; top:0;"></div>
+<img class="ulbra" src="assets/marca/ulbra-palmas.png" alt="ULBRA Palmas"><div class="logo"><img src="assets/marca/estrela.png" alt=""><span>TrailUp</span></div>
+<p class="kicker" style="margin-top:24px;">Obrigada</p>
+<h1 style="font-size:104px;">Perguntas?</h1>
+<div class="row" style="gap:40px;"><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> trailup.vercel.app</span><span class="chip"><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> github.com/Geisbelly/TrailUp</span></div>
+<p class="small muted">Geisbelly Victória Feitosa Moraes Domiciano · Orientador: Prof. Esp. Fábio Castro Araújo</p>
+<p class="small muted">Banca: Prof. Dr. Jackson Gomes de Souza (UFT) · Prof. Me. Fabiano Fagundes (ULBRA Palmas)</p>
+
+<p class="pg"></p>
+<aside>Abrir para perguntas. A tecla O abre a visão geral para voltar a qualquer slide; as referências completas estão nos slides anteriores. O console e o app estão no ar, se pedirem demonstração.</aside>
+</section>
 <section id="motor" class="sem-pg apoio" style="--zoom:0.93; gap:18px;">
 <div class="head"><p class="kicker">Apoio às perguntas · Algoritmos e adaptação · sugestão</p><h2>O perfil não decide sozinho: <em class="a">o motor é determinístico</em></h2></div>
 <div class="row" style="gap:30px; align-items:stretch;"><div class="col" style="gap:10px; flex:none; justify-content:center;"><div class="card c-lim frag" data-junto="1" style="width:1000px; flex:none; flex-direction:row; gap:20px; align-items:center; padding:12px 22px;"><span class="ic c-lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="col" style="gap:2px;"><p class="cor c-lim" style="font-size:19px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Camada 1</p><h3 style="font-size:34px;">Dificuldade do aluno</h3><p class="muted" style="font-size:27px; line-height:1.25;">acerto médio abaixo de 60% em 2 atividades concluídas: cards e revisão no topo</p></div></div><div class="card c-banco frag" data-junto="1" style="width:930px; flex:none; flex-direction:row; gap:20px; align-items:center; padding:12px 22px;"><span class="ic c-banco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div class="col" style="gap:2px;"><p class="cor c-banco" style="font-size:19px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Camada 2</p><h3 style="font-size:34px;">Demanda do conteúdo</h3><p class="muted" style="font-size:27px; line-height:1.25;">o conteúdo pede visual, escrito, sonoro ou prático?</p></div></div><div class="card c-aluno frag" data-junto="1" style="width:790px; flex:none; flex-direction:row; gap:20px; align-items:center; padding:12px 22px;"><span class="ic c-aluno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div class="col" style="gap:2px;"><p class="cor c-aluno" style="font-size:19px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Camada 3</p><h3 style="font-size:34px;">Comportamento e desempenho</h3><p class="muted" style="font-size:27px; line-height:1.25;">o que o próprio aluno usou e acertou em cada formato</p></div></div><div class="card c-ia frag" data-junto="1" style="width:860px; flex:none; flex-direction:row; gap:20px; align-items:center; padding:12px 22px;"><span class="ic c-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="col" style="gap:2px;"><p class="cor c-ia" style="font-size:19px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Camada 4</p><h3 style="font-size:34px;">Perfil e modo declarado</h3><p class="muted" style="font-size:27px; line-height:1.25;">só desempatam: hipótese sem evidência, e o professor vê isso</p></div></div></div><div class="card c-prof frag" style="flex:1; gap:14px; padding:24px 24px; align-items:center; text-align:center; justify-content:center;"><span class="ic lg c-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><p class="cor c-prof" style="font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Resultado</p><p style="font-size:32px; line-height:1.2;"><b>Ordem sugerida</b> de consumo</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;"><span class="chip" style="justify-content:flex-start; font-size:24px; padding:8px 14px;"><span class="ic s c-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>texto</span><span class="chip" style="justify-content:flex-start; font-size:24px; padding:8px 14px;"><span class="ic s c-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>áudio</span><span class="chip" style="justify-content:flex-start; font-size:24px; padding:8px 14px;"><span class="ic s c-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>slides</span><span class="chip" style="justify-content:flex-start; font-size:24px; padding:8px 14px;"><span class="ic s c-prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>cards</span></div><p style="font-size:26px; line-height:1.25;">todos os formatos continuam disponíveis</p><div class="row" style="gap:6px; flex-wrap:wrap; justify-content:center; margin-top:6px;"><span class="chip" style="font-size:19px; padding:3px 10px;">determinístico</span><span class="chip" style="font-size:19px; padding:3px 10px;">versionado</span><span class="chip" style="font-size:19px; padding:3px 10px;">catálogo de regras com fonte</span><span class="chip" style="font-size:19px; padding:3px 10px;">cada decisão registrada</span><span class="chip" style="font-size:19px; padding:3px 10px;">independe do RAG</span></div></div></div>
@@ -1720,7 +1725,7 @@ html.retrato, html.retrato body { background: var(--bg); }
 <script src="../controle/ponte.js"></script>
 <script>
 
-const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "Estrutura", "id": "estrutura"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Trabalhos relacionados", "id": "relacionados"}, {"nome": "Estudo da Cidade do Cabo", "id": "cabo-historia"}, {"nome": "Gamificação × jogo sério", "id": "cabo-gamificar"}, {"nome": "Pergunta e objetivo", "id": "pergunta"}, {"nome": "Vídeo", "id": "video"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "Três lentes", "id": "lentes"}, {"nome": "Mito dos estilos", "id": "mito-estilos"}, {"nome": "Literatura e sistema", "id": "literatura-sistema"}, {"nome": "Arquitetura", "id": "arquitetura"}, {"nome": "Pipeline de geração", "id": "pipeline"}, {"nome": "Orquestrador e agentes", "id": "orquestrador"}, {"nome": "Algoritmos em ação", "id": "api-fluxo"}, {"nome": "Avaliação técnica", "id": "metodo-verif"}, {"nome": "Resultados", "id": "qp1"}, {"nome": "Limitações", "id": "limites"}, {"nome": "Trabalhos futuros", "id": "futuros"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Perguntas", "id": "obrigado"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Apoio às perguntas", "id": "riscos"}];
+const MAPA = [{"nome": "Capa", "id": "capa"}, {"nome": "Estrutura", "id": "estrutura"}, {"nome": "O problema", "id": "contexto"}, {"nome": "Trabalhos relacionados", "id": "relacionados"}, {"nome": "Estudo da Cidade do Cabo", "id": "cabo-historia"}, {"nome": "Gamificação × jogo sério", "id": "cabo-gamificar"}, {"nome": "Pergunta e objetivo", "id": "pergunta"}, {"nome": "Vídeo", "id": "video"}, {"nome": "Metodologia", "id": "metodo-dsr"}, {"nome": "Três lentes", "id": "lentes"}, {"nome": "Mito dos estilos", "id": "mito-estilos"}, {"nome": "Literatura e sistema", "id": "literatura-sistema"}, {"nome": "Arquitetura", "id": "arquitetura"}, {"nome": "Pipeline de geração", "id": "pipeline"}, {"nome": "Orquestrador e agentes", "id": "orquestrador"}, {"nome": "Algoritmos em ação", "id": "api-fluxo"}, {"nome": "Avaliação técnica", "id": "metodo-verif"}, {"nome": "Resultados", "id": "qp1"}, {"nome": "Limitações", "id": "limites"}, {"nome": "Trabalhos futuros", "id": "futuros"}, {"nome": "Considerações finais", "id": "conclusao"}, {"nome": "Referências", "id": "refs1"}, {"nome": "Perguntas", "id": "obrigado"}, {"nome": "Apoio às perguntas", "id": "riscos"}];
 const raiz = document.documentElement;
 const palco = document.getElementById('palco');
 const slides = [...palco.querySelectorAll(':scope > section')];
@@ -1911,8 +1916,9 @@ const grupos = slides.map(s => {
   return g;
 });
 // Os grupos entram sozinhos, em cascata, ao abrir o slide: a seta só troca de slide.
-const CASCATA_INICIO = .45, CASCATA_PASSO = .42;
-grupos.forEach(gs => gs.forEach((g, k) => g.forEach(el => el.style.setProperty('--atraso', (CASCATA_INICIO + k * CASCATA_PASSO).toFixed(2) + 's'))));
+const CASCATA_INICIO = .15, CASCATA_PASSO = .22, CASCATA_TOTAL = .95;
+grupos.forEach(gs => { const p = gs.length > 1 ? Math.min(CASCATA_PASSO, CASCATA_TOTAL / (gs.length - 1)) : 0;
+  gs.forEach((g, k) => g.forEach(el => el.style.setProperty('--atraso', (CASCATA_INICIO + k * p).toFixed(2) + 's'))); });
 // elementos que entram animados, na ordem do documento
 slides.forEach(s => {
   let i = 0;
@@ -1973,7 +1979,7 @@ function mostrarPassos(i, p) {
 }
 function contar(sec) {
   sec.querySelectorAll('[data-n]').forEach(el => {
-    const alvo = +el.dataset.n, suf = el.dataset.suf || '', dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+    const alvo = +el.dataset.n, suf = el.dataset.suf || '', dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1200;
     const fmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     const passo = t => {
       const k = Math.min(1, (t - t0) / dur), e = alvo * (1 - Math.pow(1 - k, 3)), v = dec ? e : Math.round(e);
@@ -1984,8 +1990,34 @@ function contar(sec) {
     else requestAnimationFrame(passo);
   });
 }
+const SEM_MOVIMENTO = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SUAVE = 'cubic-bezier(.16,.9,.25,1)';
+const ENFEITE = '.fundo, .veu, .brilhos, .borb, .folha, aside, .pg';
+// o conteúdo entra deslizando do lado para onde se anda (para a frente, vem da direita).
+// Só desloca, somado ao movimento da cascata: um segundo fade no mesmo elemento acabava antes do outro
+// e o bloco voltava a ficar transparente depois de aparecer.
+function entrarSlide(s, sentido) {
+  [...s.children].filter(el => !el.matches(ENFEITE) && !el.classList.contains('frag')).forEach((el, k) => {
+    el.animate([{ translate: `${sentido * 120}px 0` }, { translate: '0px 0' }],
+      { duration: 480, delay: Math.min(k, 6) * 30, easing: SUAVE, fill: 'backwards', composite: 'add' });
+  });
+}
+// traços de diagramas e gráficos se desenham; o que está num passo espera o passo aparecer
+function desenharLinhas(s) {
+  s.querySelectorAll('svg:not(.svgi) path, svg:not(.svgi) line, svg:not(.svgi) polyline').forEach(el => {
+    if (el.closest('.desenha, defs, marker, .anel')) return;
+    const cs = getComputedStyle(el);
+    if (cs.stroke === 'none' || cs.strokeDasharray !== 'none' || +cs.strokeOpacity === 0) return;
+    let L = 0; try { L = el.getTotalLength(); } catch (e) { return; }
+    if (!(L > 40)) return;
+    const f = el.closest('.frag'), atraso = f ? parseFloat(f.style.getPropertyValue('--atraso')) || 0 : .2;
+    el.animate([{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }],
+      { duration: Math.min(900, 400 + L * .4), delay: atraso * 1000 + 60, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'backwards' });
+  });
+}
 function ir(i, p = 0, anima = true) {
   i = Math.max(0, Math.min(N - 1, i));
+  const sentido = i >= atual ? 1 : -1;
   const mudou = i !== atual || !slides[i].classList.contains('on');
   if (i !== atual) videoBloqueado = false;
   if (videoCheio && i !== videoCheio.slide) sairVideoCheio();
@@ -1996,7 +2028,10 @@ function ir(i, p = 0, anima = true) {
   mostrarPassos(atual, passo);
   if (mudou) {
     palco.querySelectorAll('video').forEach(v => { if (!slides[atual].contains(v)) v.pause(); });
-    if (anima) { const s = slides[atual]; s.querySelectorAll('.anima').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }); contar(s); }
+    if (anima) {
+      const s = slides[atual]; s.querySelectorAll('.anima').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }); contar(s);
+      if (!SEM_MOVIMENTO()) { entrarSlide(s, sentido); desenharLinhas(s); }
+    }
   }
   atualizarUI();
   history.replaceState(null, '', location.search + '#' + (atual + 1));
