@@ -107,10 +107,13 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
 .faq .evitar{border-radius:10px;padding:.6rem .9rem;background:color-mix(in srgb,var(--risk) 9%,transparent);border:1px solid color-mix(in srgb,var(--risk) 40%,var(--li))}
 .faq .evitar b{color:var(--risk);font:700 .72rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .faq ul{margin:0;padding-left:1.1rem}
-.tab-aud{overflow-x:auto;border:1px solid var(--li);border-radius:14px}
-.tab-aud table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:1000px;table-layout:fixed}
+.tab-aud{overflow-x:auto;border:1px solid var(--li);border-radius:14px;max-height:78vh;overflow-y:auto}
+.tab-aud table{width:100%;border-collapse:collapse;font-size:.86rem;width:1780px;table-layout:fixed}
 .tab-aud td{overflow-wrap:anywhere}
-.tab-aud col.c1{width:3.2rem}.tab-aud col.c2{width:15%}.tab-aud col.c3{width:7.5rem}.tab-aud col.c4{width:24%}.tab-aud col.c6{width:22%}
+.tab-aud col.c1{width:50px}.tab-aud col.c2{width:210px}.tab-aud col.c3{width:110px}.tab-aud col.c4{width:290px}.tab-aud col.c5{width:400px}.tab-aud col.c6{width:290px}.tab-aud col.c7{width:160px}.tab-aud col.c8{width:270px}
+.tab-aud select,.tab-aud textarea{width:100%;background:var(--sup2);color:var(--tx);border:1px solid var(--li2);border-radius:8px;padding:.35rem .45rem;font:inherit;font-size:.84rem}
+.tab-aud textarea{min-height:7rem;resize:vertical}
+.tab-aud tr.av-procede td:nth-child(7) select{border-color:var(--ok)} .tab-aud tr.av-nao td:nth-child(7) select{border-color:var(--risk)} .tab-aud tr.av-parte td:nth-child(7) select{border-color:var(--ac)}
 .tab-aud th{position:sticky;top:0;background:var(--sup2);text-align:left;padding:.6rem .7rem;font:700 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .tab-aud td{padding:.6rem .7rem;border-top:1px solid var(--li);vertical-align:top;line-height:1.45}
 .tab-aud td:nth-child(1){color:var(--mu)}
@@ -163,8 +166,8 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
  </div>
  <div class="painel" id="p-aud" hidden>
   <div class="aviso" style="margin-bottom:1rem"><b>Auditoria de 13/12/2026.</b> Cada afirmação verificável da monografia entregue foi conferida contra a fonte: o código no commit 6350d3c6 (a versão descrita), os PRs e os artigos. A monografia não será corrigida; a tabela serve para saber onde o texto diverge e o que dizer se a banca perguntar. "Fonte inacessível" não é erro: é o que não deu para abrir. Cerca de 450 afirmações conferidas estão certas e não aparecem aqui.</div>
-  <div class="ferr"><select id="a-classe"><option value="">Todas as classes</option></select><select id="a-bloco"><option value="">Todos os blocos</option></select><input id="a-q" type="search" placeholder="Buscar na auditoria…" style="flex:1;min-width:200px;background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .7rem;font:inherit"><span class="info" id="a-info"></span></div>
-  <div class="tab-aud"><table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><thead><tr><th>Nº</th><th>Local</th><th>Classe</th><th>Trecho da monografia</th><th>O que a fonte diz</th><th>Correção sugerida</th></tr></thead><tbody id="a-corpo"></tbody></table></div>
+  <div class="ferr"><select id="a-classe"><option value="">Todas as classes</option></select><select id="a-bloco"><option value="">Todos os blocos</option></select><input id="a-q" type="search" placeholder="Buscar na auditoria…" style="flex:1;min-width:200px;background:var(--sup);color:var(--tx);border:1px solid var(--li2);border-radius:10px;padding:.5rem .7rem;font:inherit"><select id="a-av"><option value="">Todas as avaliações</option><option value="__sem">Sem avaliação</option><option>Procede</option><option>Procede em parte</option><option>Não procede</option></select><button class="btn" id="a-exp">Exportar avaliações</button><button class="btn" id="a-imp">Importar</button><input type="file" id="a-arq" accept=".json" hidden><span class="info" id="a-info"></span></div>
+  <div class="tab-aud"><table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup><thead><tr><th>Nº</th><th>Local</th><th>Classe</th><th>Trecho da monografia</th><th>O que a fonte diz</th><th>Correção sugerida</th><th>Avaliação</th><th>Análise</th></tr></thead><tbody id="a-corpo"></tbody></table></div>
  </div>
 </main>
 <script>const CARDS={{CARDS}}, QUIZ={{QUIZ}}, FAQ={{FAQ}}, AUD={{AUD}};</script>
@@ -236,9 +239,18 @@ filtrarFaq();
 const paineisA=$('#p-aud'); paineis.aud=paineisA;
 [...new Set(AUD.map(a=>a.classe))].forEach(c=>$('#a-classe').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
 [...new Set(AUD.map(a=>a.bloco))].forEach(c=>$('#a-bloco').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
-$('#a-corpo').innerHTML=AUD.map(a=>`<tr data-classe="${esc(a.classe)}" data-bloco="${esc(a.bloco)}" data-busca="${esc((a.local+' '+a.trecho+' '+a.fonte+' '+a.correcao).toLowerCase())}"><td>${a.n}</td><td><span class="bl">${esc(a.bloco)}</span>${esc(a.local)}</td><td><span class="cl cl-${esc(a.classe).replace(/ /g,'.')}">${esc(a.classe)}</span></td><td>${esc(a.trecho)}</td><td>${esc(a.fonte)}</td><td>${esc(a.correcao)}</td></tr>`).join('');
-function filtrarAud(){const c=$('#a-classe').value,b=$('#a-bloco').value,q=$('#a-q').value.trim().toLowerCase();let k=0;document.querySelectorAll('#a-corpo tr').forEach(r=>{const ok=(!c||r.dataset.classe===c)&&(!b||r.dataset.bloco===b)&&(!q||r.dataset.busca.includes(q));r.hidden=!ok;if(ok)k++;});$('#a-info').textContent=`${k} achados`;}
-['#a-classe','#a-bloco'].forEach(s=>$(s).addEventListener('change',filtrarAud));$('#a-q').addEventListener('input',filtrarAud);filtrarAud();
+let aval=ler('estudo-auditoria',{});
+const AV=['','Procede','Procede em parte','Não procede'], clsAv={'Procede':'av-procede','Procede em parte':'av-parte','Não procede':'av-nao'};
+function linhasAud(){$('#a-corpo').innerHTML=AUD.map(a=>{const v=aval[a.n]||{};return `<tr class="${clsAv[v.av]||''}" data-n="${a.n}" data-classe="${esc(a.classe)}" data-bloco="${esc(a.bloco)}" data-busca="${esc((a.local+' '+a.trecho+' '+a.fonte+' '+a.correcao+' '+(v.txt||'')).toLowerCase())}"><td>${a.n}</td><td><span class="bl">${esc(a.bloco)}</span>${esc(a.local)}</td><td><span class="cl cl-${esc(a.classe).replace(/ /g,'.')}">${esc(a.classe)}</span></td><td>${esc(a.trecho)}</td><td>${esc(a.fonte)}</td><td>${esc(a.correcao)}</td><td><select class="av">${AV.map(o=>`<option value="${o}"${o===(v.av||'')?' selected':''}>${o||'—'}</option>`).join('')}</select></td><td><textarea class="txt" placeholder="o que fazer na defesa, observações…">${esc(v.txt||'')}</textarea></td></tr>`}).join('');
+ document.querySelectorAll('#a-corpo tr').forEach(r=>{const n=r.dataset.n;
+  r.querySelector('.av').addEventListener('change',e=>{aval[n]={...(aval[n]||{}),av:e.target.value};guardar('estudo-auditoria',aval);r.className=clsAv[e.target.value]||'';filtrarAud();});
+  r.querySelector('.txt').addEventListener('input',e=>{aval[n]={...(aval[n]||{}),txt:e.target.value};guardar('estudo-auditoria',aval);});});}
+linhasAud();
+$('#a-exp').addEventListener('click',()=>{const dados=AUD.map(a=>({n:a.n,local:a.local,classe:a.classe,avaliacao:(aval[a.n]||{}).av||'',analise:(aval[a.n]||{}).txt||''}));const b=new Blob([JSON.stringify(dados,null,1)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='avaliacao-auditoria-'+new Date().toISOString().slice(0,10)+'.json';l.click();});
+$('#a-imp').addEventListener('click',()=>$('#a-arq').click());
+$('#a-arq').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{JSON.parse(await f.text()).forEach(d=>{aval[d.n]={av:d.avaliacao||'',txt:d.analise||''}});guardar('estudo-auditoria',aval);linhasAud();filtrarAud();}catch(err){alert('Arquivo inválido.')}e.target.value='';});
+function filtrarAud(){const c=$('#a-classe').value,b=$('#a-bloco').value,av=$('#a-av').value,q=$('#a-q').value.trim().toLowerCase();let k=0;document.querySelectorAll('#a-corpo tr').forEach(r=>{const v=(aval[r.dataset.n]||{}).av||'';const ok=(!c||r.dataset.classe===c)&&(!b||r.dataset.bloco===b)&&(!av||(av==='__sem'?!v:v===av))&&(!q||r.dataset.busca.includes(q));r.hidden=!ok;if(ok)k++;});const feitas=AUD.filter(a=>(aval[a.n]||{}).av).length;$('#a-info').textContent=`${k} achados · ${feitas} de ${AUD.length} avaliados`;}
+['#a-classe','#a-bloco','#a-av'].forEach(s=>$(s).addEventListener('change',filtrarAud));$('#a-q').addEventListener('input',filtrarAud);filtrarAud();
 abrirAba(['cards','quiz','faq','aud'].includes(location.hash.slice(1))?location.hash.slice(1):'refs');
 </script>
 </body>
