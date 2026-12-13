@@ -22,6 +22,7 @@ import { BagModal } from "@/components/bag/BagModal";
 import { UtilityIcon } from "@/components/UtilityIcon";
 import { StoreLauncher } from "@/components/loja/StoreLauncher";
 import { SocialLateralDesktop } from "@/components/web/SocialLateralDesktop";
+import { ConvitesDeGuilda, convitesDeGuildaRecebidos } from "@/components/social/ConvitesDeGuilda";
 import { useDesktopWeb } from "@/hooks/useDesktopWeb";
 import { StoreModal } from "@/components/loja/StoreModal";
 import { useNotifications } from "@/context/NotificacaoContext";
@@ -206,9 +207,11 @@ export default function SocialScreen() {
     );
   };
 
+  // Convite de guilda também é convite: aparece em "Convites" e entra nas contagens (achado 19).
+  const convitesDeGuilda = convitesDeGuildaRecebidos(guilds).length;
   const sections: { key: Section; label: string; count?: number }[] = [
     { key: "friends", label: "Amigos", count: social?.friends.length },
-    { key: "invites", label: "Convites", count: social ? social.incoming.length + social.outgoing.length : undefined },
+    { key: "invites", label: "Convites", count: social ? social.incoming.length + social.outgoing.length + convitesDeGuilda : undefined },
     { key: "discover", label: "Encontrar", count: social?.candidates.length },
     { key: "guilds", label: "Guildas", count: social ? guilds.length : undefined },
     { key: "arena", label: "Arena" },
@@ -261,8 +264,10 @@ export default function SocialScreen() {
     const lista = pessoasDe(secao);
     return (
       <View key={chave} {...ancora(chave)} style={styles.blocoCelular}>
-        {tituloBloco(chave, titulo, lista.length)}
+        {tituloBloco(chave, titulo, lista.length + (secao === "invites" ? convitesDeGuilda : 0))}
+        {secao === "invites" ? <ConvitesDeGuilda guildas={guilds} palette={palette} onReload={load} /> : null}
         {lista.length === 0 ? (
+          secao === "invites" && convitesDeGuilda > 0 ? null :
           <Text style={[styles.message, { color: palette.textSubtle }]}>{search.trim() ? "Nenhuma pessoa encontrada." : vazioDe[secao]}</Text>
         ) : (
           <View style={styles.list}>{lista.map(cartaoDe)}</View>
@@ -282,12 +287,12 @@ export default function SocialScreen() {
   const resumo: ResumoDoSocial = {
     amigos: social?.friends ?? [],
     candidatos: social?.candidates ?? [],
-    convitesRecebidos: social?.incoming.length ?? 0,
+    convitesRecebidos: (social?.incoming.length ?? 0) + convitesDeGuilda,
     convitesEnviados: social?.outgoing.length ?? 0,
     guildas: guilds,
   };
   // Bolinha só onde há algo a fazer: convite recebido espera resposta e mensagem nova espera leitura.
-  const pendentesDaAba: Partial<Record<AbaDoSocial, number>> = { conversa: (social?.incoming.length ?? 0) + naoLidas.total };
+  const pendentesDaAba: Partial<Record<AbaDoSocial, number>> = { conversa: (social?.incoming.length ?? 0) + convitesDeGuilda + naoLidas.total };
   /** Troca de página; se a rolagem já passou das abas, a página nova começa logo abaixo delas. */
   const trocarAba = (aba: AbaDoSocial) => {
     setAbaEscolhida(aba);
@@ -299,6 +304,18 @@ export default function SocialScreen() {
     if (aba !== abaAtiva) return trocarAba(aba);
     const y = posicoes.current[chave];
     if (y !== undefined) rolagemRef.current?.scrollTo({ y: Math.max(0, topoDaPagina.current + y - 64), animated: true });
+  };
+  // Tela larga: o evento e as missões ficam no topo, e o conteúdo da pílula vem abaixo deles, muitas
+  // vezes fora da tela. Trocar de pílula marcava a pílula e não mostrava nada novo (achado 20): agora
+  // rola até o conteúdo.
+  const topoDasColunas = useRef(0);
+  const topoDaSecao = useRef(0);
+  const escolherSecao = (key: Section) => {
+    setSection(key);
+    setSearch("");
+    requestAnimationFrame(() => {
+      rolagemRef.current?.scrollTo({ y: Math.max(0, topoDasColunas.current + topoDaSecao.current - 16), animated: true });
+    });
   };
   // Na tela larga o destaque leva à aba equivalente; o evento já fica sempre no topo dela.
   const secaoDaAncora: Partial<Record<AncoraDoSocial, Section>> = { arena: "arena", convites: "invites", amigos: "friends", guildas: "guilds", encontrar: "discover", bloqueados: "blocked" };
@@ -361,7 +378,7 @@ export default function SocialScreen() {
                 {sections.map(({ key, label, count }) => {
                   const active = section === key;
                   return (
-                    <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => { setSection(key); setSearch(""); }}
+                    <Pressable key={key} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => escolherSecao(key)}
                       style={[styles.tab, desktop ? styles.pilula : styles.pilulaCelular, { borderColor: active ? palette.accent : palette.border, backgroundColor: desktop ? (active ? palette.accent : palette.accentMuted) : active ? palette.accentMuted : palette.surface }]}>
                       <Text style={[styles.tabText, !desktop && styles.tabTextCelular, { color: desktop && active ? palette.background : active ? (desktop ? palette.text : palette.accent) : palette.textMuted }]}>{label}</Text>
                       {desktop ? (
@@ -380,7 +397,7 @@ export default function SocialScreen() {
             )}
           </View>
           {desktop ? <View style={styles.header}>{section === "guilds" || section === "arena" ? null : busca}</View> : null}
-          <Envolve {...(desktop ? { style: styles.colunas } : {})}>
+          <Envolve {...(desktop ? { style: styles.colunas, onLayout: (e: LayoutChangeEvent) => { topoDasColunas.current = e.nativeEvent.layout.y; } } : {})}>
           <Envolve {...(desktop ? { style: styles.principal } : {})}>
           {!desktop ? (
             <View onLayout={(e) => { topoDaPagina.current = e.nativeEvent.layout.y; }}>
@@ -424,7 +441,8 @@ export default function SocialScreen() {
             </View>
           ) : (
           <>
-          {destaque ? <View style={styles.hubLargo}>{destaque}</View> : null}
+          {/* O destaque do perfil só na pílula dele: com outra escolhida, ele parecia o conteúdo dela (achado 20). */}
+          {destaque && section === SECAO_LARGA_DA_AREA[areaDestaque] ? <View style={styles.hubLargo}>{destaque}</View> : null}
           {activeClasseId > 0 ? (
             <EventoDaTurma
               classeId={activeClasseId}
@@ -449,13 +467,16 @@ export default function SocialScreen() {
               borderColor={palette.border}
             />
           ) : null}
+          {/* Onde começa o conteúdo da pílula: trocar de pílula rola até aqui (achado 20). */}
+          <View onLayout={(e) => { topoDaSecao.current = e.nativeEvent.layout.y; }}>
+          {section === "invites" && social ? <ConvitesDeGuilda guildas={guilds} palette={palette} onReload={load} /> : null}
           {loading && !social ? <EsqueletoDoSocial palette={palette} comDestaque={false} /> : error ? (
             <EstadoDeErro variante="bloco" palette={palette} titulo="Não foi possível carregar" mensagem={error} onTentarDeNovo={() => void load()} />
           ) : section === "arena" ? (
             <ArenaSection classeId={activeClasseId} meuId={usuario?.id ?? null} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} accent={palette.accent} profile={profile} dueloCom={dueloCom} abrirLobby={lobbyArena} />
           ) : section === "guilds" ? (
             <GuildSection guilds={guilds} janela={janela} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} classeId={activeClasseId} accent={palette.accent} profile={profile} shareOptions={shareOptions} onReload={load} naoLidas={naoLidas.guilda} onConversaLida={(id) => marcarLida("guilda", id)} />
-          ) : people.length === 0 ? (
+          ) : people.length === 0 && !(section === "invites" && convitesDeGuilda > 0) ? (
             <View style={styles.empty}>
               <JourneySymbol section="social" size={64} />
               <Text style={[styles.sectionTitle, { color: palette.text }]}>{search.trim() ? "Nenhuma pessoa encontrada" : sections.find((item) => item.key === section)?.label}</Text>
@@ -463,10 +484,11 @@ export default function SocialScreen() {
               {section === "friends" && !search.trim() ? <Pressable onPress={() => setSection("discover")} style={[styles.retry, { backgroundColor: palette.surfaceElevated, borderColor: palette.borderStrong, borderWidth: 1 }]}><Text style={styles.retryText}>Encontrar colegas</Text></Pressable> : null}
             </View>
           ) : <View style={[styles.list, desktop && styles.grade]}>{people.map((person) => celula(person.relationshipId ?? person.alunoId, person.status === "incoming" ? <SocialInviteCard key={person.relationshipId} person={person} accent={palette.accent} onAccept={() => act(person.alunoId, () => aceitarConvite(person.relationshipId!))} onDecline={() => act(person.alunoId, () => recusarConvite(person.relationshipId!))} onPressProfile={() => setSelectedPerson(person)} /> : <SocialPersonCard key={person.relationshipId ?? person.alunoId} person={person} accent={palette.accent} actionLabel={busy === person.alunoId ? "..." : actionFor(person).label} onAction={actionFor(person).fn} onPressProfile={() => setSelectedPerson(person)} onPressChat={() => abrirConversa(person)} naoLidas={naoLidas.privado[person.alunoId]} onDesafiar={desktop && person.status === "friend" && activeClasseId > 0 ? () => { setDueloCom({ alunoId: person.alunoId, chave: Date.now() }); setSection("arena"); setSearch(""); } : undefined} secondaryLabel={person.status === "friend" ? "Bloquear" : undefined} onSecondary={() => act(person.alunoId, () => bloquear(person.alunoId))} />))}</View>}
+          </View>
           </>
           )}
           </Envolve>
-          {desktop ? <SocialLateralDesktop social={social} guildas={guilds} classeId={activeClasseId} perfil={profile} shareOptions={shareOptions} palette={palette} onAbrirGuildas={() => { setSection("guilds"); setSearch(""); }} /> : null}
+          {desktop ? <SocialLateralDesktop social={social} guildas={guilds} classeId={activeClasseId} perfil={profile} shareOptions={shareOptions} palette={palette} onAbrirGuildas={() => escolherSecao("guilds")} /> : null}
           </Envolve>
         </ScrollView>
       </SafeAreaView>

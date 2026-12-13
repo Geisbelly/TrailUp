@@ -1,4 +1,5 @@
 src/components/PresentationSlidesBlock.test.ts
+src/components/ia/rotuloDoArquetipo.test.ts
 src/components/bag/BagModal.test.tsx
 src/components/auth/alturaDaCena.test.ts
 src/components/ornamentDividerColors.test.ts

@@ -1018,8 +1018,14 @@ export function IAProvider({ children }: { children: React.ReactNode }) {
     setPendingCharacterCues((prev) => enfileirarCue(prev, nextCue));
   }, []);
 
+  // A identidade de `getBattleState` muda junto com as batalhas. O React Compiler memoiza
+  // `getBattleState(scope)` por função e escopo: com a identidade fixa (a leitura é pela ref), o
+  // painel só via o golpe quando outra coisa mudava e ficava um golpe atrás, ou parado em 12/29
+  // com o boss já derrotado (achado 1 dos testes dos jogos).
+  const battleStatesDoRender = runtimeStates.battleStates;
   const getBattleState = useCallback(
     (scope: BattleScope) => {
+      void battleStatesDoRender;
       if (!userId) return null;
       const selectedScope = resolveBattleScope(scope);
       if (!selectedScope) return null;
@@ -1039,7 +1045,7 @@ export function IAProvider({ children }: { children: React.ReactNode }) {
 
       return findStoredBattle(runtimeRef.current.battleStates, battleKey);
     },
-    [getCycleIdForTopico, resolveBattleScope, resolveFeature, userId]
+    [battleStatesDoRender, getCycleIdForTopico, resolveBattleScope, resolveFeature, userId]
   );
 
   const ensureBattleState = useCallback(

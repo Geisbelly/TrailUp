@@ -65,13 +65,13 @@ export function useAcoesConta() {
       showDialog({
         title: "Tutorial reiniciado",
         description:
-          "Ele aparece de novo na proxima vez que voce abrir a Trilha.",
+          "Ele aparece de novo na próxima vez que você abrir a Trilha.",
         tone: "success",
       });
     } catch {
       showDialog({
         title: "Aviso",
-        description: "Nao foi possivel reiniciar o tutorial agora.",
+        description: "Não foi possível reiniciar o tutorial agora.",
         tone: "warning",
       });
     }
