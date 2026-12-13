@@ -176,7 +176,7 @@ main{max-width:1180px;margin:0 auto;padding:1.6rem 1.2rem 5rem}
 .sim>b{font:700 .72rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .sim .ent{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:.6rem 0}
 .sim label{display:grid;gap:.15rem;font-size:.8rem;color:var(--mu)}
-.sim input[type=number],.sim input[type=text]{width:7.5rem;background:var(--sup2);color:var(--tx);border:1px solid var(--li2);border-radius:8px;padding:.35rem .5rem;font:inherit}
+.sim input[type=number],.sim input[type=text],.sim select{width:7.5rem;background:var(--sup2);color:var(--tx);border:1px solid var(--li2);border-radius:8px;padding:.35rem .5rem;font:inherit}
 .sim input[type=color]{width:3.2rem;height:2.1rem;border:1px solid var(--li2);border-radius:8px;background:var(--sup2);padding:2px}
 .sim .res{font-size:1rem;line-height:1.5}
 .sim .res strong{color:var(--c)}
@@ -356,7 +356,10 @@ const SIM={
  recorrencia:`<p class="dica" style="margin:.3rem 0 0">Clique num registro para trocar o estado. O da esquerda é o mais recente.</p><div class="janela" id="sr-j"></div><div class="res" id="sr-r"></div>`,
  evasao:`<div class="ent"><button class="btn" data-ev="ativo">Aluno ativo</button><button class="btn" data-ev="sumindo">Aluno sumindo</button></div><div class="ent" id="se-e"></div><div class="res" id="se-r"></div>`,
  mrr:`<p class="dica" style="margin:.3rem 0 0">Em que posição apareceu a primeira regra relevante em cada pergunta?</p><div class="ent" id="sm-e"></div><div class="res" id="sm-r"></div>`,
- contraste:`<div class="ent"><label>Cor-assinatura<input type="color" id="sc-c" value="#5b3fa0"></label><label>Superfície<input type="color" id="sc-f" value="#2a2140"></label><label>Contraste mínimo<input type="number" id="sc-m" value="4.5" step="0.5" min="1"></label></div><div class="res" id="sc-r"></div>`
+ contraste:`<div class="ent"><label>Cor-assinatura<input type="color" id="sc-c" value="#5b3fa0"></label><label>Superfície<input type="color" id="sc-f" value="#2a2140"></label><label>Contraste mínimo<input type="number" id="sc-m" value="4.5" step="0.5" min="1"></label></div><div class="res" id="sc-r"></div>`,
+ interacao:`<div class="ent"><label>Abandono ou inatividade<select id="si-ab"><option value="0">não</option><option value="1">sim</option></select></label><label>Atividades erradas<input type="number" id="si-er" value="2" min="0"></label><label>Trocas de item<input type="number" id="si-tr" value="1" min="0"></label><label>Segundos ativos em atividade<input type="number" id="si-at" value="20" min="0"></label><label>Segundos ativos em material<input type="number" id="si-ma" value="10" min="0"></label><label>Toques<input type="number" id="si-to" value="20" min="0"></label></div><div class="res" id="si-r"></div>`,
+ atencao:`<div class="ent"><label>Leitura<select id="sa-le"><option value="0">regular</option><option value="0.18">fluida</option><option value="-0.16">anômala</option><option value="0">fragmentada</option></select></label><label>Interação<select id="sa-in"><option value="hesitante">hesitante</option><option value="engajado">engajado</option><option value="passivo">passivo</option><option value="disperso">disperso</option></select></label><label>Domínio<input type="number" id="sa-do" value="0.36" min="0" max="1" step="0.01"></label><label>Câmera (valência)<select id="sa-em"><option value="">sem câmera</option><option value="0.55">focado (+0,55)</option><option value="0.10">neutro (+0,10)</option><option value="-0.35">cansado (−0,35)</option><option value="-0.65">frustrado (−0,65)</option></select></label><label>Segundos ociosos<input type="number" id="sa-oc" value="0" min="0"></label><label>Foco no material (0–1)<input type="number" id="sa-fo" value="0.5" min="0" max="1" step="0.05"></label><label>Trocas de item<input type="number" id="sa-tr" value="1" min="0"></label></div><div class="res" id="sa-r"></div>`,
+ decisao:`<div class="ent"><label>Domínio<input type="number" id="sx-do" value="0.36" min="0" max="1" step="0.01"></label><label>Atenção<select id="sx-at"><option>baixa</option><option>moderada</option><option>alta</option></select></label><label>Frustração<select id="sx-fr"><option value="indisponivel">indisponível (sem câmera)</option><option>baixa</option><option>média</option><option>alta</option></select></label><label>Engajamento<select id="sx-en"><option>médio</option><option>alto</option><option>baixo</option></select></label><label>Portão do M2 (p de travar)<input type="text" id="sx-m2" value="" placeholder="desligado"></label></div><div class="res" id="sx-r"></div>`
 };
 const num=(v,d=2)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 $('#alg-lista').innerHTML=ALG.map(a=>{
@@ -417,6 +420,31 @@ function simCon(){const c=$('#sc-c').value,f=$('#sc-f').value,m=+$('#sc-m').valu
  $('#sc-r').innerHTML=`<span class="amostra" style="background:${f};color:${c};border:1px solid var(--li2)">Antes ${num(r0)}:1</span><span class="amostra" style="background:${f};color:${aj};border:1px solid var(--li2)">Depois ${num(r1)}:1</span><br>${n?`${n} passo${n>1?'s':''} de +0,04 de luminosidade: ${c} → <strong>${aj}</strong>, mesmo matiz e saturação.`:'Já passa do mínimo: a cor fica como está.'}${r1<m?' <strong>Não chegou ao mínimo em 20 passos.</strong>':''}`;}
 ['#sc-c','#sc-f','#sc-m'].forEach(s=>$(s).addEventListener('input',simCon));simCon();
 abrirAba(['alg','cards','quiz','faq','aud'].includes(location.hash.slice(1))?location.hash.slice(1):'refs');
+
+// interação (HiddenMarkovInteractionAnalyzer)
+function simInt(){const g=k=>+$('#si-'+k).value||0;const ab=g('ab'),er=g('er'),tr=g('tr'),at=g('at'),ma=g('ma'),to=g('to');let e,por;
+ if(ab||(tr>=5&&at<25)){e='disperso';por=ab?'houve abandono ou inatividade':`${tr} trocas com ${at} s em atividade (≥ 5 e < 25)`;}
+ else if(er>=2||(tr>=3&&at<35)){e='hesitante';por=er>=2?`${er} atividades erradas (≥ 2)`:`${tr} trocas com ${at} s em atividade (≥ 3 e < 35)`;}
+ else if(to>=12||at>=30||ma>=45){e='engajado';por=to>=12?`${to} toques (≥ 12)`:at>=30?`${at} s em atividade (≥ 30)`:`${ma} s em material (≥ 45)`;}
+ else {e='passivo';por='nenhuma regra bateu';}
+ const pl={disperso:'−0,18',hesitante:'−0,05',engajado:'+0,16',passivo:'0'}[e];
+ $('#si-r').innerHTML=`Estado: <strong>${e}</strong>, porque ${por}.<br><span style="color:var(--mu)">A primeira regra que bate decide. No placar de atenção: ${pl}.</span>`;}
+['ab','er','tr','at','ma','to'].forEach(k=>$('#si-'+k).addEventListener('input',simInt));simInt();
+// atenção (RandomForestAttentionAnalyzer)
+function simAte(){const le=+$('#sa-le').value,it=$('#sa-in').value,dm=+$('#sa-do').value||0,em=$('#sa-em').value,oc=+$('#sa-oc').value||0,fo=+$('#sa-fo').value||0,tr=+$('#sa-tr').value||0;
+ const pin={engajado:.16,disperso:-.18,hesitante:-.05,passivo:0}[it],pdo=dm>=.7?.14:dm<.45?-.1:0,pem=em===''?0:+em*.22,poc=-Math.min(oc/300,.18),pfo=fo>=.62?.08:fo<.32?-.08:0,ptr=tr>=4?-.08:0;
+ const s=Math.min(1,Math.max(0,.5+le+pin+pdo+pem+poc+pfo+ptr));const at=s>=.7?'alta':s<.4?'baixa':'moderada';const sg=v=>(v>=0?'+':'−')+num(Math.abs(v));
+ $('#sa-r').innerHTML=`0,50 ${sg(le)} (leitura) ${sg(pin)} (interação) ${sg(pdo)} (domínio) ${em===''?'':sg(pem)+' (emoção) '}${sg(poc)} (ociosidade) ${sg(pfo)} (foco) ${sg(ptr)} (trocas) = <strong>${num(s)}</strong> → atenção <strong>${at}</strong>; dificuldade <strong>${dm<.45?'alta':'adequada'}</strong>`;}
+['le','in','do','em','oc','fo','tr'].forEach(k=>$('#sa-'+k).addEventListener('input',simAte));simAte();
+// decisão (XGBoostDecisionEngine e portão do M2)
+function simDec(){const dm=+$('#sx-do').value||0,at=$('#sx-at').value,fr=$('#sx-fr').value,en=$('#sx-en').value,m2=$('#sx-m2').value.trim().replace(',','.');let ac=[],modo=null,obs='';
+ if(fr==='alta'||dm<.45){ac.push('simplificar o conteúdo','mostrar exemplos');modo='reforço';}
+ if(at==='baixa')ac.push('reduzir o ruído visual','sugerir pausa curta');
+ if(en==='alto'&&dm>.78){ac.push('aumentar a dificuldade');modo=modo||'desafio';}
+ if(m2!==''&&!isNaN(+m2)&&+m2<.15&&modo==='reforço'){ac=['manter o fluxo atual'];modo='imediato';obs='<br><span style="color:var(--mu)">O portão do M2 dispensou o reforço (p &lt; 0,15). Em produção ele está desligado.</span>';}
+ if(!ac.length){ac=['manter o fluxo atual'];modo='imediato';}
+ $('#sx-r').innerHTML=`Ações: <strong>${ac.join(', ')}</strong> · modo <strong>${modo}</strong>${obs}`;}
+['do','at','fr','en','m2'].forEach(k=>$('#sx-'+k).addEventListener('input',simDec));simDec();
 </script>
 </body>
 </html>
