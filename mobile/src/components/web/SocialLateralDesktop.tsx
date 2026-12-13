@@ -9,6 +9,7 @@ import { eventoEmDestaque, rankingDasGuildas, type EventoDaTurma } from "@/servi
 import { carregarEventosDaTurma, carregarGuildasDoEvento } from "@/services/eventos/eventosDaTurma";
 import type { Guild } from "@/services/social/guildModel";
 import type { SocialSnapshot } from "@/services/social/socialModel";
+import { useUrlDeImagem } from "@/hooks/useFonteDeImagem";
 import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellTheme";
 
@@ -35,6 +36,8 @@ export function SocialLateralDesktop({
   onAbrirGuildas: () => void;
 }) {
   const minhaGuilda = guildas.find((g) => g.souMembro) ?? null;
+  // A logo enviada pelo app é uma referência privada do Storage: assina na hora.
+  const logoDaMinhaGuilda = useUrlDeImagem(minhaGuilda?.logoUrl ?? null);
   const [chatAberto, setChatAberto] = useState(false);
   const [evento, setEvento] = useState<EventoDaTurma | null>(null);
   const [linhasDoEvento, setLinhasDoEvento] = useState<unknown[]>([]);
@@ -107,8 +110,8 @@ export function SocialLateralDesktop({
         <View style={[s.cartao, cartao]}>
           <Text style={[s.titulo, { color: palette.textMuted }]}>GUILDA EM DESTAQUE</Text>
           <View style={s.destaque}>
-            {minhaGuilda.logoUrl ? (
-              <Image source={{ uri: minhaGuilda.logoUrl }} style={s.emblema} />
+            {logoDaMinhaGuilda ? (
+              <Image source={{ uri: logoDaMinhaGuilda }} style={s.emblema} />
             ) : (
               <GuildIcon emblema={minhaGuilda.emblema} color={palette.accent} size={48} />
             )}

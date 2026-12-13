@@ -1,12 +1,13 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { Animated, Easing, Image, StyleSheet, Text, View } from "react-native";
 
 import { GuildIcon } from "@/assets/social/guild-icons";
 import { NATIVO, usePulso } from "@/components/arena/animacoes";
 import { RostoNaArena, type Lutador } from "@/components/arena/pecas";
 import { camadasDoCartao, superficiesDaEtapa } from "@/components/etapas/superficies";
+import { useUrlDeImagem } from "@/hooks/useFonteDeImagem";
 import { FontFamily } from "@/styles/GlobalStyle";
 import type { ProfileShellPalette } from "@/utils/profileShellPalette";
 
@@ -23,6 +24,8 @@ type Props = {
   destaque?: readonly string[];
   /** O emblema que a guilda escolheu (`guildas.emblema`). */
   emblema: string | null;
+  /** A logo enviada (`guildas.logo_url`, referência do Storage ou arquivo local): vai no lugar do emblema. */
+  logo?: string | null;
   /** No lugar do emblema: a turma inteira, por exemplo. */
   icone?: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
   /** Muda quando a cara da guilda muda (emblema, nome): o brasão estala. */
@@ -36,8 +39,10 @@ type Props = {
  * respira, o nome e a fileira de quem está nela. As vagas e quem acabou de ser escolhido aparecem
  * na hora, para a escolha da etapa ter um efeito visível.
  */
-export function BrasaoDaGuilda({ nome, emblema, subtitulo, integrantes, destaque = [], icone, chave, palette, reduzido }: Props) {
+export function BrasaoDaGuilda({ nome, emblema, logo, subtitulo, integrantes, destaque = [], icone, chave, palette, reduzido }: Props) {
   const sup = superficiesDaEtapa(palette);
+  // A logo do Storage é privada: assina na hora. Arquivo local (a prévia) passa como veio.
+  const urlDaLogo = useUrlDeImagem(logo ?? null);
   const giro = useRef(new Animated.Value(0)).current;
   const estalo = useRef(new Animated.Value(1)).current;
   const pulso = usePulso(reduzido, true, 1.06, 2400);
@@ -65,7 +70,13 @@ export function BrasaoDaGuilda({ nome, emblema, subtitulo, integrantes, destaque
         <Animated.View pointerEvents="none"
           style={[s.aro, { borderColor: palette.accent, transform: [{ rotate: giro.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }] }]} />
         <View style={[s.emblema, { backgroundColor: sup.peca, borderColor: palette.accent, shadowColor: palette.accent }]}>
-          {icone ? <MaterialCommunityIcons name={icone} size={38} color={palette.accent} /> : <GuildIcon emblema={emblema} color={palette.accent} size={42} />}
+          {icone ? (
+            <MaterialCommunityIcons name={icone} size={38} color={palette.accent} />
+          ) : urlDaLogo ? (
+            <Image source={{ uri: urlDaLogo }} style={s.logo} accessibilityIgnoresInvertColors />
+          ) : (
+            <GuildIcon emblema={emblema} color={palette.accent} size={42} />
+          )}
         </View>
       </Animated.View>
       <View style={s.textos}>
@@ -91,6 +102,7 @@ const s = StyleSheet.create({
   palco: { borderWidth: 1, borderRadius: 22, paddingVertical: 16, paddingHorizontal: 14, alignItems: "center", gap: 10, overflow: "hidden" },
   emblemaCaixa: { width: 92, height: 92, alignItems: "center", justifyContent: "center" },
   aro: { position: "absolute", width: 92, height: 92, borderRadius: 46, borderWidth: 2, borderStyle: "dashed", opacity: 0.7 },
+  logo: { width: 68, height: 68, borderRadius: 34 },
   emblema: { width: 72, height: 72, borderRadius: 36, borderWidth: 2, alignItems: "center", justifyContent: "center", shadowOpacity: 0.8, shadowRadius: 18, shadowOffset: { width: 0, height: 0 }, elevation: 8 },
   textos: { alignItems: "center", gap: 2, maxWidth: "100%" },
   nome: { fontFamily: FontFamily.inikaBold, fontSize: 20 },

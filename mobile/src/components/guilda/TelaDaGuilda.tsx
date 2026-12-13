@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { GuildIcon } from "@/assets/social/guild-icons";
 import { EMBLEMAS_DA_GUILDA, emblemaDaGuilda } from "@/services/social/emblemaDaGuilda";
 import { FundoDoBotao, HaloDaEscolha, LuzDaPeca } from "@/components/etapas/efeitos";
@@ -13,6 +13,8 @@ import { BrasaoDaGuilda } from "./BrasaoDaGuilda";
 import { BotaoContinuar, LinhaDoResumo, OpcaoDaEtapa, TelaEmEtapas } from "@/components/etapas/TelaEmEtapas";
 import { ETAPAS_DA_GUILDA, faltaNaEtapaDaGuilda, rotuloDoPerfil, type EtapaDaGuilda } from "@/services/social/etapasModel";
 import { atualizarGuilda, criarGuilda } from "@/services/social/guildService";
+import { escolherESubirLogoDaGuilda } from "@/services/social/logoDaGuilda";
+import { useUrlDeImagem } from "@/hooks/useFonteDeImagem";
 import { mensagemDeErroDaGuilda } from "@/services/social/guildWindowModel";
 import { avisarFalha } from "@/services/saude/medicao";
 import { FontFamily } from "@/styles/GlobalStyle";
@@ -41,6 +43,12 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
   const [descricao, setDescricao] = useState("");
   const [emblema, setEmblema] = useState(EMBLEMAS_DA_GUILDA[0].chave);
   const [logo, setLogo] = useState("");
+  // A imagem escolhida, enquanto sobe e depois: a prévia não espera a URL assinada.
+  const [previaDaLogo, setPreviaDaLogo] = useState<string | null>(null);
+  const [subindoLogo, setSubindoLogo] = useState(false);
+  const [comEndereco, setComEndereco] = useState(false);
+  const logoAssinada = useUrlDeImagem(previaDaLogo ? null : logo.trim() || null);
+  const logoNaTela = previaDaLogo ?? logoAssinada;
   const [modo, setModo] = useState<"misto" | "perfil">("misto");
   const [perfil, setPerfil] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -55,12 +63,15 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
     setDescricao(editando.descricao ?? "");
     setEmblema(editando.emblema);
     setLogo(editando.logoUrl ?? "");
+    // Logo antiga por endereço da internet: o campo do endereço já aparece aberto.
+    setComEndereco(/^https?:\/\//i.test(editando.logoUrl ?? ""));
     setModo(editando.modoPerfil);
     setPerfil(editando.perfilAlvo ? editando.perfilAlvo.toLowerCase() : null);
   }, [editando]);
 
   const indice = ETAPAS_DA_GUILDA.indexOf(etapa);
-  const falta = faltaNaEtapaDaGuilda(etapa, { nome, modo, perfil });
+  // Enquanto a imagem sobe, a etapa espera: salvar antes gravaria a guilda sem a logo.
+  const falta = subindoLogo ? "Espere a imagem terminar de enviar." : faltaNaEtapaDaGuilda(etapa, { nome, modo, perfil });
   const jogo = editando ? "Editar guilda" : "Nova guilda";
 
   function irPara(e: EtapaDaGuilda) {
@@ -70,8 +81,24 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
   }
   const voltar = () => (indice === 0 ? router.back() : irPara(ETAPAS_DA_GUILDA[indice - 1]));
 
+  async function enviarLogo() {
+    if (!meuId || subindoLogo) return;
+    setErro(null);
+    setSubindoLogo(true);
+    const r = await escolherESubirLogoDaGuilda(meuId);
+    setSubindoLogo(false);
+    if (r.ok) {
+      setLogo(r.ref);
+      setPreviaDaLogo(r.previa);
+      setComEndereco(false);
+      return;
+    }
+    if (r.motivo === "sem_permissao") setErro("Autorize o acesso às fotos para escolher a logo.");
+    else if (r.motivo === "falhou") setErro("Não foi possível enviar a imagem agora. Tente de novo.");
+  }
+
   async function salvar() {
-    if (enviando || classeId <= 0) return;
+    if (enviando || subindoLogo || classeId <= 0) return;
     setEnviando(true);
     setErro(null);
     const perfilAlvo = modo === "perfil" ? perfil ?? undefined : undefined;
@@ -114,7 +141,7 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
         ajuda={etapa === "visual" ? "A logo é opcional: sem ela, aparece o emblema." : etapa === "confirmar" ? "Toque numa linha para mudar." : undefined}
         onVoltar={voltar} rodape={rodape} palette={palette} reduzido={reduzido}>
         {/* Prévia ao vivo: o nome, a composição e quem já está, mudando enquanto se escreve e escolhe. */}
-        <BrasaoDaGuilda nome={nome.trim() || "Sua guilda"} emblema={emblema} chave={`${emblema}-${modo}-${perfil ?? ""}`}
+        <BrasaoDaGuilda nome={nome.trim() || "Sua guilda"} emblema={emblema} logo={previaDaLogo ?? (logo.trim() || null)} chave={`${emblema}-${modo}-${perfil ?? ""}-${logo}`}
           subtitulo={modo === "perfil" ? (perfil ? `Só ${rotuloDoPerfil(perfil)}` : "Um perfil: escolha qual") : "Mista: qualquer colega da turma"}
           integrantes={editando ? editando.membros.map((m) => lutadorDe(m.alunoId, m.nome)) : [lutadorDe(meuId)]}
           palette={palette} reduzido={reduzido} />
@@ -145,8 +172,41 @@ export function TelaDaGuilda({ classeDaRota, guildaId }: { classeDaRota: string 
             </View>
             <Text style={[s.nomeDoEmblema, { color: palette.text }]}>{emblemaDaGuilda(emblema).nome}</Text>
             <Text style={[s.rotulo, { color: palette.textMuted }]}>LOGO (OPCIONAL)</Text>
-            <TextInput accessibilityLabel="Endereço da logo" value={logo} onChangeText={setLogo} placeholder="https://..." placeholderTextColor={palette.textMuted} autoCapitalize="none" autoCorrect={false}
-              style={[s.campo, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
+            <View style={s.logoLinha}>
+              <View style={[s.logoPrevia, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]}>
+                {logoNaTela ? (
+                  <Image source={{ uri: logoNaTela }} style={s.logoImagem} accessibilityLabel="Prévia da logo" />
+                ) : (
+                  <MaterialCommunityIcons name="image-plus" size={26} color={palette.textMuted} />
+                )}
+                {subindoLogo ? <View style={s.logoCarregando}><ActivityIndicator color={palette.accent} /></View> : null}
+              </View>
+              <View style={s.logoAcoes}>
+                <Pressable onPress={() => void enviarLogo()} disabled={subindoLogo || !meuId} accessibilityRole="button"
+                  accessibilityLabel={logo.trim() ? "Trocar a imagem da logo" : "Enviar uma imagem como logo"}
+                  style={[s.logoBotao, { borderColor: superficiesDaEtapa(palette).contornoAtivo, backgroundColor: superficiesDaEtapa(palette).pecaAtiva, opacity: subindoLogo ? 0.6 : 1 }]}>
+                  <LuzDaPeca palette={palette} raio={12} />
+                  <MaterialCommunityIcons name="upload" size={18} color={palette.accent} />
+                  <Text style={[s.logoBotaoTexto, { color: palette.text }]}>{subindoLogo ? "Enviando..." : logo.trim() ? "Trocar imagem" : "Enviar imagem"}</Text>
+                </Pressable>
+                {logo.trim() && !subindoLogo ? (
+                  <Pressable onPress={() => { setLogo(""); setPreviaDaLogo(null); }} accessibilityRole="button" accessibilityLabel="Tirar a logo"
+                    style={[s.logoBotao, { borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]}>
+                    <MaterialCommunityIcons name="close" size={18} color={palette.textMuted} />
+                    <Text style={[s.logoBotaoTexto, { color: palette.text }]}>Tirar logo</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            </View>
+            <Text style={[s.contador, s.logoAjuda, { color: palette.textMuted }]}>Imagem quadrada, do seu aparelho. Só a sua turma vê.</Text>
+            {comEndereco ? (
+              <TextInput accessibilityLabel="Endereço da logo" value={/^https?:\/\//i.test(logo) || !logo ? logo : ""} onChangeText={(v) => { setLogo(v); setPreviaDaLogo(null); }} placeholder="https://..." placeholderTextColor={palette.textMuted} autoCapitalize="none" autoCorrect={false}
+                style={[s.campo, { color: palette.text, borderColor: superficiesDaEtapa(palette).contorno, backgroundColor: superficiesDaEtapa(palette).peca }]} />
+            ) : (
+              <Pressable onPress={() => setComEndereco(true)} accessibilityRole="button" hitSlop={8}>
+                <Text style={[s.logoLink, { color: palette.accent }]}>Usar um endereço da internet</Text>
+              </Pressable>
+            )}
           </View>
         ) : null}
 
@@ -196,7 +256,16 @@ const s = StyleSheet.create({
   contador: { fontSize: 12, alignSelf: "flex-end" },
   emblemas: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   nomeDoEmblema: { fontFamily: FontFamily.interMedium, fontSize: 13, fontWeight: "700" },
-  emblema: { width: 60, height: 60, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  emblema: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  logoLinha: { flexDirection: "row", alignItems: "center", gap: 14 },
+  logoPrevia: { width: 72, height: 72, borderRadius: 36, borderWidth: 1.5, alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  logoImagem: { width: "100%", height: "100%" },
+  logoCarregando: { ...StyleSheet.absoluteFillObject, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(0,0,0,0.45)" },
+  logoAcoes: { flex: 1, gap: 8 },
+  logoBotao: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 14, minHeight: 44, overflow: "hidden" },
+  logoBotaoTexto: { fontFamily: FontFamily.interMedium, fontSize: 15, fontWeight: "700" },
+  logoAjuda: { alignSelf: "flex-start" },
+  logoLink: { fontFamily: FontFamily.interMedium, fontSize: 14, fontWeight: "700", textDecorationLine: "underline" },
   perfis: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   perfil: { flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, minWidth: 140 },
   bolinha: { width: 14, height: 14, borderRadius: 7 },

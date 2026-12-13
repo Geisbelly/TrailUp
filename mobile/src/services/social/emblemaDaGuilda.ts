@@ -32,6 +32,23 @@ export const EMBLEMAS_DA_GUILDA: readonly EmblemaDaGuilda[] = [
   { chave: "butterfly-outline", icone: "butterfly-outline", nome: "Borboleta" },
   { chave: "moon-waning-crescent", icone: "moon-waning-crescent", nome: "Lua" },
   { chave: "white-balance-sunny", icone: "white-balance-sunny", nome: "Sol" },
+  { chave: "unicorn-variant", icone: "unicorn-variant", nome: "Unicórnio" },
+  { chave: "bee", icone: "bee", nome: "Abelha" },
+  { chave: "cat", icone: "cat", nome: "Gato" },
+  { chave: "rabbit", icone: "rabbit", nome: "Coelho" },
+  { chave: "turtle", icone: "turtle", nome: "Tartaruga" },
+  { chave: "penguin", icone: "penguin", nome: "Pinguim" },
+  { chave: "panda", icone: "panda", nome: "Panda" },
+  { chave: "cactus", icone: "cactus", nome: "Cacto" },
+  { chave: "mushroom-outline", icone: "mushroom-outline", nome: "Cogumelo" },
+  { chave: "flower-tulip-outline", icone: "flower-tulip-outline", nome: "Tulipa" },
+  { chave: "clover", icone: "clover", nome: "Trevo" },
+  { chave: "atom", icone: "atom", nome: "Átomo" },
+  { chave: "puzzle-outline", icone: "puzzle-outline", nome: "Quebra-cabeça" },
+  { chave: "guitar-electric", icone: "guitar-electric", nome: "Guitarra" },
+  { chave: "snowflake", icone: "snowflake", nome: "Floco de neve" },
+  { chave: "volcano", icone: "volcano", nome: "Vulcão" },
+  { chave: "ufo-outline", icone: "ufo-outline", nome: "Disco voador" },
 ];
 
 /** O emblema guardado na guilda. Valor desconhecido ou vazio cai no padrão do banco. */
