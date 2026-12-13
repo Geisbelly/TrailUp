@@ -1,0 +1,704 @@
+[
+ {
+  "n": 1,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "1. Seção 3.1, Oliveira et al. (2022): o flow não foi medido por questionário próprio — ERRO",
+  "classe": "Erro",
+  "trecho": "\"Não houve efeito principal da personalização sobre flow (estado de imersão na atividade), motivação, percepção da gamificação e prazer, todos medidos por autorrelato, num questionário elaborado pelos autores e não validado.\"",
+  "fonte": "PDF DAT-37 (Drive 1Pfh2MTdFEUBmIObNqVGbhyYQtYaeLq7d), seção \"Materials\" (p. 11). Flow: \"we used the Dispositional Flow Scale-2 (DFS-2) (Jackson & Eklund, 2002). The DFS-2 scale was proposed and validated by Jackson and Eklund (2002) [...] also empirically validated for the gamification domain by Hamari and Koivisto (2014)\". Os outros três: \"To collect the students' enjoyment, gamification perception and motivation, we used a non-validated questionnaire (developed by the authors themselves) in a five-point Likert scale\". O resto confere. A Tabela 3 traz a consistência interna da DFS-2 (α geral 0,902), e a seção de limitações (p. 20) diz: \"whenever possible, we used a previews validated instrument (e.g., DFS-2)\". O registro bate com notas-leitura/estudos-empiricos.md, §3 (\"DFS-2 [...] validada e três itens próprios não validados\").",
+  "correcao": "\"[...] sobre flow, medido pela Dispositional Flow Scale-2, escala validada, e sobre prazer, percepção da gamificação e motivação, medidos por três itens elaborados pelos autores e não validados; todas as medidas foram de autorrelato.\""
+ },
+ {
+  "n": 2,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "6. Seção 1.1 e Referências: dado do Inep certo, mas o endereço está quebrado — ERRO na referência",
+  "classe": "Erro",
+  "trecho": "\"dos que ingressaram num curso de graduação em 2015, 60% o tinham deixado dez anos depois, e 39% o concluíram; quem troca de curso conta como desistente daquele curso (Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira, 2025, p. 77)\". Referência (l. 258): https://download.inep.gov.br/educacaosuperior/censosuperior/documentos/2024/apresentacaocensodaeducacaosuperior_2024.pdf",
+  "fonte": "O PDF está em https://download.inep.gov.br/educacao_superior/censo_superior/documentos/2024/apresentacao_censo_da_educacao_superior_2024.pdf (HTTP 200). Na p. 77, Gráfico 63, a coorte 2015-2024 tem desistência acumulada de 60, conclusão de 39 e permanência de 1. A regra de contagem por curso está na p. 76: \"São indicadores de CURSO DE GRADUAÇÃO [...] Todos os indicadores são calculados por curso\". Que a troca de curso vira desistência é inferência correta, mas não está literal.",
+  "correcao": "trocar o endereço da referência pelo que funciona e citar \"p. 76-77\"."
+ },
+ {
+  "n": 3,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "E1. 5.2, Quadro 5 (linha \"API\") — número de workers",
+  "classe": "Erro",
+  "trecho": "\"FastAPI (servidor web em Python) e LangGraph (fluxos de agentes de IA), com sete processos de fundo (workers) que consultam as filas continuamente\"",
+  "fonte": "api/app/main.py:85-118 inicia oito laços: checkpoint_retention_loop, personalizacao_jobs_loop, retencao_externa_loop, analise_fila_loop, alteracao_professor_loop, missoes_ia_loop, desafios_auto_loop e diagnostico_loop. A própria modelagem do projeto, na main, diz \"8 workers (06/12/2026)\" (docs/tcc/modelagem/README.md:80). Só se chega a sete tirando o de retenção dos checkpoints, que não lê fila nenhuma.",
+  "correcao": "\"com oito processos de fundo (workers): sete consultam as filas e um apaga os checkpoints antigos do grafo\". Outra opção é manter \"sete\" e trocar o fim por \"sete deles consultam as filas\"."
+ },
+ {
+  "n": 4,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "E2. 5.2, penúltimo parágrafo — por que os arquivos foram para o R2",
+  "classe": "Erro",
+  "trecho": "\"O tráfego de saída não foi o motivo, porque as requisições continuam passando pelo Supabase e contam no limite dele do mesmo modo.\"",
+  "fonte": "A spec da migração diz o contrário (docs/superpowers/specs/2026-08-29-r2-gateway-design.md:6-12): \"O projeto está em overage de egress: 6,38 GB de uma cota de 5 GB (128%)… as requisições passam a responder 402\". Nas linhas 34-56 ela explica por que o arquivo não passa pelo Supabase: \"A Edge Function nunca devolve o arquivo. Devolve 302 para uma URL assinada do R2. O Supabase vê ~200 bytes por arquivo em vez de 8 MB.\" O gateway faz exatamente isso: frontend/supabase/functions/storage-redirect/index.ts:8 (\"302 para uma URL assinada: o cliente baixa direto do R2 e o Supabase ve ~200\") e :51 (\"o byte nunca passa\"). A exceção é o proxy=1 opcional, das linhas 281-292, que o mobile não usa.",
+  "correcao": "há uma decisão anterior de citar o espaço (1 GB × 10 GB) como motivo. Se ela for mantida, retire ao menos a justificativa de que \"as requisições continuam passando pelo Supabase\", que o código contradiz. A versão fiel aos documentos é: \"a migração foi motivada pelo tráfego de saída do Storage, que passou da cota do plano gratuito; o Supabase continua autorizando cada acesso, mas o arquivo é baixado direto do R2\"."
+ },
+ {
+  "n": 5,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "1. §5.6 Telemetria, parágrafo sobre lotes (linha 62)",
+  "classe": "Erro",
+  "trecho": "\"Uma falha do contador, corrigida em outubro de 2026, fazia os lotes seguintes a um envio falho reenviarem o total e sumir parte do tempo de estudo.\"",
+  "fonte": "a correção do acumulador é o commit 6c1482e7, de 27/08/2026 (\"fix(telemetria): mata o disparo duplo e nao perde mais lote que falha\", fecha #37). A leitura por lote no banco veio em 314fe89c, de 04/09/2026 (#91), e a função de soma, em 20260830_01. CLAUDE.md:1313 no commit: \"Até 6c1482e o acumulador só era zerado quando o envio dava certo\". O que é de outubro é outra coisa: a decisão de que o tempo exibido é o tempo ativo (cd545ad1, #714, 30/10).",
+  "correcao": "\"corrigida em agosto de 2026\"."
+ },
+ {
+  "n": 6,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "2. §5.7.1, parágrafo da batalha (linha 98)",
+  "classe": "Erro",
+  "trecho": "\"Para o aluno que tem Survivor, Daredevil ou Conqueror entre os perfis representativos, o tópico é também uma batalha.\"",
+  "fonte": "quem liga a batalha é o perfil em uso (ativo), e não a presença de um perfil de batalha entre os representativos. mobile/src/context/IAContext.tsx:545-549 calcula profileCapabilities a partir de perfilVisualDoAluno(usuario), que devolve o perfil ativo (mobile/src/utils/brainHex.ts:181-187). Em IAContext.tsx:907 a batalha é desligada quando esse perfil não tem hasBattle. mobile/src/utils/brainHexCapabilities.ts:19-23 lista survivor, daredevil e conqueror, e trilha/_layout.tsx:57 também decide pelo perfil. Os representativos só entram na escolha da voz do boss (mobile/src/utils/bossFalasPorVetor.ts:20-25). Assim, um aluno Seeker com Survivor representativo, usando o Seeker, não tem batalha.",
+  "correcao": "\"Quando o perfil em uso é Survivor, Daredevil ou Conqueror, o tópico é também uma batalha; a voz do boss é sorteada entre os perfis de batalha representativos do aluno.\""
+ },
+ {
+  "n": 7,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "1. Quadro 30 (Apêndice F), linha \"QP2 · Aprovação docente e visibilidade do tópico\"",
+  "classe": "Erro",
+  "trecho": "\"nº 1098 e 1100 (10/11) e 1102 (11/11)\"",
+  "fonte": "commit c3996a2e na main: 2026-11-10 21:35:02 -0300 feat: o professor controla a visibilidade do tópico ... (#1102); gh pr view 1102: criado 11/11 00:29 UTC e mesclado 11/11 00:35 UTC, ou seja, 10/11 às 21:29 e 21:35 em Brasília. Os outros PRs do quadro estão em horário de Brasília (nº 804, 878, 913, 957, 1046 e 1120 só batem nessa convenção).",
+  "correcao": "\"nº 1098, 1100 e 1102 (10/11)\"."
+ },
+ {
+  "n": 8,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "2. Quadro 20, linha de Bastani et al. (2025)",
+  "classe": "Erro",
+  "trecho": "\"O Guardião não entrega a resposta, e a correção não revela a resposta esperada | Orientou (decisão de 07/11)\"",
+  "fonte": "pela definição do próprio quadro (§ antes do Quadro 20), \"orientou\" exige que \"a leitura veio antes e motivou a decisão\". A decisão é dos PRs nº 1059 e 1060 (07/11, 20:33 e 20:43 UTC); nenhum dos dois cita Bastani (grep no corpo dos PRs). Bastani entrou numa busca exploratória de 10/11: decisoes.md:157 (\"10/11 — Busca exploratória para a 3.3 ... Aceitas: ... Bastani et al. (2025, PNAS, só resumo lido)\"); notas-leitura/bastani-2025-ia-sem-salvaguardas.md (\"Acesso: só o resumo ..., em 10/11/2026\"). A primeira menção a \"Bastani\" no repositório é o commit 012ed39e (#1108), de 11/11.",
+  "correcao": "\"Confirmou depois (a decisão é de 07/11; a leitura, de 10/11)\" ou \"Consistente com (07/11)\"."
+ },
+ {
+  "n": 9,
+  "bloco": "Ap. I e J",
+  "local": "8. Apêndice J, \"Componentes medidos\" — 21 componentes do console contra 22 na nota da autora",
+  "classe": "Erro",
+  "trecho": "\"O código foi mapeado em novembro de 2026: são 43 componentes do lado do aluno e 21 do console do professor (TrailUp, 2026a).\"",
+  "fonte": "~/Documents/artigos/monografia-trailup/decisoes.md:629: \"Mapeamento no origin/main: 43 componentes do aluno, 22 do console (notas-leitura/mapa-componentes.md)\". A nota mapa-componentes.md não traz a contagem, então não deu para refazê-la.",
+  "correcao": "conferir a contagem no mapeamento e usar um número só (22, se a nota estiver certa)."
+ },
+ {
+  "n": 10,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "6. Análise de 30/10: Gemini, resumo em áudio e nota técnica sem registro encontrado (SEM FONTE)",
+  "classe": "Sem fonte",
+  "trecho": "\"contou com o auxílio de modelos de linguagem (Claude, da Anthropic, e Gemini, do Google), em 30 de outubro de 2026, quando os modelos produziram, para cada texto, um resumo escrito e outro em áudio de apoio à triagem e uma nota técnica\". O que se achou: a data de 30/10 confere (PR #711, criado e mesclado em 30/10/2026; planilha \"curadoria Claude 2026-10-30\" no Drive). Mas o PR #711, docs/rag/avaliacao-documentos.md, a cópia de curadoria da planilha (colunas A a M lidas) e as notas da autora (decisoes.md, auditoria.md, notas-leitura/) não mencionam Gemini, resumo em áudio nem \"nota técnica\". A planilha só tem o nome \"curadoria Claude\"; a coluna \"Resumo (Foco, Metodologia e Principais Achados)\" já existia na planilha original. Nas versões salvas do texto (até a v33, 15/11), a frase não aparece.",
+  "fonte": "",
+  "correcao": "confirmar com a autora onde ficaram os resumos em áudio e a participação do Gemini; se não houver registro, dizer \"relato da autora\" ou retirar o detalhe."
+ },
+ {
+  "n": 11,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "12. Confiança \"atribuída pela autora\" × regras redigidas com o Codex (SEM FONTE)",
+  "classe": "Sem fonte",
+  "trecho": "\"O grau de confiança de cada regra foi atribuído pela autora, sem critério operacional escrito\" / \"As regras e as perguntas foram redigidas com o Codex\". O que se achou: a confiança faz parte do texto de cada regra (regras-derivadas.md, campo confianca), que entrou num único commit no PR #878 (branch codex/issue-218-rag-followup). O PR não diz quem definiu a confiança. A confirmação da autora registrada nas notas (insumos-evidence-base-a6.md; memória de 02/12) fala só em redação das regras e das perguntas. Não achei registro que separe quem atribuiu a confiança.",
+  "fonte": "",
+  "correcao": "confirmar com a autora. Se o Codex propôs a confiança e ela revisou, escrever \"proposto na redação das regras e revisado pela autora\"."
+ },
+ {
+  "n": 12,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "14. Pesquisa com usuários: convite individual sem registro (SEM FONTE, menor)",
+  "classe": "Sem fonte",
+  "trecho": "\"os participantes foram convidados individualmente e sabiam que as respostas seriam usadas no trabalho; como o instrumento pedia o nome, nenhuma resposta individual é apresentada.\" O que se achou: que o instrumento pedia o nome confere (docs/tcc/fontes-drive/tcc1/projeto-de-ux.md, campo \"Nome\" nos instrumentos, l. 726 e 817). O convite individual e o conhecimento do uso no trabalho não aparecem no Projeto de UX nem no diário de campo copiados no repositório.",
+  "fonte": "",
+  "correcao": "manter como relato da autora (\"segundo a equipe, …\") ou citar o documento que registra o convite."
+ },
+ {
+  "n": 13,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "4. Seção 2.3, EEF (2025a e 2025b): \"forte\" atribuído ao documento errado — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"O ensino explícito de planejar, monitorar e avaliar o próprio estudo tem evidência classificada como forte na síntese da Education Endowment Foundation (2025b), obtida com estudantes de 7 a 16 anos; no quadro de decisão da mesma fundação, só 34 dos 355 estudos tinham estudantes acima de 16 anos [...] (Education Endowment Foundation, 2025a).\"",
+  "fonte": "A síntese 2025b (DAT-19, Drive 13rlEWz2ja3iX_cNF-YNOs7CrMZG642cC) não classifica como \"forte\" o ensino explícito de planejar, monitorar e avaliar. Ela diz, para a vertente inteira, \"8 months additional progress [...] high security rating\" (p. 5). Os \"7 to 16\" estão na p. 21: \"predominantly drawn from studies involving pupils aged 7 to 16\". \"Forte\" é do quadro de decisão 2025a (DAT-20, Drive 1e3Iyomb8p5-m18PxQTXh2jMbHnOVQawy), na Recomendação 2, \"Explicitly teach pupils metacognitive strategies, including how to plan, monitor, and evaluate their learning\": \"There is strong evidence for this recommendation\"; subgrupo com \"high effect size (0.65)\". O \"34 involve learners over the age of 16\" e os \"355 studies\" também são do 2025a. Esta parte está certa.",
+  "correcao": "atribuir a classificação \"forte\" ao 2025a (\"no quadro de decisão da Education Endowment Foundation (2025a), o ensino explícito [...] tem evidência classificada como forte\") e deixar o 2025b só para a população de 7 a 16 anos (p. 21)."
+ },
+ {
+  "n": 14,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "5. Seção 1.7: a delimitação etária omite a exceção da Lumi — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"as chamadas a modelos de provedores externos (Guardião, análise com modelo, voz e imagem) são feitas apenas para alunos com 18 anos ou mais [...] Quem tem menos de 18 anos ou não informou a data usa trilhas, atividades e o material-base por perfil [...], sem chamadas de modelo de linguagem\".",
+  "fonte": "git show 6350d3c6:api/app/services/roteamento_ia.py, docstring: \"Escriba/Lumi do professor NAO passa por aqui (decisao de 04/11/2026: a regra vale para o aluno usar a IA, nao para o professor perguntar sobre as proprias turmas). Aluno menor vai a esse prompt so pela ref A1...\". A política de privacidade no mesmo commit (api/app/agent/prompts/site_trailup.json, l. 254) diz que a Lumi envia ao provedor os indicadores \"de cada aluno, inclusive dos menores\". O resto confere: a regra fail-closed (menor ou sem data = sem IA) está no mesmo docstring, e a câmera roda no servidor do projeto (YuNet e FER+, site_trailup.json, l. 240).",
+  "correcao": "acrescentar uma frase: \"A exceção é a Lumi, assistente do professor, que envia ao provedor indicadores pseudonimizados (A1, A2…) de todos os alunos da turma, inclusive dos menores, sem estado emocional.\""
+ },
+ {
+  "n": 15,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "7. Seção 3.2, Barata et al. (2014a): a comparação das notas vem de um estudo anterior — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"Numa outra análise da mesma disciplina, com 35 estudantes, os tipos também saíram só do comportamento, e os autores relatam que, frente à edição sem gamificação, a participação cresceu sem mudança significativa nas notas (Barata et al., 2014a).\"",
+  "fonte": "PDF DAT-17 (Drive 1muGOJYcvy4w0uVpS6S6qQzRq95hjGyai). Confere: \"We had 35 enrolled students\"; o agrupamento usa o desempenho ao longo do semestre e encontra três tipos (Achievers, Disheartened, Underachievers). A comparação com a edição sem gamificação é a recapitulação de outro trabalho: \"In a previous experiment we collected data over two consecutive years [...] (Barata et al., 2013) [...] no significant changes were observed on student grades\". Não é resultado da análise de 2014a. Os metadados da referência conferem no Crossref: IJGBL, v. 4, n. 4, p. 19-36, DOI 10.4018/ijgbl.2014100102. A nota _conferencia-cap3-2026-11-14.md dava esse documento como sem dado bibliográfico; agora tem.",
+  "correcao": "\"[...] e os autores retomam um estudo anterior deles (Barata et al., 2013), em que, frente à edição sem gamificação, a participação cresceu sem mudança significativa nas notas\". Isso pede incluir Barata et al. (2013) nas referências; se não, basta \"relatam, a partir de estudo anterior,\"."
+ },
+ {
+  "n": 16,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "8. Seção 1.6: Newton e Salvi (2020) não trazem \"resultado negativo\" sobre adaptar o formato — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"regras com fonte e limite de evidência, inclusive o resultado negativo sobre adaptar o formato ao perfil (Brown, 2023; Newton; Salvi, 2020; seção 7.1)\".",
+  "fonte": "Newton e Salvi medem a crença de educadores: \"37 studies representing 15,405 educators\"; \"89.1%\" (resumo; cap2-conferencia-2026-11-22.md). A ausência de evidência aparece só como premissa atribuída a terceiros, Coffield et al. (2004) e Pashler et al. (2008), na p. 2 (auditoria-fontes-2026-11-14/ficha-1-nacke-newton.md, DAT-14, item A). A própria monografia usa a fonte corretamente na 2.5 (l. 59), como dado de crença.",
+  "correcao": "deixar só Brown (2023) e a EEF (2018) como apoio do \"resultado negativo\", ou trocar a expressão por \"o resultado negativo [...] e a difusão da crença contrária (Newton; Salvi, 2020)\"."
+ },
+ {
+  "n": 17,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "9. Seção 2.7: página da versão de 2011 do BrainHex — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"(Nacke; Bateman; Mandryk, 2011, p. 2, 2014)\".",
+  "fonte": "a referência (l. 272) dá p. 288-293 nos anais (LNCS 6972), e \"p. 2\" é a paginação do PDF avulso (ficha-1-nacke-newton.md, DAT-07). Os dados citados (50.423 respondentes, 88,6% homens, \"interim model [...] hypothetical\") estão nas duas versões; no artigo de 2014, nas p. 58 e 60-61.",
+  "correcao": "usar a paginação impressa, (Nacke; Bateman; Mandryk, 2011, p. 289; 2014, p. 58, 60), ou citar só 2014, com as páginas."
+ },
+ {
+  "n": 18,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "10. Seção 3.4 (fecho): \"avaliada pela preferência e pelo uso\" não descreve Oliveira et al. — IMPRECISO",
+  "classe": "Impreciso",
+  "trecho": "\"Nos trabalhos encontrados, a adaptação ao tipo de jogador foi avaliada pela preferência e pelo uso, sem medida de aprendizagem (Quadro 2)\".",
+  "fonte": "Oliveira et al. (2022), que adaptou ao tipo, avaliou flow, motivação, prazer e percepção, não preferência nem uso (DAT-37, resumo). A parte \"sem medida de aprendizagem\" está certa.",
+  "correcao": "\"[...] foi avaliada pela preferência, pelo uso ou pela experiência relatada, sem medida de aprendizagem\"."
+ },
+ {
+  "n": 19,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "1. Quadro 34, RD-12: população diferente da versão indexada (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"DAT-45, revisão: 159 estudos de learning analytics (análise de dados de aprendizagem) em contextos formais de ensino superior, incluídos numa revisão sistemática\".",
+  "fonte": "o rodapé do quadro afirma que ele transcreve as regras \"na versão de 13/11/2026, que é a indexada\". Essa versão (6350d3c6:docs/rag/regras-derivadas.md:137, sem mudança até origin/main) diz \"243 estudos de learning analytics […], selecionados numa revisão sistemática\". O número 159 é o do artigo (Bergdahl et al., 2024: \"159 studies were included\", conferido em auditoria.md:238), mas não é o que está no corpus indexado.",
+  "correcao": "ou manter 159 e dizer no rodapé que o quadro corrige a população da RD-12 em relação à versão indexada (que traz 243), ou corrigir o repositório e reindexar a RD-12. Como está, o quadro não transcreve a versão indexada e esconde que o RAG recupera um número errado."
+ },
+ {
+  "n": 20,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "2. Quadro 35: dois enunciados não são os do catálogo versão 2026-11-25 (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"Tempo ativo, leitura rápida e abandono indicam engajamento, sem medi-lo por inteiro, e não medem emoção nem atenção.\" / \"…ajuda a reter: evidência forte do mecanismo (limiar e prioridade são do projeto).\"",
+  "fonte": "6350d3c6:api/app/services/evidencias_pedagogicas.py:58-60: \"Tempo ativo, leitura rápida demais e abandono medem engajamento com o material, não emoção nem atenção.\"; linhas 87-89: \"…ajuda a reter: evidência forte.\" Igual em origin/main (mesma CATALOGO_VERSAO = \"2026-11-25\"). As ressalvas \"sem medi-lo por inteiro\" e \"(limiar e prioridade são do projeto)\" não estão no catálogo.",
+  "correcao": "transcrever o enunciado do catálogo e, se a autora quiser as ressalvas, pô-las numa nota do quadro como comentário dela, ou alterar o catálogo (e subir a versão) antes de citá-lo."
+ },
+ {
+  "n": 21,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "3. \"Cinco apoiadas na literatura\": duas das cinco são hipótese sem evidência (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"um catálogo de seis regras, cinco apoiadas na literatura e uma no resultado do próprio aluno\".",
+  "fonte": "no catálogo (evidencias_pedagogicas.py:37-55), perfil_formato e modo_operacao citam DAT-xx, mas têm confianca: \"hipotese\", definida no docstring (l. 20-23) como \"sem evidência de efeito\". O próprio Quadro 35 (l. 506-512) diz \"É hipótese: não há evidência…\" e \"sem evidência de efeito no resultado\". As fontes citadas sustentam o limite (não há evidência), não a regra.",
+  "correcao": "\"seis regras: cinco citam documentos da literatura (duas delas como hipótese, sem evidência de efeito) e uma se apoia no resultado do próprio aluno\"."
+ },
+ {
+  "n": 22,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "4. A versão de 25/11 do repositório não traz a decisão final, e a avaliação pelas três lentes não está no repositório (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"os Quadros 33 a 36 transcrevem dele, na versão de 25 de novembro de 2026, os 47 documentos da planilha de leituras\" / \"a licença, o destino e a avaliação de cada documento, com as três lentes de leitura, estão documentados no repositório.\"",
+  "fonte": "em 6350d3c6:docs/rag/avaliacao-documentos.md (atualizado em 02/11) os 19 documentos pendentes aparecem como \"(sugerido)\", e os seis com parecer \"Discordo\" estão como \"a decidir\"; a página diz que \"a planilha revisada contém as decisões finais ainda não sincronizadas\" (l. 17 e 52). A decisão final do Quadro 33 vem da planilha de 22/11 (o rodapé do próprio Quadro 33 diz isso; notas-leitura/insumos-evidence-base-a6.md). Quanto às lentes, a mesma página diz: \"A análise completa — vieses, nível de evidência, amostra, três lentes e comparações — está na cópia de revisão da planilha (colunas N a AF); esta página guarda o critério e o resultado\" (l. 20). O PR #711 repete: \"A análise linha a linha está numa cópia de revisão da planilha, fora deste repositório.\"",
+  "correcao": "l. 179: \"o Quadro 33 junta a decisão final da planilha (22/11/2026) com o parecer, o destino e a licença do repositório; os Quadros 34 a 36 transcrevem o repositório na versão de 25/11/2026\". L. 180: \"a licença e o destino estão no repositório; a avaliação documento a documento pelas três lentes está numa cópia de revisão da planilha (Drive)\"."
+ },
+ {
+  "n": 23,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "5. \"Cada documento recebeu… um destino\": seis aprovados ficaram sem destino (IMPRECISO, consistência interna)",
+  "classe": "Impreciso",
+  "trecho": "\"Cada documento recebeu uma decisão da autora (aprovado ou reprovado) e, quando aprovado, um destino de uso no sistema\" / \"Cada documento analisado recebeu, além da identificação e da decisão da autora, um destino de uso\".",
+  "fonte": "o próprio Quadro 33 marca DAT-10, 12, 13, 18, 23 e 24 como aprovados com destino \"Não definido\", e o rodapé (l. 445) diz que \"o destino não foi registrado\". No repositório estão como \"a decidir\" (avaliacao-documentos.md, tabela).",
+  "correcao": "\"…e, quando aprovado, um destino de uso, exceto os seis em que o parecer da IA discordou da aprovação (Quadro 33)\"."
+ },
+ {
+  "n": 24,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "7. Medição de 13/11: houve uma primeira execução descartada, não declarada (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"Cada medição é uma execução única da busca, que não é determinística\".",
+  "fonte": "6350d3c6:docs/rag/avaliacao-retrieval-2026-11-13.md, seção \"Medir só depois da fila\": \"a primeira medição de hoje foi feita antes de a fila apagar o arquivo antigo. Com a RD-09 duplicada, […] o recall@3 total caiu para 0,83.\" O número publicado (recall 0,87, MRR 0,88) é o da segunda execução do dia.",
+  "correcao": "acrescentar em 4.7 ou 6.7: \"Em 13/11, uma primeira execução, feita antes da remoção da RD-09 antiga do índice, foi descartada (recall 0,83, com a regra duplicada); vale a execução feita depois da remoção.\""
+ },
+ {
+  "n": 25,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "8. \"78 casos de uso\": número da versão de 06/12, não da de 25/11 (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"as decisões de projeto, especificadas em 78 casos de uso descritos a partir do sistema implementado (TrailUp, 2026a)\".",
+  "fonte": "a referência TrailUp (2026a) é a \"Versão de 25 nov. 2026 (commit 6350d3c6)\". Nesse commit, docs/tcc/modelagem/README.md diz \"68 casos de uso especificados\", e 02-casos-de-uso.md tem 68 identificadores UC distintos. Os 78 aparecem só em origin/main, depois de #1243 (06/12) e #1250 (07/12).",
+  "correcao": "escrever 68 (a versão citada) ou citar a versão de 06/12 da modelagem para os 78."
+ },
+ {
+  "n": 26,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "9. Integração contínua: a API não tem verificação de tipos (IMPRECISO, menor)",
+  "classe": "Impreciso",
+  "trecho": "\"A integração contínua executa, para o serviço alterado, análise estática, verificação de tipos, testes e, na API, um teste do executor de migrações […] num PostgreSQL descartável\".",
+  "fonte": "6350d3c6:.github/workflows/ci.yml:125-134: o job da API roda ruff check ., pytest e test_migrations_postgres.py; não há verificação de tipos na API. Os serviços TypeScript têm tsc. O resto confere: o executor do Alembic roda num PostgreSQL descartável, e os períodos de suspensão também (execuções com falha de 19/10 a 31/10 e de 04/11 a 25/11; nenhuma de 26 a 30/11; primeira com sucesso em 01/12).",
+  "correcao": "\"análise estática, testes e, nos serviços em TypeScript, verificação de tipos; na API, também um teste do executor de migrações…\"."
+ },
+ {
+  "n": 27,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "10. A planilha guarda motivo em parte das linhas (IMPRECISO, menor)",
+  "classe": "Impreciso",
+  "trecho": "\"a planilha traz, por documento, link, autores, tipo, resumo, situação da leitura, decisão, ano e periódico\" / \"a planilha de leituras não guarda o motivo de cada decisão\".",
+  "fonte": "a planilha tem também a coluna K, \"Anotações e observações\" (cópia de curadoria no Drive, colunas A a M). Em DAT-02 ela traz um motivo de reprovação (\"Muitos furos na pesquisa…\"). Pelas notas da autora (notas-leitura/insumos-evidence-base-a6.md:10-11), na planilha final há motivo em 8 de 47 linhas (DAT-01, 02, 21, 22, 24, 26, 27 e 28).",
+  "correcao": "acrescentar \"anotações\" à lista da 4.5 e dizer \"não guarda o motivo da maioria das decisões (há anotação em 8 dos 47)\"."
+ },
+ {
+  "n": 28,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "11. Apêndice D: a versão do catálogo não versiona o corpus do RAG (IMPRECISO)",
+  "classe": "Impreciso",
+  "trecho": "\"Feito pela versão do catálogo gravada em cada decisão\".",
+  "fonte": "CATALOGO_VERSAO (evidencias_pedagogicas.py:33) versiona só as seis regras do motor. O teste a que o item se refere é o do RAG (com e sem RAG, Apêndice J), que usa as 12 regras derivadas. Essas regras têm data de atualização no arquivo e histórico no git, mas nenhum código em 6350d3c6:api grava a versão do corpus com cada busca (procurei por versao/corpus em rag_observabilidade.py e no restante da API).",
+  "correcao": "\"Parcial: o catálogo do motor tem versão gravada em cada decisão; as regras do RAG são versionadas no repositório (data e histórico), mas a busca não grava a versão do corpus\"."
+ },
+ {
+  "n": 29,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I1. 5.2, 3º parágrafo da seção — \"seis filas\"",
+  "classe": "Impreciso",
+  "trecho": "\"São seis filas, entre elas a de geração de material…\"",
+  "fonte": "o commit tem seis tabelas de fila com worker (personalizacao_jobs, telemetria_analise_fila, alteracao_professor, missoes_ia_pedidos, diagnostico_topico, retencao_fila_externa). Também tem o laço desafios_auto_loop (main.py:114), que reivindica trabalho do banco por fn_desafios_auto_reivindicar com o registro em desafios_auto_tentativas. Na main, a modelagem lista sete tabelas de fila, incluindo essa (docs/tcc/modelagem/01-arquitetura.md:118-127).",
+  "correcao": "\"São sete filas\" (alinhado com E1), ou \"seis filas, além da escolha dos conteúdos para os desafios automáticos, que o banco faz por uma função\"."
+ },
+ {
+  "n": 30,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I2. 5.2, mesmo parágrafo — \"o banco nunca chama a API\"",
+  "classe": "Impreciso",
+  "trecho": "\"O banco grava o pedido, e um worker da API o reivindica, processa e grava o resultado; o banco nunca chama a API.\"",
+  "fonte": "o monitor do banco sonda a API a cada minuto por net.http_get em https://api.trailup.promora.dev.br/health (api/alembic/versions/20261105_09_monitor_de_disponibilidade.py:180 e :721).",
+  "correcao": "\"o banco nunca pede trabalho à API (só a sonda de saúde do monitor a consulta)\"."
+ },
+ {
+  "n": 31,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I3. 5.2, 2º parágrafo dos motivos — incidente de setembro",
+  "classe": "Impreciso",
+  "trecho": "\"três rotas de leitura que passavam pela API deixaram a aba de personalizações do console fora do ar… e essas leituras passaram a ir ao banco.\"",
+  "fonte": "só uma das três passou de fato para o banco. grupo/{classe_id} foi para o banco: lê classe_perfil_summary direto e chama a API só para recalcular (frontend/src/components/console/personalizacoes/personalizacoesApi.ts:390-415). perfis/{classe}/{topico} continua tentando a API primeiro e só cai no Supabase quando ela falha (mesmo arquivo, :172-215, registrarFallbackDaApi() e fetchPersonalizacaoPorPerfilFallback). contexto/{aluno_id} continua só na API (:345-357).",
+  "correcao": "\"uma delas passou a ler o banco direto, outra passou a recorrer a ele quando a API falha, e a terceira continua na API, por alimentar o raciocínio da IA\"."
+ },
+ {
+  "n": 32,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I4. 5.2, parágrafo \"Os clientes só chamam a API quando precisam de inteligência artificial\"",
+  "classe": "Impreciso",
+  "trecho": "\"Os clientes só chamam a API quando precisam de inteligência artificial… O envio da telemetria também passa pela API, e é uma exceção registrada como dívida técnica…\"",
+  "fonte": "há outras exceções. O console lê perfis/... (API primeiro) e contexto/... pela API, e nenhuma das duas rotas usa modelo (mesmo arquivo de I3). Também chama jobs/enrollment e jobs/student-cleanup (frontend/src/components/console/trilha/personalizacaoJobsApi.ts:151,161). O CLAUDE.md registra as duas leituras como dívida.",
+  "correcao": "\"…e são exceções registradas como dívida técnica o envio da telemetria e duas leituras do console\"."
+ },
+ {
+  "n": 33,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I5. 5.3, 2º parágrafo e Figura/lista de 4 materiais — a base é por conteúdo, não por tópico",
+  "classe": "Impreciso",
+  "trecho": "\"A base por perfil é compartilhada por todos os alunos de um mesmo perfil numa turma e tópico\"; \"no máximo 14 conjuntos de material (um por perfil e tópico…)\"; \"Cada perfil recebe quatro materiais por tópico\".",
+  "fonte": "a chave única da base é (classe_id, topico_id, conteudo_id, brainhex_profile_key) (api/alembic/versions/20260827_04_base_por_perfil_sem_aluno.py:73-75). O source_hash também leva o conteudo_id (api/app/services/personalizacao.py:2136). A base é gerada por conteúdo do tópico, e a mistura de material (§ seguinte do próprio texto) depende disso: \"cada conteúdo do tópico vem inteiro de um perfil\".",
+  "correcao": "\"numa turma, tópico e conteúdo\". Para manter a conta do exemplo, a frase pode supor um conteúdo por tópico (\"…dois tópicos por mês, com um conteúdo cada…\"). A razão 7:40 não muda."
+ },
+ {
+  "n": 34,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I6. 5.3, parágrafo do motor de sugestão — mínimo de atividades",
+  "classe": "Impreciso",
+  "trecho": "\"com acerto médio abaixo de 60% em duas atividades concluídas do tópico\"",
+  "fonte": "api/app/services/sugestao_material.py:243-244 (_ACERTO_SUFICIENTE = 60.0, _MINIMO_ITENS_DIFICULDADE = 2) e :300 (itens >= _MINIMO_ITENS_DIFICULDADE). A média é tirada de todas as atividades concluídas (api/app/repositories/sugestao_material.py:309-317).",
+  "correcao": "\"em pelo menos duas atividades concluídas do tópico\"."
+ },
+ {
+  "n": 35,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I7. 5.3, passo c) do fluxo — quem cria os alvos",
+  "classe": "Impreciso",
+  "trecho": "\"o worker da API reivindica o job, cria um alvo (cada material que o job deve gerar) para cada combinação de tópico, perfil e mídia, e chama o microsserviço\"",
+  "fonte": "no caminho do professor que salva, os alvos são criados pelo gatilho do banco, por tópico × conteúdo × perfil (INSERT INTO personalizacao_job_targets em api/alembic/versions/20260827_05_trigger_class_delta_base.py:270). O worker confirma no comentário: \"o class-delta nasce no BANCO… e o trigger ainda emite os 7\" (api/app/services/personalizacao_jobs.py:2716-2718), e depois marca como skipped os perfis que a turma não tem. Alvos por mídia ou por parte (media_kind) só existem nos jobs media_generation (api/app/repositories/personalizacao_jobs.py:389-400).",
+  "correcao": "\"b) um gatilho do banco enfileira o job, com um alvo por conteúdo e perfil, …; c) o worker da API reivindica o job, descarta os perfis que a turma não tem e chama o microsserviço\"."
+ },
+ {
+  "n": 36,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I8. 5.3, último parágrafo — \"apenas para os perfis representativos\"",
+  "classe": "Impreciso",
+  "trecho": "\"A base é gerada apenas para os perfis representativos de algum aluno matriculado\"",
+  "fonte": "o pedido explícito de perfil nunca é filtrado: \"Pedido explicito de perfil (payload brainhex_profile_keys) nunca e' filtrado\" (api/app/services/personalizacao_jobs.py:2721-2729). A geração em lote do console aceita perfis escolhidos pelo professor.",
+  "correcao": "\"Sem pedido do professor por um perfil específico, a base é gerada só para os perfis representativos…\"."
+ },
+ {
+  "n": 37,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I9. 5.3, último parágrafo — composição do source_hash",
+  "classe": "Impreciso",
+  "trecho": "\"calculada sobre a versão do processo de geração, a turma, o tópico, os conteúdos, as fontes do professor e o título e a descrição das atividades\"",
+  "fonte": "api/app/services/personalizacao.py:2128-2183 acrescenta o arco narrativo da turma, quando existe (payload[\"arco_narrativo\"]), e as versões do esquema de enriquecimento e da apresentação. Editar o arco regera o material da turma, um efeito que o texto não deixa prever.",
+  "correcao": "acrescentar \"e, quando a turma tem, o arco narrativo escrito pelo professor\"."
+ },
+ {
+  "n": 38,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I10. 5.5, 1º parágrafo — persistência do estado do grafo",
+  "classe": "Impreciso",
+  "trecho": "\"O estado do grafo é persistido no PostgreSQL.\"",
+  "fonte": "há dois grafos. O de personalização usa o checkpointer persistente (Postgres), e o da análise usa um efêmero, em memória (api/app/main.py:54-55 e :67-68; api/app/agent/graph/checkpointer.py:17-33). A análise roda em graph_ephemeral (api/app/services/linear_analysis_pipeline.py, request.app.state.graph_ephemeral.ainvoke).",
+  "correcao": "\"O estado do fluxo de personalização é persistido no PostgreSQL. O da análise fica só em memória durante o ciclo, e o que dele importa é gravado pelo executor.\""
+ },
+ {
+  "n": 39,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I11. 5.5, 2º parágrafo — recorrência e tema de apoio",
+  "classe": "Impreciso",
+  "trecho": "\"A recorrência alimenta o tema de apoio da interface (ritmo mais lento, tom encorajador e menos elementos na tela) e o alerta ao professor\"",
+  "fonte": "o especialista de interface só roda com a emoção disponível. _needs_ui exige emocao.get(\"estado_sinal\") != \"indisponivel\" (api/app/agent/graph/routing.py:48-55), e só depois disso agente_ui consulta a recorrência (api/app/agent/graph/nodes/agente_ui.py:52-62). Sem câmera (o caso comum), a recorrência gera o alerta ao professor, mas não o tema de apoio.",
+  "correcao": "\"…alimenta o alerta ao professor e, quando há leitura da câmera, o tema de apoio da interface\"."
+ },
+ {
+  "n": 40,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I12. 5.5, parágrafo dos estágios — \"DeepFace\"",
+  "classe": "Impreciso",
+  "trecho": "\"Os estágios têm nomes de algoritmos de aprendizado de máquina (DeepFace, IsolationForest, HiddenMarkov, DeepKnowledgeTracing, RandomForest, XGBoost)\"",
+  "fonte": "no commit, o estágio de emoção não leva mais o nome DeepFace. Os provedores são unavailable e local_vision (api/app/services/linear_analysis_pipeline.py:880-883), e o nome saiu na #1025 (05/11/2026, git log -S DeepFace). Os outros cinco nomes conferem (:884-899).",
+  "correcao": "\"Cinco estágios têm nomes de algoritmos… (IsolationForest, HiddenMarkov, DeepKnowledgeTracing, RandomForest, XGBoost)\", e tirar o DeepFace da lista."
+ },
+ {
+  "n": 41,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I13. 5.5, exemplo — os modos sugeridos",
+  "classe": "Impreciso",
+  "trecho": "\"sugere o modo de reforço (os outros são desafio e fluxo normal)\"",
+  "fonte": "os modos são reforco, desafio e imediato. O último vem com a ação manter_fluxo_atual (api/app/services/linear_analysis_pipeline.py:715-724).",
+  "correcao": "\"(os outros são desafio e imediato, este quando a ação é manter o fluxo atual)\". Também pode ficar como está, com o glossário indicando que \"fluxo normal\" traduz imediato."
+ },
+ {
+  "n": 42,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I14. 5.5, penúltimo parágrafo — \"três modelos treinados\"",
+  "classe": "Impreciso",
+  "trecho": "\"O sistema tem três modelos treinados, e dois estão em uso.\"",
+  "fonte": "o estágio de emoção usa dois modelos treinados, o detector YuNet e o classificador FER+ (api/app/core/settings.py:213-214). O próprio Quadro 9 diz \"usa modelos treinados\".",
+  "correcao": "\"três modelos treinados para inferência sobre o aluno (o de expressão facial, que roda depois de um detector de rosto também treinado, o de evasão e o M2)\". Outra saída é contar quatro."
+ },
+ {
+  "n": 43,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I15. Apêndice C, último parágrafo — \"sem texto do aluno\"",
+  "classe": "Impreciso",
+  "trecho": "\"O que é gravado fica em duas tabelas, sem texto do aluno. A análise adaptativa grava em iadecisionlogs…\"",
+  "fonte": "a mesma tabela ia_decision_logs guarda a mensagem do aluno ao Guardião e o histórico da conversa (input_summary.mensagem, historico, raw_response, em api/app/api/v1/personalizacao.py:1798-1818; colunas em api/app/repositories/ia_decision_logs.py:38-58). As linhas da análise não têm texto do aluno, mas a tabela tem.",
+  "correcao": "\"As linhas da análise adaptativa não têm texto do aluno\". Confira também a grafia dos nomes, que no texto extraído aparecem sem sublinhado (\"iadecisionlogs\", \"personalizacaosugestaolog\"); os nomes certos são ia_decision_logs e personalizacao_sugestao_log. Pode ser efeito da extração do .docx."
+ },
+ {
+  "n": 44,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I16 (menor). 5.4, 1º parágrafo — abas restritas",
+  "classe": "Impreciso",
+  "trecho": "\"duas outras, Painel técnico e Administração, são restritas à responsável pelo projeto\"",
+  "fonte": "há uma terceira aba fora do Quadro 7, avaliacao (\"Avaliar o TrailUp\", frontend/src/components/console/ConsoleShell.tsx:31), que só aparece para o avaliador da pesquisa e para a dona (pesquisa_meu_acesso()).",
+  "correcao": "mencioná-la, ou dizer \"além da aba da pesquisa com professores, restrita aos avaliadores\"."
+ },
+ {
+  "n": 45,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "I17 (menor). 5.5, exemplo — especialistas acionados",
+  "classe": "Impreciso",
+  "trecho": "\"O supervisor calcula por regra… quais especialistas têm trabalho a fazer (perfil, conteúdo e, havendo recorrência, intervenção).\"",
+  "fonte": "a lista pode crescer por outras regras do mesmo compute_supervisor_next, como notificação diária liberada, cronômetro com três tentativas fora do tempo e texto (api/app/agent/graph/routing.py:126-152). O conteúdo só entra se houver payload_topico_id, tópico concluído ou média abaixo de 50 (:58-66). Não é erro, porque o texto diz \"pelos critérios já descritos\". A frase pode ganhar \"por exemplo\".",
+  "correcao": ""
+ },
+ {
+  "n": 46,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "3. §5.7.1, modo de cuidado, última frase (linha 95)",
+  "classe": "Impreciso",
+  "trecho": "\"Independentemente do consentimento, se a mensagem ao Guardião indica risco, a resposta é um texto fixo com o número do Centro de Valorização da Vida (CVV, 188), dado antes de qualquer chamada ao modelo.\"",
+  "fonte": "a detecção é feita por lista de frases, antes de qualquer checagem e sem modelo (api/app/api/v1/personalizacao.py:1452-1454; api/app/services/risco_no_chat.py:1-5, 21-51). Mas, para o aluno a quem a IA é liberada, a mensagem segue para o modelo (personalizacao.py:1623-1624: \"Mensagem de risco nunca recebe so a resposta fixa de navegacao: vai ao modelo (ou a reserva)\"), e o texto fixo é acrescentado à resposta do modelo ou da reserva (personalizacao.py:1763-1769, garantir_cvv em risco_no_chat.py:59-71). Só quando o pedido é barrado (menor, modo restrito) a resposta é a mensagem de bloqueio mais o texto fixo (personalizacao.py:1456-1460). O texto fixo traz também o SAMU 192 (risco_no_chat.py:12-16).",
+  "correcao": "\"...se a mensagem ao Guardião indica risco, uma verificação de texto, sem modelo e feita antes de qualquer outra, garante que a resposta traga o número do CVV (188) e do SAMU (192): ele é acrescentado à resposta do modelo ou, quando a IA está barrada, à mensagem de bloqueio.\""
+ },
+ {
+  "n": 47,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "4. §5.8, parágrafo da RLS (linha 197)",
+  "classe": "Impreciso",
+  "trecho": "\"...e toda view (consulta salva no banco) respeita as permissões de quem a consulta.\"",
+  "fonte": "há duas exceções deliberadas, as views do ranking. api/alembic/versions/20260826_10_rls_views.py (docstring, item 2: \"Ranking continua com bypass, de proposito\") e 20261021_06_aposta_e_pontuacao_ranqueada.py:117-120 (\"A view mantem security_invoker desligado... ela e' a excecao deliberada\"). CLAUDE.md:1550 no commit: \"As exceções deliberadas são duas\". 20261029_03_invariantes_das_metricas.py:24 mantém vw_rank_posicoes_por_classe na allowlist da invariante I11. A segurança delas vem do GRANT (a _todas não tem GRANT para cliente) e do filtro por turma.",
+  "correcao": "\"...e as views respeitam as permissões de quem as consulta, salvo as duas do ranking, que somam pontos de vários alunos e por isso só são alcançadas pela view filtrada pelas turmas do próprio usuário.\""
+ },
+ {
+  "n": 48,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "5. §5.8, parágrafo das automações (linha 198)",
+  "classe": "Impreciso",
+  "trecho": "\"...o aviso no celular (push) sai do próprio PostgreSQL e respeita horário de silêncio, modo foco e um limite de avisos por categoria.\"",
+  "fonte": "o limite é um teto diário por aluno, somando todas as categorias: max_por_dia (padrão 6), ajustado pela intensidade do aluno (3 ou 8). Ver notificacoes_teto_do_aluno em api/alembic/versions/20261105_04_notificacoes_v2_motor.py:278-285 e :350-354, e 20260826_03_notificacoes_via_banco.py:59. Nenhuma migration até o commit cria limite por categoria. Por categoria existem o silêncio por tipo escolhido pelo aluno e a matriz de pesos por perfil (notificacoes_peso_perfil).",
+  "correcao": "\"...respeita horário de silêncio, modo foco, os tipos de aviso que o aluno silenciou e um teto diário de avisos por aluno.\""
+ },
+ {
+  "n": 49,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "6. §5.8.1, parágrafo dos incidentes (linha 203)",
+  "classe": "Impreciso",
+  "trecho": "\"Em 1º e 2 de novembro de 2026, a API ficou fora do ar: primeiro por uma migração aplicada antes do código que a conhecia, depois por um parâmetro de sessão que deixou o banco só de leitura. Os dois episódios levaram a três regras [...] testar migrações contra a estrutura real do banco [...] conferir que exista uma única última migração (cabeça) antes de sincronizar o espelho\"",
+  "fonte": "o registro de 01/11 (docs/segundo-cerebro/10-Incidentes/api-fora-por-migration-2026-11-01.md, seção \"Causa\") aponta duas causas no mesmo dia: (1) banco à frente do código publicado, duas vezes (_10 contra _08, _13 contra _12); (2) duas cabeças na main (#752 e #755 com 20261101_09). A regra da cabeça única vem da causa (2), que o texto omite. As medidas registradas (\"O que mudou no processo\") são outras: reiniciar a API só depois que o código estiver no espelho; conferir alembic heads depois de todo merge; testar a subida localmente com o código publicado e um banco descartável na revisão de produção. \"Testar migrações contra a estrutura real do banco\" não aparece. O episódio de 02/11 está em CLAUDE.md:1610-1616 (a 20261102_07 falhou com ReadOnlySqlTransaction e a API ficou em 502), sem arquivo próprio na pasta de incidentes.",
+  "correcao": "\"Em 1º de novembro, a API caiu por migrações aplicadas antes do código que as conhecia e por duas migrações com o mesmo número, que deixaram duas cabeças; em 2 de novembro, por um parâmetro de sessão que deixou o banco só de leitura. As regras registradas: reiniciar a API só depois que o código da migração estiver no espelho; conferir que exista uma única cabeça depois de cada merge; nunca alterar parâmetros de sessão pelo pooler.\" Se a regra \"testar contra a estrutura real\" for mantida, citar a fonte dela."
+ },
+ {
+  "n": 50,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "7. §5.6, parágrafo da atenção (linha 68)",
+  "classe": "Impreciso",
+  "trecho": "\"Um catálogo de 29 métricas define o que cada indicador do console mede...\"",
+  "fonte": "somando os INSERT INTO public.metricas_catalogo de todas as migrations até o commit (20261029_02, 20261031_07, 20261031_08, 20261102_03, 20261102_26, 20261115_04, _05, _06, 20261116_01), saem 38 chaves distintas. A 20261031_07:41 apaga 2 (legado.tempo_uso e legado.abandono), o que deixa 36. Nenhum documento do repositório cita 29. O número pode ser de uma data anterior ou de um recorte (por exemplo, sem as métricas estudo.* e pr3.*, ficam 30).",
+  "correcao": "conferir SELECT count(*) FROM metricas_catalogo no banco da data citada e informar o número com a data, ou escrever \"um catálogo de métricas\"."
+ },
+ {
+  "n": 51,
+  "bloco": "Cap. 5 (2ª parte)",
+  "local": "8. §5.6, parágrafo da atenção (linha 68)",
+  "classe": "Impreciso",
+  "trecho": "\"...soma ou subtrai valores fixos por sinal (leitura fluida soma 0,18, ociosidade tira até 0,18, alternar entre quatro ou mais itens tira 0,08): é um placar de comportamento\"",
+  "fonte": "os três valores conferem (api/app/services/linear_analysis_pipeline.py:574-583). O placar, porém, soma também o domínio estimado (+0,14 ou −0,10) e, quando há leitura de câmera, a valência emocional × 0,22 (:577-579). Não é só comportamento.",
+  "correcao": "\"...é um placar de comportamento e desempenho (e de expressão, quando a câmera está ligada)\"."
+ },
+ {
+  "n": 52,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "3. Quadro 20, linha de Monterrat et al. (2015)",
+  "classe": "Impreciso",
+  "trecho": "\"Tempo ativo sem ganho de acerto é lido como engajamento na avaliação proposta | Monterrat et al. (2015): orientou\"",
+  "fonte": "o achado que a linha atribui à fonte (\"o modelo de jogador foi avaliado por prever preferências por elementos de jogo\") não diz nada sobre tempo de uso nem aprendizagem. A ligação com a decisão vinha da leitura antiga da RD-09 (\"recursos combinados ao perfil aumentaram o tempo de uso ..., mas a avaliação de aprendizagem não demonstrou ganho\"), que o PR nº 1120 (13/11) retirou por não estar em nenhum texto aberto: \"Monterrat et al. (2015), resumo na Springer: ... Não menciona tempo de uso nem aprendizagem. O texto completo ... não foi aberto.\" O mesmo PR aponta Lavoué et al. (2019) como o estudo que \"mais lembra 'tempo de uso subiu'\".",
+  "correcao": "trocar a relação de Monterrat (2015) para \"consistente com\" (ou retirar a linha), já que o achado conferido não sustenta a decisão; se a decisão veio da leitura antiga, dizer isso."
+ },
+ {
+  "n": 53,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "4. Seção 7.1, segundo parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"As regras vieram da lente pedagógica: quiz e perguntas explicativas, prática espaçada do mesmo conteúdo, feedback sobre a tarefa, apoio à autorregulação e formatos para todos.\"",
+  "fonte": "6350d3c6:docs/rag/avaliacao-documentos.md (seção \"As três lentes\") lista na lente pedagógica DAT-21, 36, 34, 32, 33, 14, 35 e 40. Mas três das 12 regras vêm de documentos que o mesmo arquivo põe na lente psicológica: RD-09 (DAT-03, Monterrat et al., 2015), RD-10 (DAT-41, Santos et al., 2021) e RD-12 (DAT-45, Bergdahl et al., 2024) (6350d3c6:docs/rag/regras-derivadas.md:108,119,141).",
+  "correcao": "\"A maior parte das regras veio da lente pedagógica (...); três, sobre tipo de jogador e engajamento, vieram da lente psicológica.\""
+ },
+ {
+  "n": 54,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "5. Seção 7.1, segundo parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"Esse resultado confirma o que Brown (2023) e Newton e Salvi (2020) relatam sobre os estilos de aprendizagem\"",
+  "fonte": "notas-leitura/auditoria-fontes-2026-11-14/ficha-1-nacke-newton.md:36: Newton e Salvi medem a crença de educadores; a ausência de evidência aparece como premissa atribuída a Coffield et al. (2004) e Pashler et al. (2008). Risco registrado na ficha (seção D): \"Citar esta fonte como prova de ineficácia: ela é levantamento de crença\". decisoes.md:362 (correções A1–A12): \"1.2 (Newton e Salvi sai ...)\" e \"quadro dos achados ... Newton sai da fonte\" — a própria autora tirou Newton e Salvi desse papel em outros lugares.",
+  "correcao": "\"confirma o que Brown (2023) relata e o que Newton e Salvi (2020) retomam de revisões anteriores\" ou citar só Brown (2023)."
+ },
+ {
+  "n": 55,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "6. Seção 7.5, primeiro parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"Na distinção de Chrysafiadi e Virvou (2013), o perfil é uma característica estática, informada antes do estudo\"",
+  "fonte": "notas-leitura/auditoria-fontes-2026-11-14/ficha-7-fora-do-corpus.md:112: \"A distinção é atribuída a terceiros ('According to Jeremić, Jovanović, and Gašević (2012)') e as estáticas são dados cadastrais: 'static features, such as email, age, tongue language etc.' ... Tratar perfil de jogador como 'característica mais estável' é leitura da autora.\" decisoes.md:354 e :362: a auditoria de 14/11 tirou essa atribuição das seções 2.2 e 2.8 (\"distinção estática × dinâmica sem atribuí-la a Chrysafiadi e Virvou\"); a 7.5 voltou a atribuí-la.",
+  "correcao": "\"Na distinção que Chrysafiadi e Virvou (2013) retomam de Jeremić, Jovanović e Gašević (2012), as características estáticas são as informadas antes do estudo, em geral por questionário; o perfil se encaixa aí\"."
+ },
+ {
+  "n": 56,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "7. Seção 7.5, quarto parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"É o controle que os professores pediram no estudo de Holstein, McLaren e Aleven (2019)\"",
+  "fonte": "notas-leitura/holstein-2019-professor-ia.md: p. 46, \"multiple teachers raised needs for greater transparency and control\"; o pedido de \"review and approve these cases individually\" é sobre as contestações dos alunos ao modelo do estudante, numa ferramenta de orquestração em tempo real, com professores dos anos finais do ensino fundamental (K-12). Não é aprovação de material gerado.",
+  "correcao": "\"É o tipo de controle que os professores pediram no estudo de Holstein, McLaren e Aleven (2019), em que eles quiseram revisar e aprovar as decisões do sistema\", com a ressalva da população (ensino fundamental)."
+ },
+ {
+  "n": 57,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "8. Seção 7.3 (caput) e Quadro 30, linha QP3",
+  "classe": "Impreciso",
+  "trecho": "\"A estrutura da fase 1 foi incorporada ao código em 23 e 24 de novembro de 2026 (pull requests nº 1182 a 1213) e tem cinco partes\"",
+  "fonte": "a parte e) (\"contas, turma e respostas ficam guardadas ao fim da rodada, como o termo informa\") vem do PR nº 1221 (fix(pesquisa): termo e cartilha dizem que contas, turma e respostas ficam guardadas, 24/11 16:15), fora do intervalo. A nota da autora notas-leitura/estrutura-fase1-2026-12-02.md registra: \"e) guarda dos dados: contas, turma e respostas preservadas (PR 1221)\". Os PRs nº 1222 e 1223 (cartilha e vídeo) também são de 24/11.",
+  "correcao": "\"(pull requests nº 1182 a 1223)\" ou \"nº 1182 a 1213 e 1221\", nos dois lugares."
+ },
+ {
+  "n": 58,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "9. Quadro 30, linha \"QP2 · Guardião e correção sem entregar a resposta\"",
+  "classe": "Impreciso",
+  "trecho": "\"numérica e expressão conferidas sem IA no ambiente real do Supabase\"",
+  "fonte": "PR nº 1084, seção Verificação: \"Runtime de verdade (supabase/edge-runtime:v1.77.9 no Docker): um teste de fumaça ... conferiu numérica, unidade incompatível, \\frac, entrada recusada e química\"; \"Não houve chamada com usuário e banco de verdade: a migration ainda não está aplicada\".",
+  "correcao": "\"numérica e expressão conferidas sem IA no runtime local das Edge Functions do Supabase (Docker), sem usuário nem banco reais\"."
+ },
+ {
+  "n": 59,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "10. Quadro 30, linha \"QP2 · Identidade do perfil e contraste\"",
+  "classe": "Impreciso",
+  "trecho": "\"Contraste nos 7 perfis (texto ≥ 7:1; hora, selo e botão ≥ 4,5:1)\"",
+  "fonte": "PR nº 784, \"Contraste nos 7 perfis\": \"mensagem, título e botões ≥ 7:1; hora, data, rótulo, ícone, selo e Excluir ≥ 4,5:1\". Os botões estão no grupo de 7:1; só o Excluir fica em 4,5:1.",
+  "correcao": "\"(texto e botões ≥ 7:1; hora, selo e o botão Excluir ≥ 4,5:1)\"."
+ },
+ {
+  "n": 60,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "11. Apêndice E (Quadro 29), linha do RAG",
+  "classe": "Impreciso",
+  "trecho": "\"o Guardião tenta o RAG antes do Gemini, mas em produção toda busca deu erro 429 (limite de requisições)\"",
+  "fonte": "6350d3c6:CLAUDE.md:1243: \"(de 06/11 a 20/11, todo RAG voltou 429 e toda pergunta recebeu a reserva)\". O registro tem período; o quadro o apresenta como permanente.",
+  "correcao": "\"mas em produção, de 6 a 20 de novembro de 2026, toda busca deu erro 429\"."
+ },
+ {
+  "n": 61,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "12. Seção 7.2, segundo parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"Numa segunda execução, contra bancos PostgreSQL locais e descartáveis, 1.629 dos 1.632 antes pulados rodaram. Sete falharam\"",
+  "fonte": "PR nº 1234: \"Sete testes falhavam, e em todos o defeito estava no teste\" e \"Outros dois testes caíam em cascata (fixture de módulo)\"; o placar antes da correção foi \"6.329 passaram, 2 falharam e 47 deram erro de preparo\". As contagens 4.749 + 1.629 = 6.378 e 3 pulados batem.",
+  "correcao": "\"Sete testes tinham defeito (no placar, 2 falhas e 47 erros de preparo, em cascata)\". Ou manter \"sete\" e acrescentar \"e outros dois caíam em cascata\"."
+ },
+ {
+  "n": 62,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "13. Seção 7.2, segundo parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"Depois do commit 6350d3c6, até 7 de dezembro de 2026, só testes e documentação mudaram\"",
+  "fonte": "git log --first-parent 6350d3c6..origin/main --until=2026-12-08: além de testes (#1234) e documentos, entraram os PRs nº 1248 e 1249 (feat(site): página do controle remoto da apresentação do TCC e controle da apresentação com tela cheia do vídeo), que acrescentam código em scripts/site_docs/ (controle/index.html, controle/ponte.js, site.js). Nenhum código da API, do console, do app ou do microsserviço mudou (git diff --stat sem docs, testes e .md só mostra scripts/site_docs/).",
+  "correcao": "\"só testes, documentação e o site de documentação mudaram\"."
+ },
+ {
+  "n": 63,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "14. Seção 7.1, Quadro 20, linha de Pashler et al.",
+  "classe": "Impreciso",
+  "trecho": "\"Com acerto médio abaixo de 60% em duas atividades concluídas do tópico, os cards vão para o topo\"",
+  "fonte": "6350d3c6:api/app/services/sugestao_material.py:243-244,292-301: _ACERTO_SUFICIENTE = 60.0, _MINIMO_ITENS_DIFICULDADE = 2, condição itens >= 2 and media < 60.",
+  "correcao": "\"em pelo menos duas atividades concluídas\"."
+ },
+ {
+  "n": 64,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "15. Seção 8.2.2, terceiro parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"a System Usability Scale (SUS) ... na versão brasileira (Lourenço; Valentim; Lopes, 2022), a única escala do formulário validada em português ... Os demais blocos são traduções livres ou itens elaborados pela autora\"",
+  "fonte": "6350d3c6:frontend/src/features/pesquisa/pesquisaProfessores.ts: o Raw TLX usa \"Nomes das dimensões, pergunta de Esforço e âncoras ... da versão brasileira de Ciofi-Silva et al. (2023)\", e as outras cinco perguntas são adaptação; o UEQ-S parte \"da versão oficial em português de Portugal (Pérez Cota et al., 2014), com adaptação lexical para o Brasil, não validada\". Nenhum dos dois é tradução livre pura.",
+  "correcao": "\"Os demais blocos são adaptações não validadas (o TLX parte em parte da versão brasileira de Ciofi-Silva et al., 2023; o UEQ-S, da versão de Portugal), traduções livres ou itens elaborados pela autora\"."
+ },
+ {
+  "n": 65,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "16. Seção 8.2.2, quarto parágrafo",
+  "classe": "Impreciso",
+  "trecho": "\"as traduções e os itens próprios passam por um piloto de validade de conteúdo com 3 a 5 juízes\"",
+  "fonte": "a fonte citada no mesmo parágrafo registra \"Lynn recomenda um mínimo de cinco e um máximo de dez pessoas\" (notas-leitura/alexandre-coluci-2011-ivc.md, seção Juízes). O texto não atribui o \"3 a 5\" a ela, mas a regra de corte que ele cita na sequência é a de \"cinco ou menos\". Em decisoes.md:609 consta outra versão do desenho: \"Juízes: de 6 a 8 por área\".",
+  "correcao": "declarar que 3 a 5 fica abaixo do mínimo de cinco de Lynn (apud Alexandre; Coluci, 2011), ou subir para 5."
+ },
+ {
+  "n": 66,
+  "bloco": "Cap. 7 a 9, Ap. E, F e G",
+  "local": "17. Apêndice G, Quadro 31, linha de 2 nov. 2026",
+  "classe": "Impreciso",
+  "trecho": "\"2 nov. 2026 | Documento inteiro | Redação das 12 regras derivadas e das 30 perguntas de referência com o Codex\"",
+  "fonte": "PR nº 878 (branch codex/issue-218-rag-followup) só muda docs/rag/ (\"Registra 12 regras derivadas ... Expande o golden set documental para 30 perguntas\"). O próprio parágrafo do Apêndice G diz que o Codex redigiu as regras e as perguntas \"e as registrou no repositório\"; parecer-roteiro-de-revisao-2026-12-02.md:65 diz que \"ele foi usado só nas regras derivadas e nas perguntas de referência\". \"Documento inteiro\" sugere uso do Codex na redação da monografia.",
+  "correcao": "\"Partes afetadas: regras derivadas e perguntas de referência (repositório), usadas nas seções 4.7, 6.4 e 7.1 e no Apêndice L\"."
+ },
+ {
+  "n": 67,
+  "bloco": "Ap. I e J",
+  "local": "1. RF01 — \"soma 100\" não é verificada pelos testes citados",
+  "classe": "Impreciso",
+  "trecho": "\"O cadastro calcula o vetor de afinidades dos sete perfis a partir de 32 itens e da ordenação forçada, com soma 100\" / Verificação: \"brainhexScoring.test.ts, brainhexInstrumento.test.ts, brainhexOrdenacao.test.ts\".",
+  "fonte": "os 32 itens conferem (frontend/src/features/signup/brainhex.ts: 32 entradas { id: ...}, 4 por eixo em 8 eixos). Mas nenhum dos três arquivos citados confere a soma 100. brainhexOrdenacao.test.ts:59-62 confere soma zero da pontuação da ordenação, e brainhexScoring.test.ts testa pontuarItem, mediaPorEixo e centrarPorRespondente. A soma 100 é conferida em frontend/src/features/signup/brainhexRegressoes.test.ts:44 e em frontend/src/features/signup/priorDoPerfil.test.ts:83 e :136. A conta está em brainhex.ts:192-201.",
+  "correcao": "acrescentar brainhexRegressoes.test.ts (ou priorDoPerfil.test.ts) à coluna de verificação."
+ },
+ {
+  "n": 68,
+  "bloco": "Ap. I e J",
+  "local": "2. RF02 — quem enfileira a base do perfil novo é a API, não o banco",
+  "classe": "Impreciso",
+  "trecho": "\"A matrícula enfileira, pelo banco, o material-base dos perfis do aluno que a turma ainda não tem\".",
+  "fonte": "o banco enfileira só o job de matrícula (fn_enqueue_student_enrollment_job, conferido por api/tests/test_migration_matricula_pelo_banco.py:21-56). A base dos perfis que faltam é enfileirada depois pelo worker da API, em _garantir_base_dos_perfis_do_aluno (api/app/services/personalizacao_jobs.py:2789), e é essa função Python que api/tests/test_base_so_perfis_da_turma.py:270-348 testa (com enqueue_personalizacao_job substituído por mock).",
+  "correcao": "\"A matrícula enfileira pelo banco o job de matrícula, e o worker enfileira a base dos perfis do aluno que a turma ainda não tem\"."
+ },
+ {
+  "n": 69,
+  "bloco": "Ap. I e J",
+  "local": "3. RF04 — o teste cobre só a tabela atividades e só o disparo",
+  "classe": "Impreciso",
+  "trecho": "\"Salvar conteúdo enfileira a regeração do que mudou, sem chamada do console à API\" / \"test_e2e_tentativas_no_editor.py (confere o disparo, com a função que cria o job substituída)\".",
+  "fonte": "api/tests/test_e2e_tentativas_no_editor.py:98-133 só grava em public.atividades e conta disparos (a ressalva do parêntese está correta). O gatilho vale para cinco tabelas (topicos, conteudos, atividades, questoes, cards; CLAUDE.md no commit, seção de personalizacao_jobs), e nenhum teste do commit confere o escopo \"do que mudou\" (a fusão de conteudo_ids) nem o gatilho em conteudos: git grep fn_enqueue_class_delta_job em api/tests só acha este arquivo. O requisito fala de \"conteúdo\", e o teste é de atividade.",
+  "correcao": "escrever \"salvar atividade\" na verificação ou dizer que o teste confere o disparo numa das cinco tabelas, sem conferir o escopo."
+ },
+ {
+  "n": 70,
+  "bloco": "Ap. I e J",
+  "local": "4. RF08 — cicloSessao.test.ts não confere o tempo por lote",
+  "classe": "Impreciso",
+  "trecho": "\"A telemetria envia o tempo de cada lote, e o tempo de estudo é a soma do tempo ativo por escopo\" / \"cicloSessao.test.ts, test_e2e_tempo_ativo_fonte_unica.py\".",
+  "fonte": "mobile/src/context/metricas/cicloSessao.test.ts:75-177 testa o fim da sessão (encerrar sem esperar a rede, lote final com a sessão certa, fusão de pedidos interval). Quem confere que cada lote leva só o próprio tempo é mobile/src/context/metricas/batchRotation.test.ts:5 (\"tempo coletado durante envio lento fica no lote novo, sem perder ou duplicar\") e acumuladorLote.test.ts. A segunda parte (soma do tempo ativo por escopo) é coberta por api/tests/test_e2e_tempo_ativo_fonte_unica.py.",
+  "correcao": "trocar ou somar batchRotation.test.ts na verificação."
+ },
+ {
+  "n": 71,
+  "bloco": "Ap. I e J",
+  "local": "5. RF12 — o roteiro não é coberto pelo teste citado",
+  "classe": "Impreciso",
+  "trecho": "\"O avaliador da fase 1 recebe acesso, turma própria e roteiro\" / \"test_migration_pesquisa_avaliadores.py\".",
+  "fonte": "api/tests/test_migration_pesquisa_avaliadores.py:27-87 cobre acesso (professor liberado num INSERT, link só para avaliador ou dono) e turma própria (duplicar_classe(v_modelo), :61). Não há nada sobre roteiro (grep por \"roteiro\" vazio). O roteiro tem testes próprios: frontend/src/features/pesquisa/roteiroDaPesquisa.test.ts, roteiroDaPesquisa.paridade.test.ts e mobile/src/services/pesquisa/roteiro.test.ts.",
+  "correcao": "acrescentar roteiroDaPesquisa.test.ts à verificação."
+ },
+ {
+  "n": 72,
+  "bloco": "Ap. I e J",
+  "local": "6. RNF02 — o requisito é afirmado sem as exceções conhecidas",
+  "classe": "Impreciso",
+  "trecho": "\"Filas, agendamentos, progresso e autorização ficam no banco, e a API só no que envolve modelo\".",
+  "fonte": "o próprio CLAUDE.md do commit registra as exceções: POST /api/v1/telemetria/lotes persiste lotes (CLAUDE.md:65); as rotas GET /personalizar/perfis/... e .../contexto/... são leitura pura de banco (:70); e os endpoints /jobs/enrollment, /jobs/manual-generate e /jobs/manual-generate-all continuam enfileirando pela API (:451, :491). O item 2 acima é mais um caso (o worker enfileira a base). A coluna de verificação já admite que o efeito não foi medido, mas o enunciado é absoluto.",
+  "correcao": "\"…ficam no banco, com exceções registradas como dívida (persistência da telemetria e rotas antigas de fila)\"."
+ },
+ {
+  "n": 73,
+  "bloco": "Ap. I e J",
+  "local": "7. RNF04 — \"nem enviada a terceiros\" não é coberto por teste",
+  "classe": "Impreciso",
+  "trecho": "\"A imagem da câmera não é gravada nem enviada a terceiros, e a câmera vem desligada\" / \"test_telemetria_sanitiza_camera.py, cameraDesligadaPorPadrao.test.ts\".",
+  "fonte": "api/tests/test_telemetria_sanitiza_camera.py:1-8 e :90-113 conferem que os bytes não chegam a telemetria_lotes nem a ia_decision_logs; cameraDesligadaPorPadrao.test.ts:28-68 confere o padrão desligado. O \"não enviada a terceiros\" vem do código: o único adaptador de visão é local (api/app/adapters/local_vision_emocao.py, api/app/services/emotion_vision.py, ONNX/OpenCV), mas nenhum teste citado o confere. Observação: os quadros vão do aparelho até a API do TrailUp (test_telemetria_sanitiza_camera.py:184-188, \"os frames continuam chegando ao pipeline\"); \"terceiros\" fica correto, mas \"não é enviada\" sozinho não seria.",
+  "correcao": "dizer que a análise é local (no próprio servidor) e que o teste cobre a não gravação e o padrão desligado."
+ },
+ {
+  "n": 74,
+  "bloco": "Ap. I e J",
+  "local": "9. Apêndice J, análise mascarada — os grupos não têm necessariamente o mesmo tamanho",
+  "classe": "Impreciso",
+  "trecho": "\"a primeira passada usa rótulos de A a C no lugar dos nomes dos grupos, que têm o mesmo tamanho\".",
+  "fonte": "o próprio protocolo diz que, em cada estrato, \"os que sobram são sorteados um a um entre os três grupos\". Com sobras sorteadas uma a uma, os grupos podem terminar com tamanhos diferentes. A igualdade de 36 ou 48 por grupo só vale quando cada estrato tem múltiplo de seis alunos.",
+  "correcao": "\"que têm tamanhos parecidos\", ou sortear as sobras com restrição (por exemplo, sem repetir grupo dentro da sobra do estrato)."
+ },
+ {
+  "n": 75,
+  "bloco": "Cap. 4 e 6, Ap. D e H",
+  "local": "13. Cabeçalho do Quadro 33 com resto de texto (defeito de forma)",
+  "classe": "Defeito de forma",
+  "trecho": "\"atuDecisão final\".",
+  "fonte": "",
+  "correcao": "\"Decisão final\"."
+ },
+ {
+  "n": 76,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "3. Seção 3.1, Monterrat, Lavoué e George (2017) — SEM FONTE ACESSÍVEL",
+  "classe": "Fonte inacessível",
+  "trecho": "\"Num estudo exploratório com 59 estudantes de 14 e 15 anos, Monterrat, Lavoué e George (2017) observaram o contrário do esperado: o grupo que recebeu os recursos menos ajustados ao perfil avaliou-os como mais úteis e mais divertidos. Os grupos tinham de 8 a 17 participantes, e os autores não fizeram teste estatístico.\"",
+  "fonte": "O artigo não está no Drive: a busca por título e texto achou só o de 2015. A versão aceita no HAL (via OpenAlex, hal.archives-ouvertes.fr/hal-01563186/file/...accepted version.pdf) devolveu a página anti-robô (Anubis) por curl e WebFetch, em todos os endereços tentados. As notas se contradizem. _conferencia-cap3-2026-11-14.md diz \"NÃO conferido em PDF nesta rodada\". Já auditoria-fontes-2026-11-14/ficha-7-fora-do-corpus.md, §1, registra leitura integral da versão aceita do HAL, com trechos literais que sustentam cada frase: \"The number of participants was 59 aged between 14 and 15\" (4.1); \"Given our sample sizes (8 to 17 participants per group) [...] we will not perform statistical tests\"; \"more useful (m = 2.2) and more fun (m = 1.5) [...] This is the contrary to what we expected\". Ressalva da própria ficha: o resumo do HAL diz \"exploratory study\"; o publicado, \"quasi-experimental study\".",
+  "correcao": "nenhuma no texto. Falta só a autora abrir o PDF no navegador (o HAL bloqueia acesso automático) e conferir as três frases citadas na ficha 7."
+ },
+ {
+  "n": 77,
+  "bloco": "Cap. 5 (1ª parte), Ap. A, B e C",
+  "local": "S1. 5.5, último parágrafo — algoritmo do M2",
+  "classe": "Fonte inacessível",
+  "trecho": "\"o M2, reúne dois classificadores de gradient boosting, que somam muitas árvores de decisão pequenas (Friedman, 2001), treinados no EdNet KT3\" O que achei: o repositório confirma os dois modelos (m2_model_v3, \"o aluno acerta esta questão?\", e m2_gate_v3, \"o aluno vai travar neste tópico?\", em api/app/services/m2_inference.py:1-11) e a origem no EdNet KT3 (docs/rag/triagem-corpus.md:20). Os artefatos são pickles. O tipo de algoritmo (gradient boosting) não aparece no Lab: o treino está no core-trailup, fora do monorepo. Sugestão: conferir no repositório de pesquisa (TrailUp, 2026c) antes de manter \"gradient boosting\".",
+  "fonte": "",
+  "correcao": ""
+ },
+ {
+  "n": 78,
+  "bloco": "Cap. 1 a 3 e Referências",
+  "local": "2. Seção 3.2, Fortim et al. (2016): correspondência dos nomes — conferida, OK",
+  "classe": "Conferido",
+  "trecho": "\"Os tipos mais frequentes foram Achiever (28,7%), Mastermind (21,3%) e Seeker (21,1%).\"",
+  "fonte": "o PDF DAT-05 (Drive 1kqdxi4xQhIhz5K-LpJZfGSUegp0ZI-Zq) traz a correspondência no próprio resumo, na p. 1312: \"correspondem principalmente às tipologias Colecionadora (Achiever), Comandante (Mastermind) e Exploradora (Seeker)\". O restante também confere: percentuais na seção 4.2, p. 1316: \"Colecionadora (28,7%); Comandante (21,3%) e Exploradora (21,1%)\"; \"668 foram validados\" de 1026 questionários (seção 3); \"A divulgação da pesquisa foi realizada nas redes sociais\"; nenhuma menção a validação psicométrica no texto.",
+  "correcao": "nenhuma. Pode-se citar a página: (Fortim et al., 2016, p. 1312, 1316)."
+ }
+]
