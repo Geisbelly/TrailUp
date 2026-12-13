@@ -402,7 +402,7 @@ export default function SocialScreen() {
                   ) : (
                     <View key="arena" {...ancora("arena")} style={styles.blocoCelular}>
                       <TituloDoBloco ancora="arena" titulo="Arena" palette={palette} atalho={atalho} />
-                      {carregandoOuErro ?? <ArenaSection classeId={activeClasseId} meuId={usuario?.id ?? null} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} guilds={guilds} accent={palette.accent} profile={profile} dueloCom={dueloCom} abrirLobby={lobbyArena} semEntrada={areaDestaque === "arena" && Boolean(destaque)} />}
+                      {carregandoOuErro ?? <ArenaSection classeId={activeClasseId} meuId={usuario?.id ?? null} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} accent={palette.accent} profile={profile} dueloCom={dueloCom} abrirLobby={lobbyArena} semEntrada={areaDestaque === "arena" && Boolean(destaque)} />}
                     </View>
                   );
                 })
@@ -452,7 +452,7 @@ export default function SocialScreen() {
           {loading && !social ? <EsqueletoDoSocial palette={palette} comDestaque={false} /> : error ? (
             <EstadoDeErro variante="bloco" palette={palette} titulo="Não foi possível carregar" mensagem={error} onTentarDeNovo={() => void load()} />
           ) : section === "arena" ? (
-            <ArenaSection classeId={activeClasseId} meuId={usuario?.id ?? null} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} guilds={guilds} accent={palette.accent} profile={profile} dueloCom={dueloCom} abrirLobby={lobbyArena} />
+            <ArenaSection classeId={activeClasseId} meuId={usuario?.id ?? null} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} accent={palette.accent} profile={profile} dueloCom={dueloCom} abrirLobby={lobbyArena} />
           ) : section === "guilds" ? (
             <GuildSection guilds={guilds} janela={janela} people={social ? [...social.friends, ...social.incoming, ...social.outgoing, ...social.candidates] : []} classeId={activeClasseId} accent={palette.accent} profile={profile} shareOptions={shareOptions} onReload={load} naoLidas={naoLidas.guilda} onConversaLida={(id) => marcarLida("guilda", id)} />
           ) : people.length === 0 ? (
