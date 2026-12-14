@@ -1021,7 +1021,7 @@ html.retrato, html.retrato body { background: var(--bg); }
 </section>
 
 <section id="arquitetura">
-<div class="head"><p class="kicker">Construção do artefato · arquitetura</p><h2>A arquitetura separa <em class="a">regras de negócio e IA</em></h2></div>
+<div class="head"><p class="kicker">Construção do artefato · arquitetura</p><h2>Arquitetura com <em class="a">degradação graciosa</em></h2></div>
 <div class="diag">
   <svg class="lig"><path class="p-prof" d="M540 392 C620 392 620 500 700 500"/><path class="p-prof" d="M540 702 C620 702 620 620 700 620"/></svg>
   <div class="no-d c-aluno" style="left:120px; top:330px; width:420px;"><span class="ic c-aluno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><div><h3>App do aluno</h3><p>Android e web</p></div></div>
@@ -1038,7 +1038,7 @@ html.retrato, html.retrato body { background: var(--bg); }
 </div>
 <p class="fonte">Fontes: monografia, seção 5.2; Scott e Kazman (2009).</p>
 <img class="selo" src="assets/marca/estrela.png" alt=""><p class="pg"></p>
-<aside>[45 s] O app e o console falam direto com o banco, o Supabase, que concentra acesso, filas e prazos. A API só entra onde há modelo de linguagem: o Guardião, a Lumi e a orquestração da geração; o gerador de mídia produz texto, áudio e slides. É a regra de fronteira, a decisão de arquitetura mais importante: a API é auto-hospedada e pode cair, e em setembro de 2026 três leituras que passavam por ela tiraram do ar uma aba do console. Com o que tem relógio no banco, o sistema degrada sem parar (Scott e Kazman, 2009). Banco e API conversam por filas: o banco grava o pedido, e um worker da API o processa.</aside>
+<aside>[45 s] O app e o console falam direto com o banco, o Supabase, que concentra acesso, filas e prazos. A API só entra onde há modelo de linguagem: o Guardião, a Lumi e a orquestração da geração; o gerador de mídia produz texto, áudio e slides. É a regra de fronteira, a decisão de arquitetura mais importante: a API é auto-hospedada e pode cair, e em setembro de 2026 três leituras que passavam por ela tiraram do ar uma aba do console. Com o que tem relógio no banco, é degradação graciosa: se a API cair, o sistema perde a IA, mas não para (Scott e Kazman, 2009). Banco e API conversam por filas: o banco grava o pedido, e um worker da API o processa.</aside>
 </section>
 
 <section id="api-conexoes">
