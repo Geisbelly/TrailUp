@@ -134,7 +134,7 @@
   --fundo-pag: #0b0614; --brilho: rgba(169, 134, 216, .18); --cena-op: .34; --veu-cena: #180f26;
   --ui-bg: rgba(24, 15, 38, .92); --ui-fg: #faf5ff; --ui-line: rgba(210, 183, 233, .25);
 }
-[data-tema="claro"], [data-tema="claro"] .marca {
+[data-tema="claro"] {
   --bg: #f6f0fb; --bg2: #ece2f7; --surface: rgba(255, 255, 255, .86); --surface-2: rgba(244, 236, 252, .9);
   --line: #ddcdf0; --line-2: #c3a9e6;
   --text: #1c1230; --text-2: #2e2445; --muted: #54486b; --foot: #6a5f82;
@@ -406,7 +406,7 @@ body.modo-ap #ap { display: grid; }
 /* ================= v4: afirmação + evidência, limpo e didático ================= */
 /* cores por papel: as mesmas em todo o deck (sinalização) */
 :root, [data-tema="escuro"], .marca { --ia: #c9a8f5; --prof: #7fe0c4; --aluno: #8fb8ff; --lim: #ffae97; --banco: #f2cd78; }
-[data-tema="claro"], [data-tema="claro"] .marca { --ia: #6a45c6; --prof: #0d8068; --aluno: #2563c9; --lim: #c2471f; --banco: #a07510;
+[data-tema="claro"] { --ia: #6a45c6; --prof: #0d8068; --aluno: #2563c9; --lim: #c2471f; --banco: #a07510;
   --bg: #fbf8fe; --surface: #ffffff; --line: #e6dcf3; --line-2: #cdb8ea; --muted: #4c4263; }
 
 /* slides de conteúdo sem a cena da floresta: fundo limpo, só a assinatura da marca */
@@ -528,7 +528,7 @@ h3 { font-size: 32px; }
 
 /* ================= v5: tudo no traço facetado das artes (low-poly, violeta e ouro) ================= */
 /* variáveis do traço, nos dois modos */
-:root, [data-tema="escuro"] {
+:root, [data-tema="escuro"], .marca {
   --ouro: #e0b45a; --ouro-t: #e9c46e; --tinta: #faf5ff; --borda-base: #4b3a6e;
   --fundo-cor: #1c1230; --fundo-img: url(assets/tema/fundo-facetado-escuro.jpg);
   --painel-a: #2b1f45; --painel-b: #251a3c; --emb-filtro: grayscale(1) brightness(1.25) sepia(1) hue-rotate(218deg) saturate(2.2);
@@ -639,14 +639,7 @@ video { border-radius: 4px; }
 .ic.c-banco svg, .ic.g svg { filter: drop-shadow(0 1px 1.5px rgba(70, 40, 0, .55)); stroke-width: 2.4; }
 
 
-/* capa e encerramento seguem o tema */
-[data-tema="claro"] .marca { background: #f6f0fb !important; }
-[data-tema="claro"] .marca .veu { background: linear-gradient(90deg, rgba(246,240,251,.97) 0%, rgba(246,240,251,.86) 42%, rgba(246,240,251,.25) 100%), linear-gradient(to top, rgba(246,240,251,.9), transparent 40%); }
-[data-tema="claro"] .marca .logo span { color: #1c1230; }
-[data-tema="claro"] .marca .ulbra { filter: brightness(0); opacity: .8; }
-[data-tema="claro"] .marca .logo img { filter: brightness(0) saturate(100%) invert(52%) sepia(68%) saturate(560%) hue-rotate(8deg) brightness(.95) drop-shadow(0 0 18px rgba(242,205,120,.6)); }
-[data-tema="claro"] .marca h1 { text-shadow: none; }
-[data-tema="claro"] .marca .sub { color: #2e2445; text-shadow: none; }
+/* capa, descanso e encerramento ficam sempre no escuro, nos dois temas */
 .sem-pg { counter-increment: none !important; }
 .escolha-tema { flex: 1; display: flex; align-items: center; justify-content: center; gap: 22px; font: 700 44px "Cinzel", serif; color: var(--text); background: var(--surface); border: 3px solid var(--line-2); border-radius: 26px; cursor: pointer; box-shadow: var(--sombra); transition: transform .2s, border-color .2s; }
 .escolha-tema svg { width: 54px; height: 54px; }
