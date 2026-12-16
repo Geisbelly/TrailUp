@@ -2240,15 +2240,20 @@ function animarFluxo(s) {
   // mede tudo antes de animar, para nenhum deslocamento entrar na conta
   const caixa = new Map([...s.querySelectorAll('.gf-b, .gf-tela, .gf-ponto, .ic, .gf-vis')].map(el => { const r = el.getBoundingClientRect(); return [el, { x: (r.left - base.left) / esc, y: (r.top - base.top) / esc, w: r.width / esc, h: r.height / esc }]; }));
   const suave = 'cubic-bezier(.3,.75,.25,1)';
-  const anima = (el, quadros, t, d, easing = suave, fill = 'backwards') => { const a = el.animate(quadros, { delay: t, duration: d, easing, fill }); animFluxo.push(a); return a; };
-  const acende = (n, t) => anima(typeof n === 'string' ? f(n) : n, [{ opacity: .2, scale: '.985' }, { opacity: 1, scale: '1.015', offset: .6 }, { opacity: 1, scale: '1' }], t, 620);
+  // os tempos abaixo são o roteiro curto (18 s); RITMO leva cada marca para o instante da fala, sempre um pouco antes dela. Para mudar a velocidade, mexa só aqui
+  const RITMO = [[0, 0], [150, 300], [850, 1700], [1500, 3200], [2300, 5200], [2900, 8800], [3500, 13000], [4650, 16000], [6200, 20500], [8150, 25000], [10350, 31000], [12150, 36000], [13150, 39000], [15100, 44500], [16500, 48500], [18300, 52500]], LENTO = 1.8;
+  const quandoFalar = t => { const k = Math.max(1, RITMO.findIndex(m => t <= m[0])), [a, x] = RITMO[k - 1], [b, y] = RITMO[k]; return x + (t - a) * (y - x) / (b - a); };
+  const exato = (el, quadros, delay, duration, easing = suave, fill = 'backwards') => { const a = el.animate(quadros, { delay, duration, easing, fill }); animFluxo.push(a); return a; };
+  const anima = (el, quadros, t, d, easing, fill) => exato(el, quadros, quandoFalar(t), d * LENTO, easing, fill);
+  const acende = (n, t) => anima(typeof n === 'string' ? f(n) : n, [{ opacity: .26, scale: '.985' }, { opacity: 1, scale: '1.015', offset: .6 }, { opacity: 1, scale: '1' }], t, 620);
   const surge = (el, t, d = 380) => anima(el, [{ opacity: 0, scale: '.6' }, { opacity: 1, scale: '1.12', offset: .65 }, { opacity: 1, scale: '1' }], t, d);
   const voa = (de, para, t, d = 820, mostrar = true, molde = para) => {
     const o = caixa.get(de), p = caixa.get(para), g = molde.cloneNode(true);
     g.style.cssText += `;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;`; voo.append(g);
     const dx = o.x - p.x, dy = o.y - p.y, sx = o.w / p.w, sy = o.h / p.h, arco = -Math.min(46, 14 + Math.hypot(dx, dy) * .06);
-    anima(g, [{ opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { opacity: 1, transform: `translate(${dx * .45}px, ${dy * .45 + arco}px) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, offset: .5 }, { opacity: 1, transform: 'none' }], t, d, 'ease-in-out', 'none');
-    if (mostrar) anima(para, [{ opacity: 0 }, { opacity: 1 }], t + d - 40, 60);
+    const ini = quandoFalar(t), dur = d * LENTO;
+    exato(g, [{ opacity: 1, transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { opacity: 1, transform: `translate(${dx * .45}px, ${dy * .45 + arco}px) scale(${(1 + sx) / 2}, ${(1 + sy) / 2})`, offset: .5 }, { opacity: 1, transform: 'none' }], ini, dur, 'ease-in-out', 'none');
+    if (mostrar) exato(para, [{ opacity: 0 }, { opacity: 1 }], ini + dur - 40, 60);
   };
   const setas = [...s.querySelectorAll('.gf-r1 > .gf-seta, .gf-r2 > .gf-seta, .gf-seta.fim, .gf-fim > .gf-seta')], quando = [900, 1900, 6100, 8100, 16300, 17000];
   setas.forEach((el, k) => anima(el, [{ opacity: 0, translate: '-8px 0' }, { opacity: 1, translate: '0 0' }], quando[k], 350));
@@ -2262,7 +2267,7 @@ function animarFluxo(s) {
   anima(linha, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 4150, 750, 'ease-in-out'); anima(ponta, [{ opacity: 0 }, { opacity: 1 }], 4850, 120);
   // 3: um conteúdo inteiro que se parte em blocos
   acende('divide', 4650); const cortados = em('divide', '.gf-b');
-  anima(em('divide', '.gf-todo')[0], [{ opacity: 1 }, { opacity: 1, offset: .86 }, { opacity: 0 }], 0, 5700, 'linear', 'none');
+  exato(em('divide', '.gf-todo')[0], [{ opacity: 1 }, { opacity: 1, offset: .96 }, { opacity: 0 }], 0, quandoFalar(5700), 'linear', 'none');
   surge(em('divide', '.gf-tag')[0], 5150);
   cortados.forEach((el, k) => anima(el, [{ opacity: 0, translate: `${(2 - k) * 7}px 0` }, { opacity: 1, translate: `${(2 - k) * 7}px 0`, offset: .3 }, { opacity: 1, translate: '0 0' }], 5400, 700));
   // 4: cada bloco cresce
